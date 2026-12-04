@@ -1,0 +1,120 @@
+/* MEDIC'S – style "Bleu nuit & menthe" (#0B1640, #FFFFFF, #3DDC97). Actif seulement avec <html data-style="menthe">.
+   Toujours sombre. */
+:root[data-style="menthe"] {
+  --neon-cyan: #3DDC97;
+  --neon-violet: #8DF3C4;
+  --neon-grad: linear-gradient(90deg, #3DDC97, #8DF3C4);
+  --emerald: #3DDC97; --emerald-dark: #1f9d6a; --emerald-light: rgba(61,220,151,.12);
+  --blue: #8DF3C4; --blue-dark: #1c2f86; --blue-light: rgba(61,220,151,.18);
+  --red: #f87171; --red-dark: #991b1b; --red-light: rgba(248,113,113,.14);
+  --amber: #fbbf24; --amber-light: rgba(251,191,36,.13);
+  --ink: #FFFFFF; --muted: #a9b6e6; --line: rgba(150,175,255,.2);
+  --bg: #0B1640; --card: rgba(255,255,255,.05);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --radius: 22px;
+  --page-bg: radial-gradient(circle at 12% 0%, #1c2f86 0, transparent 42%), radial-gradient(circle at 100% 30%, #102c70 0, transparent 48%), #0B1640;
+  --topbar-bg: rgba(11,22,64,.92);
+  --surface: rgba(255,255,255,.06); --surface-2: rgba(255,255,255,.04); --surface-3: rgba(255,255,255,.08);
+  --title: #8DF3C4;
+  --good-text: #5eead4; --bad-text: #fca5a5; --warn-ink: #fcd34d; --good-ink: #a7f3d0;
+  --warn-soft: rgba(251,191,36,.08); --bad-soft: rgba(248,113,113,.08); --good-soft: rgba(61,220,151,.08);
+  --track: rgba(255,255,255,.1); --backdrop: rgba(5,10,32,.82);
+  color-scheme: dark;
+}
+:root[data-style="menthe"] .theme-toggle:not(.dossier-btn):not(.menu-btn):not(.settings-gear) { display: none; }
+:root[data-style="menthe"] body { font-weight: 500; }
+:root[data-style="menthe"] h1, :root[data-style="menthe"] h2, :root[data-style="menthe"] h3,
+:root[data-style="menthe"] .step-title, :root[data-style="menthe"] .home-title, :root[data-style="menthe"] .brand-name, :root[data-style="menthe"] .score-value {
+  font-family: "Sora", var(--font); letter-spacing: -.01em;
+}
+
+/* Cartes en verre */
+:root[data-style="menthe"] .card, :root[data-style="menthe"] .overview, :root[data-style="menthe"] .case-card, :root[data-style="menthe"] .block {
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  border: 1px solid var(--line); box-shadow: none; backdrop-filter: blur(10px);
+}
+:root[data-style="menthe"] .block.revealed { background: rgba(61,220,151,.15); border-color: rgba(61,220,151,.6); }
+:root[data-style="menthe"] .vital { background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+
+/* Barre du haut et suivi des étapes */
+:root[data-style="menthe"] .topbar { border-bottom: 1px solid var(--line); }
+:root[data-style="menthe"] .tracker .dot { background: rgba(255,255,255,.1); color: var(--muted); }
+:root[data-style="menthe"] .tracker li.done .dot { background: var(--neon-cyan); color: #0B1640; }
+:root[data-style="menthe"] .tracker li.current .dot { background: var(--neon-grad); color: #0B1640; box-shadow: 0 0 14px rgba(61,220,151,.7); }
+:root[data-style="menthe"] .tracker li.current { color: var(--neon-cyan); }
+:root[data-style="menthe"] .tracker li.done { color: var(--good-text); }
+:root[data-style="menthe"] .score { background: rgba(255,255,255,.06); border: 1px solid var(--line); color: #b8f5da; border-radius: 99px; }
+:root[data-style="menthe"] .progress { background: rgba(255,255,255,.1); height: 4px; }
+:root[data-style="menthe"] .progress-fill { background: var(--neon-grad); box-shadow: 0 0 10px var(--neon-cyan); }
+:root[data-style="menthe"] .theme-toggle { background: rgba(255,255,255,.07); border: 1px solid var(--line); border-radius: 12px; color: var(--neon-cyan); }
+:root[data-style="menthe"] .monitor { background: rgba(7,14,44,.94); border-top: 1px solid var(--line); }
+
+/* Boutons lumineux, sans effet 3D */
+:root[data-style="menthe"] .btn { border-radius: 16px; font-weight: 700; box-shadow: none; }
+:root[data-style="menthe"] .btn:active { transform: scale(.97); }
+:root[data-style="menthe"] .btn-primary, :root[data-style="menthe"] .btn-blue {
+  background: var(--neon-grad); color: #0B1640; box-shadow: 0 0 26px rgba(61,220,151,.4);
+}
+:root[data-style="menthe"] .btn-ghost { background: rgba(255,255,255,.06); color: var(--neon-cyan); border: 1px solid var(--line); box-shadow: none; }
+:root[data-style="menthe"] .input { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 16px; }
+:root[data-style="menthe"] .input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 0 3px rgba(61,220,151,.25); }
+:root[data-style="menthe"] .tool-btn.active { background: var(--neon-grad); border-color: transparent; color: #0B1640; box-shadow: 0 0 16px rgba(61,220,151,.5); }
+
+/* Bulles de discussion */
+:root[data-style="menthe"] .msg { border-radius: 18px; }
+:root[data-style="menthe"] .msg-sim { background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+:root[data-style="menthe"] .msg-student { background: var(--neon-grad); color: #0B1640; font-weight: 600; box-shadow: 0 0 22px rgba(61,220,151,.4); border-bottom-right-radius: 4px; }
+:root[data-style="menthe"] .msg-good, :root[data-style="menthe"] .msg-warn, :root[data-style="menthe"] .msg-danger, :root[data-style="menthe"] .msg-hint { border-width: 1px; }
+
+/* Accueil */
+:root[data-style="menthe"] .brand-name { background: var(--neon-grad); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .06em; }
+:root[data-style="menthe"] .home-title { font-size: 28px; font-weight: 700; }
+:root[data-style="menthe"] .hero {
+  background: linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
+  border: 1px solid rgba(150,175,255,.28); box-shadow: 0 0 50px rgba(61,220,151,.35); backdrop-filter: blur(10px);
+}
+:root[data-style="menthe"] .hero-kicker { color: var(--neon-cyan); }
+:root[data-style="menthe"] .hero-meta { color: var(--muted); }
+:root[data-style="menthe"] .hero-btn { background: var(--neon-grad); color: #0B1640; box-shadow: 0 0 26px rgba(61,220,151,.45); align-self: stretch; }
+:root[data-style="menthe"] .tile, :root[data-style="menthe"] .tile[class*="tone-"] {
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  border: 1px solid var(--line); border-bottom-width: 1px; color: var(--ink); backdrop-filter: blur(10px);
+}
+:root[data-style="menthe"] .tile .tile-sub { color: var(--muted) !important; }
+:root[data-style="menthe"] .tile-icon, :root[data-style="menthe"] .tile-express:nth-child(n) .tile-icon { background: rgba(61,220,151,.13); color: var(--neon-cyan); }
+:root[data-style="menthe"] .tile-express:nth-child(2) .tile-icon { background: rgba(61,220,151,.18); color: #b8f5da; }
+:root[data-style="menthe"] .tile-express:nth-child(3) .tile-icon { background: rgba(255,255,255,.15); color: #FFFFFF; }
+:root[data-style="menthe"] .tile-service.is-soon { border-style: dashed; opacity: .7; }
+:root[data-style="menthe"] .quiz-tile { box-shadow: 0 0 24px rgba(61,220,151,.18); }
+:root[data-style="menthe"] .quiz-tile-badge { background: var(--neon-grad); color: #0B1640; }
+:root[data-style="menthe"] .home-section { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--neon-cyan); font-weight: 700; }
+
+/* Pastilles et titres */
+:root[data-style="menthe"] .step-chip, :root[data-style="menthe"] .badge { background: rgba(61,220,151,.12); color: var(--neon-cyan); border: 1px solid rgba(61,220,151,.3); }
+
+/* Fenêtre du dossier : reste un papier crème (document médical), seulement l'ombre change */
+:root[data-style="menthe"] .dossier-paper { box-shadow: 0 0 60px rgba(61,220,151,.45); }
+
+/* Quiz en Néon */
+:root[data-style="menthe"] .quiz-option, :root[data-style="menthe"] .quiz-self-btn {
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); border: 1px solid var(--line);
+  border-bottom-width: 1px; color: var(--ink); box-shadow: none; backdrop-filter: blur(8px);
+}
+:root[data-style="menthe"] .quiz-option:active { border-color: var(--neon-cyan); box-shadow: 0 0 18px rgba(61,220,151,.4); }
+:root[data-style="menthe"] .quiz-option.right { border-color: #34d399; background: rgba(52,211,153,.16); box-shadow: 0 0 18px rgba(52,211,153,.3); }
+:root[data-style="menthe"] .quiz-option.wrong { border-color: #f87171; background: rgba(248,113,113,.14); }
+:root[data-style="menthe"] .quiz-badge { background: rgba(255,255,255,.07); color: var(--muted); border: 1px solid var(--line); }
+:root[data-style="menthe"] .quiz-badge.kind-new { background: rgba(61,220,151,.12); color: var(--neon-cyan); }
+:root[data-style="menthe"] .quiz-model, :root[data-style="menthe"] .quiz-explain, :root[data-style="menthe"] .quiz-preview, :root[data-style="menthe"] .quiz-result {
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); border: 1px solid var(--line); box-shadow: none;
+}
+:root[data-style="menthe"] .quiz-bar-track { background: rgba(255,255,255,.1); }
+:root[data-style="menthe"] .quiz-question { font-family: "Sora", var(--font); }
+.quiz-self-btn.suggested { outline: 3px solid var(--blue); outline-offset: 2px; }
+:root[data-style="menthe"] .quiz-self-btn.suggested { outline-color: var(--neon-cyan); box-shadow: 0 0 18px rgba(61,220,151,.45); }
+
+/* Aperçu dans les Réglages */
+.style-preview.p-menthe { background: radial-gradient(circle at 15% 0, #1c2f86, transparent 55%), #0B1640; border: 1px solid rgba(150,175,255,.3); }
+.style-preview.p-menthe i:nth-child(1) { width: 70%; background: rgba(255,255,255,.9); }
+.style-preview.p-menthe i:nth-child(2) { width: 100%; height: 14px; background: linear-gradient(90deg, #3DDC97, #8DF3C4); box-shadow: 0 0 14px rgba(61,220,151,.7); }
+.style-choices { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }

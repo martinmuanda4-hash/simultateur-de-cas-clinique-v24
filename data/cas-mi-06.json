@@ -1,0 +1,424 @@
+{
+  "id": "cas-mi-06",
+  "titre": "Cas 6 : Fléchissement de l'état de conscience",
+  "specialite": "Médecine Interne",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Intermédiaire",
+    "dureeEstimee": "15 minutes"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation, motif de consultation et constantes vitales.",
+    "lieu": "Service de médecine interne",
+    "contexte": "Patiente de 35 ans, transférée d'un autre centre en médecine interne pour fléchissement de l'état de conscience.",
+    "motifConsultation": "Fléchissement de l'état de conscience",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Femme, 35 ans",
+      "provenance": "Transférée d'un autre centre",
+      "antecedents": "À rechercher à l'interrogatoire",
+      "sexe": "F"
+    }
+  },
+  "interface": {
+    "messages": {
+      "diagnosticIncorrect": "Diagnostic non reconnu. Relisez l'histoire, l'examen et les résultats du bilan.",
+      "diagnosticsComplets": "Tous les diagnostics attendus sont identifiés.",
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez que chaque objectif thérapeutique est couvert.",
+      "traitementComplet": "Prise en charge validée : tous les éléments attendus sont couverts."
+    },
+    "examenPhysique": {
+      "messageAucuneCle": "Vous quittez l'examen sans avoir réalisé de manœuvre clé : -{points} points. Les résultats clés sont ajoutés à votre carnet."
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patiente de 35 ans, amenée pour fléchissement de l'état de conscience.",
+      "accueil": "Docteur, aidez-la s'il vous plaît, elle va de plus en plus mal !",
+      "resumeHistoire": "Remonte à une semaine par une asthénie physique intense pour laquelle elle a pris à domicile 3 litres de sérum de réhydratation orale. L'évolution a été marquée par la persistance des symptômes et la survenue d'un fléchissement de l'état de conscience, motif de sa consultation au centre de santé où la glycémie prélevée est revenue élevée. Elle a bénéficié d'un traitement fait de sérum physiologique 0,9 % 1 litre + vitamine C + salbutamol, avant d'être transférée pour une meilleure prise en charge.",
+      "recitSpontane": [
+        "apparition",
+        "prise_en_charge",
+        "duree"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Le motif, docteur : fléchissement de l'état de conscience.",
+          "note": "Fléchissement de l'état de conscience",
+          "aValider": true
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Non, pas connue diabétique ni hypertendue; pas de notion de diabète dans la famille.",
+          "note": "Pas connue diabétique ni hypertendue; Pas de notion de diabète dans la famille",
+          "aValider": true
+        },
+        {
+          "id": "apparition",
+          "pertinence": "cle",
+          "reponse": "Ça remonte à une semaine par une asthénie physique intense pour laquelle elle a pris à domicile 3 litres de sérum de réhydratation orale.",
+          "note": "Remonte à une semaine par une asthénie physique intense pour laquelle elle a pris à domicile 3 litres de sérum de réhydratation orale.",
+          "aValider": true
+        },
+        {
+          "id": "prise_en_charge",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "prise_en_charge",
+          "pertinence": "cle",
+          "libelle": "Traitements reçus avant la consultation",
+          "questionExemple": "Où a-t-il été soigné avant ? Quels médicaments a-t-il reçus ?",
+          "motsCles": [
+            "traitement",
+            "soigne",
+            "medicament",
+            "recu",
+            "automedic",
+            "centre de sante",
+            "prise en charge",
+            "deja pris",
+            "calmant",
+            "anterieurement"
+          ],
+          "reponse": "Elle a bénéficié d'un traitement fait de sérum physiologique 0,9 % 1 litre + vitamine C + salbutamol, avant d'être transférée pour une meilleure prise en charge.",
+          "note": "Traitements reçus avant l'admission",
+          "pourquoi": "Les traitements déjà reçus peuvent masquer ou modifier le tableau clinique.",
+          "aValider": true
+        },
+        {
+          "id": "duree",
+          "pertinence": "utile",
+          "reponse": "L'évolution a été marquée par la persistance des symptômes et la survenue d'un fléchissement de l'état de conscience, motif de sa consultation au centre de santé où la glycémie prélevée est revenue élevée.",
+          "note": "Évolution : L'évolution a été marquée par la persistance des symptômes et la survenue d'un fléchissement de l'état de cons",
+          "aValider": true
+        },
+        {
+          "id": "revue_digestive",
+          "pertinence": "utile",
+          "reponse": "Oui, vomissements postprandiaux précoces.",
+          "note": "Vomissements postprandiaux précoces",
+          "aValider": true
+        },
+        {
+          "id": "compl_1",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "cle",
+          "libelle": "Fièvre sans horaire précis",
+          "questionExemple": "Y a-t-il aussi : fièvre sans horaire précis ?",
+          "motsCles": [
+            "fievre"
+          ],
+          "reponse": "Oui, fièvre sans horaire précis.",
+          "note": "Fièvre sans horaire précis",
+          "pourquoi": "Ce symptôme associé fait partie du tableau décrit dans le cas.",
+          "aValider": true
+        },
+        {
+          "id": "compl_2",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Syndrome polyuro-polydipsique",
+          "questionExemple": "Y a-t-il aussi : syndrome polyuro-polydipsique ?",
+          "motsCles": [
+            "syndrome",
+            "polyuro",
+            "polydipsi"
+          ],
+          "reponse": "Oui, syndrome polyuro-polydipsique.",
+          "note": "Syndrome polyuro-polydipsique",
+          "aValider": true
+        },
+        {
+          "id": "compl_3",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Pas de myalgie",
+          "questionExemple": "Y a-t-il aussi : pas de myalgie ?",
+          "motsCles": [
+            "myalgie"
+          ],
+          "reponse": "Non, pas de myalgie.",
+          "note": "Pas de myalgie",
+          "aValider": true
+        }
+      ],
+      "aide": "Demandez à la famille comment la maladie a débuté, quels traitements ont déjà été reçus et quels sont les antécédents."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "160/90 mmhg",
+        "frequenceCardiaque": "120 bpm",
+        "frequenceRespiratoire": "32 cpm",
+        "temperature": "38,5 °C",
+        "glycemieCapillaire": "> 600 mg/dl",
+        "saturation": "58%"
+      },
+      "aide": "Vérifiez les constantes, l'état général et de conscience, puis examinez les appareils en fonction de la plainte.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "aspect_general",
+          "resultat": "Patiente en coma stade 3.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "glasgow",
+          "resultat": "Glasgow à 8/15.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "conjonctives",
+          "resultat": "Conjonctives palpébrales bien colorées, conjonctives bulbaires anictériques.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "hydratation",
+          "resultat": "Langue peu humide, plis cutanés persistants : déshydratation.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "raideur_nuque",
+          "resultat": "Nuque souple, flexion passive possible.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "jugulaires",
+          "resultat": "Veines jugulaires non saillantes, jugulaires plates.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ganglions",
+          "resultat": "Aires ganglionnaires superficielles libres.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_cardiaque",
+          "resultat": "Choc de pointe non déplacé, tachycardie régulière.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "ausc_pulmonaire",
+          "resultat": "Respiration de Kussmaul, murmure vésiculaire pur.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "abd_palpation",
+          "resultat": "Non ballonné, souple, dépressible, sans organomégalie.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "oedemes",
+          "resultat": "Pas d'œdèmes.",
+          "pertinence": "systematique"
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous ?",
+      "examensValides": {
+        "nfs": {
+          "libelle": "Numération formule sanguine (NFS)",
+          "motsCles": [
+            "nfs",
+            "numeration",
+            "hemogramme",
+            "formule sanguine"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Acidocétose (biologie).",
+          "aValider": true
+        },
+        "creat": {
+          "libelle": "Urée et créatinine",
+          "motsCles": [
+            "creatinine",
+            "uree"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Acidocétose (biologie).",
+          "aValider": true
+        },
+        "iono": {
+          "libelle": "Ionogramme sanguin",
+          "motsCles": [
+            "ionogramme"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Acidocétose (biologie).",
+          "aValider": true
+        },
+        "gaz": {
+          "libelle": "Gaz du sang et lactates",
+          "motsCles": [
+            "gaz du sang",
+            "gazometrie",
+            "lactate"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Acidocétose (biologie).",
+          "aValider": true
+        },
+        "ge": {
+          "libelle": "Goutte épaisse et frottis mince",
+          "motsCles": [
+            "goutte epaisse",
+            "ge",
+            "frottis"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Paludisme (biologie).",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [],
+      "malusExamenInutile": 3,
+      "aide": "Pensez au bilan d'orientation, au bilan de confirmation et au bilan de retentissement."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "Diabète sucré probablement de type 1 de novo, révélé par un facteur infectieux (paludisme), compliqué d'un coma acidocétosique",
+          "points": 10,
+          "motsCles": [
+            "diabete"
+          ]
+        },
+        {
+          "nom": "Paludisme grave avec comme élément de gravité le coma",
+          "points": 10,
+          "motsCles": [
+            "paludisme",
+            "palu",
+            "plasmodium",
+            "malaria"
+          ]
+        }
+      ],
+      "aide": "Reprenez le syndrome principal, ses causes possibles et ses complications."
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "traitementsObligatoires": [
+        "insuline",
+        "serum",
+        "potassium",
+        "artesunate",
+        "paracetamol"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Insulinothérapie",
+          "motsCles": [
+            "insuline",
+            "insulinotherapie",
+            "mini dose",
+            "minidose",
+            "actrapid"
+          ]
+        },
+        {
+          "libelle": "Réhydratation",
+          "motsCles": [
+            "serum",
+            "rehydratation",
+            "hydratation",
+            "perfusion",
+            "nacl",
+            "physiologique",
+            "ringer",
+            "cristalloide",
+            "glucose"
+          ]
+        },
+        {
+          "libelle": "Correction du potassium",
+          "motsCles": [
+            "potassium",
+            "kcl",
+            "chlorure de potassium",
+            "hypokaliemie"
+          ]
+        },
+        {
+          "libelle": "Antipaludique",
+          "motsCles": [
+            "artesunate",
+            "artisunate",
+            "artesunat",
+            "artemether",
+            "quinine",
+            "antipaludique",
+            "antipaludeen"
+          ]
+        },
+        {
+          "libelle": "Antalgique / antipyrétique",
+          "motsCles": [
+            "paracetamol",
+            "perfalgan",
+            "doliprane",
+            "antalgique",
+            "antipyretique",
+            "tramadol"
+          ]
+        }
+      ],
+      "erreursFatales": {
+        "motsCles": [
+          "erreur fatale non definie"
+        ],
+        "punition": 10,
+        "message": "Aucune erreur fatale n'est encore définie pour ce cas (à compléter avec le clinicien)."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Résumé du cas : Patiente de 35 ans sans antécédent morbide majeur, transférée pour la prise en charge d'un coma hyperglycémique. La famille signale une fièvre sans horaire précis, des vomissements postprandiaux précoces et un syndrome polyuro-polydipsique.",
+        "Hypothèses retenues : Diabète sucré probablement de type 1 de novo, révélé par un facteur infectieux (paludisme), compliqué d'un coma acidocétosique ; Paludisme grave avec comme élément de gravité le coma",
+        "Objectifs du traitement : Normaliser la glycémie ; Corriger les troubles hydro-électrolytiques ; Traiter le facteur favorisant ; Traiter les complications ; Traiter les symptômes.",
+        "Cas de médecine interne issu du polycopié : les résultats d'examens absents de la source sont à compléter."
+      ]
+    }
+  },
+  "source": {
+    "fichier": "sources-cas/medecine-interne-lot-1.json",
+    "numero": "Cas n°6",
+    "pages": [
+      8,
+      9,
+      10
+    ],
+    "generation": "automatique : tout est à valider (voir A-VALIDER.md)"
+  }
+}

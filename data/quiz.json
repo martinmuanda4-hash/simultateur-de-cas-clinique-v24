@@ -1,0 +1,4769 @@
+{
+  "quiz": "MEDIC'S - Révision (anatomie, médecine interne)",
+  "version": 2,
+  "theme": "Anatomie",
+  "_lisez_moi": "Chaque carte = une seule idée, avec jusqu'à 3 variantes de difficulté croissante: reconnaissance (qcm ou vrai_faux), trou, libre. L'appli choisit la variante selon la boîte Leitner (voir formats_par_boîte). Si une variante manque, prendre la plus proche. 'reponse' d'un qcm = index de l'option correcte (commence à 0). 'a_verifier' = à confirmer avec le cours. Fusion par 'id'.",
+  "formats_par_boite": {
+    "1": "reconnaissance",
+    "2": "trou",
+    "3": "trou",
+    "4": "libre",
+    "5": "libre"
+  },
+  "cartes": [
+    {
+      "id": 1,
+      "sous_theme": "Squelette",
+      "difficulte": 1,
+      "source": "Q1",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Le standard est 206 os chez l'adulte. Votre note indique 206 a 208 (variations, os sésamoïdes ou surnuméraires).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Combien d'os compte le corps humain adulte ?",
+        "options": [
+          "106",
+          "206",
+          "306"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Le corps humain adulte compte ____ os.",
+        "reponses": [
+          "206",
+          "206 a 208",
+          "206 à 208"
+        ]
+      },
+      "libre": {
+        "question": "Combien d'os contient le corps humain ?",
+        "reponse_modele": "206 a 208 os.",
+        "points_cles": [
+          {
+            "idee": "206 (a 208) os",
+            "mots_cles": [
+              "206",
+              "208"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "sous_theme": "Squelette",
+      "difficulte": 1,
+      "source": "Q2",
+      "lies": [
+        3
+      ],
+      "a_verifier": false,
+      "explication": "Quatre types d'os: longs, courts, plats et irréguliers.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Lequel de ces types n'existe PAS dans la classification des os du squelette ?",
+        "options": [
+          "Os longs",
+          "Os plats",
+          "Os ronds"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Os longs, os courts, os plats et os ____.",
+        "reponses": [
+          "irreguliers",
+          "irréguliers"
+        ]
+      },
+      "libre": {
+        "question": "Quels types d'os composent le squelette humain ?",
+        "reponse_modele": "Os longs, os courts, os plats, os irréguliers.",
+        "points_cles": [
+          {
+            "idee": "os longs",
+            "mots_cles": [
+              "long"
+            ]
+          },
+          {
+            "idee": "os courts",
+            "mots_cles": [
+              "court"
+            ]
+          },
+          {
+            "idee": "os plats",
+            "mots_cles": [
+              "plat"
+            ]
+          },
+          {
+            "idee": "os irréguliers",
+            "mots_cles": [
+              "irregulier",
+              "irrégulier"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "sous_theme": "Squelette",
+      "difficulte": 1,
+      "source": "Q3",
+      "lies": [
+        2
+      ],
+      "a_verifier": false,
+      "explication": "Un os long comprend deux épiphyses (extrémités), une diaphyse (le corps) et des métaphyses entre les deux.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Comment appelle-t-on le corps d'un os long ?",
+        "options": [
+          "Épiphyse",
+          "Diaphyse",
+          "Métaphyse"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Un os long comprend l'épiphyse, la ____ (le corps) et la métaphyse.",
+        "reponses": [
+          "diaphyse"
+        ]
+      },
+      "libre": {
+        "question": "Donnez les parties d'un os long.",
+        "reponse_modele": "Épiphyse, diaphyse (corps), métaphyse.",
+        "points_cles": [
+          {
+            "idee": "épiphyse",
+            "mots_cles": [
+              "epiphyse",
+              "épiphyse"
+            ]
+          },
+          {
+            "idee": "diaphyse (corps)",
+            "mots_cles": [
+              "diaphyse",
+              "corps"
+            ]
+          },
+          {
+            "idee": "métaphyse",
+            "mots_cles": [
+              "metaphyse",
+              "métaphyse"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "sous_theme": "Squelette",
+      "difficulte": 1,
+      "source": "Q4",
+      "lies": [
+        5,
+        6,
+        7
+      ],
+      "a_verifier": false,
+      "explication": "Fonction mécanique du squelette: soutenir les tissus mous et permettre la locomotion.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle fonction du squelette est liée au soutien du corps et au déplacement ?",
+        "options": [
+          "Protection des viscères",
+          "Support des tissus mous et locomotion",
+          "Réserve minérale"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Le squelette assure le support des tissus mous et la ____.",
+        "reponses": [
+          "locomotion"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le rôle du squelette pour les tissus mous et le mouvement ?",
+        "reponse_modele": "Il sert de support aux tissus mous et permet la locomotion.",
+        "points_cles": [
+          {
+            "idee": "support des tissus mous",
+            "mots_cles": [
+              "support",
+              "soutien",
+              "tissus mous"
+            ]
+          },
+          {
+            "idee": "locomotion",
+            "mots_cles": [
+              "locomotion",
+              "mouvement",
+              "deplacement",
+              "déplacement"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "sous_theme": "Squelette",
+      "difficulte": 1,
+      "source": "Q4",
+      "lies": [
+        4,
+        6,
+        7
+      ],
+      "a_verifier": false,
+      "explication": "Le squelette protège les organes fragiles: cerveau (crâne), cœur et poumons (cage thoracique), moelle (colonne).",
+      "reconnaissance": {
+        "type": "vrai_faux",
+        "affirmation": "Le squelette assure la protection des viscères.",
+        "reponse": true
+      },
+      "trou": {
+        "texte": "Le squelette assure la protection des ____.",
+        "reponses": [
+          "visceres",
+          "viscères",
+          "organes"
+        ]
+      },
+      "libre": {
+        "question": "Quel rôle le squelette joue-t-il vis-à-vis des organes ?",
+        "reponse_modele": "Il protège les viscères.",
+        "points_cles": [
+          {
+            "idee": "protection des viscères",
+            "mots_cles": [
+              "protection",
+              "proteger",
+              "protège",
+              "viscere",
+              "viscère",
+              "organe"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "sous_theme": "Squelette",
+      "difficulte": 1,
+      "source": "Q4",
+      "lies": [
+        4,
+        5,
+        7
+      ],
+      "a_verifier": false,
+      "explication": "Les os stockent des minéraux, notamment le calcium et le phosphore.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Le squelette est une réserve de quoi ?",
+        "options": [
+          "Réserve d'eau",
+          "Réserve minérale",
+          "Réserve de glycogène"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Le squelette est une réserve ____.",
+        "reponses": [
+          "minerale",
+          "minérale",
+          "mineraux",
+          "minéraux"
+        ]
+      },
+      "libre": {
+        "question": "Quel rôle le squelette joue-t-il pour les minéraux ?",
+        "reponse_modele": "Il constitue une réserve minérale.",
+        "points_cles": [
+          {
+            "idee": "réserve minérale",
+            "mots_cles": [
+              "reserve",
+              "réserve",
+              "mineral",
+              "minéral"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "sous_theme": "Squelette",
+      "difficulte": 1,
+      "source": "Q4",
+      "lies": [
+        4,
+        5,
+        6
+      ],
+      "a_verifier": false,
+      "explication": "La moelle osseuse rouge fabrique les cellules du sang: c'est la fonction hématopoïétique.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle structure osseuse fabrique les cellules du sang ?",
+        "options": [
+          "Le périoste",
+          "La moelle hématopoïétique",
+          "Le cartilage"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Le squelette contient la moelle ____, qui fabrique les cellules du sang.",
+        "reponses": [
+          "hematopoietique",
+          "hématopoïétique",
+          "rouge"
+        ]
+      },
+      "libre": {
+        "question": "Quel rôle joue la moelle osseuse ?",
+        "reponse_modele": "La moelle hématopoïétique fabrique les cellules sanguines.",
+        "points_cles": [
+          {
+            "idee": "moelle hématopoïétique",
+            "mots_cles": [
+              "hematopoie",
+              "hématopoï",
+              "moelle",
+              "sang"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "sous_theme": "Squelette",
+      "difficulte": 2,
+      "source": "Q5",
+      "lies": [
+        9
+      ],
+      "a_verifier": false,
+      "explication": "Cinq parties: cervicale, thoracique, lombaire, sacrée, coccyx.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle de ces régions ne fait PAS partie de la colonne vertébrale ?",
+        "options": [
+          "Colonne lombaire",
+          "Colonne sacrée",
+          "Colonne pelvienne"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Colonne vertébrale: cervicale, ____, lombaire, sacrée et coccyx.",
+        "reponses": [
+          "thoracique",
+          "dorsale"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les parties de la colonne vertébrale ?",
+        "reponse_modele": "Colonne cervicale, thoracique, lombaire, sacrée et coccyx.",
+        "points_cles": [
+          {
+            "idee": "cervicale",
+            "mots_cles": [
+              "cervical"
+            ]
+          },
+          {
+            "idee": "thoracique",
+            "mots_cles": [
+              "thoracique",
+              "dorsal"
+            ]
+          },
+          {
+            "idee": "lombaire",
+            "mots_cles": [
+              "lombaire"
+            ]
+          },
+          {
+            "idee": "sacrée",
+            "mots_cles": [
+              "sacre",
+              "sacré",
+              "sacrum"
+            ]
+          },
+          {
+            "idee": "coccyx",
+            "mots_cles": [
+              "coccyx"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "sous_theme": "Squelette",
+      "difficulte": 2,
+      "source": "Q5",
+      "lies": [
+        8
+      ],
+      "a_verifier": false,
+      "explication": "De haut en bas: cervicale, thoracique, lombaire, sacrée, coccyx.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle partie de la colonne est la plus haute ?",
+        "options": [
+          "Cervicale",
+          "Lombaire",
+          "Sacrée"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "De haut en bas: cervicale, thoracique, ____, sacrée, coccyx.",
+        "reponses": [
+          "lombaire"
+        ]
+      },
+      "libre": {
+        "question": "Citez dans l'ordre, de haut en bas, les parties de la colonne vertébrale.",
+        "reponse_modele": "Cervicale, thoracique, lombaire, sacrée, coccyx.",
+        "points_cles": [
+          {
+            "idee": "ordre correct",
+            "mots_cles": [
+              "cervical",
+              "thoracique",
+              "lombaire",
+              "sacr",
+              "coccyx"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "sous_theme": "Squelette",
+      "difficulte": 2,
+      "source": "Q6",
+      "lies": [
+        11
+      ],
+      "a_verifier": false,
+      "explication": "L'atlas (C1) porte le crâne et tourne autour de l'axis (C2).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle vertèbre supporte le crâne ?",
+        "options": [
+          "L'atlas (C1)",
+          "L'axis (C2)",
+          "La vertèbre C7"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "L'atlas (C1) supporte le ____ et tourne autour de l'axis.",
+        "reponses": [
+          "crane",
+          "crâne",
+          "tete",
+          "tête"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le rôle de l'atlas (C1) ?",
+        "reponse_modele": "L'atlas supporte le crâne et tourne autour de l'axis.",
+        "points_cles": [
+          {
+            "idee": "supporte le crâne",
+            "mots_cles": [
+              "crane",
+              "crâne",
+              "tete",
+              "tête",
+              "supporte"
+            ]
+          },
+          {
+            "idee": "tourne autour de l'axis",
+            "mots_cles": [
+              "tourne",
+              "rotation",
+              "autour",
+              "axis"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "sous_theme": "Squelette",
+      "difficulte": 2,
+      "source": "Q7",
+      "lies": [
+        10
+      ],
+      "a_verifier": false,
+      "explication": "L'axis (C2) est le pivot autour duquel tournent l'atlas et la tête.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle vertèbre sert de pivot à la rotation de la tête ?",
+        "options": [
+          "L'atlas (C1)",
+          "L'axis (C2)",
+          "La vertèbre C3"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "L'axis (C2) est le pivot ____ de la rotation de l'atlas et de la tête.",
+        "reponses": [
+          "axial"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le rôle de l'axis ?",
+        "reponse_modele": "L'axis est le pivot axial de la rotation de l'atlas et de la tête.",
+        "points_cles": [
+          {
+            "idee": "pivot",
+            "mots_cles": [
+              "pivot",
+              "axe"
+            ]
+          },
+          {
+            "idee": "rotation de l'atlas et de la tête",
+            "mots_cles": [
+              "rotation",
+              "atlas",
+              "tete",
+              "tête"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "sous_theme": "Épaule",
+      "difficulte": 2,
+      "source": "Q8",
+      "lies": [
+        13,
+        18,
+        19,
+        20
+      ],
+      "a_verifier": false,
+      "explication": "Coiffe des rotateurs: supra-épineux, infra-épineux, petit rond, subscapulaire. Le grand rond appartient à l'épaule mais pas à la coiffe.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Lequel de ces muscles ne fait PAS partie de la coiffe des rotateurs ?",
+        "options": [
+          "Supra-épineux",
+          "Grand rond",
+          "Subscapulaire"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Coiffe des rotateurs: supra-épineux, infra-épineux, petit rond et ____.",
+        "reponses": [
+          "subscapulaire",
+          "sous-scapulaire"
+        ]
+      },
+      "libre": {
+        "question": "Citez les muscles de la coiffe des rotateurs.",
+        "reponse_modele": "Supra-épineux, infra-épineux, petit rond, subscapulaire.",
+        "points_cles": [
+          {
+            "idee": "supra-épineux",
+            "mots_cles": [
+              "supra"
+            ]
+          },
+          {
+            "idee": "infra-épineux",
+            "mots_cles": [
+              "infra"
+            ]
+          },
+          {
+            "idee": "petit rond",
+            "mots_cles": [
+              "petit rond"
+            ]
+          },
+          {
+            "idee": "subscapulaire",
+            "mots_cles": [
+              "subscap",
+              "sous-scap"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "sous_theme": "Épaule",
+      "difficulte": 1,
+      "source": "Q8",
+      "lies": [
+        12,
+        18,
+        19,
+        20
+      ],
+      "a_verifier": false,
+      "explication": "La coiffe des rotateurs compte 4 muscles.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Combien de muscles forment la coiffe des rotateurs ?",
+        "options": [
+          "3",
+          "4",
+          "5"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "La coiffe des rotateurs est formee de ____ muscles.",
+        "reponses": [
+          "4",
+          "quatre"
+        ]
+      },
+      "libre": {
+        "question": "Combien de muscles compte la coiffe des rotateurs, et lesquels ?",
+        "reponse_modele": "4 muscles: supra-épineux, infra-épineux, petit rond, subscapulaire.",
+        "points_cles": [
+          {
+            "idee": "4 muscles",
+            "mots_cles": [
+              "4",
+              "quatre"
+            ]
+          },
+          {
+            "idee": "les noms",
+            "mots_cles": [
+              "supra",
+              "infra",
+              "petit rond",
+              "subscap"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "sous_theme": "Articulations",
+      "difficulte": 1,
+      "source": "Q9",
+      "lies": [
+        15,
+        16
+      ],
+      "a_verifier": false,
+      "explication": "Une articulation est l'union de deux ou plusieurs os.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Qu'est-ce qu'une articulation ?",
+        "options": [
+          "L'union de deux ou plusieurs os",
+          "Le tissu qui relie un muscle à un os",
+          "La cavité interne d'un os"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Une articulation est l'union de deux ou plusieurs ____.",
+        "reponses": [
+          "os"
+        ]
+      },
+      "libre": {
+        "question": "Définissez une articulation.",
+        "reponse_modele": "C'est l'union de deux ou plusieurs os.",
+        "points_cles": [
+          {
+            "idee": "union",
+            "mots_cles": [
+              "union",
+              "jonction",
+              "relie",
+              "lien"
+            ]
+          },
+          {
+            "idee": "deux ou plusieurs os",
+            "mots_cles": [
+              "deux",
+              "plusieurs",
+              "os"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "sous_theme": "Articulations",
+      "difficulte": 2,
+      "source": "Q10",
+      "lies": [
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "a_verifier": false,
+      "explication": "Cinq parties: surface articulaire, disque articulaire/ménisque, capsule articulaire, ligaments périarticulaires, membrane synoviale.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle n'est PAS une partie d'une articulation ?",
+        "options": [
+          "Capsule articulaire",
+          "Membrane synoviale",
+          "Périoste"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Parties d'une articulation: surfaces articulaires, disque/ménisque, ____, ligaments périarticulaires, membrane synoviale.",
+        "reponses": [
+          "capsule articulaire",
+          "capsule"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les parties d'une articulation ?",
+        "reponse_modele": "1) Surface articulaire 2) Disque articulaire / ménisque 3) Capsule articulaire 4) Ligaments périarticulaires 5) Membrane synoviale.",
+        "points_cles": [
+          {
+            "idee": "surface articulaire",
+            "mots_cles": [
+              "surface"
+            ]
+          },
+          {
+            "idee": "disque / ménisque",
+            "mots_cles": [
+              "disque",
+              "menisque",
+              "ménisque"
+            ]
+          },
+          {
+            "idee": "capsule",
+            "mots_cles": [
+              "capsule"
+            ]
+          },
+          {
+            "idee": "ligaments",
+            "mots_cles": [
+              "ligament"
+            ]
+          },
+          {
+            "idee": "membrane synoviale",
+            "mots_cles": [
+              "synovial"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "sous_theme": "Articulations",
+      "difficulte": 2,
+      "source": "Q11",
+      "lies": [
+        15,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "a_verifier": false,
+      "explication": "Coaptation = ajustement correct des surfaces l'une contre l'autre.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel est le rôle des surfaces articulaires ?",
+        "options": [
+          "La coaptation",
+          "La contention",
+          "Le glissement"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Les surfaces articulaires ont un rôle de ____.",
+        "reponses": [
+          "coaptation"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le rôle des surfaces articulaires ?",
+        "reponse_modele": "Elles assurent la coaptation.",
+        "points_cles": [
+          {
+            "idee": "coaptation",
+            "mots_cles": [
+              "coaptation",
+              "ajust"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "sous_theme": "Articulations",
+      "difficulte": 2,
+      "source": "Q11",
+      "lies": [
+        15,
+        16,
+        18,
+        19,
+        20,
+        21
+      ],
+      "a_verifier": false,
+      "explication": "Le disque ou ménisque améliore la congruence: il comble l'écart entre des surfaces qui ne s'emboîtent pas parfaitement.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel est le rôle du disque articulaire ou ménisque ?",
+        "options": [
+          "Le glissement",
+          "La congruence",
+          "L'union"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Le disque articulaire (ménisque) a un rôle de ____.",
+        "reponses": [
+          "congruence"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le rôle du disque articulaire / ménisque ?",
+        "reponse_modele": "Un rôle de congruence.",
+        "points_cles": [
+          {
+            "idee": "congruence",
+            "mots_cles": [
+              "congruence"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "sous_theme": "Articulations",
+      "difficulte": 2,
+      "source": "Q11",
+      "lies": [
+        15,
+        16,
+        17,
+        19,
+        20,
+        21
+      ],
+      "a_verifier": false,
+      "explication": "La capsule articulaire enveloppe l'articulation et unit les deux os.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel est le rôle de la capsule articulaire ?",
+        "options": [
+          "L'union",
+          "La coaptation",
+          "Le glissement"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "La capsule articulaire a un rôle d'____.",
+        "reponses": [
+          "union"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le rôle de la capsule articulaire ?",
+        "reponse_modele": "Un rôle d'union.",
+        "points_cles": [
+          {
+            "idee": "union",
+            "mots_cles": [
+              "union",
+              "unit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "sous_theme": "Articulations",
+      "difficulte": 2,
+      "source": "Q11",
+      "lies": [
+        15,
+        16,
+        17,
+        18,
+        20,
+        21
+      ],
+      "a_verifier": false,
+      "explication": "Les ligaments maintiennent les os en place: c'est la fonction de contention.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle est la fonction des ligaments ?",
+        "options": [
+          "Le glissement",
+          "La congruence",
+          "La contention"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Les ligaments ont une fonction de ____.",
+        "reponses": [
+          "contention"
+        ]
+      },
+      "libre": {
+        "question": "Quelle est la fonction des ligaments d'une articulation ?",
+        "reponse_modele": "Une fonction de contention.",
+        "points_cles": [
+          {
+            "idee": "contention",
+            "mots_cles": [
+              "contention",
+              "maintien",
+              "maintiennent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "sous_theme": "Articulations",
+      "difficulte": 2,
+      "source": "Q11",
+      "lies": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        21
+      ],
+      "a_verifier": false,
+      "explication": "La membrane synoviale produit la synovie qui facilite le glissement des surfaces.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle est la fonction de la membrane synoviale ?",
+        "options": [
+          "La contention",
+          "Le glissement",
+          "L'union"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "La membrane synoviale a une fonction de ____.",
+        "reponses": [
+          "glissement"
+        ]
+      },
+      "libre": {
+        "question": "Quelle est la fonction de la membrane synoviale ?",
+        "reponse_modele": "Une fonction de glissement.",
+        "points_cles": [
+          {
+            "idee": "glissement",
+            "mots_cles": [
+              "glissement",
+              "glisse"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "sous_theme": "Articulations",
+      "difficulte": 3,
+      "source": "Q11",
+      "lies": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "a_verifier": false,
+      "explication": "Carte de synthèse: relier chaque partie d'articulation à son rôle.",
+      "association": {
+        "consigne": "Relie chaque partie d'articulation à son rôle.",
+        "paires": [
+          [
+            "Surfaces articulaires",
+            "Coaptation"
+          ],
+          [
+            "Disque / ménisque",
+            "Congruence"
+          ],
+          [
+            "Capsule articulaire",
+            "Union"
+          ],
+          [
+            "Ligaments",
+            "Contention"
+          ],
+          [
+            "Membrane synoviale",
+            "Glissement"
+          ]
+        ]
+      },
+      "libre": {
+        "question": "Donnez le rôle de chaque partie d'une articulation.",
+        "reponse_modele": "Surfaces: coaptation. Disque/ménisque: congruence. Capsule: union. Ligaments: contention. Membrane synoviale: glissement.",
+        "points_cles": [
+          {
+            "idee": "surfaces: coaptation",
+            "mots_cles": [
+              "coaptation"
+            ]
+          },
+          {
+            "idee": "disque: congruence",
+            "mots_cles": [
+              "congruence"
+            ]
+          },
+          {
+            "idee": "capsule: union",
+            "mots_cles": [
+              "union"
+            ]
+          },
+          {
+            "idee": "ligaments: contention",
+            "mots_cles": [
+              "contention"
+            ]
+          },
+          {
+            "idee": "synoviale: glissement",
+            "mots_cles": [
+              "glissement"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "sous_theme": "Membre inférieur",
+      "difficulte": 2,
+      "source": "Q12",
+      "lies": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "a_verifier": false,
+      "explication": "Hanche (coxo-fémorale): ligaments ilio-fémoral, pubo-fémoral, ischio-fémoral et ligament de la tête fémorale. Le ligament croisé antérieur appartient au genou.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Lequel n'est PAS un ligament de l'articulation coxo-fémorale (hanche) ?",
+        "options": [
+          "Ilio-fémoral",
+          "Pubo-fémoral",
+          "Ligament croisé antérieur"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Ligaments de la hanche: ilio-fémoral, ____, ischio-fémoral et ligament de la tête fémorale.",
+        "reponses": [
+          "pubo-femoral",
+          "pubo femoral",
+          "pubofemoral"
+        ]
+      },
+      "libre": {
+        "question": "Citez les ligaments de l'articulation coxo-fémorale.",
+        "reponse_modele": "Ligament ilio-fémoral, pubo-fémoral, ischio-fémoral, ligament de la tête fémorale.",
+        "points_cles": [
+          {
+            "idee": "ilio-fémoral",
+            "mots_cles": [
+              "ilio"
+            ]
+          },
+          {
+            "idee": "pubo-fémoral",
+            "mots_cles": [
+              "pubo"
+            ]
+          },
+          {
+            "idee": "ischio-fémoral",
+            "mots_cles": [
+              "ischio"
+            ]
+          },
+          {
+            "idee": "ligament de la tête fémorale",
+            "mots_cles": [
+              "tete",
+              "tête"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "sous_theme": "Membre inférieur",
+      "difficulte": 2,
+      "source": "Q13",
+      "lies": [
+        22,
+        24,
+        25,
+        26
+      ],
+      "a_verifier": false,
+      "explication": "Le condyle est une extrémité articulaire arrondie qui s'emboîte dans un autre os.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Qu'est-ce qu'un condyle ?",
+        "options": [
+          "Une extrémité articulaire arrondie qui s'emboîte dans un autre os",
+          "Une cavité qui reçoit un tendon",
+          "Un relief osseux où s'insère un muscle"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Un condyle est une extrémité ____ arrondie d'un os qui s'emboîte dans un autre os.",
+        "reponses": [
+          "articulaire"
+        ]
+      },
+      "libre": {
+        "question": "Définissez un condyle.",
+        "reponse_modele": "Extrémité articulaire arrondie d'un os, qui s'emboîte dans un autre os pour former une articulation.",
+        "points_cles": [
+          {
+            "idee": "extrémité articulaire arrondie",
+            "mots_cles": [
+              "extremite",
+              "extrémité",
+              "arrondi",
+              "articulaire"
+            ]
+          },
+          {
+            "idee": "s'emboîte dans un autre os",
+            "mots_cles": [
+              "emboit",
+              "emboît",
+              "autre os"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "sous_theme": "Membre inférieur",
+      "difficulte": 2,
+      "source": "Q14",
+      "lies": [
+        22,
+        23,
+        25,
+        26
+      ],
+      "a_verifier": false,
+      "explication": "Extrémité proximale du fémur: la tête, le col et 2 trochanters.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Que comprend l'extrémité proximale du fémur ?",
+        "options": [
+          "La tête, le col et 2 trochanters",
+          "La trochlée et 2 condyles",
+          "3 faces et 3 bords"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Extrémité proximale du fémur: la tête, le col et ____ trochanters.",
+        "reponses": [
+          "2",
+          "deux"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les parties de l'extrémité proximale du fémur ?",
+        "reponse_modele": "La tête, le col et 2 trochanters.",
+        "points_cles": [
+          {
+            "idee": "tête",
+            "mots_cles": [
+              "tete",
+              "tête"
+            ]
+          },
+          {
+            "idee": "col",
+            "mots_cles": [
+              "col"
+            ]
+          },
+          {
+            "idee": "2 trochanters",
+            "mots_cles": [
+              "trochanter",
+              "2",
+              "deux"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "sous_theme": "Membre inférieur",
+      "difficulte": 2,
+      "source": "Q14",
+      "lies": [
+        22,
+        23,
+        24,
+        26
+      ],
+      "a_verifier": false,
+      "explication": "Le corps (diaphyse) du fémur présente 3 faces et 3 bords.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Combien de faces présente le corps du fémur ?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Le corps du fémur présente 3 faces et ____ bords.",
+        "reponses": [
+          "3",
+          "trois"
+        ]
+      },
+      "libre": {
+        "question": "Que présente le corps du fémur ?",
+        "reponse_modele": "3 faces et 3 bords.",
+        "points_cles": [
+          {
+            "idee": "3 faces",
+            "mots_cles": [
+              "3 faces",
+              "trois faces"
+            ]
+          },
+          {
+            "idee": "3 bords",
+            "mots_cles": [
+              "3 bords",
+              "trois bords"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "sous_theme": "Membre inférieur",
+      "difficulte": 2,
+      "source": "Q14",
+      "lies": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "a_verifier": false,
+      "explication": "Extrémité distale du fémur: la trochlée et 2 condyles (c'est là qu'on retrouve les condyles).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Que comprend l'extrémité distale du fémur ?",
+        "options": [
+          "La tête et le col",
+          "La trochlée et 2 condyles",
+          "2 trochanters"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Extrémité distale du fémur: la ____ et 2 condyles.",
+        "reponses": [
+          "trochlee",
+          "trochlée"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les parties de l'extrémité distale du fémur ?",
+        "reponse_modele": "La trochlée et 2 condyles.",
+        "points_cles": [
+          {
+            "idee": "trochlée",
+            "mots_cles": [
+              "trochlee",
+              "trochlée"
+            ]
+          },
+          {
+            "idee": "2 condyles",
+            "mots_cles": [
+              "condyle",
+              "2",
+              "deux"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "sous_theme": "Membre inférieur",
+      "difficulte": 2,
+      "source": "Q15",
+      "lies": [
+        28
+      ],
+      "a_verifier": true,
+      "explication": "Articulations du membre inférieur: ceinture pelvienne, hanche, genou, tibio-fibulaires, pied. Détail de la ceinture pelvienne (sacro-iliaque et interpubienne) à confirmer avec le cours.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle n'est PAS une articulation du membre inférieur ?",
+        "options": [
+          "Articulation de la hanche",
+          "Articulation du genou",
+          "Articulation du coude"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Articulations du membre inférieur: ceinture pelvienne, hanche, ____, tibio-fibulaires et pied.",
+        "reponses": [
+          "genou"
+        ]
+      },
+      "libre": {
+        "question": "Citez les articulations du membre inférieur.",
+        "reponse_modele": "Ceinture pelvienne, articulation de la hanche, du genou, tibio-fibulaires, articulations du pied.",
+        "points_cles": [
+          {
+            "idee": "ceinture pelvienne",
+            "mots_cles": [
+              "pelvien",
+              "bassin"
+            ]
+          },
+          {
+            "idee": "hanche",
+            "mots_cles": [
+              "hanche",
+              "coxo"
+            ]
+          },
+          {
+            "idee": "genou",
+            "mots_cles": [
+              "genou"
+            ]
+          },
+          {
+            "idee": "tibio-fibulaires",
+            "mots_cles": [
+              "tibio",
+              "fibul"
+            ]
+          },
+          {
+            "idee": "pied",
+            "mots_cles": [
+              "pied"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "sous_theme": "Membre supérieur",
+      "difficulte": 2,
+      "source": "Q16",
+      "lies": [
+        27
+      ],
+      "a_verifier": false,
+      "explication": "Articulations du membre supérieur: ceinture scapulaire, scapulo-humérale, coude, radio-ulnaires, poignet, main.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle n'est PAS une articulation du membre supérieur ?",
+        "options": [
+          "Coude",
+          "Poignet",
+          "Genou"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Membre supérieur: ceinture scapulaire, scapulo-humérale, coude, radio-ulnaires, ____ et main.",
+        "reponses": [
+          "poignet"
+        ]
+      },
+      "libre": {
+        "question": "Citez les articulations du membre supérieur.",
+        "reponse_modele": "Ceinture scapulaire, scapulo-humérale, coude, articulations radio-ulnaires, poignet, main.",
+        "points_cles": [
+          {
+            "idee": "ceinture scapulaire",
+            "mots_cles": [
+              "ceinture",
+              "scapulaire"
+            ]
+          },
+          {
+            "idee": "scapulo-humérale",
+            "mots_cles": [
+              "scapulo",
+              "humeral",
+              "huméral"
+            ]
+          },
+          {
+            "idee": "coude",
+            "mots_cles": [
+              "coude"
+            ]
+          },
+          {
+            "idee": "radio-ulnaires",
+            "mots_cles": [
+              "radio",
+              "ulnaire"
+            ]
+          },
+          {
+            "idee": "poignet",
+            "mots_cles": [
+              "poignet"
+            ]
+          },
+          {
+            "idee": "main",
+            "mots_cles": [
+              "main"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "sous_theme": "Épaule",
+      "difficulte": 2,
+      "source": "Q17",
+      "lies": [
+        12,
+        13,
+        30,
+        31
+      ],
+      "a_verifier": false,
+      "explication": "La coiffe des rotateurs stabilise l'articulation de l'épaule et permet les mouvements du bras.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel est le rôle de la coiffe des rotateurs ?",
+        "options": [
+          "Stabiliser l'épaule et permettre les mouvements du bras",
+          "Fléchir le coude",
+          "Protéger le thorax"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "La coiffe des rotateurs ____ l'articulation de l'épaule et permet les mouvements du bras.",
+        "reponses": [
+          "stabilise",
+          "renforce"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le rôle de la coiffe des rotateurs ?",
+        "reponse_modele": "Elle stabilise l'articulation de l'épaule et permet les mouvements du bras.",
+        "points_cles": [
+          {
+            "idee": "stabilise l'épaule",
+            "mots_cles": [
+              "stabilis",
+              "epaule",
+              "épaule"
+            ]
+          },
+          {
+            "idee": "permet les mouvements du bras",
+            "mots_cles": [
+              "mouvement",
+              "bras"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "sous_theme": "Épaule",
+      "difficulte": 2,
+      "source": "Q18",
+      "lies": [
+        12,
+        13,
+        29,
+        31
+      ],
+      "a_verifier": false,
+      "explication": "Six muscles: deltoïde, supra-épineux, infra-épineux, petit rond, grand rond, subscapulaire.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Combien de muscles principaux compte l'épaule dans vos notes ?",
+        "options": [
+          "4",
+          "6",
+          "8"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Muscles de l'épaule: deltoïde, supra-épineux, infra-épineux, petit rond, ____ et subscapulaire.",
+        "reponses": [
+          "grand rond"
+        ]
+      },
+      "libre": {
+        "question": "Citez les muscles de l'épaule.",
+        "reponse_modele": "Deltoïde, supra-épineux, infra-épineux, petit rond, grand rond, subscapulaire.",
+        "points_cles": [
+          {
+            "idee": "deltoïde",
+            "mots_cles": [
+              "deltoide",
+              "deltoïde"
+            ]
+          },
+          {
+            "idee": "supra-épineux",
+            "mots_cles": [
+              "supra"
+            ]
+          },
+          {
+            "idee": "infra-épineux",
+            "mots_cles": [
+              "infra"
+            ]
+          },
+          {
+            "idee": "petit rond",
+            "mots_cles": [
+              "petit rond"
+            ]
+          },
+          {
+            "idee": "grand rond",
+            "mots_cles": [
+              "grand rond"
+            ]
+          },
+          {
+            "idee": "subscapulaire",
+            "mots_cles": [
+              "subscap",
+              "sous-scap"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "sous_theme": "Épaule",
+      "difficulte": 3,
+      "source": "Q18",
+      "lies": [
+        12,
+        29,
+        30
+      ],
+      "a_verifier": false,
+      "explication": "Plan 1: deltoïde. Plan 2: supra-épineux, infra-épineux, petit rond, grand rond. Plan 3: subscapulaire.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel muscle forme à lui seul le premier plan de l'épaule ?",
+        "options": [
+          "Le deltoïde",
+          "Le subscapulaire",
+          "Le grand rond"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Épaule en 3 plans: 1) deltoïde; 2) supra-épineux, infra-épineux, petit rond, grand rond; 3) ____.",
+        "reponses": [
+          "subscapulaire",
+          "sous-scapulaire"
+        ]
+      },
+      "libre": {
+        "question": "Répartissez les 6 muscles de l'épaule en 3 plans.",
+        "reponse_modele": "Plan 1: deltoïde. Plan 2: supra-épineux, infra-épineux, petit rond, grand rond. Plan 3: subscapulaire.",
+        "points_cles": [
+          {
+            "idee": "plan 1: deltoïde",
+            "mots_cles": [
+              "deltoide",
+              "deltoïde"
+            ]
+          },
+          {
+            "idee": "plan 2: 4 muscles",
+            "mots_cles": [
+              "supra",
+              "infra",
+              "petit rond",
+              "grand rond"
+            ]
+          },
+          {
+            "idee": "plan 3: subscapulaire",
+            "mots_cles": [
+              "subscap",
+              "sous-scap"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 1,
+      "source": "Néphro cahier p.1",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Définition de l'insuffisance rénale aiguë (IRA).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "L'insuffisance rénale aiguë (IRA) est :",
+        "options": [
+          "Une atteinte rénale évoluant depuis plus de 3 mois",
+          "Une destruction lente et irréversible des néphrons",
+          "Une détérioration rapide, sévère et réversible de la fonction rénale"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "L'IRA est une détérioration rapide, sévère et ____ de la fonction rénale.",
+        "reponses": [
+          "réversible",
+          "reversible"
+        ]
+      },
+      "libre": {
+        "question": "Définissez l'insuffisance rénale aiguë.",
+        "reponse_modele": "Détérioration rapide, sévère et réversible de la fonction rénale, conduisant à une rétention des déchets azotés, des troubles hydroélectrolytiques et acido-basiques.",
+        "points_cles": [
+          {
+            "idee": "rapide, sévère, réversible",
+            "mots_cles": [
+              "rapide",
+              "reversible"
+            ]
+          },
+          {
+            "idee": "rétention de déchets azotés",
+            "mots_cles": [
+              "azote",
+              "dechets"
+            ]
+          },
+          {
+            "idee": "troubles hydroélectrolytiques et acido-basiques",
+            "mots_cles": [
+              "hydroelectrolytique",
+              "acido"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 1,
+      "source": "Néphro cahier p.1",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Oligurie : diurèse < 500 ml/24 h ou < 0,5 ml/kg/h.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "L'oligurie correspond à une diurèse inférieure à :",
+        "options": [
+          "500 ml/24 h",
+          "100 ml/24 h",
+          "1 000 ml/24 h"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Oligurie : diurèse < ____ ml/24 h ou < 0,5 ml/kg/h.",
+        "reponses": [
+          "500"
+        ]
+      },
+      "libre": {
+        "question": "Définissez l'oligurie.",
+        "reponse_modele": "Diurèse < 500 ml/24 h ou < 0,5 ml/kg/h.",
+        "points_cles": [
+          {
+            "idee": "500 ml/24 h",
+            "mots_cles": [
+              "500"
+            ]
+          },
+          {
+            "idee": "0,5 ml/kg/h",
+            "mots_cles": [
+              "0,5",
+              "0.5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 1,
+      "source": "Néphro cahier p.1",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Anurie : diurèse < 100 ml/24 h.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "L'anurie correspond à une diurèse inférieure à :",
+        "options": [
+          "500 ml/24 h",
+          "100 ml/24 h",
+          "50 ml/24 h"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Anurie : diurèse < ____ ml/24 h.",
+        "reponses": [
+          "100"
+        ]
+      },
+      "libre": {
+        "question": "Définissez l'anurie.",
+        "reponse_modele": "Diurèse < 100 ml/24 h.",
+        "points_cles": [
+          {
+            "idee": "100 ml/24 h",
+            "mots_cles": [
+              "100"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 1,
+      "source": "Néphro cahier p.1",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Trois types d'IRA : prérénale, rénale (parenchymateuse) et post-rénale.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Combien de types d'IRA distingue-t-on ?",
+        "options": [
+          "2 (fonctionnelle, organique)",
+          "4",
+          "3 (prérénale, rénale, post-rénale)"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "On distingue l'IRA prérénale, l'IRA ____ (parenchymateuse) et l'IRA post-rénale.",
+        "reponses": [
+          "rénale",
+          "renale"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les types d'IRA ?",
+        "reponse_modele": "IRA prérénale, IRA rénale (parenchymateuse), IRA post-rénale.",
+        "points_cles": [
+          {
+            "idee": "prérénale",
+            "mots_cles": [
+              "prerenale"
+            ]
+          },
+          {
+            "idee": "rénale / parenchymateuse",
+            "mots_cles": [
+              "parenchymateuse",
+              "renale"
+            ]
+          },
+          {
+            "idee": "post-rénale",
+            "mots_cles": [
+              "post renale",
+              "postrenale",
+              "post-renale"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 1,
+      "source": "Néphro cahier p.1",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "IRA prérénale : baisse du flux sanguin rénal, sans lésion directe du tissu rénal.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "L'IRA prérénale est secondaire à :",
+        "options": [
+          "Une baisse du flux sanguin rénal, sans lésion directe du tissu rénal",
+          "Une obstruction empêchant l'évacuation de l'urine",
+          "Une destruction directe des structures rénales"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "L'IRA prérénale est secondaire à une baisse du ____ sanguin rénal, sans lésion directe du tissu rénal.",
+        "reponses": [
+          "flux",
+          "débit",
+          "debit"
+        ]
+      },
+      "libre": {
+        "question": "Qu'est-ce qu'une IRA prérénale ?",
+        "reponse_modele": "IRA secondaire à une baisse du flux sanguin rénal, sans lésion directe du tissu rénal.",
+        "points_cles": [
+          {
+            "idee": "baisse du flux sanguin rénal",
+            "mots_cles": [
+              "flux",
+              "debit"
+            ]
+          },
+          {
+            "idee": "sans lésion directe du tissu rénal",
+            "mots_cles": [
+              "sans lesion",
+              "lesion"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 2,
+      "source": "Néphro cahier p.1",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Causes d'IRA prérénale : déshydratation sévère, hémorragie, choc septique, insuffisance cardiaque, paludisme grave.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle est une cause d'IRA prérénale ?",
+        "options": [
+          "Les calculs rénaux",
+          "Le choc septique",
+          "Les médicaments néphrotoxiques"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Causes d'IRA prérénale : déshydratation sévère, hémorragie, choc ____, insuffisance cardiaque, paludisme grave.",
+        "reponses": [
+          "septique"
+        ]
+      },
+      "libre": {
+        "question": "Citez des causes d'IRA prérénale.",
+        "reponse_modele": "Déshydratation sévère, hémorragie, choc septique, insuffisance cardiaque, paludisme grave.",
+        "points_cles": [
+          {
+            "idee": "déshydratation",
+            "mots_cles": [
+              "deshydratation"
+            ]
+          },
+          {
+            "idee": "hémorragie",
+            "mots_cles": [
+              "hemorragie"
+            ]
+          },
+          {
+            "idee": "choc septique",
+            "mots_cles": [
+              "septique"
+            ]
+          },
+          {
+            "idee": "insuffisance cardiaque",
+            "mots_cles": [
+              "cardiaque"
+            ]
+          },
+          {
+            "idee": "paludisme grave",
+            "mots_cles": [
+              "paludisme"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 2,
+      "source": "Néphro cahier p.2",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Cause fonctionnelle : déshydratation (fièvre, vomissements, diarrhée) ou baisse du débit sanguin.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Dans le paludisme, quelle est la cause fonctionnelle d'IRA ?",
+        "options": [
+          "L'hémoglobinurie",
+          "L'obstruction des voies urinaires",
+          "La déshydratation (fièvre, vomissements, diarrhée) ou la baisse du débit sanguin"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Dans le paludisme, la cause fonctionnelle d'IRA est liée à la ____ (fièvre, vomissements, diarrhée) ou à la baisse du débit sanguin.",
+        "reponses": [
+          "déshydratation",
+          "deshydratation"
+        ]
+      },
+      "libre": {
+        "question": "Comment le paludisme peut-il entraîner une IRA par un mécanisme fonctionnel ?",
+        "reponse_modele": "Par déshydratation (fièvre, vomissements, diarrhée) ou par baisse du débit sanguin.",
+        "points_cles": [
+          {
+            "idee": "déshydratation",
+            "mots_cles": [
+              "deshydratation"
+            ]
+          },
+          {
+            "idee": "fièvre, vomissements, diarrhée",
+            "mots_cles": [
+              "fievre",
+              "vomissement",
+              "diarrhee"
+            ]
+          },
+          {
+            "idee": "baisse du débit sanguin",
+            "mots_cles": [
+              "debit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 2,
+      "source": "Néphro cahier p.2",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Cause organique : destruction des globules rouges, hémoglobinurie, nécrose tubulaire aiguë (NTA).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Dans le paludisme, la destruction des globules rouges entraîne une IRA par :",
+        "options": [
+          "Hémoglobinurie puis nécrose tubulaire aiguë (NTA)",
+          "Obstruction par des calculs",
+          "Hypertrophie de la prostate"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Paludisme : destruction des globules rouges, puis hémoglobinurie, puis ____ (NTA).",
+        "reponses": [
+          "nécrose tubulaire aiguë",
+          "necrose tubulaire aigue",
+          "NTA"
+        ]
+      },
+      "libre": {
+        "question": "Quelle est la cause organique d'IRA dans le paludisme ?",
+        "reponse_modele": "Destruction des globules rouges, hémoglobinurie, puis nécrose tubulaire aiguë (NTA).",
+        "points_cles": [
+          {
+            "idee": "destruction des globules rouges",
+            "mots_cles": [
+              "globules rouges",
+              "hemolyse"
+            ]
+          },
+          {
+            "idee": "hémoglobinurie",
+            "mots_cles": [
+              "hemoglobinurie"
+            ]
+          },
+          {
+            "idee": "NTA / nécrose tubulaire aiguë",
+            "mots_cles": [
+              "nta",
+              "necrose tubulaire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 1,
+      "source": "Néphro cahier p.2",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "IRA rénale (parenchymateuse) : destruction ou inflammation directe des structures rénales.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "L'IRA rénale (parenchymateuse) est secondaire à :",
+        "options": [
+          "Une baisse du flux sanguin rénal sans lésion",
+          "La destruction ou l'inflammation directe des structures rénales",
+          "Une obstruction des voies urinaires"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "L'IRA rénale est secondaire à la destruction ou à l'____ directe des structures rénales.",
+        "reponses": [
+          "inflammation"
+        ]
+      },
+      "libre": {
+        "question": "Qu'est-ce qu'une IRA rénale (parenchymateuse) ?",
+        "reponse_modele": "IRA secondaire à la destruction ou à l'inflammation directe des structures rénales.",
+        "points_cles": [
+          {
+            "idee": "destruction ou inflammation",
+            "mots_cles": [
+              "destruction",
+              "inflammation"
+            ]
+          },
+          {
+            "idee": "des structures rénales",
+            "mots_cles": [
+              "structure",
+              "renal"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 2,
+      "source": "Néphro cahier p.2",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Causes d'IRA rénale : médicaments néphrotoxiques, plantes médicinales toxiques, infections sévères.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle est une cause d'IRA rénale ?",
+        "options": [
+          "L'hypertrophie de la prostate",
+          "L'hémorragie",
+          "Les médicaments néphrotoxiques"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Causes d'IRA rénale : médicaments ____, plantes médicinales toxiques, infections sévères.",
+        "reponses": [
+          "néphrotoxiques",
+          "nephrotoxiques"
+        ]
+      },
+      "libre": {
+        "question": "Citez des causes d'IRA rénale.",
+        "reponse_modele": "Médicaments néphrotoxiques, plantes médicinales toxiques, infections sévères.",
+        "points_cles": [
+          {
+            "idee": "médicaments néphrotoxiques",
+            "mots_cles": [
+              "nephrotoxique"
+            ]
+          },
+          {
+            "idee": "plantes médicinales toxiques",
+            "mots_cles": [
+              "plante"
+            ]
+          },
+          {
+            "idee": "infections sévères",
+            "mots_cles": [
+              "infection"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 1,
+      "source": "Néphro cahier p.2",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "IRA post-rénale : obstruction empêchant l'évacuation de l'urine hors des voies urinaires.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "L'IRA post-rénale est secondaire à :",
+        "options": [
+          "Une obstruction empêchant l'évacuation de l'urine hors des voies urinaires",
+          "Une baisse du flux sanguin rénal",
+          "Une inflammation directe du parenchyme"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "L'IRA post-rénale est secondaire à une ____ empêchant l'évacuation de l'urine hors des voies urinaires.",
+        "reponses": [
+          "obstruction"
+        ]
+      },
+      "libre": {
+        "question": "Qu'est-ce qu'une IRA post-rénale ?",
+        "reponse_modele": "IRA secondaire à une obstruction empêchant l'évacuation de l'urine hors des voies urinaires.",
+        "points_cles": [
+          {
+            "idee": "obstruction",
+            "mots_cles": [
+              "obstruction"
+            ]
+          },
+          {
+            "idee": "évacuation de l'urine",
+            "mots_cles": [
+              "evacuation",
+              "urine"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 2,
+      "source": "Néphro cahier p.2",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Causes d'IRA post-rénale : calculs rénaux, hypertrophie de la prostate, tumeur pelvienne.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "L'hypertrophie de la prostate peut entraîner une IRA de type :",
+        "options": [
+          "Prérénale",
+          "Post-rénale",
+          "Rénale (parenchymateuse)"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Causes d'IRA post-rénale : calculs rénaux, hypertrophie de la ____, tumeur pelvienne.",
+        "reponses": [
+          "prostate"
+        ]
+      },
+      "libre": {
+        "question": "Citez des causes d'IRA post-rénale.",
+        "reponse_modele": "Calculs rénaux, hypertrophie de la prostate, tumeur pelvienne.",
+        "points_cles": [
+          {
+            "idee": "calculs rénaux",
+            "mots_cles": [
+              "calcul"
+            ]
+          },
+          {
+            "idee": "hypertrophie de la prostate",
+            "mots_cles": [
+              "prostate"
+            ]
+          },
+          {
+            "idee": "tumeur pelvienne",
+            "mots_cles": [
+              "tumeur",
+              "pelvien"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 44,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 1,
+      "source": "Néphro cahier p.3",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Marqueurs de la fonction rénale : DFG (débit de filtration glomérulaire) / débit urinaire, et créatinine plasmatique.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel est un marqueur de la fonction rénale ?",
+        "options": [
+          "La troponine",
+          "L'hémoglobine glyquée",
+          "La créatinine plasmatique"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Marqueurs de la fonction rénale : le DFG / débit urinaire et la ____ plasmatique.",
+        "reponses": [
+          "créatinine",
+          "creatinine"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les marqueurs de la fonction rénale ?",
+        "reponse_modele": "Le DFG / débit urinaire et la créatinine plasmatique.",
+        "points_cles": [
+          {
+            "idee": "DFG / débit urinaire",
+            "mots_cles": [
+              "dfg",
+              "debit",
+              "diurese"
+            ]
+          },
+          {
+            "idee": "créatinine plasmatique",
+            "mots_cles": [
+              "creatinine"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 3,
+      "source": "Néphro cahier p.3",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Biomarqueurs de l'IRA : KIM-1, NGAL, NAG, IL-18, L-FABP.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Lequel est un biomarqueur de l'IRA ?",
+        "options": [
+          "NGAL",
+          "BNP",
+          "HbA1c"
+        ],
+        "reponse": 0
+      },
+      "association": {
+        "consigne": "Associez chaque biomarqueur à sa signification.",
+        "paires": [
+          [
+            "KIM-1",
+            "Kidney injury molecule-1"
+          ],
+          [
+            "NGAL",
+            "Neutrophil gelatinase-associated lipocalin"
+          ],
+          [
+            "NAG",
+            "N-acétyl-glucosaminidase"
+          ]
+        ]
+      },
+      "trou": {
+        "texte": "Biomarqueurs de l'IRA : KIM-1, NGAL, NAG, IL-18 et ____.",
+        "reponses": [
+          "L-FABP",
+          "LFABP"
+        ]
+      },
+      "libre": {
+        "question": "Citez des biomarqueurs de l'IRA.",
+        "reponse_modele": "KIM-1 (Kidney injury molecule-1), NGAL (Neutrophil gelatinase-associated lipocalin), NAG (N-acétyl-glucosaminidase), IL-18, L-FABP.",
+        "points_cles": [
+          {
+            "idee": "KIM-1",
+            "mots_cles": [
+              "kim"
+            ]
+          },
+          {
+            "idee": "NGAL",
+            "mots_cles": [
+              "ngal"
+            ]
+          },
+          {
+            "idee": "NAG",
+            "mots_cles": [
+              "nag"
+            ]
+          },
+          {
+            "idee": "IL-18",
+            "mots_cles": [
+              "il-18",
+              "il18",
+              "interleukine"
+            ]
+          },
+          {
+            "idee": "L-FABP",
+            "mots_cles": [
+              "fabp"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 2,
+      "source": "Néphro cahier p.3",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "La créatinine n'est pas un bon marqueur précoce : elle augmente tardivement.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Pourquoi la créatinine est-elle un marqueur imparfait de l'IRA ?",
+        "options": [
+          "Parce qu'elle baisse au début",
+          "Parce qu'elle augmente tardivement",
+          "Parce qu'elle n'est pas filtrée"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "La créatinine est un marqueur imparfait de l'IRA car elle augmente ____.",
+        "reponses": [
+          "tardivement",
+          "lentement",
+          "tard"
+        ]
+      },
+      "libre": {
+        "question": "Pourquoi dit-on que la créatinine est un marqueur imparfait de l'IRA ?",
+        "reponse_modele": "Parce qu'elle augmente tardivement (d'où l'intérêt des nouveaux biomarqueurs).",
+        "points_cles": [
+          {
+            "idee": "augmente tardivement",
+            "mots_cles": [
+              "tardivement",
+              "lentement",
+              "tard"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 2,
+      "source": "Néphro cahier p.3",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Facteurs de risque d'IRA : âge, défaillance circulatoire, néphrotoxicité (aminosides, AINS, IEC, produits de contraste), chimiothérapie, insuffisance cardiaque, cancer. Le cahier porte une abréviation rayée (« PDC ») : lue comme produits de contraste, à confirmer.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Lequel est un facteur de risque d'IRA ?",
+        "options": [
+          "Un jeune âge",
+          "Une bonne hydratation",
+          "La prise d'AINS"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Médicaments néphrotoxiques favorisant l'IRA : aminosides, AINS et ____.",
+        "reponses": [
+          "IEC"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les facteurs de risque d'une IRA ?",
+        "reponse_modele": "Âge, défaillance circulatoire, néphrotoxicité (aminosides, AINS, IEC…), chimiothérapie, insuffisance cardiaque, cancer.",
+        "points_cles": [
+          {
+            "idee": "âge",
+            "mots_cles": [
+              "age"
+            ]
+          },
+          {
+            "idee": "défaillance circulatoire",
+            "mots_cles": [
+              "circulatoire"
+            ]
+          },
+          {
+            "idee": "néphrotoxicité",
+            "mots_cles": [
+              "nephrotox",
+              "aminoside",
+              "ains",
+              "iec"
+            ]
+          },
+          {
+            "idee": "chimiothérapie",
+            "mots_cles": [
+              "chimiotherapie"
+            ]
+          },
+          {
+            "idee": "insuffisance cardiaque",
+            "mots_cles": [
+              "cardiaque"
+            ]
+          },
+          {
+            "idee": "cancer",
+            "mots_cles": [
+              "cancer"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 48,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 2,
+      "source": "Néphro cahier p.5",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Acidose de l'IRA : rétention d'acides (H2SO4, acide lactique, acide phosphorique). Le cahier dit « acides organiques » ; on parle plutôt d'acides fixes : à confirmer avec le cours.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "À quoi est due l'acidose dans l'IRA ?",
+        "options": [
+          "À la rétention d'acides",
+          "À une perte excessive de bicarbonates par les poumons",
+          "À une hypokaliémie"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "L'acidose de l'IRA est due à la ____ d'acides (H2SO4, acide lactique, acide phosphorique).",
+        "reponses": [
+          "rétention",
+          "retention"
+        ]
+      },
+      "libre": {
+        "question": "À quoi est due l'acidose dans l'IRA ?",
+        "reponse_modele": "À la rétention d'acides (H2SO4, acide lactique, acide phosphorique).",
+        "points_cles": [
+          {
+            "idee": "rétention d'acides",
+            "mots_cles": [
+              "retention",
+              "acide"
+            ]
+          },
+          {
+            "idee": "exemples : H2SO4, lactique, phosphorique",
+            "mots_cles": [
+              "h2so4",
+              "lactique",
+              "phosphorique"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 1,
+      "source": "Néphro cahier p.5",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Objectifs du traitement d'une IRA : suppléer la fonction rénale, forcer la diurèse, traiter l'étiologie, traiter les complications.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel est un objectif du traitement d'une IRA ?",
+        "options": [
+          "Réduire la diurèse",
+          "Suppléer à la fonction rénale",
+          "Arrêter toute hydratation"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Objectifs du traitement de l'IRA : suppléer à la fonction rénale, forcer la ____, traiter l'étiologie, traiter les complications.",
+        "reponses": [
+          "diurèse",
+          "diurese"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les objectifs du traitement d'une IRA ?",
+        "reponse_modele": "Suppléer à la fonction rénale, forcer la diurèse, traiter l'étiologie, traiter les complications.",
+        "points_cles": [
+          {
+            "idee": "suppléer la fonction rénale",
+            "mots_cles": [
+              "suppl"
+            ]
+          },
+          {
+            "idee": "forcer la diurèse",
+            "mots_cles": [
+              "diurese"
+            ]
+          },
+          {
+            "idee": "traiter l'étiologie",
+            "mots_cles": [
+              "etiologie"
+            ]
+          },
+          {
+            "idee": "traiter les complications",
+            "mots_cles": [
+              "complication"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 50,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 3,
+      "source": "Néphro cahier p.4 + photo AKIN",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Classification AKIN/KDIGO, stade 1 : créatinine × 1,5 à 1,9 ou augmentation aiguë ≥ 0,3 mg/dl ; diurèse < 0,5 ml/kg/h pendant 6 h. Sur la photo le seuil se lit « ≥ 3 mg/dl » : la valeur de référence est 0,3 mg/dl, à confirmer avec le cours.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Créatinine multipliée par 1,5 à 1,9 : quel stade AKIN ?",
+        "options": [
+          "Stade 2",
+          "Stade 3",
+          "Stade 1"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "AKIN stade 1 : créatinine × ____ ; diurèse < 0,5 ml/kg/h pendant 6 h.",
+        "reponses": [
+          "1,5-1,9",
+          "1,5 à 1,9",
+          "1,5 a 1,9",
+          "1.5-1.9",
+          "1,5"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les critères du stade 1 de la classification AKIN ?",
+        "reponse_modele": "Créatinine × 1,5 à 1,9 ou augmentation aiguë ≥ 0,3 mg/dl ; diurèse < 0,5 ml/kg/h pendant 6 h.",
+        "points_cles": [
+          {
+            "idee": "créatinine × 1,5-1,9",
+            "mots_cles": [
+              "1,5",
+              "1.5"
+            ]
+          },
+          {
+            "idee": "augmentation aiguë ≥ 0,3 mg/dl",
+            "mots_cles": [
+              "0,3",
+              "0.3"
+            ]
+          },
+          {
+            "idee": "diurèse < 0,5 ml/kg/h pendant 6 h",
+            "mots_cles": [
+              "6 h",
+              "6h",
+              "0,5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 51,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 3,
+      "source": "Néphro cahier p.4 + photo AKIN",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Classification AKIN/KDIGO, stade 2 : créatinine × 2 à 2,9 ; diurèse < 0,5 ml/kg/h pendant 12 h.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Créatinine multipliée par 2 à 2,9 : quel stade AKIN ?",
+        "options": [
+          "Stade 2",
+          "Stade 1",
+          "Stade 3"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "AKIN stade 2 : créatinine × ____ ; diurèse < 0,5 ml/kg/h pendant 12 h.",
+        "reponses": [
+          "2-2,9",
+          "2 à 2,9",
+          "2 a 2,9",
+          "2.9",
+          "2"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les critères du stade 2 de la classification AKIN ?",
+        "reponse_modele": "Créatinine × 2 à 2,9 ; diurèse < 0,5 ml/kg/h pendant 12 h.",
+        "points_cles": [
+          {
+            "idee": "créatinine × 2-2,9",
+            "mots_cles": [
+              "2,9",
+              "2.9",
+              "2"
+            ]
+          },
+          {
+            "idee": "diurèse < 0,5 ml/kg/h pendant 12 h",
+            "mots_cles": [
+              "12"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 52,
+      "domaine": "Médecine interne",
+      "sous_theme": "IRA",
+      "difficulte": 3,
+      "source": "Néphro cahier p.4 + photo AKIN",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Classification AKIN/KDIGO, stade 3 : créatinine × ≥ 3, ou ≥ 4,0 mg/dl, ou augmentation aiguë ≥ 0,5 mg/dl ; diurèse < 0,3 ml/kg/h pendant ≥ 24 h ou anurie ≥ 12 h.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Une anurie de 12 heures ou plus correspond à quel stade AKIN ?",
+        "options": [
+          "Stade 1",
+          "Stade 3",
+          "Stade 2"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "AKIN stade 3 : créatinine × ≥ 3 ou ≥ 4,0 mg/dl ; diurèse < ____ ml/kg/h pendant 24 h, ou anurie ≥ 12 h.",
+        "reponses": [
+          "0,3",
+          "0.3"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les critères du stade 3 de la classification AKIN ?",
+        "reponse_modele": "Créatinine × ≥ 3 ou ≥ 4,0 mg/dl (augmentation aiguë ≥ 0,5 mg/dl) ; diurèse < 0,3 ml/kg/h pendant ≥ 24 h ou anurie ≥ 12 h.",
+        "points_cles": [
+          {
+            "idee": "créatinine × ≥ 3 ou ≥ 4,0 mg/dl",
+            "mots_cles": [
+              "4,0",
+              "4.0",
+              "3"
+            ]
+          },
+          {
+            "idee": "diurèse < 0,3 ml/kg/h ≥ 24 h",
+            "mots_cles": [
+              "0,3",
+              "0.3",
+              "24"
+            ]
+          },
+          {
+            "idee": "ou anurie ≥ 12 h",
+            "mots_cles": [
+              "anurie"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 53,
+      "domaine": "Médecine interne",
+      "sous_theme": "Syndrome urémique",
+      "difficulte": 2,
+      "source": "Néphro cahier p.3",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Le dernier élément de la liste du cahier est illisible et n'est pas repris ici.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle est une manifestation du syndrome urémique ?",
+        "options": [
+          "L'hyperglycémie",
+          "La bradycardie sinusale constante",
+          "L'encéphalopathie urémique"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Syndrome urémique : encéphalopathie, parotidite, ____ urémique, gastrite, diathèse hémorragique.",
+        "reponses": [
+          "péricardite",
+          "pericardite"
+        ]
+      },
+      "libre": {
+        "question": "Citez les manifestations du syndrome urémique de la tête aux pieds.",
+        "reponse_modele": "Encéphalopathie urémique, parotidite urémique, péricardite urémique, troubles digestifs (gastrite urémique avancée), diathèse hémorragique.",
+        "points_cles": [
+          {
+            "idee": "encéphalopathie",
+            "mots_cles": [
+              "encephalopathie"
+            ]
+          },
+          {
+            "idee": "parotidite",
+            "mots_cles": [
+              "parotid"
+            ]
+          },
+          {
+            "idee": "péricardite",
+            "mots_cles": [
+              "pericardite"
+            ]
+          },
+          {
+            "idee": "troubles digestifs / gastrite",
+            "mots_cles": [
+              "digestif",
+              "gastrite"
+            ]
+          },
+          {
+            "idee": "diathèse hémorragique",
+            "mots_cles": [
+              "diathese",
+              "hemorragique"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 54,
+      "domaine": "Médecine interne",
+      "sous_theme": "Syndrome urémique",
+      "difficulte": 2,
+      "source": "Néphro cahier p.4",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "L'urée entraîne une thrombasthénie (dysfonction plaquettaire).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle est l'origine de la diathèse hémorragique du syndrome urémique ?",
+        "options": [
+          "Une thrombasthénie provoquée par l'urée",
+          "Un déficit en vitamine K",
+          "Une thrombopénie immune"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Dans le syndrome urémique, l'urée entraîne une ____ (diathèse hémorragique).",
+        "reponses": [
+          "thrombasthénie",
+          "thrombasthenie"
+        ]
+      },
+      "libre": {
+        "question": "Quelle est l'origine de la diathèse hémorragique dans le syndrome urémique ?",
+        "reponse_modele": "L'urée entraîne une thrombasthénie.",
+        "points_cles": [
+          {
+            "idee": "urée",
+            "mots_cles": [
+              "uree"
+            ]
+          },
+          {
+            "idee": "thrombasthénie",
+            "mots_cles": [
+              "thrombasthenie"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 55,
+      "domaine": "Médecine interne",
+      "sous_theme": "Dialyse",
+      "difficulte": 2,
+      "source": "Néphro cahier p.5",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Indications absolues : hyperkaliémie sévère, OAP réfractaire aux diurétiques, acidose métabolique sévère, syndrome urémique sévère, anurie.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle est une indication absolue de dialyse ?",
+        "options": [
+          "Une HTA modérée",
+          "L'hyperkaliémie sévère",
+          "Une hypocalcémie légère"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Indication absolue de dialyse : œdème aigu du poumon ____ aux diurétiques.",
+        "reponses": [
+          "réfractaire",
+          "refractaire"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les indications absolues de la dialyse ?",
+        "reponse_modele": "Hyperkaliémie sévère, OAP réfractaire aux diurétiques, acidose métabolique sévère, syndrome urémique sévère, anurie.",
+        "points_cles": [
+          {
+            "idee": "hyperkaliémie sévère",
+            "mots_cles": [
+              "hyperkaliemie"
+            ]
+          },
+          {
+            "idee": "OAP réfractaire aux diurétiques",
+            "mots_cles": [
+              "oap",
+              "refractaire"
+            ]
+          },
+          {
+            "idee": "acidose métabolique sévère",
+            "mots_cles": [
+              "acidose"
+            ]
+          },
+          {
+            "idee": "syndrome urémique sévère",
+            "mots_cles": [
+              "uremique"
+            ]
+          },
+          {
+            "idee": "anurie",
+            "mots_cles": [
+              "anurie"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 56,
+      "domaine": "Médecine interne",
+      "sous_theme": "Dialyse",
+      "difficulte": 2,
+      "source": "Néphro cahier p.5",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Indications relatives : certaines intoxications, insuffisance cardiaque (un troisième élément est rayé dans le cahier).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle est une indication relative de dialyse ?",
+        "options": [
+          "Une anurie",
+          "Une hyperkaliémie sévère",
+          "Certaines intoxications"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Indications relatives de dialyse : certaines intoxications et l'insuffisance ____.",
+        "reponses": [
+          "cardiaque"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les indications relatives de la dialyse ?",
+        "reponse_modele": "Certaines intoxications, insuffisance cardiaque.",
+        "points_cles": [
+          {
+            "idee": "certaines intoxications",
+            "mots_cles": [
+              "intoxication"
+            ]
+          },
+          {
+            "idee": "insuffisance cardiaque",
+            "mots_cles": [
+              "cardiaque"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 57,
+      "domaine": "Médecine interne",
+      "sous_theme": "Dialyse",
+      "difficulte": 2,
+      "source": "Néphro cahier p.5",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Contre-indications : absence de capital veineux, coagulopathie, instabilité hémodynamique.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle est une contre-indication de la dialyse ?",
+        "options": [
+          "L'instabilité hémodynamique",
+          "L'hyperkaliémie sévère",
+          "L'anurie"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Contre-indications de la dialyse : absence de capital ____, coagulopathie, instabilité hémodynamique.",
+        "reponses": [
+          "veineux"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les contre-indications de la dialyse ?",
+        "reponse_modele": "Absence de capital veineux, coagulopathie, instabilité hémodynamique.",
+        "points_cles": [
+          {
+            "idee": "absence de capital veineux",
+            "mots_cles": [
+              "capital veineux",
+              "veineux"
+            ]
+          },
+          {
+            "idee": "coagulopathie",
+            "mots_cles": [
+              "coagulopathie"
+            ]
+          },
+          {
+            "idee": "instabilité hémodynamique",
+            "mots_cles": [
+              "instabilite",
+              "hemodynamique"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 58,
+      "domaine": "Médecine interne",
+      "sous_theme": "MRC",
+      "difficulte": 1,
+      "source": "Néphro cahier p.6",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "La MRC est définie par l'existence d'une atteinte rénale depuis plus de 3 mois, sur des critères fonctionnels et morphologiques.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "La maladie rénale chronique (MRC) est une atteinte rénale évoluant depuis plus de :",
+        "options": [
+          "1 mois",
+          "3 mois",
+          "6 semaines"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "La MRC est définie par une atteinte rénale depuis plus de ____ mois.",
+        "reponses": [
+          "3",
+          "trois"
+        ]
+      },
+      "libre": {
+        "question": "Définissez la maladie rénale chronique.",
+        "reponse_modele": "Atteinte rénale existant depuis plus de 3 mois, définie par des critères fonctionnels et morphologiques.",
+        "points_cles": [
+          {
+            "idee": "depuis plus de 3 mois",
+            "mots_cles": [
+              "3 mois",
+              "trois mois"
+            ]
+          },
+          {
+            "idee": "critères fonctionnels",
+            "mots_cles": [
+              "fonctionnel"
+            ]
+          },
+          {
+            "idee": "critères morphologiques",
+            "mots_cles": [
+              "morphologique"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 59,
+      "domaine": "Médecine interne",
+      "sous_theme": "MRC",
+      "difficulte": 2,
+      "source": "Néphro cahier p.6",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Éléments fonctionnels : DFG < 60 ml/min/1,73 m² et/ou anomalie dans la composition du sang et de l'urine (protéinurie, sédiment urinaire anormal, électrolytes).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel DFG définit un critère fonctionnel de MRC ?",
+        "options": [
+          "< 90 ml/min/1,73 m²",
+          "< 30 ml/min/1,73 m²",
+          "< 60 ml/min/1,73 m²"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Critère fonctionnel de MRC : DFG < ____ ml/min/1,73 m².",
+        "reponses": [
+          "60"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les éléments fonctionnels de la MRC ?",
+        "reponse_modele": "DFG < 60 ml/min/1,73 m² et/ou anomalie de la composition du sang et de l'urine (protéinurie, sédiment urinaire anormal, électrolytes).",
+        "points_cles": [
+          {
+            "idee": "DFG < 60",
+            "mots_cles": [
+              "60",
+              "dfg"
+            ]
+          },
+          {
+            "idee": "anomalie sang et urine",
+            "mots_cles": [
+              "composition",
+              "anomalie"
+            ]
+          },
+          {
+            "idee": "protéinurie, sédiment, électrolytes",
+            "mots_cles": [
+              "proteinurie",
+              "sediment",
+              "electrolyte"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 60,
+      "domaine": "Médecine interne",
+      "sous_theme": "MRC",
+      "difficulte": 2,
+      "source": "Néphro cahier p.6",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Éléments morphologiques : anomalie rénale morphologique (volume, échostructure, calculs) et anomalie histologique.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle est un élément morphologique de MRC ?",
+        "options": [
+          "Une anomalie du volume ou de l'échostructure des reins",
+          "Une protéinurie",
+          "Un DFG < 60 ml/min/1,73 m²"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Éléments morphologiques de la MRC : anomalie du volume, de l'____, calculs, et anomalie histologique.",
+        "reponses": [
+          "échostructure",
+          "echostructure"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les éléments morphologiques de la MRC ?",
+        "reponse_modele": "Anomalie rénale morphologique (volume, échostructure, calculs) et anomalie histologique.",
+        "points_cles": [
+          {
+            "idee": "anomalie morphologique : volume, échostructure, calculs",
+            "mots_cles": [
+              "volume",
+              "echostructure",
+              "calcul"
+            ]
+          },
+          {
+            "idee": "anomalie histologique",
+            "mots_cles": [
+              "histologique"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 61,
+      "domaine": "Médecine interne",
+      "sous_theme": "MRC",
+      "difficulte": 2,
+      "source": "Néphro cahier p.6",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Trois causes principales : néphropathies vasculaires et hypertensives (HTA), néphropathie diabétique, glomérulonéphrites chroniques (GNC).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle est une des principales causes de MRC ?",
+        "options": [
+          "La lithiase biliaire",
+          "La néphropathie diabétique",
+          "La grippe saisonnière"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Causes de MRC : néphropathies vasculaires et hypertensives, néphropathie ____, glomérulonéphrites chroniques.",
+        "reponses": [
+          "diabétique",
+          "diabetique"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les trois principales causes de MRC ?",
+        "reponse_modele": "Néphropathies vasculaires et hypertensives (HTA), néphropathie diabétique, glomérulonéphrites chroniques (GNC).",
+        "points_cles": [
+          {
+            "idee": "néphropathies vasculaires / HTA",
+            "mots_cles": [
+              "vasculaire",
+              "hta",
+              "hypertens"
+            ]
+          },
+          {
+            "idee": "néphropathie diabétique",
+            "mots_cles": [
+              "diabetique"
+            ]
+          },
+          {
+            "idee": "glomérulonéphrites chroniques",
+            "mots_cles": [
+              "glomerulonephrite",
+              "gnc"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 62,
+      "domaine": "Médecine interne",
+      "sous_theme": "MRC",
+      "difficulte": 3,
+      "source": "Néphro cahier p.6",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "La réponse n'est pas notée dans le cahier : stades ajoutés d'après la classification KDIGO courante (G1 ≥ 90 ; G2 60-89 ; G3a 45-59 ; G3b 30-44 ; G4 15-29 ; G5 < 15 ml/min/1,73 m²). À confirmer avec le cours.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Combien de stades compte la classification de la MRC (stades de DFG) ?",
+        "options": [
+          "3 stades",
+          "7 stades",
+          "5 stades (le stade 3 se divise en 3a et 3b)"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "MRC terminale (stade 5) : DFG < ____ ml/min/1,73 m².",
+        "reponses": [
+          "15"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les stades de la MRC ?",
+        "reponse_modele": "G1 ≥ 90 ; G2 60-89 ; G3a 45-59 ; G3b 30-44 ; G4 15-29 ; G5 < 15 ml/min/1,73 m².",
+        "points_cles": [
+          {
+            "idee": "G1 ≥ 90",
+            "mots_cles": [
+              "90"
+            ]
+          },
+          {
+            "idee": "G2 60-89",
+            "mots_cles": [
+              "60"
+            ]
+          },
+          {
+            "idee": "G3 30-59 (3a, 3b)",
+            "mots_cles": [
+              "45",
+              "30"
+            ]
+          },
+          {
+            "idee": "G4 15-29",
+            "mots_cles": [
+              "15"
+            ]
+          },
+          {
+            "idee": "G5 < 15",
+            "mots_cles": [
+              "15",
+              "terminal"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 63,
+      "domaine": "Médecine interne",
+      "sous_theme": "Hypervolémie et diurétiques",
+      "difficulte": 1,
+      "source": "Néphro cahier p.7",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Signes cliniques de l'hypervolémie : HTA, turgescence des veines jugulaires, œdèmes, gain pondéral.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel est un signe clinique d'hypervolémie ?",
+        "options": [
+          "La turgescence des veines jugulaires",
+          "Le pli cutané persistant",
+          "Les yeux enfoncés"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Signes d'hypervolémie : HTA, turgescence des veines ____, œdèmes, gain pondéral.",
+        "reponses": [
+          "jugulaires"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les signes cliniques de l'hypervolémie ?",
+        "reponse_modele": "HTA, turgescence des veines jugulaires, œdèmes, gain pondéral.",
+        "points_cles": [
+          {
+            "idee": "HTA",
+            "mots_cles": [
+              "hta"
+            ]
+          },
+          {
+            "idee": "turgescence des jugulaires",
+            "mots_cles": [
+              "jugulaire"
+            ]
+          },
+          {
+            "idee": "œdèmes",
+            "mots_cles": [
+              "oedeme"
+            ]
+          },
+          {
+            "idee": "gain pondéral",
+            "mots_cles": [
+              "gain",
+              "poids",
+              "pondere"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 64,
+      "domaine": "Médecine interne",
+      "sous_theme": "Hypervolémie et diurétiques",
+      "difficulte": 1,
+      "source": "Néphro cahier p.7",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Complications de l'hypervolémie : œdème aigu du poumon (OAP) et épanchements séreux.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle est une complication de l'hypervolémie ?",
+        "options": [
+          "La déshydratation",
+          "L'œdème aigu du poumon (OAP)",
+          "L'hypoglycémie"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Complications de l'hypervolémie : l'____ aigu du poumon (OAP) et l'épanchement séreux.",
+        "reponses": [
+          "œdème",
+          "oedème",
+          "oedeme"
+        ]
+      },
+      "libre": {
+        "question": "Citez les complications de l'hypervolémie.",
+        "reponse_modele": "OAP (œdème aigu du poumon) et épanchement séreux.",
+        "points_cles": [
+          {
+            "idee": "OAP",
+            "mots_cles": [
+              "oap",
+              "oedeme aigu"
+            ]
+          },
+          {
+            "idee": "épanchement séreux",
+            "mots_cles": [
+              "epanchement"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 65,
+      "domaine": "Médecine interne",
+      "sous_theme": "Hypervolémie et diurétiques",
+      "difficulte": 2,
+      "source": "Néphro cahier p.7",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Signes cliniques de l'OAP : dyspnée de décubitus, polypnée, expectorations mousseuses, râles en marée montante.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel est un signe clinique d'OAP ?",
+        "options": [
+          "Une bradypnée",
+          "Une toux sèche chronique isolée",
+          "Les râles crépitants en marée montante"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Signes d'OAP : dyspnée de décubitus, polypnée, expectorations ____, râles en marée montante.",
+        "reponses": [
+          "mousseuses"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les signes cliniques d'un OAP ?",
+        "reponse_modele": "Dyspnée de décubitus, polypnée, expectorations mousseuses, râles en marée montante.",
+        "points_cles": [
+          {
+            "idee": "dyspnée de décubitus",
+            "mots_cles": [
+              "dyspnee",
+              "decubitus"
+            ]
+          },
+          {
+            "idee": "polypnée",
+            "mots_cles": [
+              "polypnee"
+            ]
+          },
+          {
+            "idee": "expectorations mousseuses",
+            "mots_cles": [
+              "mousseuse",
+              "expectoration"
+            ]
+          },
+          {
+            "idee": "râles en marée montante",
+            "mots_cles": [
+              "rale",
+              "maree"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 66,
+      "domaine": "Médecine interne",
+      "sous_theme": "Hypervolémie et diurétiques",
+      "difficulte": 1,
+      "source": "Néphro cahier p.7",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Principe du traitement de l'hypervolémie : éliminer l'eau et baisser la pression artérielle.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel est le principe du traitement d'une hypervolémie ?",
+        "options": [
+          "Éliminer l'eau et baisser la pression artérielle",
+          "Perfuser du sérum salé",
+          "Augmenter les apports en sel"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Traitement de l'hypervolémie : éliminer l'____ et baisser la pression artérielle.",
+        "reponses": [
+          "eau",
+          "H2O"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le principe du traitement d'une hypervolémie ?",
+        "reponse_modele": "Éliminer l'eau (H2O) et baisser la pression artérielle.",
+        "points_cles": [
+          {
+            "idee": "éliminer l'eau",
+            "mots_cles": [
+              "eau",
+              "h2o"
+            ]
+          },
+          {
+            "idee": "baisser la pression artérielle",
+            "mots_cles": [
+              "pression",
+              "tension"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 67,
+      "domaine": "Médecine interne",
+      "sous_theme": "Hypervolémie et diurétiques",
+      "difficulte": 1,
+      "source": "Néphro cahier p.7",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Indications des diurétiques : états œdémateux et HTA.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle est une indication des diurétiques ?",
+        "options": [
+          "Le choc hémorragique",
+          "Les états œdémateux",
+          "La déshydratation sévère"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Indications des diurétiques : les états œdémateux et l'____.",
+        "reponses": [
+          "HTA"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les indications des diurétiques ?",
+        "reponse_modele": "Les états œdémateux et l'HTA.",
+        "points_cles": [
+          {
+            "idee": "états œdémateux",
+            "mots_cles": [
+              "oedemateux",
+              "oedeme"
+            ]
+          },
+          {
+            "idee": "HTA",
+            "mots_cles": [
+              "hta"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 68,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié p.1-3",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Six catégories : (1) cause primaire / facteurs constitutionnels, (2) étiologies rénales, (3) endocriniennes, (4) vasculaires et mécaniques, (5) toxiques, médicamenteuses et hygiène de vie, (6) autre cause syndromique fréquente (SAOS).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Combien de catégories d'étiologies de l'HTA le polycopié distingue-t-il ?",
+        "options": [
+          "3",
+          "10",
+          "6"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Catégories d'étiologies de l'HTA : primaire, rénales, ____, vasculaires et mécaniques, toxiques/médicamenteuses, syndromique.",
+        "reponses": [
+          "endocriniennes",
+          "endocrines"
+        ]
+      },
+      "libre": {
+        "question": "Citez les grandes catégories d'étiologies de l'hypertension artérielle.",
+        "reponse_modele": "Cause primaire/constitutionnelle (HTA essentielle) ; rénales ; endocriniennes ; vasculaires et mécaniques ; toxiques, médicamenteuses et hygiène de vie ; autre cause syndromique (SAOS).",
+        "points_cles": [
+          {
+            "idee": "primaire / essentielle",
+            "mots_cles": [
+              "essentielle",
+              "primaire"
+            ]
+          },
+          {
+            "idee": "rénales",
+            "mots_cles": [
+              "renale"
+            ]
+          },
+          {
+            "idee": "endocriniennes",
+            "mots_cles": [
+              "endocrin"
+            ]
+          },
+          {
+            "idee": "vasculaires et mécaniques",
+            "mots_cles": [
+              "vasculaire",
+              "mecanique"
+            ]
+          },
+          {
+            "idee": "toxiques, médicamenteuses",
+            "mots_cles": [
+              "toxique",
+              "medicament"
+            ]
+          },
+          {
+            "idee": "syndromique (SAOS)",
+            "mots_cles": [
+              "saos",
+              "syndromique"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 69,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 1,
+      "source": "HTA polycopié p.1",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Les causes rénales sont les causes les plus fréquentes d'HTA secondaire.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelles sont les causes les plus fréquentes d'HTA secondaire ?",
+        "options": [
+          "Les causes rénales",
+          "Les causes endocriniennes",
+          "Les causes vasculaires"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Les causes les plus fréquentes d'HTA secondaire sont les causes ____.",
+        "reponses": [
+          "rénales",
+          "renales"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les causes les plus fréquentes d'HTA secondaire ?",
+        "reponse_modele": "Les étiologies rénales.",
+        "points_cles": [
+          {
+            "idee": "rénales",
+            "mots_cles": [
+              "renale",
+              "rein"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 70,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 1,
+      "source": "HTA polycopié n°1",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "1. HTA essentielle (primaire) : cause la plus fréquente en pratique clinique ; interaction cumulative entre facteurs génétiques (antécédents familiaux) et environnementaux (vieillissement, sédentarité, apport sodé élevé).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle HTA résulte d'une interaction entre facteurs génétiques et environnementaux (vieillissement, sédentarité, sel) ?",
+        "options": [
+          "Coarctation de l'aorte",
+          "HTA essentielle (primaire)",
+          "Phéochromocytome"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "L'HTA essentielle résulte de facteurs génétiques et ____ (vieillissement, sédentarité, apport sodé élevé).",
+        "reponses": [
+          "environnementaux"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : HTA essentielle (primaire) ?",
+        "reponse_modele": "Interaction complexe et cumulative entre facteurs génétiques (antécédents familiaux) et environnementaux (vieillissement, sédentarité, apport sodé élevé).",
+        "points_cles": [
+          {
+            "idee": "facteurs génétiques",
+            "mots_cles": [
+              "genetique",
+              "familiaux"
+            ]
+          },
+          {
+            "idee": "facteurs environnementaux",
+            "mots_cles": [
+              "environnement",
+              "vieillissement",
+              "sedentarite",
+              "sode",
+              "sel"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 71,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°2",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "2. Sténose de l'artère rénale (HTA rénovasculaire) : rétrécissement d'une ou des deux artères rénales (athérome chez le sujet âgé, dysplasie fibromusculaire chez la femme jeune) ; active puissamment le SRAA.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie correspond au rétrécissement d'une ou des deux artères rénales, activant le système rénine-angiotensine-aldostérone ?",
+        "options": [
+          "Polykystose rénale autosomique dominante",
+          "Pyélonéphrite chronique",
+          "Sténose de l'artère rénale (HTA rénovasculaire)"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "La sténose de l'artère rénale est due à l'athérome chez le sujet âgé et à la dysplasie ____ chez la femme jeune.",
+        "reponses": [
+          "fibromusculaire"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Sténose de l'artère rénale (HTA rénovasculaire) ?",
+        "reponse_modele": "Rétrécissement d'une ou des deux artères rénales (athérome chez le sujet âgé, dysplasie fibromusculaire chez la femme jeune), activant puissamment le SRAA.",
+        "points_cles": [
+          {
+            "idee": "rétrécissement des artères rénales",
+            "mots_cles": [
+              "stenose",
+              "retrecissement"
+            ]
+          },
+          {
+            "idee": "athérome (sujet âgé) / dysplasie fibromusculaire (femme jeune)",
+            "mots_cles": [
+              "atherome",
+              "fibromusculaire"
+            ]
+          },
+          {
+            "idee": "activation du SRAA",
+            "mots_cles": [
+              "sraa",
+              "renine"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 72,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°3",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "3. Glomérulonéphrite chronique : inflammation prolongée des glomérules rénaux, entraînant une perte progressive de la capacité de filtration et une rétention hydrosodée secondaire.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie correspond à une inflammation prolongée des glomérules avec rétention hydrosodée secondaire ?",
+        "options": [
+          "Glomérulonéphrite chronique",
+          "Néphropathie diabétique",
+          "Sténose de l'artère rénale"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "La glomérulonéphrite chronique entraîne une perte progressive de filtration et une rétention ____ secondaire.",
+        "reponses": [
+          "hydrosodée",
+          "hydrosodee"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Glomérulonéphrite chronique ?",
+        "reponse_modele": "Inflammation prolongée des glomérules rénaux, avec perte progressive de la capacité de filtration et rétention hydrosodée secondaire.",
+        "points_cles": [
+          {
+            "idee": "inflammation prolongée des glomérules",
+            "mots_cles": [
+              "glomerule",
+              "inflammation"
+            ]
+          },
+          {
+            "idee": "perte de filtration",
+            "mots_cles": [
+              "filtration"
+            ]
+          },
+          {
+            "idee": "rétention hydrosodée",
+            "mots_cles": [
+              "hydrosodee",
+              "retention"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 73,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°4",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "4. Polykystose rénale autosomique dominante : maladie génétique caractérisée par de multiples kystes bilatéraux dans les reins, comprimant le parenchyme sain et le réseau vasculaire rénal.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle maladie génétique est caractérisée par de multiples kystes rénaux bilatéraux comprimant le parenchyme sain et les vaisseaux ?",
+        "options": [
+          "Pyélonéphrite chronique",
+          "Polykystose rénale autosomique dominante",
+          "Glomérulonéphrite chronique"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "La polykystose rénale autosomique dominante est une maladie génétique avec de multiples ____ bilatéraux dans les reins.",
+        "reponses": [
+          "kystes"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Polykystose rénale autosomique dominante ?",
+        "reponse_modele": "Maladie génétique : développement de multiples kystes bilatéraux dans les reins, comprimant le parenchyme sain et le réseau vasculaire rénal.",
+        "points_cles": [
+          {
+            "idee": "maladie génétique",
+            "mots_cles": [
+              "genetique"
+            ]
+          },
+          {
+            "idee": "kystes bilatéraux",
+            "mots_cles": [
+              "kyste"
+            ]
+          },
+          {
+            "idee": "compression du parenchyme et des vaisseaux",
+            "mots_cles": [
+              "comprim",
+              "parenchyme",
+              "vasculaire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 74,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 1,
+      "source": "HTA polycopié n°5",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "5. Néphropathie diabétique : atteinte rénale microvasculaire secondaire à un diabète prolongé et mal contrôlé, altérant profondément la filtration glomérulaire.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie est une atteinte rénale microvasculaire secondaire à un diabète prolongé et mal contrôlé ?",
+        "options": [
+          "Polykystose rénale autosomique dominante",
+          "Glomérulonéphrite chronique",
+          "Néphropathie diabétique"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "La néphropathie diabétique est une atteinte rénale ____ secondaire à un diabète prolongé et mal contrôlé.",
+        "reponses": [
+          "microvasculaire"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Néphropathie diabétique ?",
+        "reponse_modele": "Atteinte rénale microvasculaire secondaire à un diabète prolongé et mal contrôlé, altérant profondément la fonction de filtration glomérulaire.",
+        "points_cles": [
+          {
+            "idee": "atteinte microvasculaire",
+            "mots_cles": [
+              "microvasculaire"
+            ]
+          },
+          {
+            "idee": "diabète prolongé et mal contrôlé",
+            "mots_cles": [
+              "diabete",
+              "mal controle"
+            ]
+          },
+          {
+            "idee": "altération de la filtration glomérulaire",
+            "mots_cles": [
+              "filtration",
+              "glomerulaire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 75,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°6",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "6. Pyélonéphrite chronique : infection et inflammation chronique du tissu interstitiel rénal, menant à des destructions parenchymateuses et à une fibrose cicatricielle.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie associe infection et inflammation chroniques du tissu interstitiel rénal, destruction parenchymateuse et fibrose cicatricielle ?",
+        "options": [
+          "Pyélonéphrite chronique",
+          "Glomérulonéphrite chronique",
+          "Néphropathie diabétique"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "La pyélonéphrite chronique est une infection et inflammation chronique du tissu ____ rénal, avec fibrose cicatricielle.",
+        "reponses": [
+          "interstitiel"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Pyélonéphrite chronique ?",
+        "reponse_modele": "Infection et inflammation chronique du tissu interstitiel rénal, menant à des destructions parenchymateuses et à une fibrose cicatricielle.",
+        "points_cles": [
+          {
+            "idee": "infection et inflammation chronique",
+            "mots_cles": [
+              "infection",
+              "inflammation"
+            ]
+          },
+          {
+            "idee": "tissu interstitiel",
+            "mots_cles": [
+              "interstitiel"
+            ]
+          },
+          {
+            "idee": "destruction parenchymateuse, fibrose cicatricielle",
+            "mots_cles": [
+              "fibrose",
+              "parenchym"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 76,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 3,
+      "source": "HTA polycopié n°7",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "7. Hyperaldostéronisme primaire (syndrome de Conn) : production excessive, autonome et inappropriée d'aldostérone par la corticosurrénale (adénome de Conn ou hyperplasie bilatérale) : rétention de sodium, fuite urinaire de potassium (hypokaliémie).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie associe HTA, rétention de sodium et hypokaliémie par excès d'aldostérone de la corticosurrénale ?",
+        "options": [
+          "Syndrome de Cushing",
+          "Hyperaldostéronisme primaire (syndrome de Conn)",
+          "Phéochromocytome"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Dans le syndrome de Conn, l'excès d'aldostérone provoque une rétention de sodium et une fuite urinaire de ____ (hypokaliémie).",
+        "reponses": [
+          "potassium"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Hyperaldostéronisme primaire (syndrome de Conn) ?",
+        "reponse_modele": "Production excessive, autonome et inappropriée d'aldostérone par la corticosurrénale (adénome de Conn ou hyperplasie bilatérale), avec rétention de sodium et fuite urinaire de potassium (hypokaliémie).",
+        "points_cles": [
+          {
+            "idee": "excès d'aldostérone (corticosurrénale)",
+            "mots_cles": [
+              "aldosterone",
+              "corticosurrenale"
+            ]
+          },
+          {
+            "idee": "adénome de Conn ou hyperplasie bilatérale",
+            "mots_cles": [
+              "adenome",
+              "hyperplasie"
+            ]
+          },
+          {
+            "idee": "rétention de sodium",
+            "mots_cles": [
+              "sodium"
+            ]
+          },
+          {
+            "idee": "fuite de potassium / hypokaliémie",
+            "mots_cles": [
+              "potassium",
+              "hypokaliemie"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 77,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°8",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "8. Phéochromocytome : tumeur neuroendocrine (le plus souvent médullosurrénale) sécrétant des catécholamines (adrénaline, noradrénaline) de façon paroxystique ou continue, responsable de crises hypertensives sévères.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle tumeur neuroendocrine médullosurrénale sécrète des catécholamines et provoque des crises hypertensives sévères ?",
+        "options": [
+          "Adénome de Conn",
+          "Adénome hypophysaire à GH",
+          "Phéochromocytome"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Le phéochromocytome sécrète des ____ (adrénaline, noradrénaline) de façon paroxystique ou continue.",
+        "reponses": [
+          "catécholamines",
+          "catecholamines"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Phéochromocytome ?",
+        "reponse_modele": "Tumeur neuroendocrine (le plus souvent médullosurrénale) sécrétant des catécholamines (adrénaline, noradrénaline), de façon paroxystique ou continue, avec crises hypertensives sévères.",
+        "points_cles": [
+          {
+            "idee": "tumeur neuroendocrine médullosurrénale",
+            "mots_cles": [
+              "neuroendocrine",
+              "medullosurrenale"
+            ]
+          },
+          {
+            "idee": "catécholamines : adrénaline, noradrénaline",
+            "mots_cles": [
+              "catecholamine",
+              "adrenaline"
+            ]
+          },
+          {
+            "idee": "paroxystique ou continue, crises hypertensives",
+            "mots_cles": [
+              "paroxystique",
+              "crise"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 78,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°9",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "9. Syndrome de Cushing : excès chronique et pathologique de glucocorticoïdes (cortisol), endogène (adénome hypophysaire ou surrénalien) ou exogène (iatrogène).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie correspond à un excès chronique de glucocorticoïdes (cortisol), endogène ou iatrogène ?",
+        "options": [
+          "Syndrome de Cushing",
+          "Hyperaldostéronisme primaire",
+          "Acromégalie"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Le syndrome de Cushing est un excès chronique de ____ (cortisol), endogène ou iatrogène.",
+        "reponses": [
+          "glucocorticoïdes",
+          "glucocorticoides",
+          "cortisol"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Syndrome de Cushing ?",
+        "reponse_modele": "Excès chronique et pathologique de glucocorticoïdes (cortisol), d'origine endogène (adénome hypophysaire ou surrénalien) ou exogène (iatrogène).",
+        "points_cles": [
+          {
+            "idee": "excès de glucocorticoïdes / cortisol",
+            "mots_cles": [
+              "glucocorticoide",
+              "cortisol"
+            ]
+          },
+          {
+            "idee": "endogène : adénome hypophysaire ou surrénalien",
+            "mots_cles": [
+              "hypophysaire",
+              "surrenalien",
+              "endogene"
+            ]
+          },
+          {
+            "idee": "exogène iatrogène",
+            "mots_cles": [
+              "iatrogene",
+              "exogene"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 79,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°10",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "10. Hyperthyroïdie : augmentation du débit cardiaque global et de la sensibilité des récepteurs bêta-adrénergiques, avec hausse principalement de la pression artérielle systolique.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie endocrinienne augmente le débit cardiaque et la sensibilité des récepteurs bêta-adrénergiques, élevant surtout la PA systolique ?",
+        "options": [
+          "Hypothyroïdie",
+          "Hyperthyroïdie",
+          "Hyperparathyroïdie primaire"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "L'hyperthyroïdie augmente surtout la pression artérielle ____.",
+        "reponses": [
+          "systolique"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Hyperthyroïdie ?",
+        "reponse_modele": "Augmentation du débit cardiaque global et de la sensibilité des récepteurs bêta-adrénergiques, entraînant surtout une hausse de la PA systolique.",
+        "points_cles": [
+          {
+            "idee": "augmentation du débit cardiaque",
+            "mots_cles": [
+              "debit cardiaque"
+            ]
+          },
+          {
+            "idee": "sensibilité des récepteurs bêta-adrénergiques",
+            "mots_cles": [
+              "beta",
+              "adrenergique"
+            ]
+          },
+          {
+            "idee": "PA systolique",
+            "mots_cles": [
+              "systolique"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 80,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°11",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "11. Hypothyroïdie : augmentation marquée des résistances vasculaires périphériques, classiquement par élévation de la pression diastolique.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie endocrinienne élève les résistances vasculaires périphériques et classiquement la PA diastolique ?",
+        "options": [
+          "Hyperthyroïdie",
+          "Acromégalie",
+          "Hypothyroïdie"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "L'hypothyroïdie augmente les résistances vasculaires ____ et élève la pression diastolique.",
+        "reponses": [
+          "périphériques",
+          "peripheriques"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Hypothyroïdie ?",
+        "reponse_modele": "Augmentation marquée des résistances vasculaires périphériques, se traduisant classiquement par une élévation de la pression diastolique.",
+        "points_cles": [
+          {
+            "idee": "augmentation des résistances vasculaires périphériques",
+            "mots_cles": [
+              "resistance",
+              "peripherique"
+            ]
+          },
+          {
+            "idee": "élévation de la PA diastolique",
+            "mots_cles": [
+              "diastolique"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 81,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°12",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "12. Hyperparathyroïdie primaire : l'hypercalcémie induite augmente directement la contractilité des cellules musculaires lisses des parois vasculaires, élevant les résistances périphériques.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie provoque une HTA par hypercalcémie, qui augmente la contractilité des cellules musculaires lisses vasculaires ?",
+        "options": [
+          "Hyperparathyroïdie primaire",
+          "Hypothyroïdie",
+          "Syndrome de Cushing"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Dans l'hyperparathyroïdie primaire, l'____ induite augmente la contractilité des cellules musculaires lisses vasculaires.",
+        "reponses": [
+          "hypercalcémie",
+          "hypercalcemie"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Hyperparathyroïdie primaire ?",
+        "reponse_modele": "L'hypercalcémie induite augmente directement la contractilité des cellules musculaires lisses des parois vasculaires, élevant les résistances périphériques.",
+        "points_cles": [
+          {
+            "idee": "hypercalcémie",
+            "mots_cles": [
+              "hypercalcemie",
+              "calcium"
+            ]
+          },
+          {
+            "idee": "contractilité des cellules musculaires lisses",
+            "mots_cles": [
+              "contractilite",
+              "musculaire",
+              "lisse"
+            ]
+          },
+          {
+            "idee": "élévation des résistances périphériques",
+            "mots_cles": [
+              "resistance"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 82,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°13",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "13. Acromégalie : excès d'hormone de croissance (GH) et d'IGF-1, induisant une hypervolémie chronique et une hypertrophie structurelle du réseau cardiovasculaire.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie correspond à un excès de GH et d'IGF-1, avec hypervolémie chronique et hypertrophie du réseau cardiovasculaire ?",
+        "options": [
+          "Syndrome de Cushing",
+          "Acromégalie",
+          "Hyperthyroïdie"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "L'acromégalie est un excès d'hormone de croissance (GH) et d'____, avec hypervolémie chronique.",
+        "reponses": [
+          "IGF-1",
+          "IGF1",
+          "IGF 1"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Acromégalie ?",
+        "reponse_modele": "Excès de GH et d'IGF-1, induisant une hypervolémie chronique et une hypertrophie structurelle du réseau cardiovasculaire.",
+        "points_cles": [
+          {
+            "idee": "excès de GH et d'IGF-1",
+            "mots_cles": [
+              "gh",
+              "igf"
+            ]
+          },
+          {
+            "idee": "hypervolémie chronique",
+            "mots_cles": [
+              "hypervolemie"
+            ]
+          },
+          {
+            "idee": "hypertrophie cardiovasculaire",
+            "mots_cles": [
+              "hypertrophie"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 83,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°14",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "14. Coarctation de l'aorte : rétrécissement congénital localisé de l'aorte (souvent près de l'isthme) : HTA majeure aux membres supérieurs avec hypotension ou diminution des pouls aux membres inférieurs.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie vasculaire donne une HTA aux membres supérieurs avec pouls diminués aux membres inférieurs ?",
+        "options": [
+          "Rigidité artérielle liée à l'âge",
+          "Sténose de l'artère rénale",
+          "Coarctation de l'aorte"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "La coarctation de l'aorte donne une HTA aux membres ____ avec des pouls diminués aux membres inférieurs.",
+        "reponses": [
+          "supérieurs",
+          "superieurs"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Coarctation de l'aorte ?",
+        "reponse_modele": "Rétrécissement congénital localisé de l'aorte (souvent près de l'isthme) : HTA majeure aux membres supérieurs, hypotension ou diminution des pouls aux membres inférieurs.",
+        "points_cles": [
+          {
+            "idee": "rétrécissement congénital de l'aorte (isthme)",
+            "mots_cles": [
+              "congenital",
+              "isthme",
+              "aorte"
+            ]
+          },
+          {
+            "idee": "HTA des membres supérieurs",
+            "mots_cles": [
+              "superieur"
+            ]
+          },
+          {
+            "idee": "pouls diminués aux membres inférieurs",
+            "mots_cles": [
+              "inferieur",
+              "pouls"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 84,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°15",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "15. Rigidité artérielle liée à l'âge : perte progressive de l'élasticité et de la compliance des grosses artères (athérosclérose systémique), responsable d'une HTA systolique isolée chez le sujet âgé.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle étiologie, par perte d'élasticité des grosses artères, explique une HTA systolique isolée chez le sujet âgé ?",
+        "options": [
+          "Rigidité artérielle liée à l'âge",
+          "Coarctation de l'aorte",
+          "Sténose de l'artère rénale"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "La rigidité artérielle du sujet âgé est responsable d'une HTA ____ isolée.",
+        "reponses": [
+          "systolique"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Rigidité artérielle liée à l'âge ?",
+        "reponse_modele": "Perte progressive de l'élasticité et de la compliance des grosses artères (athérosclérose systémique), responsable d'une HTA systolique isolée chez le sujet âgé.",
+        "points_cles": [
+          {
+            "idee": "perte d'élasticité des grosses artères",
+            "mots_cles": [
+              "elasticite",
+              "compliance"
+            ]
+          },
+          {
+            "idee": "athérosclérose",
+            "mots_cles": [
+              "atherosclerose"
+            ]
+          },
+          {
+            "idee": "HTA systolique isolée du sujet âgé",
+            "mots_cles": [
+              "systolique",
+              "age"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 85,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 1,
+      "source": "HTA polycopié n°16",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "16. Consommation excessive d'alcool : facteur de risque réversible majeur, augmentant l'activité du système nerveux sympathique et altérant la vasoréactivité périphérique.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel facteur réversible majeur augmente l'activité du système nerveux sympathique et altère la vasoréactivité périphérique ?",
+        "options": [
+          "Prise d'AINS",
+          "Consommation excessive d'alcool",
+          "Prise de corticoïdes au long cours"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "La consommation excessive d'alcool augmente l'activité du système nerveux ____.",
+        "reponses": [
+          "sympathique"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Consommation excessive d'alcool ?",
+        "reponse_modele": "Facteur de risque réversible majeur : augmente l'activité du système nerveux sympathique et altère la vasoréactivité périphérique.",
+        "points_cles": [
+          {
+            "idee": "facteur réversible",
+            "mots_cles": [
+              "reversible"
+            ]
+          },
+          {
+            "idee": "↑ activité du système nerveux sympathique",
+            "mots_cles": [
+              "sympathique"
+            ]
+          },
+          {
+            "idee": "altération de la vasoréactivité",
+            "mots_cles": [
+              "vasoreactivite"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 86,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°17",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "17. Corticoïdes au long cours : rétention hydrosodée par un effet minéralocorticoïde croisé à forte dose.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle prise médicamenteuse provoque une HTA par rétention hydrosodée via un effet minéralocorticoïde croisé à forte dose ?",
+        "options": [
+          "Contraceptifs oraux œstroprogestatifs",
+          "AINS",
+          "Corticoïdes au long cours"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Les corticoïdes au long cours provoquent une rétention hydrosodée par un effet ____ croisé à forte dose.",
+        "reponses": [
+          "minéralocorticoïde",
+          "mineralocorticoide"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Corticoïdes au long cours ?",
+        "reponse_modele": "Rétention hydrosodée par un effet minéralocorticoïde croisé à forte dose.",
+        "points_cles": [
+          {
+            "idee": "rétention hydrosodée",
+            "mots_cles": [
+              "hydrosodee",
+              "retention"
+            ]
+          },
+          {
+            "idee": "effet minéralocorticoïde croisé à forte dose",
+            "mots_cles": [
+              "mineralocorticoide"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 87,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°18",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "18. Contraceptifs oraux œstroprogestatifs : stimulent la synthèse hépatique d'angiotensinogène, activant de façon inappropriée la cascade du SRAA.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle prise médicamenteuse stimule la synthèse hépatique d'angiotensinogène et active le SRAA ?",
+        "options": [
+          "Contraceptifs oraux œstroprogestatifs",
+          "Corticoïdes au long cours",
+          "AINS"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Les contraceptifs œstroprogestatifs stimulent la synthèse hépatique d'____.",
+        "reponses": [
+          "angiotensinogène",
+          "angiotensinogene"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Contraceptifs oraux œstroprogestatifs ?",
+        "reponse_modele": "Stimulent la synthèse hépatique d'angiotensinogène, activant ainsi de façon inappropriée la cascade du SRAA.",
+        "points_cles": [
+          {
+            "idee": "synthèse hépatique d'angiotensinogène",
+            "mots_cles": [
+              "angiotensinogene",
+              "hepatique"
+            ]
+          },
+          {
+            "idee": "activation du SRAA",
+            "mots_cles": [
+              "sraa"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 88,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 2,
+      "source": "HTA polycopié n°19",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "19. Anti-inflammatoires non stéroïdiens (AINS) : inhibent la synthèse des prostaglandines rénales vasodilatatrices (PGE2, PGI2), favorisant la vasoconstriction intrarénale et la rétention de sodium.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle classe médicamenteuse inhibe les prostaglandines rénales vasodilatatrices (PGE2, PGI2) et favorise la rétention de sodium ?",
+        "options": [
+          "Contraceptifs oraux œstroprogestatifs",
+          "Anti-inflammatoires non stéroïdiens (AINS)",
+          "Corticoïdes au long cours"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Les AINS inhibent la synthèse des ____ rénales vasodilatatrices (PGE2, PGI2).",
+        "reponses": [
+          "prostaglandines"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Anti-inflammatoires non stéroïdiens (AINS) ?",
+        "reponse_modele": "Inhibent la synthèse des prostaglandines rénales vasodilatatrices (PGE2, PGI2), favorisant la vasoconstriction intrarénale et la rétention de sodium.",
+        "points_cles": [
+          {
+            "idee": "inhibition des prostaglandines vasodilatatrices (PGE2, PGI2)",
+            "mots_cles": [
+              "prostaglandine",
+              "pge2",
+              "pgi2"
+            ]
+          },
+          {
+            "idee": "vasoconstriction intrarénale",
+            "mots_cles": [
+              "vasoconstriction"
+            ]
+          },
+          {
+            "idee": "rétention de sodium",
+            "mots_cles": [
+              "sodium"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 89,
+      "domaine": "Médecine interne",
+      "sous_theme": "HTA secondaire",
+      "difficulte": 3,
+      "source": "HTA polycopié n°20",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "20. Syndrome d'apnées obstructives du sommeil (SAOS) : les épisodes répétés d'hypoxie et d'hypercapnie nocturnes activent intensément et continuellement le système nerveux sympathique, empêchant la baisse tensionnelle nocturne physiologique (profil non-dipper).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle cause syndromique fréquente donne un profil tensionnel « non-dipper » par hypoxie et hypercapnie nocturnes répétées ?",
+        "options": [
+          "Acromégalie",
+          "Hyperthyroïdie",
+          "Syndrome d'apnées obstructives du sommeil (SAOS)"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Dans le SAOS, la baisse tensionnelle nocturne physiologique est abolie : profil ____.",
+        "reponses": [
+          "non-dipper",
+          "non dipper",
+          "nondipper"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme de l'HTA dans : Syndrome d'apnées obstructives du sommeil (SAOS) ?",
+        "reponse_modele": "Épisodes répétés d'hypoxie et d'hypercapnie nocturnes : activation intense et continue du système nerveux sympathique, qui empêche la baisse tensionnelle nocturne physiologique (profil non-dipper).",
+        "points_cles": [
+          {
+            "idee": "hypoxie et hypercapnie nocturnes",
+            "mots_cles": [
+              "hypoxie",
+              "hypercapnie"
+            ]
+          },
+          {
+            "idee": "activation du système sympathique",
+            "mots_cles": [
+              "sympathique"
+            ]
+          },
+          {
+            "idee": "profil non-dipper",
+            "mots_cles": [
+              "dipper"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+{
+  "id": "cas-mi-10",
+  "titre": "Cas 10 : Dyspnée au moindre effort",
+  "specialite": "Médecine Interne",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Intermédiaire",
+    "dureeEstimee": "15 minutes"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation, motif de consultation et constantes vitales.",
+    "lieu": "Service de médecine interne",
+    "contexte": "Patient de 87 ans, amené par sa famille en médecine interne pour dyspnée au moindre effort.",
+    "motifConsultation": "Dyspnée au moindre effort",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Homme, 87 ans",
+      "provenance": "Amené par sa famille",
+      "antecedents": "À rechercher à l'interrogatoire",
+      "sexe": "M"
+    }
+  },
+  "interface": {
+    "messages": {
+      "diagnosticIncorrect": "Diagnostic non reconnu. Relisez l'histoire, l'examen et les résultats du bilan.",
+      "diagnosticsComplets": "Tous les diagnostics attendus sont identifiés.",
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez que chaque objectif thérapeutique est couvert.",
+      "traitementComplet": "Prise en charge validée : tous les éléments attendus sont couverts."
+    },
+    "examenPhysique": {
+      "messageAucuneCle": "Vous quittez l'examen sans avoir réalisé de manœuvre clé : -{points} points. Les résultats clés sont ajoutés à votre carnet."
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patient de 87 ans, amené pour dyspnée au moindre effort.",
+      "accueil": "Docteur, aidez-le s'il vous plaît, il va de plus en plus mal !",
+      "resumeHistoire": "Les plaintes remontent au 6/12/2013 par une asthénie physique et une dyspnée d'installation progressive, pour lesquelles il a pris des produits de nature ignorée. Évolution marquée par l'aggravation des symptômes, motivant la consultation aux CUK.",
+      "recitSpontane": [
+        "apparition",
+        "duree"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Le motif, docteur : dyspnée au moindre effort.",
+          "note": "Dyspnée au moindre effort",
+          "aValider": true
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Oui, insuffisant cardiaque, une fois hospitalisé, ayant abandonné son traitement, diabétique découvert en 2009, sous régime diététique, tabagisme actif non sevré depuis près de 20 ans.",
+          "note": "Insuffisant cardiaque, une fois hospitalisé, ayant abandonné son traitement; Diabétique découvert en 2009, sous régime diététique; Tabagisme",
+          "aValider": true
+        },
+        {
+          "id": "medicaments_habituels",
+          "pertinence": "utile",
+          "reponse": "Oui, diabétique découvert en 2009, sous régime diététique.",
+          "note": "Diabétique découvert en 2009, sous régime diététique",
+          "aValider": true
+        },
+        {
+          "id": "mode_vie",
+          "pertinence": "utile",
+          "reponse": "Oui, prise occasionnelle de bière locale.",
+          "note": "Prise occasionnelle de bière locale",
+          "aValider": true
+        },
+        {
+          "id": "apparition",
+          "pertinence": "cle",
+          "reponse": "Les plaintes remontent au 6/12/2013 par une asthénie physique et une dyspnée d'installation progressive, pour lesquelles il a pris des produits de nature ignorée.",
+          "note": "Les plaintes remontent au 6/12/2013 par une asthénie physique et une dyspnée d'installation progressive, pour lesquelles il a pris des produ",
+          "aValider": true
+        },
+        {
+          "id": "duree",
+          "pertinence": "utile",
+          "reponse": "Évolution marquée par l'aggravation des symptômes, motivant la consultation aux CUK.",
+          "note": "Évolution : Évolution marquée par l'aggravation des symptômes, motivant la consultation aux CUK.",
+          "aValider": true
+        },
+        {
+          "id": "revue_respiratoire",
+          "pertinence": "utile",
+          "reponse": "Oui, dyspnée au stade 4 de la NYHA, toux sèche.",
+          "note": "Dyspnée au stade 4 de la NYHA; Toux sèche",
+          "aValider": true
+        },
+        {
+          "id": "revue_urinaire",
+          "pertinence": "utile",
+          "reponse": "Oui, diurèse conservée.",
+          "note": "Diurèse conservée",
+          "aValider": true
+        },
+        {
+          "id": "compl_1",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "cle",
+          "libelle": "Fièvre sans horaire précis",
+          "questionExemple": "Y a-t-il aussi : fièvre sans horaire précis ?",
+          "motsCles": [
+            "fievre"
+          ],
+          "reponse": "Oui, fièvre sans horaire précis.",
+          "note": "Fièvre sans horaire précis",
+          "pourquoi": "Ce symptôme associé fait partie du tableau décrit dans le cas.",
+          "aValider": true
+        }
+      ],
+      "aide": "Demandez à la famille comment la maladie a débuté, quels traitements ont déjà été reçus et quels sont les antécédents."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "122/84 mmhg",
+        "frequenceCardiaque": "119 bpm",
+        "frequenceRespiratoire": "40 cpm",
+        "temperature": "37,5 °C",
+        "saturation": "88%",
+        "glycemieCapillaire": "139 mg/dl"
+      },
+      "aide": "Vérifiez les constantes, l'état général et de conscience, puis examinez les appareils en fonction de la plainte.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "conjonctives",
+          "resultat": "Conjonctives palpébrales modérément colorées, conjonctives bulbaires subictériques.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "ganglions",
+          "resultat": "Aires ganglionnaires superficielles libres.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "jugulaires",
+          "resultat": "Veines jugulaires spontanément turgescentes.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "ausc_cardiaque",
+          "resultat": "Choc de pointe étalé, b1 B2 audibles et réguliers, tachycardie, pas de bruits surajoutés.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "ausc_pulmonaire",
+          "resultat": "Crépitations basales bilatérales.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "abd_palpation",
+          "resultat": "Panicule adipeux important, souple, sensible à l'hypochondre droit.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "foie_rate",
+          "resultat": "Pas de splénomégalie ni de matité déclive mobilisable.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "oedemes",
+          "resultat": "Œdèmes durs remontant jusqu'aux genoux.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "hydratation",
+          "resultat": "Langue humide, pas de cernes orbitaires, pas de plis cutanés de déshydratation.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous ?",
+      "examensValides": {
+        "rxthorax": {
+          "libelle": "Radiographie du thorax",
+          "motsCles": [
+            "radiographie du thorax",
+            "rx thorax",
+            "radio thorax"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Décompensation cardiaque (biologie / imagerie) ; Pneumonie (biologie / imagerie).",
+          "aValider": true
+        },
+        "echocoeur": {
+          "libelle": "Échographie cardiaque",
+          "motsCles": [
+            "echographie cardiaque",
+            "echocardiographie",
+            "echo cardiaque"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Décompensation cardiaque (biologie / imagerie).",
+          "aValider": true
+        },
+        "ecg": {
+          "libelle": "ECG",
+          "motsCles": [
+            "ecg",
+            "electrocardiogramme"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Décompensation cardiaque (biologie / imagerie).",
+          "aValider": true
+        },
+        "trop": {
+          "libelle": "Troponines et BNP / NT-proBNP",
+          "motsCles": [
+            "troponine",
+            "bnp",
+            "nt probnp"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Décompensation cardiaque (biologie / imagerie).",
+          "aValider": true
+        },
+        "nfs": {
+          "libelle": "Numération formule sanguine (NFS)",
+          "motsCles": [
+            "nfs",
+            "numeration",
+            "hemogramme",
+            "formule sanguine"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Pneumonie (biologie / imagerie).",
+          "aValider": true
+        },
+        "crp": {
+          "libelle": "CRP et procalcitonine",
+          "motsCles": [
+            "crp",
+            "procalcitonine",
+            "pct"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Pneumonie (biologie / imagerie).",
+          "aValider": true
+        },
+        "creat": {
+          "libelle": "Urée et créatinine",
+          "motsCles": [
+            "creatinine",
+            "uree"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Retentissement (biologie).",
+          "aValider": true
+        },
+        "iono": {
+          "libelle": "Ionogramme sanguin",
+          "motsCles": [
+            "ionogramme"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Retentissement (biologie).",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [],
+      "malusExamenInutile": 3,
+      "aide": "Pensez au bilan d'orientation, au bilan de confirmation et au bilan de retentissement."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "Décompensation cardiaque globale sur une cardiomyopathie dilatée probable, favorisée par une pneumonie probablement bactérienne non spécifique",
+          "points": 10,
+          "motsCles": [
+            "decompensation",
+            "insuffisance cardiaque",
+            "cardiomyopathie"
+          ]
+        },
+        {
+          "nom": "Diabète sucré probablement de type 2, déséquilibré par l'infection",
+          "points": 10,
+          "motsCles": [
+            "diabete"
+          ]
+        }
+      ],
+      "aide": "Reprenez le syndrome principal, ses causes possibles et ses complications."
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "traitementsObligatoires": [
+        "furosemide",
+        "oxygene",
+        "ceftriaxone"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Diurétique",
+          "motsCles": [
+            "furosemide",
+            "lasix",
+            "diuretique"
+          ]
+        },
+        {
+          "libelle": "Oxygénothérapie",
+          "motsCles": [
+            "oxygene",
+            "oxygenotherapie",
+            "o2",
+            "lunettes nasales",
+            "masque"
+          ]
+        },
+        {
+          "libelle": "Antibiotique",
+          "motsCles": [
+            "ceftriaxone",
+            "antibiotique",
+            "antibiotherapie",
+            "rocephine",
+            "cephalosporine",
+            "azithromycine",
+            "amoxicilline",
+            "meropeneme"
+          ]
+        }
+      ],
+      "erreursFatales": {
+        "motsCles": [
+          "erreur fatale non definie"
+        ],
+        "punition": 10,
+        "message": "Aucune erreur fatale n'est encore définie pour ce cas (à compléter avec le clinicien)."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Résumé du cas : Patient de 87 ans, cardiopathe connu et diabétique connu, avec notion d'intoxication alcoolo-tabagique, qui consulte pour dyspnée au moindre effort. Il signale une dyspnée au stade 4 de la NYHA, une toux sèche, une diurèse conservée et une fièvre sans horaire précis.",
+        "Hypothèses retenues : Décompensation cardiaque globale sur une cardiomyopathie dilatée probable, favorisée par une pneumonie probablement bactérienne non spécifique ; Diabète sucré probablement de type 2, déséquilibré par l'infection",
+        "Objectifs du traitement : Décongestionner le patient (en urgence) ; Juguler l'infection ; Traiter les symptômes.",
+        "Cas de médecine interne issu du polycopié : les résultats d'examens absents de la source sont à compléter."
+      ]
+    }
+  },
+  "source": {
+    "fichier": "sources-cas/medecine-interne-lot-1.json",
+    "numero": "Cas n°10",
+    "pages": [
+      16,
+      17,
+      18
+    ],
+    "generation": "automatique : tout est à valider (voir A-VALIDER.md)"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "id": "cas-mi-13",
+  "titre": "Cas 13 : Dyspnée et toux",
+  "specialite": "Médecine Interne",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Intermédiaire",
+    "dureeEstimee": "15 minutes"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation, motif de consultation et constantes vitales.",
+    "lieu": "Service de médecine interne",
+    "contexte": "Patiente de 50 ans, amenée par sa famille en médecine interne pour dyspnée et toux.",
+    "motifConsultation": "Dyspnée et toux",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Femme, 50 ans",
+      "provenance": "Amenée par sa famille",
+      "antecedents": "À rechercher à l'interrogatoire",
+      "sexe": "F"
+    }
+  },
+  "interface": {
+    "messages": {
+      "diagnosticIncorrect": "Diagnostic non reconnu. Relisez l'histoire, l'examen et les résultats du bilan.",
+      "diagnosticsComplets": "Tous les diagnostics attendus sont identifiés.",
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez que chaque objectif thérapeutique est couvert.",
+      "traitementComplet": "Prise en charge validée : tous les éléments attendus sont couverts."
+    },
+    "examenPhysique": {
+      "messageAucuneCle": "Vous quittez l'examen sans avoir réalisé de manœuvre clé : -{points} points. Les résultats clés sont ajoutés à votre carnet."
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patiente de 50 ans, amenée pour dyspnée et toux.",
+      "accueil": "Docteur, aidez-la s'il vous plaît, elle va de plus en plus mal !",
+      "resumeHistoire": "Remonte à 4 mois par une toux et une fièvre, pour lesquelles elle a consulté tour à tour deux centres de santé : amoxicilline pendant 10 jours, puis érythromycine pendant 7 jours. Amendement des symptômes pendant trois semaines, puis reprise de la toux et apparition d'une dyspnée depuis trois semaines, ce qui a motivé la consultation aux CUK pour une meilleure prise en charge.",
+      "recitSpontane": [
+        "apparition",
+        "duree"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Le motif, docteur : dyspnée et toux.",
+          "note": "Dyspnée et toux",
+          "aValider": true
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Non, pas d'antécédents morbides majeurs.",
+          "note": "Pas d'antécédents morbides majeurs",
+          "aValider": true
+        },
+        {
+          "id": "apparition",
+          "pertinence": "cle",
+          "reponse": "Ça remonte à 4 mois par une toux et une fièvre, pour lesquelles elle a consulté tour à tour deux centres de santé : amoxicilline pendant 10 jours, puis érythromycine pendant 7 jours.",
+          "note": "Remonte à 4 mois par une toux et une fièvre, pour lesquelles elle a consulté tour à tour deux centres de santé : amoxicilline pendant 10 jou",
+          "aValider": true
+        },
+        {
+          "id": "duree",
+          "pertinence": "utile",
+          "reponse": "Amendement des symptômes pendant trois semaines, puis reprise de la toux et apparition d'une dyspnée depuis trois semaines, ce qui a motivé la consultation aux CUK pour une meilleure prise en charge.",
+          "note": "Évolution : Amendement des symptômes pendant trois semaines, puis reprise de la toux et apparition d'une dyspnée depuis tr",
+          "aValider": true
+        },
+        {
+          "id": "compl_1",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "cle",
+          "libelle": "Amaigrissement non chiffré et non désiré",
+          "questionExemple": "Y a-t-il aussi : amaigrissement non chiffré et non désiré ?",
+          "motsCles": [
+            "amaigriss",
+            "chiffre",
+            "desire"
+          ],
+          "reponse": "Oui, amaigrissement non chiffré et non désiré.",
+          "note": "Amaigrissement non chiffré et non désiré",
+          "pourquoi": "Ce symptôme associé fait partie du tableau décrit dans le cas.",
+          "aValider": true
+        },
+        {
+          "id": "compl_2",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Anorexie",
+          "questionExemple": "Y a-t-il aussi : anorexie ?",
+          "motsCles": [
+            "anorexie"
+          ],
+          "reponse": "Oui, anorexie.",
+          "note": "Anorexie",
+          "aValider": true
+        }
+      ],
+      "aide": "Demandez à la famille comment la maladie a débuté, quels traitements ont déjà été reçus et quels sont les antécédents."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "110/75 mmhg",
+        "frequenceCardiaque": "88 bpm",
+        "frequenceRespiratoire": "30 cpm",
+        "temperature": "37 °C",
+        "saturation": "89%"
+      },
+      "aide": "Vérifiez les constantes, l'état général et de conscience, puis examinez les appareils en fonction de la plainte.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "aspect_general",
+          "resultat": "Patiente lucide et cohérente.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "conjonctives",
+          "resultat": "Conjonctives palpébrales modérément colorées, bulbaires anictériques.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "raideur_nuque",
+          "resultat": "Nuque souple, flexion passive possible.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "jugulaires",
+          "resultat": "Veines jugulaires superficielles non turgescentes.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ganglions",
+          "resultat": "Aires ganglionnaires superficielles libres.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_cardiaque",
+          "resultat": "Choc de pointe palpé au 5e espace intercostal gauche sur la ligne médioclaviculaire.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "thorax_palpation",
+          "resultat": "Diminution des vibrations vocales.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "thorax_percussion",
+          "resultat": "Matité et silence auscultatoire prenant les deux tiers du poumon gauche.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "abd_palpation",
+          "resultat": "Non ballonné, souple, dépressible, non sensible, sans organomégalie.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "oedemes",
+          "resultat": "Pas d'œdèmes des membres inférieurs.",
+          "pertinence": "systematique"
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous ?",
+      "examensValides": {
+        "rxthorax": {
+          "libelle": "Radiographie du thorax",
+          "motsCles": [
+            "radiographie du thorax",
+            "rx thorax",
+            "radio thorax"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Pleurésie (confirmation).",
+          "aValider": true
+        },
+        "pleural": {
+          "libelle": "Analyse du liquide pleural",
+          "motsCles": [
+            "liquide pleural",
+            "ponction pleurale"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Pleurésie (orientation étiologique).",
+          "aValider": true
+        },
+        "genexpert": {
+          "libelle": "GeneXpert sur crachat",
+          "motsCles": [
+            "genexpert",
+            "gene xpert",
+            "crachat"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Pleurésie (orientation étiologique).",
+          "aValider": true
+        },
+        "ada": {
+          "libelle": "Dosage de l'ADA",
+          "motsCles": [
+            "ada"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Pleurésie (orientation étiologique).",
+          "aValider": true
+        },
+        "nfs": {
+          "libelle": "Numération formule sanguine (NFS)",
+          "motsCles": [
+            "nfs",
+            "numeration",
+            "hemogramme",
+            "formule sanguine"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Infection (bilan inflammatoire).",
+          "aValider": true
+        },
+        "crp": {
+          "libelle": "CRP et procalcitonine",
+          "motsCles": [
+            "crp",
+            "procalcitonine",
+            "pct"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Infection (bilan inflammatoire).",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [],
+      "malusExamenInutile": 3,
+      "aide": "Pensez au bilan d'orientation, au bilan de confirmation et au bilan de retentissement."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "Pleurésie probablement bactérienne non spécifique, spécifique non exclue",
+          "points": 10,
+          "motsCles": [
+            "pleuresie",
+            "epanchement pleural",
+            "pleural"
+          ]
+        }
+      ],
+      "aide": "Reprenez le syndrome principal, ses causes possibles et ses complications."
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "traitementsObligatoires": [
+        "oxygene",
+        "ceftriaxone",
+        "paracetamol"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Oxygénothérapie",
+          "motsCles": [
+            "oxygene",
+            "oxygenotherapie",
+            "o2",
+            "lunettes nasales",
+            "masque"
+          ]
+        },
+        {
+          "libelle": "Antibiotique",
+          "motsCles": [
+            "ceftriaxone",
+            "antibiotique",
+            "antibiotherapie",
+            "rocephine",
+            "cephalosporine",
+            "azithromycine",
+            "amoxicilline",
+            "meropeneme"
+          ]
+        },
+        {
+          "libelle": "Antalgique / antipyrétique",
+          "motsCles": [
+            "paracetamol",
+            "perfalgan",
+            "doliprane",
+            "antalgique",
+            "antipyretique",
+            "tramadol"
+          ]
+        }
+      ],
+      "erreursFatales": {
+        "motsCles": [
+          "erreur fatale non definie"
+        ],
+        "punition": 10,
+        "message": "Aucune erreur fatale n'est encore définie pour ce cas (à compléter avec le clinicien)."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Résumé du cas : Patiente de 50 ans sans antécédents morbides majeurs qui consulte pour dyspnée et toux. Amaigrissement non chiffré et anorexie dans un contexte fébrile.",
+        "Hypothèses retenues : Pleurésie probablement bactérienne non spécifique, spécifique non exclue",
+        "Objectifs du traitement : Soutien respiratoire ; Juguler l'infection ; Traiter les symptômes.",
+        "Cas de médecine interne issu du polycopié : les résultats d'examens absents de la source sont à compléter."
+      ]
+    }
+  },
+  "source": {
+    "fichier": "sources-cas/medecine-interne-lot-1.json",
+    "numero": "Cas n°13",
+    "pages": [
+      21,
+      22,
+      23
+    ],
+    "generation": "automatique : tout est à valider (voir A-VALIDER.md)"
+  }
+}

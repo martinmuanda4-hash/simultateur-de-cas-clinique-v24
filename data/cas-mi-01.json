@@ -1,0 +1,443 @@
+{
+  "id": "cas-mi-01",
+  "titre": "Cas 1 : Otorrhée et toux grasse",
+  "specialite": "Médecine Interne",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Intermédiaire",
+    "dureeEstimee": "15 minutes"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation, motif de consultation et constantes vitales.",
+    "lieu": "Service de médecine interne",
+    "contexte": "Patient de 80 ans, amené par sa famille en médecine interne pour otorrhée et toux grasse.",
+    "motifConsultation": "Otorrhée et toux grasse",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Homme, 80 ans",
+      "provenance": "Amené par sa famille",
+      "antecedents": "À rechercher à l'interrogatoire",
+      "sexe": "M"
+    }
+  },
+  "interface": {
+    "messages": {
+      "diagnosticIncorrect": "Diagnostic non reconnu. Relisez l'histoire, l'examen et les résultats du bilan.",
+      "diagnosticsComplets": "Tous les diagnostics attendus sont identifiés.",
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez que chaque objectif thérapeutique est couvert.",
+      "traitementComplet": "Prise en charge validée : tous les éléments attendus sont couverts."
+    },
+    "examenPhysique": {
+      "messageAucuneCle": "Vous quittez l'examen sans avoir réalisé de manœuvre clé : -{points} points. Les résultats clés sont ajoutés à votre carnet."
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patient de 80 ans, amené pour otorrhée et toux grasse.",
+      "accueil": "Docteur, aidez-le s'il vous plaît, il va de plus en plus mal !",
+      "resumeHistoire": "L'histoire remonte à deux semaines de la consultation, marquée par une otorrhée purulente gauche pour laquelle le patient s'est auto-médiqué avec des produits de nature non précisée. L'évolution a été marquée par la persistance de l'otorrhée et la survenue d'une toux avec fièvre, motif de sa consultation aux Cliniques Universitaires pour une meilleure prise en charge.",
+      "recitSpontane": [
+        "apparition",
+        "duree"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Le motif, docteur : otorrhée et toux grasse.",
+          "note": "Otorrhée et toux grasse",
+          "aValider": true
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Oui, suivi depuis deux ans pour une lombosciatalgie droite en rhumatologie (CUK), prise régulière d'AINS pour la lombosciatalgie. Mais non connu hypertendu ni diabétique; pas de tabagisme.",
+          "note": "Non connu hypertendu ni diabétique; Suivi depuis deux ans pour une lombosciatalgie droite en rhumatologie (CUK); Prise régulière d'AINS pour",
+          "aValider": true
+        },
+        {
+          "id": "medicaments_habituels",
+          "pertinence": "utile",
+          "reponse": "Oui, prise régulière d'AINS pour la lombosciatalgie.",
+          "note": "Prise régulière d'AINS pour la lombosciatalgie",
+          "aValider": true
+        },
+        {
+          "id": "mode_vie",
+          "pertinence": "utile",
+          "reponse": "Oui, prise occasionnelle d'alcool (bière).",
+          "note": "Prise occasionnelle d'alcool (bière)",
+          "aValider": true
+        },
+        {
+          "id": "apparition",
+          "pertinence": "cle",
+          "reponse": "Ça remonte à deux semaines de la consultation, marquée par une otorrhée purulente gauche pour laquelle le patient s'est auto-médiqué avec des produits de nature non précisée.",
+          "note": "L'histoire remonte à deux semaines de la consultation, marquée par une otorrhée purulente gauche pour laquelle le patient s'est auto-médiqué",
+          "aValider": true
+        },
+        {
+          "id": "duree",
+          "pertinence": "utile",
+          "reponse": "L'évolution a été marquée par la persistance de l'otorrhée et la survenue d'une toux avec fièvre, motif de sa consultation aux Cliniques Universitaires pour une meilleure prise en charge.",
+          "note": "Évolution : L'évolution a été marquée par la persistance de l'otorrhée et la survenue d'une toux avec fièvre, motif de sa ",
+          "aValider": true
+        },
+        {
+          "id": "revue_respiratoire",
+          "pertinence": "utile",
+          "reponse": "Oui, toux grasse avec expectoration d'aspect non précisé par le patient.",
+          "note": "Toux grasse avec expectoration d'aspect non précisé par le patient",
+          "aValider": true
+        },
+        {
+          "id": "compl_1",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "cle",
+          "libelle": "Fièvre sans horaire précis",
+          "questionExemple": "Y a-t-il aussi : fièvre sans horaire précis ?",
+          "motsCles": [
+            "fievre"
+          ],
+          "reponse": "Oui, fièvre sans horaire précis.",
+          "note": "Fièvre sans horaire précis",
+          "pourquoi": "Ce symptôme associé fait partie du tableau décrit dans le cas.",
+          "aValider": true
+        },
+        {
+          "id": "compl_2",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Otalgie gauche",
+          "questionExemple": "Y a-t-il aussi : otalgie gauche ?",
+          "motsCles": [
+            "otalgie",
+            "gauche"
+          ],
+          "reponse": "Oui, otalgie gauche.",
+          "note": "Otalgie gauche",
+          "aValider": true
+        },
+        {
+          "id": "compl_3",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Pas de relâchement sphinctérien",
+          "questionExemple": "Y a-t-il aussi : pas de relâchement sphinctérien ?",
+          "motsCles": [
+            "relacheme",
+            "sphincter"
+          ],
+          "reponse": "Non, pas de relâchement sphinctérien.",
+          "note": "Pas de relâchement sphinctérien",
+          "aValider": true
+        }
+      ],
+      "aide": "Demandez à la famille comment la maladie a débuté, quels traitements ont déjà été reçus et quels sont les antécédents."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "80/50 mmhg",
+        "frequenceCardiaque": "94 bpm",
+        "frequenceRespiratoire": "24 cpm",
+        "temperature": "38,5 °C",
+        "glycemieCapillaire": "121 mg/dl"
+      },
+      "aide": "Vérifiez les constantes, l'état général et de conscience, puis examinez les appareils en fonction de la plainte.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "aspect_general",
+          "resultat": "Patient lucide et cohérent, pouls périphériques bien frappés.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "conjonctives",
+          "resultat": "Conjonctives palpébrales modérément colorées, conjonctives bulbaires anictériques.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "raideur_nuque",
+          "resultat": "Nuque souple, flexion passive possible.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ganglions",
+          "resultat": "Aires ganglionnaires superficielles libres.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_cardiaque",
+          "resultat": "Normocarde.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_pulmonaire",
+          "resultat": "Râles crépitants aux deux bases pulmonaires.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "abd_palpation",
+          "resultat": "Non ballonné, souple, dépressible, non sensible, sans organomégalie.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "oedemes",
+          "resultat": "Œdèmes prenant le godet.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "hydratation",
+          "resultat": "Langue peu humide, pli cutané de déshydratation (déshydratation mixte modérée selon le résumé).",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "orl",
+          "resultat": "Oreille gauche : otorrhée purulente dans le CAE gauche et perforation subtotale de la membrane tympanique gauche.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "motricite",
+          "resultat": "Patient lucide et cohérent avec paraparésie flasque.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "reflexes",
+          "resultat": "Réflexes ostéo-tendineux conservés aux membres inférieurs, réflexe cutanéoplantaire indifférent à droite comme à gauche.",
+          "pertinence": "systematique"
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous ?",
+      "examensValides": {
+        "nfs": {
+          "libelle": "Numération formule sanguine (NFS)",
+          "motsCles": [
+            "nfs",
+            "numeration",
+            "hemogramme",
+            "formule sanguine"
+          ],
+          "resultat": "CRP élevée, hyperleucocytose à prédominance neutrophilique, augmentation de la procalcitonine.",
+          "pourquoi": "Demandé dans la source du cas pour : Bronchopneumonie (orientation).",
+          "aValider": true
+        },
+        "crp": {
+          "libelle": "CRP et procalcitonine",
+          "motsCles": [
+            "crp",
+            "procalcitonine",
+            "pct"
+          ],
+          "resultat": "CRP élevée, hyperleucocytose à prédominance neutrophilique, augmentation de la procalcitonine.",
+          "pourquoi": "Demandé dans la source du cas pour : Bronchopneumonie (orientation).",
+          "aValider": true
+        },
+        "rxthorax": {
+          "libelle": "Radiographie du thorax",
+          "motsCles": [
+            "radiographie du thorax",
+            "rx thorax",
+            "radio thorax"
+          ],
+          "resultat": "syndrome interstitiel (opacités réticulo-nodulaires, mal limitées, floues, souvent bilatérales avec tendance à la confluence).",
+          "pourquoi": "Demandé dans la source du cas pour : Bronchopneumonie (confirmation).",
+          "aValider": true
+        },
+        "creat": {
+          "libelle": "Urée et créatinine",
+          "motsCles": [
+            "creatinine",
+            "uree"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Bronchopneumonie (retentissement).",
+          "aValider": true
+        },
+        "iono": {
+          "libelle": "Ionogramme sanguin",
+          "motsCles": [
+            "ionogramme"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Bronchopneumonie (retentissement).",
+          "aValider": true
+        },
+        "gaz": {
+          "libelle": "Gaz du sang et lactates",
+          "motsCles": [
+            "gaz du sang",
+            "gazometrie",
+            "lactate"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Bronchopneumonie (retentissement).",
+          "aValider": true
+        },
+        "tdm": {
+          "libelle": "Scanner cérébral (TDM)",
+          "motsCles": [
+            "tdm",
+            "scanner",
+            "ct scan",
+            "tomodensitometrie"
+          ],
+          "resultat": "pincement de l'espace discal, érosion/destruction des plateaux vertébraux adjacents, abcès du psoas ou épidural).",
+          "pourquoi": "Demandé dans la source du cas pour : Otite moyenne chronique (imagerie) ; Paraparésie (imagerie).",
+          "aValider": true
+        },
+        "irm": {
+          "libelle": "IRM cérébrale",
+          "motsCles": [
+            "irm"
+          ],
+          "resultat": "pincement de l'espace discal, érosion/destruction des plateaux vertébraux adjacents, abcès du psoas ou épidural).",
+          "pourquoi": "Demandé dans la source du cas pour : Paraparésie (imagerie).",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [],
+      "malusExamenInutile": 3,
+      "aide": "Pensez au bilan d'orientation, au bilan de confirmation et au bilan de retentissement."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "Sepsis à porte d'entrée pulmonaire (bronchopneumonie probablement bactérienne non spécifique, spécifique non exclue) et/ou ORL (otite moyenne chronique droite)",
+          "points": 10,
+          "motsCles": [
+            "sepsis",
+            "septicemie",
+            "bacteriemie",
+            "choc septique"
+          ]
+        },
+        {
+          "nom": "Paraplégie : suspicion de spondylodiscite probablement bactérienne spécifique et/ou lombosciatalgie droite",
+          "points": 10,
+          "motsCles": [
+            "paraplegie",
+            "spondylodiscite",
+            "spondylite",
+            "compression medullaire",
+            "paraparesie"
+          ]
+        }
+      ],
+      "aide": "Reprenez le syndrome principal, ses causes possibles et ses complications."
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "traitementsObligatoires": [
+        "ceftriaxone",
+        "serum",
+        "paracetamol",
+        "pantoprazole"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Antibiotique",
+          "motsCles": [
+            "ceftriaxone",
+            "antibiotique",
+            "antibiotherapie",
+            "rocephine",
+            "cephalosporine",
+            "azithromycine",
+            "amoxicilline",
+            "meropeneme"
+          ]
+        },
+        {
+          "libelle": "Réhydratation",
+          "motsCles": [
+            "serum",
+            "rehydratation",
+            "hydratation",
+            "perfusion",
+            "nacl",
+            "physiologique",
+            "ringer",
+            "cristalloide",
+            "glucose"
+          ]
+        },
+        {
+          "libelle": "Antalgique / antipyrétique",
+          "motsCles": [
+            "paracetamol",
+            "perfalgan",
+            "doliprane",
+            "antalgique",
+            "antipyretique",
+            "tramadol"
+          ]
+        },
+        {
+          "libelle": "Inhibiteur de la pompe à protons",
+          "motsCles": [
+            "pantoprazole",
+            "ipp",
+            "inhibiteur de la pompe",
+            "inexium",
+            "omeprazole",
+            "esomeprazole"
+          ]
+        }
+      ],
+      "erreursFatales": {
+        "motsCles": [
+          "erreur fatale non definie"
+        ],
+        "punition": 10,
+        "message": "Aucune erreur fatale n'est encore définie pour ce cas (à compléter avec le clinicien)."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Résumé du cas : Patient de 80 ans suivi en rhumatologie depuis deux ans pour une lombosciatalgie droite, avec notion de prise d'alcool occasionnelle, qui consulte pour otorrhée et toux grasse. Fièvre sans horaire précis, toux grasse avec expectoration d'aspect non précisé, otalgie gauche.",
+        "Hypothèses retenues : Sepsis à porte d'entrée pulmonaire (bronchopneumonie probablement bactérienne non spécifique, spécifique non exclue) et/ou ORL (otite moyenne chronique droite) ; Paraplégie : suspicion de spondylodiscite probablement bactérienne spécifique et/ou lombosciatalgie droite",
+        "Objectifs du traitement : Juguler l'infection ; Traiter les complications ; Corriger la déshydratation ; Traiter les symptômes ; Prévenir l'ulcère de stress.",
+        "Cas de médecine interne issu du polycopié : les résultats d'examens absents de la source sont à compléter."
+      ]
+    }
+  },
+  "source": {
+    "fichier": "sources-cas/medecine-interne-lot-1.json",
+    "numero": "Cas n°1",
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "generation": "automatique : tout est à valider (voir A-VALIDER.md)"
+  }
+}

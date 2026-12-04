@@ -1,0 +1,457 @@
+{
+  "id": "cas-mi-11",
+  "titre": "Cas 11 : Douleur thoracique",
+  "specialite": "Médecine Interne",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Intermédiaire",
+    "dureeEstimee": "15 minutes"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation, motif de consultation et constantes vitales.",
+    "lieu": "Service de médecine interne",
+    "contexte": "Patient de 53 ans, amené par sa famille en médecine interne pour douleur thoracique.",
+    "motifConsultation": "Douleur thoracique",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Homme, 53 ans",
+      "provenance": "Amené par sa famille",
+      "antecedents": "À rechercher à l'interrogatoire",
+      "sexe": "M"
+    }
+  },
+  "interface": {
+    "messages": {
+      "diagnosticIncorrect": "Diagnostic non reconnu. Relisez l'histoire, l'examen et les résultats du bilan.",
+      "diagnosticsComplets": "Tous les diagnostics attendus sont identifiés.",
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez que chaque objectif thérapeutique est couvert.",
+      "traitementComplet": "Prise en charge validée : tous les éléments attendus sont couverts."
+    },
+    "examenPhysique": {
+      "messageAucuneCle": "Vous quittez l'examen sans avoir réalisé de manœuvre clé : -{points} points. Les résultats clés sont ajoutés à votre carnet."
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patient de 53 ans, amené pour douleur thoracique.",
+      "accueil": "Docteur, aidez-le s'il vous plaît, il va de plus en plus mal !",
+      "resumeHistoire": "Les plaintes remontent à environ 10 mois par une douleur thoracique accompagnée d'une dyspnée, pour lesquelles il a consulté un centre périphérique où un scanner thoracique a montré une image faisant suspecter une tumeur bronchique. Il a été mis sous un traitement de nature non précisée pendant un mois, sans amélioration. L'évolution a été marquée par la persistance des symptômes, motivant la consultation aux CUK pour une meilleure prise en charge.",
+      "recitSpontane": [
+        "apparition",
+        "prise_en_charge",
+        "duree"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Le motif, docteur : douleur thoracique.",
+          "note": "Douleur thoracique",
+          "aValider": true
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Oui, ancien surveillant dans une entreprise pendant 6 ans. Mais pas de notion de diabète ni d'hypertension artérielle; pas de notion de tuberculose ni d'asthme.",
+          "note": "Pas de notion de diabète ni d'hypertension artérielle; Pas de notion de tuberculose ni d'asthme; Ancien surveillant dans une entreprise pend",
+          "aValider": true
+        },
+        {
+          "id": "mode_vie",
+          "pertinence": "utile",
+          "reponse": "Non, pas de notion de prise d'alcool ni de tabac.",
+          "note": "Pas de notion de prise d'alcool ni de tabac",
+          "aValider": true
+        },
+        {
+          "id": "allergies",
+          "pertinence": "utile",
+          "reponse": "Non, pas d'allergie médicamenteuse ni alimentaire.",
+          "note": "Pas d'allergie médicamenteuse ni alimentaire",
+          "aValider": true
+        },
+        {
+          "id": "apparition",
+          "pertinence": "cle",
+          "reponse": "Les plaintes remontent à environ 10 mois par une douleur thoracique accompagnée d'une dyspnée, pour lesquelles il a consulté un centre périphérique où un scanner thoracique a montré une image faisant suspecter une tumeur bronchique.",
+          "note": "Les plaintes remontent à environ 10 mois par une douleur thoracique accompagnée d'une dyspnée, pour lesquelles il a consulté un centre périp",
+          "aValider": true
+        },
+        {
+          "id": "prise_en_charge",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "prise_en_charge",
+          "pertinence": "cle",
+          "libelle": "Traitements reçus avant la consultation",
+          "questionExemple": "Où a-t-il été soigné avant ? Quels médicaments a-t-il reçus ?",
+          "motsCles": [
+            "traitement",
+            "soigne",
+            "medicament",
+            "recu",
+            "automedic",
+            "centre de sante",
+            "prise en charge",
+            "deja pris",
+            "calmant",
+            "anterieurement"
+          ],
+          "reponse": "Il a été mis sous un traitement de nature non précisée pendant un mois, sans amélioration.",
+          "note": "Traitements reçus avant l'admission",
+          "pourquoi": "Les traitements déjà reçus peuvent masquer ou modifier le tableau clinique.",
+          "aValider": true
+        },
+        {
+          "id": "duree",
+          "pertinence": "utile",
+          "reponse": "L'évolution a été marquée par la persistance des symptômes, motivant la consultation aux CUK pour une meilleure prise en charge.",
+          "note": "Évolution : L'évolution a été marquée par la persistance des symptômes, motivant la consultation aux CUK pour une meilleur",
+          "aValider": true
+        },
+        {
+          "id": "revue_respiratoire",
+          "pertinence": "utile",
+          "reponse": "Oui, toux sèche.",
+          "note": "Toux sèche",
+          "aValider": true
+        },
+        {
+          "id": "compl_1",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "cle",
+          "libelle": "Pas de fièvre",
+          "questionExemple": "Y a-t-il aussi : pas de fièvre ?",
+          "motsCles": [
+            "fievre"
+          ],
+          "reponse": "Non, pas de fièvre.",
+          "note": "Pas de fièvre",
+          "pourquoi": "Ce symptôme associé fait partie du tableau décrit dans le cas.",
+          "aValider": true
+        },
+        {
+          "id": "compl_2",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Amaigrissement d'environ 5 % du poids corporel",
+          "questionExemple": "Y a-t-il aussi : amaigrissement d'environ 5 % du poids corporel ?",
+          "motsCles": [
+            "amaigriss",
+            "environ",
+            "poids"
+          ],
+          "reponse": "Oui, amaigrissement d'environ 5 % du poids corporel.",
+          "note": "Amaigrissement d'environ 5 % du poids corporel",
+          "aValider": true
+        },
+        {
+          "id": "compl_3",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Pas d'hémoptysie",
+          "questionExemple": "Y a-t-il aussi : pas d'hémoptysie ?",
+          "motsCles": [
+            "hemoptysi"
+          ],
+          "reponse": "Non, pas d'hémoptysie.",
+          "note": "Pas d'hémoptysie",
+          "aValider": true
+        }
+      ],
+      "aide": "Demandez à la famille comment la maladie a débuté, quels traitements ont déjà été reçus et quels sont les antécédents."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "135/85 mmhg",
+        "frequenceCardiaque": "86 bpm",
+        "frequenceRespiratoire": "18 cpm",
+        "temperature": "37 °C"
+      },
+      "aide": "Vérifiez les constantes, l'état général et de conscience, puis examinez les appareils en fonction de la plainte.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "aspect_general",
+          "resultat": "Patient lucide et cohérent.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "conjonctives",
+          "resultat": "Conjonctives palpébrales bien colorées, conjonctives bulbaires anictériques.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "raideur_nuque",
+          "resultat": "Nuque souple, flexion passive possible.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "hydratation",
+          "resultat": "Langue humide et propre.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "jugulaires",
+          "resultat": "Veines jugulaires non turgescentes.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ganglions",
+          "resultat": "Aires ganglionnaires superficielles libres.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_cardiaque",
+          "resultat": "Choc de pointe palpé au 5e espace intercostal gauche sur la ligne médioclaviculaire gauche, bruits cardiaques audibles et réguliers.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "thorax_palpation",
+          "resultat": "Abolition de la transmission des vibrations vocales à droite.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "thorax_percussion",
+          "resultat": "Matité à droite.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "ausc_pulmonaire",
+          "resultat": "Silence auscultatoire.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "abd_palpation",
+          "resultat": "Non ballonné, souple, non sensible, pas d'organomégalie.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "oedemes",
+          "resultat": "Pas d'œdèmes.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "motricite",
+          "resultat": "Hémiplégie spastique à droite.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "reflexes",
+          "resultat": "Réflexes ostéo-tendineux vifs à droite.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous ?",
+      "examensValides": {
+        "tdmth": {
+          "libelle": "Scanner thoracique",
+          "motsCles": [
+            "scanner thoracique",
+            "tdm thoracique",
+            "scanner du thorax"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Épanchement pleural / tumeur (imagerie).",
+          "aValider": true
+        },
+        "rxthorax": {
+          "libelle": "Radiographie du thorax",
+          "motsCles": [
+            "radiographie du thorax",
+            "rx thorax",
+            "radio thorax"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Épanchement pleural / tumeur (imagerie).",
+          "aValider": true
+        },
+        "bronchoscopie": {
+          "libelle": "Bronchoscopie et biopsie",
+          "motsCles": [
+            "bronchoscopie",
+            "biopsie",
+            "histolog",
+            "anapath"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Tumeur (histologie).",
+          "aValider": true
+        },
+        "pleural": {
+          "libelle": "Analyse du liquide pleural",
+          "motsCles": [
+            "liquide pleural",
+            "ponction pleurale"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Épanchement pleural (biologie).",
+          "aValider": true
+        },
+        "tdm": {
+          "libelle": "Scanner cérébral (TDM)",
+          "motsCles": [
+            "tdm",
+            "scanner",
+            "ct scan",
+            "tomodensitometrie"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Hémiplégie (imagerie).",
+          "aValider": true
+        },
+        "nfs": {
+          "libelle": "Numération formule sanguine (NFS)",
+          "motsCles": [
+            "nfs",
+            "numeration",
+            "hemogramme",
+            "formule sanguine"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Autres (biologie).",
+          "aValider": true
+        },
+        "creat": {
+          "libelle": "Urée et créatinine",
+          "motsCles": [
+            "creatinine",
+            "uree"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Autres (biologie).",
+          "aValider": true
+        },
+        "iono": {
+          "libelle": "Ionogramme sanguin",
+          "motsCles": [
+            "ionogramme"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Autres (biologie).",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [],
+      "malusExamenInutile": 3,
+      "aide": "Pensez au bilan d'orientation, au bilan de confirmation et au bilan de retentissement."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "Épanchement pleural liquidien droit d'origine probablement néoplasique (cancer bronchopulmonaire probable)",
+          "points": 10,
+          "motsCles": [
+            "pleuresie",
+            "epanchement pleural",
+            "pleural"
+          ]
+        },
+        {
+          "nom": "Hémiplégie spastique : soit d'origine tumorale (métastases cérébrales), soit d'origine vasculaire (suspicion d'un statut post-AVC ischémique)",
+          "points": 10,
+          "motsCles": [
+            "hemiplegie",
+            "avc",
+            "accident vasculaire",
+            "metastase"
+          ]
+        }
+      ],
+      "aide": "Reprenez le syndrome principal, ses causes possibles et ses complications."
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "traitementsObligatoires": [
+        "ponction",
+        "paracetamol",
+        "chimiotherapie"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Évacuation de l'épanchement",
+          "motsCles": [
+            "ponction",
+            "drainage",
+            "evacuat",
+            "pleural"
+          ]
+        },
+        {
+          "libelle": "Antalgique / antipyrétique",
+          "motsCles": [
+            "paracetamol",
+            "perfalgan",
+            "doliprane",
+            "antalgique",
+            "antipyretique",
+            "tramadol"
+          ]
+        },
+        {
+          "libelle": "Chimiothérapie",
+          "motsCles": [
+            "chimiotherapie",
+            "chimio",
+            "anapath"
+          ]
+        }
+      ],
+      "erreursFatales": {
+        "motsCles": [
+          "erreur fatale non definie"
+        ],
+        "punition": 10,
+        "message": "Aucune erreur fatale n'est encore définie pour ce cas (à compléter avec le clinicien)."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Résumé du cas : Patient de 53 ans suivi depuis 10 mois pour une suspicion de tumeur bronchopulmonaire, qui consulte pour une douleur thoracique. Il signale une toux sèche et un amaigrissement d'environ 5 % du poids corporel.",
+        "Hypothèses retenues : Épanchement pleural liquidien droit d'origine probablement néoplasique (cancer bronchopulmonaire probable) ; Hémiplégie spastique : soit d'origine tumorale (métastases cérébrales), soit d'origine vasculaire (suspicion d'un statut post-AVC ischémique)",
+        "Objectifs du traitement : Soulager la douleur.",
+        "Cas de médecine interne issu du polycopié : les résultats d'examens absents de la source sont à compléter."
+      ]
+    }
+  },
+  "source": {
+    "fichier": "sources-cas/medecine-interne-lot-1.json",
+    "numero": "Cas n°11",
+    "pages": [
+      18,
+      19,
+      20
+    ],
+    "generation": "automatique : tout est à valider (voir A-VALIDER.md)"
+  }
+}

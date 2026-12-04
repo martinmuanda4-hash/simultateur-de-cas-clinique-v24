@@ -1,0 +1,584 @@
+{
+  "id": "cas-mi-03",
+  "titre": "Cas 3 : Fléchissement de l'état de conscience",
+  "specialite": "Médecine Interne",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Intermédiaire",
+    "dureeEstimee": "15 minutes"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation, motif de consultation et constantes vitales.",
+    "lieu": "Service de médecine interne",
+    "contexte": "Patient de 66 ans, transféré d'un autre centre en médecine interne pour fléchissement de l'état de conscience.",
+    "motifConsultation": "Fléchissement de l'état de conscience",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Homme, 66 ans",
+      "provenance": "Transféré d'un autre centre",
+      "antecedents": "À rechercher à l'interrogatoire",
+      "sexe": "M"
+    }
+  },
+  "interface": {
+    "messages": {
+      "diagnosticIncorrect": "Diagnostic non reconnu. Relisez l'histoire, l'examen et les résultats du bilan.",
+      "diagnosticsComplets": "Tous les diagnostics attendus sont identifiés.",
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez que chaque objectif thérapeutique est couvert.",
+      "traitementComplet": "Prise en charge validée : tous les éléments attendus sont couverts."
+    },
+    "examenPhysique": {
+      "messageAucuneCle": "Vous quittez l'examen sans avoir réalisé de manœuvre clé : -{points} points. Les résultats clés sont ajoutés à votre carnet."
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patient de 66 ans, amené pour fléchissement de l'état de conscience.",
+      "accueil": "Docteur, aidez-le s'il vous plaît, il va de plus en plus mal !",
+      "resumeHistoire": "Remonte à 5 jours par de la fièvre, des céphalées et des courbatures pour lesquelles il avait consulté un centre de santé où il avait été soigné comme faisant le paludisme. Sans succès, il consulte 2 jours plus tard un centre hospitalier de la ville, où un bilan avait fait état d'une hyperleucocytose à 13 700 /mm³, d'une hyperglycémie et d'une altération de la fonction rénale. Il y a reçu un traitement non précisé. Devant la persistance de l'asthénie physique et la survenue d'une altération de l'état de conscience, un transfert avait été indiqué par son médecin pour une meilleure prise en charge.",
+      "recitSpontane": [
+        "apparition",
+        "prise_en_charge",
+        "duree"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Le motif, docteur : fléchissement de l'état de conscience.",
+          "note": "Fléchissement de l'état de conscience",
+          "aValider": true
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Oui, diabétique connu depuis 4 ans, irrégulièrement suivi, hypertendu connu depuis 4 ans, irrégulièrement suivi.",
+          "note": "Diabétique connu depuis 4 ans, irrégulièrement suivi; Hypertendu connu depuis 4 ans, irrégulièrement suivi",
+          "aValider": true
+        },
+        {
+          "id": "mode_vie",
+          "pertinence": "utile",
+          "reponse": "Oui, prise régulière d'alcool à raison de 2 bouteilles de bière locale par jour depuis environ 30 ans, non sevré, prise régulière de tabac depuis environ 30 ans, non sevré.",
+          "note": "Prise régulière d'alcool à raison de 2 bouteilles de bière locale par jour depuis environ 30 ans, non sevré; Prise régulière de tabac depuis",
+          "aValider": true
+        },
+        {
+          "id": "allergies",
+          "pertinence": "utile",
+          "reponse": "Non, pas d'allergie médicamenteuse connue.",
+          "note": "Pas d'allergie médicamenteuse connue",
+          "aValider": true
+        },
+        {
+          "id": "apparition",
+          "pertinence": "cle",
+          "reponse": "Ça remonte à 5 jours par de la fièvre, des céphalées et des courbatures pour lesquelles il avait consulté un centre de santé où il avait été soigné comme faisant le paludisme.",
+          "note": "Remonte à 5 jours par de la fièvre, des céphalées et des courbatures pour lesquelles il avait consulté un centre de santé où il avait été so",
+          "aValider": true
+        },
+        {
+          "id": "prise_en_charge",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "prise_en_charge",
+          "pertinence": "cle",
+          "libelle": "Traitements reçus avant la consultation",
+          "questionExemple": "Où a-t-il été soigné avant ? Quels médicaments a-t-il reçus ?",
+          "motsCles": [
+            "traitement",
+            "soigne",
+            "medicament",
+            "recu",
+            "automedic",
+            "centre de sante",
+            "prise en charge",
+            "deja pris",
+            "calmant",
+            "anterieurement"
+          ],
+          "reponse": "Il y a reçu un traitement non précisé.",
+          "note": "Traitements reçus avant l'admission",
+          "pourquoi": "Les traitements déjà reçus peuvent masquer ou modifier le tableau clinique.",
+          "aValider": true
+        },
+        {
+          "id": "duree",
+          "pertinence": "utile",
+          "reponse": "Sans succès, il consulte 2 jours plus tard un centre hospitalier de la ville, où un bilan avait fait état d'une hyperleucocytose à 13 700 /mm³, d'une hyperglycémie et d'une altération de la fonction rénale. Devant la persistance de l'asthénie physique et la survenue d'une altération de l'état de conscience, un transfert avait été indiqué par son médecin pour une meilleure prise en charge.",
+          "note": "Évolution : Sans succès, il consulte 2 jours plus tard un centre hospitalier de la ville, où un bilan avait fait état d'un",
+          "aValider": true
+        },
+        {
+          "id": "revue_respiratoire",
+          "pertinence": "utile",
+          "reponse": "Oui, toux grasse.",
+          "note": "Toux grasse",
+          "aValider": true
+        },
+        {
+          "id": "compl_1",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "cle",
+          "libelle": "Myalgies (« mictalgies » dans la source)",
+          "questionExemple": "Y a-t-il aussi : myalgies (« mictalgies » dans la source) ?",
+          "motsCles": [
+            "myalgies",
+            "mictalgie",
+            "source"
+          ],
+          "reponse": "Oui, myalgies (« mictalgies » dans la source).",
+          "note": "Myalgies (« mictalgies » dans la source)",
+          "pourquoi": "Ce symptôme associé fait partie du tableau décrit dans le cas.",
+          "aValider": true
+        },
+        {
+          "id": "compl_2",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Fièvre sans horaire précis",
+          "questionExemple": "Y a-t-il aussi : fièvre sans horaire précis ?",
+          "motsCles": [
+            "fievre"
+          ],
+          "reponse": "Oui, fièvre sans horaire précis.",
+          "note": "Fièvre sans horaire précis",
+          "aValider": true
+        }
+      ],
+      "aide": "Demandez à la famille comment la maladie a débuté, quels traitements ont déjà été reçus et quels sont les antécédents."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "171/75 mmhg",
+        "frequenceCardiaque": "117 bpm",
+        "frequenceRespiratoire": "22 cpm",
+        "temperature": "38,4 °C",
+        "saturation": "94%"
+      },
+      "aide": "Vérifiez les constantes, l'état général et de conscience, puis examinez les appareils en fonction de la plainte.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "aspect_general",
+          "resultat": "Patient en coma stade 2, pas de signe de latéralisation.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "glasgow",
+          "resultat": "Glasgow à 9/15.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "conjonctives",
+          "resultat": "Conjonctives palpébrales normalement colorées, conjonctives bulbaires anictériques.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "raideur_nuque",
+          "resultat": "Nuque raide.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "ganglions",
+          "resultat": "Aires ganglionnaires superficielles libres.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "jugulaires",
+          "resultat": "Veines jugulaires non saillantes.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_cardiaque",
+          "resultat": "Tachycardie régulière à 117 battements par minute.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "ausc_pulmonaire",
+          "resultat": "Râles crépitants aux 2/3 inférieurs, bases pulmonaires gauches.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "abd_palpation",
+          "resultat": "Non ballonné, souple, dépressible, non sensible.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "foie_rate",
+          "resultat": "Une hépatomégalie sensible à 4 cm sous le rebord costal droit et une splénomégalie au stade 2 selon Hackett.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "kernig",
+          "resultat": "Signe de Kernig positif.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "brudzinski",
+          "resultat": "Signe de Brudzinski positif.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "oedemes",
+          "resultat": "Pas d'œdème.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "hydratation",
+          "resultat": "Satisfaisant.",
+          "pertinence": "systematique"
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous ?",
+      "examensValides": {
+        "nfs": {
+          "libelle": "Numération formule sanguine (NFS)",
+          "motsCles": [
+            "nfs",
+            "numeration",
+            "hemogramme",
+            "formule sanguine"
+          ],
+          "resultat": "CRP, PCT, NFS.",
+          "pourquoi": "Demandé dans la source du cas pour : Méningoencéphalite (orientation) ; Sepsis (orientation) ; Pyélonéphrite (biologie).",
+          "aValider": true
+        },
+        "crp": {
+          "libelle": "CRP et procalcitonine",
+          "motsCles": [
+            "crp",
+            "procalcitonine",
+            "pct"
+          ],
+          "resultat": "CRP, PCT, NFS.",
+          "pourquoi": "Demandé dans la source du cas pour : Méningoencéphalite (orientation) ; Sepsis (orientation) ; Pyélonéphrite (biologie).",
+          "aValider": true
+        },
+        "pl": {
+          "libelle": "Ponction lombaire (PL)",
+          "motsCles": [
+            "pl",
+            "ponction lombaire",
+            "lcr"
+          ],
+          "resultat": "cytologie, biochimie, cultures, recherche des antigènes solubles de certains germes.",
+          "pourquoi": "Demandé dans la source du cas pour : Méningoencéphalite (confirmation).",
+          "aValider": true,
+          "prerequis": {
+            "groupe": "exclusion_engagement",
+            "malus": 10,
+            "libelleJournal": "Ponction lombaire sans exclure un engagement cérébral",
+            "message": "Avant toute ponction lombaire, il faut éliminer un engagement cérébral : demandez d'abord une imagerie cérébrale ou, à défaut, un fond d'œil."
+          }
+        },
+        "creat": {
+          "libelle": "Urée et créatinine",
+          "motsCles": [
+            "creatinine",
+            "uree"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Méningoencéphalite (retentissement) ; Sepsis (orientation) ; Pyélonéphrite (biologie).",
+          "aValider": true
+        },
+        "iono": {
+          "libelle": "Ionogramme sanguin",
+          "motsCles": [
+            "ionogramme"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Méningoencéphalite (retentissement).",
+          "aValider": true
+        },
+        "tdm": {
+          "libelle": "Scanner cérébral (TDM)",
+          "motsCles": [
+            "tdm",
+            "scanner",
+            "ct scan",
+            "tomodensitometrie"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Méningoencéphalite (retentissement).",
+          "aValider": true,
+          "groupeAlternatif": "exclusion_engagement"
+        },
+        "hepat": {
+          "libelle": "Bilan hépatique",
+          "motsCles": [
+            "bilan hepatique",
+            "transaminase",
+            "bilirubine"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Sepsis (orientation).",
+          "aValider": true
+        },
+        "gaz": {
+          "libelle": "Gaz du sang et lactates",
+          "motsCles": [
+            "gaz du sang",
+            "gazometrie",
+            "lactate"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Sepsis (orientation).",
+          "aValider": true
+        },
+        "hemoc": {
+          "libelle": "Hémocultures",
+          "motsCles": [
+            "hemoculture"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Sepsis (confirmation).",
+          "aValider": true
+        },
+        "ecbu": {
+          "libelle": "ECBU et bandelette urinaire",
+          "motsCles": [
+            "ecbu",
+            "uroculture",
+            "bandelette"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Pyélonéphrite (biologie).",
+          "aValider": true
+        },
+        "glyc": {
+          "libelle": "Glycémie",
+          "motsCles": [
+            "glycemie",
+            "dextro",
+            "hgt"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Diabète sucré (biologie).",
+          "aValider": true
+        },
+        "hba1c": {
+          "libelle": "Hémoglobine glyquée (HbA1c)",
+          "motsCles": [
+            "hemoglobine glyquee",
+            "hba1c"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Diabète sucré (biologie).",
+          "aValider": true
+        },
+        "fo": {
+          "libelle": "Fond d'œil",
+          "groupeAlternatif": "exclusion_engagement",
+          "motsCles": [
+            "fond d oeil",
+            "fo",
+            "fundus",
+            "fundoscopie",
+            "papille"
+          ],
+          "resultat": "Pas d'œdème papillaire.",
+          "pourquoi": "Alternative à l'imagerie avant la ponction lombaire.",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [],
+      "malusExamenInutile": 3,
+      "aide": "Pensez au bilan d'orientation, au bilan de confirmation et au bilan de retentissement."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "Méningoencéphalite probablement bactérienne non spécifique, à porte d'entrée pulmonaire (pneumonie) et/ou urinaire (pyélonéphrite aiguë)",
+          "points": 10,
+          "motsCles": [
+            "meningo",
+            "encephalite",
+            "meningite",
+            "meninge"
+          ]
+        },
+        {
+          "nom": "Sepsis à porte d'entrée pulmonaire (pneumonie) et/ou urinaire (pyélonéphrite aiguë), compliqué d'une méningoencéphalite",
+          "points": 10,
+          "motsCles": [
+            "sepsis",
+            "septicemie",
+            "bacteriemie",
+            "choc septique"
+          ]
+        },
+        {
+          "nom": "Diabète sucré probablement de type 2",
+          "points": 10,
+          "motsCles": [
+            "diabete"
+          ]
+        },
+        {
+          "nom": "HTA essentielle",
+          "points": 10,
+          "motsCles": [
+            "hta",
+            "hypertension"
+          ]
+        }
+      ],
+      "aide": "Reprenez le syndrome principal, ses causes possibles et ses complications."
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "traitementsObligatoires": [
+        "ceftriaxone",
+        "dexamethasone",
+        "insuline",
+        "nicardipine",
+        "paracetamol",
+        "pantoprazole",
+        "serum"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Antibiotique",
+          "motsCles": [
+            "ceftriaxone",
+            "antibiotique",
+            "antibiotherapie",
+            "rocephine",
+            "cephalosporine",
+            "azithromycine",
+            "amoxicilline",
+            "meropeneme"
+          ]
+        },
+        {
+          "libelle": "Corticoïde (dexaméthasone)",
+          "motsCles": [
+            "dexamethasone",
+            "dexa",
+            "corticoide",
+            "corticotherapie"
+          ]
+        },
+        {
+          "libelle": "Insulinothérapie",
+          "motsCles": [
+            "insuline",
+            "insulinotherapie",
+            "mini dose",
+            "minidose",
+            "actrapid"
+          ]
+        },
+        {
+          "libelle": "Antihypertenseur",
+          "motsCles": [
+            "nicardipine",
+            "loxen",
+            "inhibiteur calcique",
+            "antihypertenseur",
+            "amlodipine",
+            "vasocar"
+          ]
+        },
+        {
+          "libelle": "Antalgique / antipyrétique",
+          "motsCles": [
+            "paracetamol",
+            "perfalgan",
+            "doliprane",
+            "antalgique",
+            "antipyretique",
+            "tramadol"
+          ]
+        },
+        {
+          "libelle": "Inhibiteur de la pompe à protons",
+          "motsCles": [
+            "pantoprazole",
+            "ipp",
+            "inhibiteur de la pompe",
+            "inexium",
+            "omeprazole",
+            "esomeprazole"
+          ]
+        },
+        {
+          "libelle": "Réhydratation",
+          "motsCles": [
+            "serum",
+            "rehydratation",
+            "hydratation",
+            "perfusion",
+            "nacl",
+            "physiologique",
+            "ringer",
+            "cristalloide",
+            "glucose"
+          ]
+        }
+      ],
+      "erreursFatales": {
+        "motsCles": [
+          "erreur fatale non definie"
+        ],
+        "punition": 10,
+        "message": "Aucune erreur fatale n'est encore définie pour ce cas (à compléter avec le clinicien)."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Résumé du cas : Patient de 66 ans, diabétique connu depuis 4 ans, irrégulièrement suivi, hypertendu connu depuis 4 ans, irrégulièrement suivi, avec prise régulière d'alcool (2 bouteilles de bière locale par jour depuis environ 30 ans, non sevré) et de tabac (depuis environ 30 ans, non sevré), sans allergie médicamenteuse connue. Amené par sa famille pour fléchissement de l'état de conscience. La famille signale des « mictalgies », une toux grasse et une fièvre sans horaire précis.",
+        "Hypothèses retenues : Méningoencéphalite probablement bactérienne non spécifique, à porte d'entrée pulmonaire (pneumonie) et/ou urinaire (pyélonéphrite aiguë) ; Sepsis à porte d'entrée pulmonaire (pneumonie) et/ou urinaire (pyélonéphrite aiguë), compliqué d'une méningoencéphalite ; Diabète sucré probablement de type 2 ; HTA essentielle",
+        "Objectifs du traitement : Juguler l'infection ; Traiter les complications ; Traiter les symptômes ; Prévenir l'ulcère de stress.",
+        "Cas de médecine interne issu du polycopié : les résultats d'examens absents de la source sont à compléter."
+      ]
+    }
+  },
+  "source": {
+    "fichier": "sources-cas/medecine-interne-lot-1.json",
+    "numero": "Cas n°3",
+    "pages": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "generation": "automatique : tout est à valider (voir A-VALIDER.md)"
+  }
+}

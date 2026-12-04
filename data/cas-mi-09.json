@@ -1,0 +1,389 @@
+{
+  "id": "cas-mi-09",
+  "titre": "Cas 9 : Céphalées intenses de la région occipitale",
+  "specialite": "Médecine Interne",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Intermédiaire",
+    "dureeEstimee": "15 minutes"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation, motif de consultation et constantes vitales.",
+    "lieu": "Service de médecine interne",
+    "contexte": "Patiente de 37 ans, transférée d'un autre centre en médecine interne pour céphalées intenses de la région occipitale.",
+    "motifConsultation": "Céphalées intenses de la région occipitale",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Femme, 37 ans",
+      "provenance": "Transférée d'un autre centre",
+      "antecedents": "À rechercher à l'interrogatoire",
+      "sexe": "F"
+    }
+  },
+  "interface": {
+    "messages": {
+      "diagnosticIncorrect": "Diagnostic non reconnu. Relisez l'histoire, l'examen et les résultats du bilan.",
+      "diagnosticsComplets": "Tous les diagnostics attendus sont identifiés.",
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez que chaque objectif thérapeutique est couvert.",
+      "traitementComplet": "Prise en charge validée : tous les éléments attendus sont couverts."
+    },
+    "examenPhysique": {
+      "messageAucuneCle": "Vous quittez l'examen sans avoir réalisé de manœuvre clé : -{points} points. Les résultats clés sont ajoutés à votre carnet."
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patiente de 37 ans, amenée pour céphalées intenses de la région occipitale.",
+      "accueil": "Docteur, aidez-la s'il vous plaît, elle va de plus en plus mal !",
+      "resumeHistoire": "Remonte au 27/01/2014 par des vertiges, des céphalées occipitales puis une perte de conscience brève dans un contexte de dispute avec un chauffeur de taxi. Elle a été aussitôt acheminée un centre de santé puis dans un autre centre, où la pression artérielle systolique était de 180 mmHg. Elle y a reçu du Catapressan, du Nootropyl, de la vitamine C, de la vitamine E, du méprobamate, de l'Hydergine et du chloramphénicol à des doses non précisées. L'évolution a été marquée par la persistance des céphalées rebelles aux antalgiques usuels, motif du transfert pour prise en charge.",
+      "recitSpontane": [
+        "apparition",
+        "prise_en_charge",
+        "duree"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Le motif, docteur : céphalées intenses de la région occipitale.",
+          "note": "Céphalées intenses de la région occipitale",
+          "aValider": true
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Oui, épisode de céphalées occipitales en mars 2011, au 7e mois de grossesse. Mais non connue hypertendue ni diabétique.",
+          "note": "Épisode de céphalées occipitales en mars 2011, au 7e mois de grossesse; Non connue hypertendue ni diabétique",
+          "aValider": true
+        },
+        {
+          "id": "mode_vie",
+          "pertinence": "utile",
+          "reponse": "Oui, ne fume pas.",
+          "note": "Ne fume pas",
+          "aValider": true
+        },
+        {
+          "id": "apparition",
+          "pertinence": "cle",
+          "reponse": "Ça remonte au 27/01/2014 par des vertiges, des céphalées occipitales puis une perte de conscience brève dans un contexte de dispute avec un chauffeur de taxi.",
+          "note": "Remonte au 27/01/2014 par des vertiges, des céphalées occipitales puis une perte de conscience brève dans un contexte de dispute avec un cha",
+          "aValider": true
+        },
+        {
+          "id": "prise_en_charge",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "prise_en_charge",
+          "pertinence": "cle",
+          "libelle": "Traitements reçus avant la consultation",
+          "questionExemple": "Où a-t-il été soigné avant ? Quels médicaments a-t-il reçus ?",
+          "motsCles": [
+            "traitement",
+            "soigne",
+            "medicament",
+            "recu",
+            "automedic",
+            "centre de sante",
+            "prise en charge",
+            "deja pris",
+            "calmant",
+            "anterieurement"
+          ],
+          "reponse": "Elle y a reçu du Catapressan, du Nootropyl, de la vitamine C, de la vitamine E, du méprobamate, de l'Hydergine et du chloramphénicol à des doses non précisées.",
+          "note": "Traitements reçus avant l'admission",
+          "pourquoi": "Les traitements déjà reçus peuvent masquer ou modifier le tableau clinique.",
+          "aValider": true
+        },
+        {
+          "id": "duree",
+          "pertinence": "utile",
+          "reponse": "Elle a été aussitôt acheminée un centre de santé puis dans un autre centre, où la pression artérielle systolique était de 180 mmHg. L'évolution a été marquée par la persistance des céphalées rebelles aux antalgiques usuels, motif du transfert pour prise en charge.",
+          "note": "Évolution : Elle a été aussitôt acheminée un centre de santé puis dans un autre centre, où la pression artérielle systoliq",
+          "aValider": true
+        },
+        {
+          "id": "revue_digestive",
+          "pertinence": "utile",
+          "reponse": "Oui, vomissements postprandiaux, 3 fois par jour.",
+          "note": "Vomissements postprandiaux, 3 fois par jour",
+          "aValider": true
+        },
+        {
+          "id": "compl_1",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "cle",
+          "libelle": "Vision floue",
+          "questionExemple": "Y a-t-il aussi : vision floue ?",
+          "motsCles": [
+            "vision",
+            "floue"
+          ],
+          "reponse": "Oui, vision floue.",
+          "note": "Vision floue",
+          "pourquoi": "Ce symptôme associé fait partie du tableau décrit dans le cas.",
+          "aValider": true
+        },
+        {
+          "id": "compl_2",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Pas de convulsions",
+          "questionExemple": "Y a-t-il aussi : pas de convulsions ?",
+          "motsCles": [
+            "convulsio"
+          ],
+          "reponse": "Non, pas de convulsions.",
+          "note": "Pas de convulsions",
+          "aValider": true
+        },
+        {
+          "id": "compl_3",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Pas de fièvre",
+          "questionExemple": "Y a-t-il aussi : pas de fièvre ?",
+          "motsCles": [
+            "fievre"
+          ],
+          "reponse": "Non, pas de fièvre.",
+          "note": "Pas de fièvre",
+          "aValider": true
+        }
+      ],
+      "aide": "Demandez à la famille comment la maladie a débuté, quels traitements ont déjà été reçus et quels sont les antécédents."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "180/100 mmhg",
+        "frequenceCardiaque": "60 bpm",
+        "frequenceRespiratoire": "18 cpm",
+        "temperature": "37 °C",
+        "glycemieCapillaire": "128 mg/dl"
+      },
+      "aide": "Vérifiez les constantes, l'état général et de conscience, puis examinez les appareils en fonction de la plainte.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "aspect_general",
+          "resultat": "Patiente lucide.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "conjonctives",
+          "resultat": "Conjonctives palpébrales bien colorées, conjonctives bulbaires anictériques.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ganglions",
+          "resultat": "Aires ganglionnaires superficielles libres.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_cardiaque",
+          "resultat": "B1 B2 audibles et réguliers, pas de bruits surajoutés.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_pulmonaire",
+          "resultat": "Examen normal.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "abd_palpation",
+          "resultat": "Non ballonné, souple, pas d'organomégalie.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "hydratation",
+          "resultat": "Langue humide, pas de cernes orbitaires, pas de plis cutanés de déshydratation.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "peau",
+          "resultat": "Éruptions vésiculaires localisées entre les narines et la lèvre supérieure.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "glasgow",
+          "resultat": "Glasgow à 15/15.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "kernig",
+          "resultat": "Signe de Kernig négatif.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "brudzinski",
+          "resultat": "Signe de Brudzinski négatif.",
+          "pertinence": "systematique"
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous ?",
+      "examensValides": {
+        "fo": {
+          "libelle": "Fond d'œil",
+          "motsCles": [
+            "fond d oeil",
+            "fo",
+            "fundus",
+            "fundoscopie"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Retentissement oculaire (examen).",
+          "aValider": true
+        },
+        "echocoeur": {
+          "libelle": "Échographie cardiaque",
+          "motsCles": [
+            "echographie cardiaque",
+            "echocardiographie",
+            "echo cardiaque"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Retentissement cardiaque (examen).",
+          "aValider": true
+        },
+        "ecg": {
+          "libelle": "ECG",
+          "motsCles": [
+            "ecg",
+            "electrocardiogramme"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Retentissement cardiaque (examen).",
+          "aValider": true
+        },
+        "creat": {
+          "libelle": "Urée et créatinine",
+          "motsCles": [
+            "creatinine",
+            "uree"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Retentissement rénal (biologie / imagerie).",
+          "aValider": true
+        },
+        "echorein": {
+          "libelle": "Échographie rénale",
+          "motsCles": [
+            "echographie renale"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Retentissement rénal (biologie / imagerie).",
+          "aValider": true
+        },
+        "lipides": {
+          "libelle": "Bilan lipidique (lipidogramme)",
+          "motsCles": [
+            "lipidogramme",
+            "bilan lipidique",
+            "cholesterol"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Facteurs de risque (biologie).",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [],
+      "malusExamenInutile": 3,
+      "aide": "Pensez au bilan d'orientation, au bilan de confirmation et au bilan de retentissement."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "Urgence hypertensive de type encéphalopathie hypertensive",
+          "points": 10,
+          "motsCles": [
+            "urgence hypertensive",
+            "encephalopathie hypertensive",
+            "crise hypertensive",
+            "encephalopathie"
+          ]
+        }
+      ],
+      "aide": "Reprenez le syndrome principal, ses causes possibles et ses complications."
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "traitementsObligatoires": [
+        "nicardipine",
+        "paracetamol"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Antihypertenseur",
+          "motsCles": [
+            "nicardipine",
+            "loxen",
+            "inhibiteur calcique",
+            "antihypertenseur",
+            "amlodipine",
+            "vasocar"
+          ]
+        },
+        {
+          "libelle": "Antalgique / antipyrétique",
+          "motsCles": [
+            "paracetamol",
+            "perfalgan",
+            "doliprane",
+            "antalgique",
+            "antipyretique",
+            "tramadol"
+          ]
+        }
+      ],
+      "erreursFatales": {
+        "motsCles": [
+          "erreur fatale non definie"
+        ],
+        "punition": 10,
+        "message": "Aucune erreur fatale n'est encore définie pour ce cas (à compléter avec le clinicien)."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Résumé du cas : Patiente de 37 ans sans antécédent morbide majeur, qui consulte pour des céphalées intenses localisées à la région occipitale. Elle signale en outre des vomissements postprandiaux (3 fois par jour) et une vision floue.",
+        "Hypothèses retenues : Urgence hypertensive de type encéphalopathie hypertensive",
+        "Objectifs du traitement : Baisser progressivement la PA (25 % à la première heure) ; Traiter les symptômes.",
+        "Cas de médecine interne issu du polycopié : les résultats d'examens absents de la source sont à compléter."
+      ]
+    }
+  },
+  "source": {
+    "fichier": "sources-cas/medecine-interne-lot-1.json",
+    "numero": "Cas n°9",
+    "pages": [
+      14,
+      15,
+      16
+    ],
+    "generation": "automatique : tout est à valider (voir A-VALIDER.md)"
+  }
+}

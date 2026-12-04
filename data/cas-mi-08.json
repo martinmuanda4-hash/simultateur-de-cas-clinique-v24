@@ -1,0 +1,370 @@
+{
+  "id": "cas-mi-08",
+  "titre": "Cas 8 : Altération de l'état de conscience",
+  "specialite": "Médecine Interne",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Intermédiaire",
+    "dureeEstimee": "15 minutes"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation, motif de consultation et constantes vitales.",
+    "lieu": "Service de médecine interne",
+    "contexte": "Patient de 51 ans, transféré d'un autre centre en médecine interne pour altération de l'état de conscience.",
+    "motifConsultation": "Altération de l'état de conscience",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Homme, 51 ans",
+      "provenance": "Transféré d'un autre centre",
+      "antecedents": "À rechercher à l'interrogatoire",
+      "sexe": "M"
+    }
+  },
+  "interface": {
+    "messages": {
+      "diagnosticIncorrect": "Diagnostic non reconnu. Relisez l'histoire, l'examen et les résultats du bilan.",
+      "diagnosticsComplets": "Tous les diagnostics attendus sont identifiés.",
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez que chaque objectif thérapeutique est couvert.",
+      "traitementComplet": "Prise en charge validée : tous les éléments attendus sont couverts."
+    },
+    "examenPhysique": {
+      "messageAucuneCle": "Vous quittez l'examen sans avoir réalisé de manœuvre clé : -{points} points. Les résultats clés sont ajoutés à votre carnet."
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patient de 51 ans, amené pour altération de l'état de conscience.",
+      "accueil": "Docteur, aidez-le s'il vous plaît, il va de plus en plus mal !",
+      "resumeHistoire": "Remonte à une semaine de la consultation par des céphalées, une fièvre sans horaire précis, une asthénie physique intense et des coliques abdominales pour lesquelles il a consulté un centre de santé, où il a été hospitalisé. Il a été soigné comme faisant le paludisme et la fièvre typhoïde, avec de la quinine 500 mg en perfusion (1 séance/jour), Alcef 1 g, Primpéran et Analgin à des doses non précisées pendant 2 jours. Devant la persistance des symptômes et la survenue de l'altération de la conscience, il a été transféré aux CUK pour une meilleure prise en charge.",
+      "recitSpontane": [
+        "apparition",
+        "prise_en_charge",
+        "duree"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Le motif, docteur : altération de l'état de conscience.",
+          "note": "Altération de l'état de conscience",
+          "aValider": true
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Non, non connu hypertendu ni diabétique.",
+          "note": "Non connu hypertendu ni diabétique",
+          "aValider": true
+        },
+        {
+          "id": "mode_vie",
+          "pertinence": "utile",
+          "reponse": "Oui, prise occasionnelle de bière locale.",
+          "note": "Prise occasionnelle de bière locale",
+          "aValider": true
+        },
+        {
+          "id": "voyage",
+          "pertinence": "utile",
+          "reponse": "Oui, séjour en province (Mbandaka) en novembre et décembre 2011.",
+          "note": "Séjour en province (Mbandaka) en novembre et décembre 2011",
+          "aValider": true
+        },
+        {
+          "id": "apparition",
+          "pertinence": "cle",
+          "reponse": "Ça remonte à une semaine de la consultation par des céphalées, une fièvre sans horaire précis, une asthénie physique intense et des coliques abdominales pour lesquelles il a consulté un centre de santé, où il a été hospitalisé.",
+          "note": "Remonte à une semaine de la consultation par des céphalées, une fièvre sans horaire précis, une asthénie physique intense et des coliques ab",
+          "aValider": true
+        },
+        {
+          "id": "prise_en_charge",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "prise_en_charge",
+          "pertinence": "cle",
+          "libelle": "Traitements reçus avant la consultation",
+          "questionExemple": "Où a-t-il été soigné avant ? Quels médicaments a-t-il reçus ?",
+          "motsCles": [
+            "traitement",
+            "soigne",
+            "medicament",
+            "recu",
+            "automedic",
+            "centre de sante",
+            "prise en charge",
+            "deja pris",
+            "calmant",
+            "anterieurement"
+          ],
+          "reponse": "Il a été soigné comme faisant le paludisme et la fièvre typhoïde, avec de la quinine 500 mg en perfusion (1 séance/jour), Alcef 1 g, Primpéran et Analgin à des doses non précisées pendant 2 jours.",
+          "note": "Traitements reçus avant l'admission",
+          "pourquoi": "Les traitements déjà reçus peuvent masquer ou modifier le tableau clinique.",
+          "aValider": true
+        },
+        {
+          "id": "duree",
+          "pertinence": "utile",
+          "reponse": "Devant la persistance des symptômes et la survenue de l'altération de la conscience, il a été transféré aux CUK pour une meilleure prise en charge.",
+          "note": "Évolution : Devant la persistance des symptômes et la survenue de l'altération de la conscience, il a été transféré aux CU",
+          "aValider": true
+        },
+        {
+          "id": "revue_digestive",
+          "pertinence": "utile",
+          "reponse": "Oui, hoquet, vomissements postprandiaux précoces.",
+          "note": "Hoquet; Vomissements postprandiaux précoces",
+          "aValider": true
+        },
+        {
+          "id": "revue_urinaire",
+          "pertinence": "utile",
+          "reponse": "Oui, diurèse effondrée.",
+          "note": "Diurèse effondrée",
+          "aValider": true
+        }
+      ],
+      "aide": "Demandez à la famille comment la maladie a débuté, quels traitements ont déjà été reçus et quels sont les antécédents."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "70/42 mmhg",
+        "frequenceCardiaque": "97 bpm",
+        "frequenceRespiratoire": "32 cpm",
+        "temperature": "36 °C",
+        "glycemieCapillaire": "227 mg/dl"
+      },
+      "aide": "Vérifiez les constantes, l'état général et de conscience, puis examinez les appareils en fonction de la plainte.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "conjonctives",
+          "resultat": "Conjonctives palpébrales bien colorées, conjonctives bulbaires ictériques.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "ganglions",
+          "resultat": "Aires ganglionnaires superficielles libres.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_cardiaque",
+          "resultat": "Tachycardie régulière.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "ausc_pulmonaire",
+          "resultat": "Murmure vésiculaire pur.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "abd_palpation",
+          "resultat": "Non ballonné, souple, dépressible, pas d'organomégalie.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "oedemes",
+          "resultat": "Pas d'œdèmes des membres inférieurs.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "hydratation",
+          "resultat": "Satisfaisant.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "aspect_general",
+          "resultat": "Coma stade 1 (obnubilation), pas de signes méningés ni de latéralisation.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "reflexes",
+          "resultat": "Réflexes ostéo-tendineux et cutanés conservés.",
+          "pertinence": "systematique"
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous ?",
+      "examensValides": {
+        "creat": {
+          "libelle": "Urée et créatinine",
+          "motsCles": [
+            "creatinine",
+            "uree"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Fonction rénale (biologie).",
+          "aValider": true
+        },
+        "nfs": {
+          "libelle": "Numération formule sanguine (NFS)",
+          "motsCles": [
+            "nfs",
+            "numeration",
+            "hemogramme",
+            "formule sanguine"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Retentissement (biologie).",
+          "aValider": true
+        },
+        "iono": {
+          "libelle": "Ionogramme sanguin",
+          "motsCles": [
+            "ionogramme"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Retentissement (biologie).",
+          "aValider": true
+        },
+        "gaz": {
+          "libelle": "Gaz du sang et lactates",
+          "motsCles": [
+            "gaz du sang",
+            "gazometrie",
+            "lactate"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Retentissement (biologie).",
+          "aValider": true
+        },
+        "echorein": {
+          "libelle": "Échographie rénale",
+          "motsCles": [
+            "echographie renale"
+          ],
+          "resultat": "taille des reins, dédifférenciation, etc.",
+          "pourquoi": "Demandé dans la source du cas pour : Reins (imagerie).",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [],
+      "malusExamenInutile": 3,
+      "aide": "Pensez au bilan d'orientation, au bilan de confirmation et au bilan de retentissement."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "Atteinte rénale aiguë sur sepsis à porte d'entrée à rechercher (digestive ?) et/ou paludisme, compliquée d'un syndrome urémique sous forme d'encéphalopathie urémique, avec troubles digestifs (hoquet et vomissements)",
+          "points": 10,
+          "motsCles": [
+            "atteinte renale",
+            "insuffisance renale",
+            "nephropathie",
+            "ira"
+          ]
+        },
+        {
+          "nom": "Paludisme grave avec comme élément de gravité une atteinte rénale",
+          "points": 10,
+          "motsCles": [
+            "paludisme",
+            "palu",
+            "plasmodium",
+            "malaria"
+          ]
+        }
+      ],
+      "aide": "Reprenez le syndrome principal, ses causes possibles et ses complications."
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "traitementsObligatoires": [
+        "dialyse",
+        "artesunate",
+        "ceftriaxone",
+        "diurese"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Dialyse",
+          "motsCles": [
+            "dialyse",
+            "hemodialyse",
+            "epuration"
+          ]
+        },
+        {
+          "libelle": "Antipaludique",
+          "motsCles": [
+            "artesunate",
+            "artisunate",
+            "artesunat",
+            "artemether",
+            "quinine",
+            "antipaludique",
+            "antipaludeen"
+          ]
+        },
+        {
+          "libelle": "Antibiotique",
+          "motsCles": [
+            "ceftriaxone",
+            "antibiotique",
+            "antibiotherapie",
+            "rocephine",
+            "cephalosporine",
+            "azithromycine",
+            "amoxicilline",
+            "meropeneme"
+          ]
+        },
+        {
+          "libelle": "Surveillance de la diurèse",
+          "motsCles": [
+            "diurese",
+            "surveill",
+            "sonde urinaire"
+          ]
+        }
+      ],
+      "erreursFatales": {
+        "motsCles": [
+          "erreur fatale non definie"
+        ],
+        "punition": 10,
+        "message": "Aucune erreur fatale n'est encore définie pour ce cas (à compléter avec le clinicien)."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Résumé du cas : Patient de 51 ans avec notion de prise d'alcool, transféré pour la prise en charge d'une altération de l'état de conscience. Une notion de fièvre est signalée dans son histoire. Il signale des vomissements, des hoquets et une baisse de la diurèse.",
+        "Hypothèses retenues : Atteinte rénale aiguë sur sepsis à porte d'entrée à rechercher (digestive ?) et/ou paludisme, compliquée d'un syndrome urémique sous forme d'encéphalopathie urémique, avec troubles digestifs (hoquet et vomissements) ; Paludisme grave avec comme élément de gravité une atteinte rénale",
+        "Objectifs du traitement : Suppléer à la défaillance de la fonction rénale ; Traiter l'étiologie ; Traiter les symptômes ; Prévenir l'ulcère de stress.",
+        "Cas de médecine interne issu du polycopié : les résultats d'examens absents de la source sont à compléter."
+      ]
+    }
+  },
+  "source": {
+    "fichier": "sources-cas/medecine-interne-lot-1.json",
+    "numero": "Cas n°8",
+    "pages": [
+      12,
+      13,
+      14
+    ],
+    "generation": "automatique : tout est à valider (voir A-VALIDER.md)"
+  }
+}

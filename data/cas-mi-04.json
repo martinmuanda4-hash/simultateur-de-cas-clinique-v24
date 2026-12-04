@@ -1,0 +1,297 @@
+{
+  "id": "cas-mi-04",
+  "titre": "Cas 4 : Dyspnée au repos et œdèmes des membres inférieurs",
+  "specialite": "Médecine Interne",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Intermédiaire",
+    "dureeEstimee": "15 minutes"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation, motif de consultation et constantes vitales.",
+    "lieu": "Service de médecine interne",
+    "contexte": "Patient de 79 ans, amené par sa famille en médecine interne pour dyspnée au repos et œdèmes des membres inférieurs.",
+    "motifConsultation": "Dyspnée au repos et œdèmes des membres inférieurs",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Homme, 79 ans",
+      "provenance": "Amené par sa famille",
+      "antecedents": "À rechercher à l'interrogatoire",
+      "sexe": "M"
+    }
+  },
+  "interface": {
+    "messages": {
+      "diagnosticIncorrect": "Diagnostic non reconnu. Relisez l'histoire, l'examen et les résultats du bilan.",
+      "diagnosticsComplets": "Tous les diagnostics attendus sont identifiés.",
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez que chaque objectif thérapeutique est couvert.",
+      "traitementComplet": "Prise en charge validée : tous les éléments attendus sont couverts."
+    },
+    "examenPhysique": {
+      "messageAucuneCle": "Vous quittez l'examen sans avoir réalisé de manœuvre clé : -{points} points. Les résultats clés sont ajoutés à votre carnet."
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patient de 79 ans, amené pour dyspnée au repos et œdèmes des membres inférieurs.",
+      "accueil": "Docteur, aidez-le s'il vous plaît, il va de plus en plus mal !",
+      "resumeHistoire": "Dyspnée d'effort (début 27/12/2011) pour laquelle il a pris des médicaments dont il ignore la nature, sans succès. Orthopnée apparue il y a 1 semaine, motivant une consultation dans un dispensaire où il a reçu un traitement non précisé par la famille, sans succès. Puis dyspnée au repos, ce qui motive ses enfants à l'emmener aux CUK. Aux urgences, il a été reçu dans un état de choc cardiogénique et une perfusion de dobutamine a été placée.",
+      "recitSpontane": [
+        "apparition",
+        "prise_en_charge",
+        "duree"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Le motif, docteur : dyspnée au repos et œdèmes des membres inférieurs.",
+          "note": "Dyspnée au repos et œdèmes des membres inférieurs",
+          "aValider": true
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Oui, hypertendu connu depuis 4 ans, irrégulièrement suivi, suivi depuis 4 ans pour insuffisance cardiaque de façon irrégulière.",
+          "note": "Hypertendu connu depuis 4 ans, irrégulièrement suivi; Suivi depuis 4 ans pour insuffisance cardiaque de façon irrégulière",
+          "aValider": true
+        },
+        {
+          "id": "mode_vie",
+          "pertinence": "utile",
+          "reponse": "Oui, alcool : 4 bouteilles de Primus par jour pendant environ 30 ans, sevré depuis 10 ans, ne prend pas de tabac.",
+          "note": "Alcool : 4 bouteilles de Primus par jour pendant environ 30 ans, sevré depuis 10 ans; Ne prend pas de tabac",
+          "aValider": true
+        },
+        {
+          "id": "apparition",
+          "pertinence": "cle",
+          "reponse": "Dyspnée d'effort (début 27/12/2011) pour laquelle il a pris des médicaments dont il ignore la nature, sans succès.",
+          "note": "Dyspnée d'effort (début 27/12/2011) pour laquelle il a pris des médicaments dont il ignore la nature, sans succès.",
+          "aValider": true
+        },
+        {
+          "id": "prise_en_charge",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "prise_en_charge",
+          "pertinence": "cle",
+          "libelle": "Traitements reçus avant la consultation",
+          "questionExemple": "Où a-t-il été soigné avant ? Quels médicaments a-t-il reçus ?",
+          "motsCles": [
+            "traitement",
+            "soigne",
+            "medicament",
+            "recu",
+            "automedic",
+            "centre de sante",
+            "prise en charge",
+            "deja pris",
+            "calmant",
+            "anterieurement"
+          ],
+          "reponse": "Orthopnée apparue il y a 1 semaine, motivant une consultation dans un dispensaire où il a reçu un traitement non précisé par la famille, sans succès. Aux urgences, il a été reçu dans un état de choc cardiogénique et une perfusion de dobutamine a été placée.",
+          "note": "Traitements reçus avant l'admission",
+          "pourquoi": "Les traitements déjà reçus peuvent masquer ou modifier le tableau clinique.",
+          "aValider": true
+        },
+        {
+          "id": "duree",
+          "pertinence": "utile",
+          "reponse": "Puis dyspnée au repos, ce qui motive ses enfants à l'emmener aux CUK.",
+          "note": "Évolution : Puis dyspnée au repos, ce qui motive ses enfants à l'emmener aux CUK.",
+          "aValider": true
+        },
+        {
+          "id": "revue_respiratoire",
+          "pertinence": "utile",
+          "reponse": "Oui, toux productive à crachats blanchâtres.",
+          "note": "Toux productive à crachats blanchâtres",
+          "aValider": true
+        },
+        {
+          "id": "revue_digestive",
+          "pertinence": "utile",
+          "reponse": "Oui, hoquet.",
+          "note": "Hoquet",
+          "aValider": true
+        }
+      ],
+      "aide": "Demandez à la famille comment la maladie a débuté, quels traitements ont déjà été reçus et quels sont les antécédents."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "80/60 mmhg",
+        "frequenceCardiaque": "156 bpm",
+        "frequenceRespiratoire": "32 cpm",
+        "temperature": "36 °C"
+      },
+      "aide": "Vérifiez les constantes, l'état général et de conscience, puis examinez les appareils en fonction de la plainte.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "conjonctives",
+          "resultat": "Conjonctives palpébrales modérément colorées, conjonctives bulbaires anictériques.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "jugulaires",
+          "resultat": "Veines jugulaires spontanément turgescentes.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "ausc_cardiaque",
+          "resultat": "Choc de pointe perçu au 5e espace intercostal gauche, en dehors de la ligne médioclaviculaire, tachyarythmie complète.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_pulmonaire",
+          "resultat": "Crépitations aux bases.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "abd_palpation",
+          "resultat": "Non ballonné, souple, dépressible, ferme, sensible, surface régulière, bord inférieur mousse.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "foie_rate",
+          "resultat": "Hépatomégalie à 5 cm sous le rebord costal droit.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "oedemes",
+          "resultat": "Œdèmes des membres inférieurs en chaussette, prenant le godet.",
+          "pertinence": "systematique"
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous ?",
+      "examensValides": {
+        "trop": {
+          "libelle": "Troponines et BNP / NT-proBNP",
+          "motsCles": [
+            "troponine",
+            "bnp",
+            "nt probnp"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Choc cardiogénique (orientation).",
+          "aValider": true
+        },
+        "echocoeur": {
+          "libelle": "Échographie cardiaque",
+          "motsCles": [
+            "echographie cardiaque",
+            "echocardiographie",
+            "echo cardiaque"
+          ],
+          "resultat": "confirme le choc cardiogénique, forme d'insuffisance cardiaque aiguë (signes de congestion, donc augmentation des pressions de remplissage) ; décrit la cardiopathie de base (CMD ? HVG ?) et calcule la FEVG (préservée, intermédiaire ou réduite).",
+          "pourquoi": "Demandé dans la source du cas pour : Choc cardiogénique (confirmation).",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [],
+      "malusExamenInutile": 3,
+      "aide": "Pensez au bilan d'orientation, au bilan de confirmation et au bilan de retentissement."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "Choc cardiogénique sur cardiomyopathie dilatée et/ou hypertensive probable, favorisé par une ACFA (ou décompensation cardiaque globale sur cardiomyopathie dilatée et/ou hypertensive favorisée par une ACFA)",
+          "points": 10,
+          "motsCles": [
+            "choc cardiogenique",
+            "cardiogenique",
+            "insuffisance cardiaque"
+          ]
+        },
+        {
+          "nom": "HTA",
+          "points": 10,
+          "motsCles": [
+            "hta",
+            "hypertension"
+          ]
+        }
+      ],
+      "aide": "Reprenez le syndrome principal, ses causes possibles et ses complications."
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "traitementsObligatoires": [
+        "furosemide",
+        "dobutamine"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Diurétique",
+          "motsCles": [
+            "furosemide",
+            "lasix",
+            "diuretique"
+          ]
+        },
+        {
+          "libelle": "Amines vasoactives",
+          "motsCles": [
+            "dobutamine",
+            "noradrenaline",
+            "adrenaline",
+            "vasopresseur",
+            "inotrope"
+          ]
+        }
+      ],
+      "erreursFatales": {
+        "motsCles": [
+          "erreur fatale non definie"
+        ],
+        "punition": 10,
+        "message": "Aucune erreur fatale n'est encore définie pour ce cas (à compléter avec le clinicien)."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Résumé du cas : Patient de 79 ans, hypertendu connu depuis 4 ans irrégulièrement suivi, suivi depuis 4 ans pour insuffisance cardiaque de façon irrégulière, forte consommation d'alcool pendant environ 30 ans (sevré depuis 10 ans), qui consulte pour dyspnée et OMI. Toux productive à crachats blanchâtres, hoquet.",
+        "Hypothèses retenues : Choc cardiogénique sur cardiomyopathie dilatée et/ou hypertensive probable, favorisé par une ACFA (ou décompensation cardiaque globale sur cardiomyopathie dilatée et/ou hypertensive favorisée par une ACFA) ; HTA",
+        "Objectifs du traitement : Phase aiguë : lever le choc ; Phase aiguë : décongestionner le patient, c'est-à-dire améliorer les symptômes (réduire la congestion pulmonaire et systémique) ; Phase aiguë : traiter le facteur déclenchant.",
+        "Cas de médecine interne issu du polycopié : les résultats d'examens absents de la source sont à compléter."
+      ]
+    }
+  },
+  "source": {
+    "fichier": "sources-cas/medecine-interne-lot-1.json",
+    "numero": "Cas n°4",
+    "pages": [
+      6,
+      7,
+      8
+    ],
+    "generation": "automatique : tout est à valider (voir A-VALIDER.md)"
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "id": "cas-mi-07",
+  "titre": "Cas 7 : Transfert pour une hémorragie digestive",
+  "specialite": "Médecine Interne",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Intermédiaire",
+    "dureeEstimee": "15 minutes"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation, motif de consultation et constantes vitales.",
+    "lieu": "Service de médecine interne",
+    "contexte": "Patient de 72 ans, transféré d'un autre centre en médecine interne pour transfert pour une hémorragie digestive.",
+    "motifConsultation": "Transfert pour une hémorragie digestive",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Homme, 72 ans",
+      "provenance": "Transféré d'un autre centre",
+      "antecedents": "À rechercher à l'interrogatoire",
+      "sexe": "M"
+    }
+  },
+  "interface": {
+    "messages": {
+      "diagnosticIncorrect": "Diagnostic non reconnu. Relisez l'histoire, l'examen et les résultats du bilan.",
+      "diagnosticsComplets": "Tous les diagnostics attendus sont identifiés.",
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez que chaque objectif thérapeutique est couvert.",
+      "traitementComplet": "Prise en charge validée : tous les éléments attendus sont couverts."
+    },
+    "examenPhysique": {
+      "messageAucuneCle": "Vous quittez l'examen sans avoir réalisé de manœuvre clé : -{points} points. Les résultats clés sont ajoutés à votre carnet."
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patient de 72 ans, amené pour transfert pour une hémorragie digestive.",
+      "accueil": "Docteur, aidez-le s'il vous plaît, il va de plus en plus mal !",
+      "resumeHistoire": "Les plaintes remontent au 22/01/2014 par une exacerbation des douleurs lombaires pour lesquelles il a pris de l'Ibucap forte 2 x 2 capsules, du Dolaren 2 x 2 comprimés et de l'ampicilline 2 x 2 capsules de 500 mg pendant 2 semaines. L'évolution a été marquée par l'émission de selles rouge vif puis noirâtres nauséabondes. Il a consulté, le 31/01/2014, un centre hospitalier de la ville où il a été hospitalisé pendant 2 jours. Il y a été transfusé 2 fois et a reçu du Duphalac 3 x 1 cuillère à soupe et du Nocigel 3 x 1 ampoule en IVD. Devant la persistance des méléna, il a été transféré aux CUK pour une meilleure prise en charge.",
+      "recitSpontane": [
+        "apparition",
+        "prise_en_charge",
+        "duree"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Le motif, docteur : transfert pour une hémorragie digestive.",
+          "note": "Transfert pour une hémorragie digestive",
+          "aValider": true
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Oui, prise régulière d'AINS depuis septembre 2013 pour une lombarthrose. Mais pas de passé ictérique; pas de transfusion sanguine antérieure.",
+          "note": "Prise régulière d'AINS depuis septembre 2013 pour une lombarthrose; Pas de passé ictérique; Pas de transfusion sanguine antérieure",
+          "aValider": true
+        },
+        {
+          "id": "medicaments_habituels",
+          "pertinence": "utile",
+          "reponse": "Oui, prise régulière d'AINS depuis septembre 2013 pour une lombarthrose.",
+          "note": "Prise régulière d'AINS depuis septembre 2013 pour une lombarthrose",
+          "aValider": true
+        },
+        {
+          "id": "mode_vie",
+          "pertinence": "utile",
+          "reponse": "Oui, prise importante d'alcool : 2 à 3 bouteilles par jour de bière locale pendant près de 30 ans, non sevré.",
+          "note": "Prise importante d'alcool : 2 à 3 bouteilles par jour de bière locale pendant près de 30 ans, non sevré",
+          "aValider": true
+        },
+        {
+          "id": "apparition",
+          "pertinence": "cle",
+          "reponse": "Les plaintes remontent au 22/01/2014 par une exacerbation des douleurs lombaires pour lesquelles il a pris de l'Ibucap forte 2 x 2 capsules, du Dolaren 2 x 2 comprimés et de l'ampicilline 2 x 2 capsules de 500 mg pendant 2 semaines.",
+          "note": "Les plaintes remontent au 22/01/2014 par une exacerbation des douleurs lombaires pour lesquelles il a pris de l'Ibucap forte 2 x 2 capsules,",
+          "aValider": true
+        },
+        {
+          "id": "prise_en_charge",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "prise_en_charge",
+          "pertinence": "cle",
+          "libelle": "Traitements reçus avant la consultation",
+          "questionExemple": "Où a-t-il été soigné avant ? Quels médicaments a-t-il reçus ?",
+          "motsCles": [
+            "traitement",
+            "soigne",
+            "medicament",
+            "recu",
+            "automedic",
+            "centre de sante",
+            "prise en charge",
+            "deja pris",
+            "calmant",
+            "anterieurement"
+          ],
+          "reponse": "Il a consulté, le 31/01/2014, un centre hospitalier de la ville où il a été hospitalisé pendant 2 jours. Il y a été transfusé 2 fois et a reçu du Duphalac 3 x 1 cuillère à soupe et du Nocigel 3 x 1 ampoule en IVD.",
+          "note": "Traitements reçus avant l'admission",
+          "pourquoi": "Les traitements déjà reçus peuvent masquer ou modifier le tableau clinique.",
+          "aValider": true
+        },
+        {
+          "id": "duree",
+          "pertinence": "utile",
+          "reponse": "L'évolution a été marquée par l'émission de selles rouge vif puis noirâtres nauséabondes. Devant la persistance des méléna, il a été transféré aux CUK pour une meilleure prise en charge.",
+          "note": "Évolution : L'évolution a été marquée par l'émission de selles rouge vif puis noirâtres nauséabondes.",
+          "aValider": true
+        },
+        {
+          "id": "revue_digestive",
+          "pertinence": "utile",
+          "reponse": "Oui, méléna de grande abondance (± 500 ml).",
+          "note": "Méléna de grande abondance (± 500 ml)",
+          "aValider": true
+        },
+        {
+          "id": "compl_1",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "cle",
+          "libelle": "Pas d'hématémèse",
+          "questionExemple": "Y a-t-il aussi : pas d'hématémèse ?",
+          "motsCles": [
+            "hematemes"
+          ],
+          "reponse": "Non, pas d'hématémèse.",
+          "note": "Pas d'hématémèse",
+          "pourquoi": "Ce symptôme associé fait partie du tableau décrit dans le cas.",
+          "aValider": true
+        },
+        {
+          "id": "compl_2",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Vertiges",
+          "questionExemple": "Y a-t-il aussi : vertiges ?",
+          "motsCles": [
+            "vertiges"
+          ],
+          "reponse": "Oui, vertiges.",
+          "note": "Vertiges",
+          "aValider": true
+        }
+      ],
+      "aide": "Demandez à la famille comment la maladie a débuté, quels traitements ont déjà été reçus et quels sont les antécédents."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "80/50 mmhg",
+        "frequenceCardiaque": "93 bpm",
+        "frequenceRespiratoire": "24 cpm",
+        "temperature": "36,6 °C"
+      },
+      "aide": "Vérifiez les constantes, l'état général et de conscience, puis examinez les appareils en fonction de la plainte.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "aspect_general",
+          "resultat": "Patient lucide, asthénique.",
+          "pertinence": "utile",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "conjonctives",
+          "resultat": "Conjonctives palpébrales pâles, conjonctives bulbaires anictériques.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "ganglions",
+          "resultat": "Aires ganglionnaires superficielles libres.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_cardiaque",
+          "resultat": "B1 B2 audibles et réguliers « à 74 battements/min » (voir remarques).",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "ausc_pulmonaire",
+          "resultat": "Murmure vésiculaire pur.",
+          "pertinence": "systematique"
+        },
+        {
+          "id": "abd_palpation",
+          "resultat": "Non ballonné, souple, sensible à l'épigastre.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "foie_rate",
+          "resultat": "Matité pré-hépatique réduite à 4 cm, pas de splénomégalie.",
+          "pertinence": "cle",
+          "pourquoi": "Constat de ce cas : à interpréter avec les autres éléments pour orienter le diagnostic.",
+          "aValider": true
+        },
+        {
+          "id": "oedemes",
+          "resultat": "Pas d'œdèmes des membres inférieurs.",
+          "pertinence": "systematique"
+        },
+        {
+          "region": "abdomen",
+          "zone": "abdomen",
+          "libelle": "Toucher rectal",
+          "technique": "Palpation",
+          "resultat": "Sphincter anal tonique, ampoule rectale remplie de selles, prostate de consistance ferme, augmentée de volume et non sensible ; doigtier souillé de selles noirâtres nauséabondes.",
+          "id": "toucher_rectal",
+          "pertinence": "utile",
+          "pourquoi": "Examen noté dans la source de ce cas.",
+          "aValider": true
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous ?",
+      "examensValides": {
+        "nfs": {
+          "libelle": "Numération formule sanguine (NFS)",
+          "motsCles": [
+            "nfs",
+            "numeration",
+            "hemogramme",
+            "formule sanguine"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Urgence (biologie).",
+          "aValider": true
+        },
+        "creat": {
+          "libelle": "Urée et créatinine",
+          "motsCles": [
+            "creatinine",
+            "uree"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Urgence (biologie).",
+          "aValider": true
+        },
+        "groupage": {
+          "libelle": "Groupage sanguin",
+          "motsCles": [
+            "groupage",
+            "rhesus"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Urgence (biologie).",
+          "aValider": true
+        },
+        "endoscopie": {
+          "libelle": "Fibroscopie digestive haute (FOGD)",
+          "motsCles": [
+            "endoscopie",
+            "fibroscopie",
+            "fogd",
+            "gastroscopie"
+          ],
+          "resultat": "confirme l'ulcère et donne la classification de Forest.",
+          "pourquoi": "Demandé dans la source du cas pour : Ulcère (endoscopie).",
+          "aValider": true
+        },
+        "echo": {
+          "libelle": "Échographie abdominale",
+          "motsCles": [
+            "echographie abdominale"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Foie (imagerie).",
+          "aValider": true
+        },
+        "iono": {
+          "libelle": "Ionogramme sanguin",
+          "motsCles": [
+            "ionogramme"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Autres (biologie).",
+          "aValider": true
+        },
+        "hepatites": {
+          "libelle": "Sérologies hépatites B et C",
+          "motsCles": [
+            "antigene hbs",
+            "hbs",
+            "vhc",
+            "hepatite"
+          ],
+          "resultat": "Résultat non fourni dans la source de ce cas : à compléter avec le clinicien.",
+          "pourquoi": "Demandé dans la source du cas pour : Autres (biologie).",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [],
+      "malusExamenInutile": 3,
+      "aide": "Pensez au bilan d'orientation, au bilan de confirmation et au bilan de retentissement."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "Hémorragie digestive de type méléna sur ulcère gastroduodénal probable (MUGD), favorisée par la prise d'AINS, compliquée d'un choc hémorragique",
+          "points": 10,
+          "motsCles": [
+            "hemorragie digestive",
+            "ulcere",
+            "mugd",
+            "meleana",
+            "ulcus"
+          ]
+        }
+      ],
+      "aide": "Reprenez le syndrome principal, ses causes possibles et ses complications."
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "traitementsObligatoires": [
+        "pantoprazole",
+        "transfusion",
+        "levy"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Inhibiteur de la pompe à protons",
+          "motsCles": [
+            "pantoprazole",
+            "ipp",
+            "inhibiteur de la pompe",
+            "inexium",
+            "omeprazole",
+            "esomeprazole"
+          ]
+        },
+        {
+          "libelle": "Transfusion",
+          "motsCles": [
+            "transfusion",
+            "culot",
+            "concentre erythrocytaire",
+            "sang"
+          ]
+        },
+        {
+          "libelle": "Lavage / sonde gastrique (libellé source à clarifier)",
+          "motsCles": [
+            "levy",
+            "levine",
+            "lavage",
+            "sonde gastrique"
+          ]
+        }
+      ],
+      "erreursFatales": {
+        "motsCles": [
+          "erreur fatale non definie"
+        ],
+        "punition": 10,
+        "message": "Aucune erreur fatale n'est encore définie pour ce cas (à compléter avec le clinicien)."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Résumé du cas : Patient de 72 ans avec notion de prise d'AINS pour soulager ses lombalgies et notion de prise d'alcool, transféré pour la prise en charge d'une hémorragie digestive. Il signale un méléna de grande abondance et des vertiges.",
+        "Hypothèses retenues : Hémorragie digestive de type méléna sur ulcère gastroduodénal probable (MUGD), favorisée par la prise d'AINS, compliquée d'un choc hémorragique",
+        "Objectifs du traitement : Favoriser l'hémostase physiologique ; Lever le choc ; Corriger l'anémie.",
+        "Cas de médecine interne issu du polycopié : les résultats d'examens absents de la source sont à compléter."
+      ]
+    }
+  },
+  "source": {
+    "fichier": "sources-cas/medecine-interne-lot-1.json",
+    "numero": "Cas n°7",
+    "pages": [
+      10,
+      11,
+      12
+    ],
+    "generation": "automatique : tout est à valider (voir A-VALIDER.md)"
+  }
+}

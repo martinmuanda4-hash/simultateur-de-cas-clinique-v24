@@ -69,18 +69,32 @@ window.QuizUI = (function () {
     try {
       const response = await fetch("data/quiz.json", { cache: "no-cache" });
       if (!response.ok) return null;
-      const check = Engine.validateQuizFile(await response.json());
+      const raw = await response.json();
+      const check = Engine.validateQuizFile(raw);
       if (!check.ok) return null;
+      // Optional "retirer_ids": cards the author withdrew from the bank (removed once, when the version rises).
+      const withdrawn = Array.isArray(raw.retirer_ids) ? raw.retirer_ids.filter((n) => Number.isInteger(n)) : [];
+      const applyBundled = (removeAbsent) => {
+        const report = applyImport(check.quiz, removeAbsent);
+        if (withdrawn.length) {
+          const current = quiz.bank || Store.load();
+          const trimmed = Engine.removeQuestions({ questions: current.questions, progress: current.progress }, withdrawn);
+          Store.saveQuestions({ quiz: check.quiz.quiz, version: check.quiz.version }, trimmed.questions);
+          Store.saveProgress(trimmed.progress);
+          quiz.bank = Store.load();
+        }
+        return report;
+      };
       const bank = quiz.bank || loadBank();
       // The first bundled quiz was only a sample: the real one replaces it (own imports are never touched).
       if (bank.meta && bank.meta.quiz === SAMPLE_QUIZ_NAME && check.quiz.quiz !== SAMPLE_QUIZ_NAME) {
         Store.saveQuestions({ quiz: check.quiz.quiz, version: check.quiz.version }, []);
         Store.saveProgress({});
         quiz.bank = Store.load();
-        return applyImport(check.quiz, false);
+        return applyBundled(false);
       }
       if (bank.meta && bank.meta.version >= check.quiz.version) return null;
-      return applyImport(check.quiz, false);
+      return applyBundled(false);
     } catch (error) {
       return null;
     }

@@ -1,6 +1,6 @@
 {
-  "quiz": "MEDIC'S - Révision (anatomie, médecine interne)",
-  "version": 2,
+  "quiz": "MEDIC'S - Révision (anatomie, médecine interne, orthopédie)",
+  "version": 3,
   "theme": "Anatomie",
   "_lisez_moi": "Chaque carte = une seule idée, avec jusqu'à 3 variantes de difficulté croissante: reconnaissance (qcm ou vrai_faux), trou, libre. L'appli choisit la variante selon la boîte Leitner (voir formats_par_boîte). Si une variante manque, prendre la plus proche. 'reponse' d'un qcm = index de l'option correcte (commence à 0). 'a_verifier' = à confirmer avec le cours. Fusion par 'id'.",
   "formats_par_boite": {
@@ -4760,6 +4760,2801 @@
             "idee": "profil non-dipper",
             "mots_cles": [
               "dipper"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 90,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Généralités",
+      "difficulte": 1,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Perte de contact total et permanent entre la tête fémorale et l'acétabulum (cotyle).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "La luxation de la hanche est :",
+        "options": [
+          "La perte de contact total et permanent entre la tête fémorale et l'acétabulum",
+          "La perte de contact partielle, spontanément réductible",
+          "Une fracture du col du fémur"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Luxation de la hanche : perte de contact ____ et permanent entre la tête fémorale et l'acétabulum.",
+        "reponses": [
+          "total"
+        ]
+      },
+      "libre": {
+        "question": "Définissez la luxation de la hanche.",
+        "reponse_modele": "Perte de contact total et permanent entre la tête fémorale et l'acétabulum (cotyle).",
+        "points_cles": [
+          {
+            "idee": "perte de contact total",
+            "mots_cles": [
+              "total"
+            ]
+          },
+          {
+            "idee": "permanent",
+            "mots_cles": [
+              "permanent"
+            ]
+          },
+          {
+            "idee": "tête fémorale / acétabulum",
+            "mots_cles": [
+              "tete",
+              "acetabulum",
+              "cotyle"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 91,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Généralités",
+      "difficulte": 1,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Dans la subluxation, la perte de contact est partielle et spontanément réductible.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Dans la subluxation de la hanche, la perte de contact entre tête et cotyle est :",
+        "options": [
+          "Totale et permanente",
+          "Partielle et spontanément réductible",
+          "Toujours associée à une fracture du cotyle"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Subluxation : perte de contact seulement ____ et spontanément réductible.",
+        "reponses": [
+          "partielle"
+        ]
+      },
+      "libre": {
+        "question": "Quelle différence entre luxation et subluxation de la hanche ?",
+        "reponse_modele": "Luxation : perte de contact total et permanent. Subluxation : perte de contact partielle, spontanément réductible.",
+        "points_cles": [
+          {
+            "idee": "luxation : total et permanent",
+            "mots_cles": [
+              "total",
+              "permanent"
+            ]
+          },
+          {
+            "idee": "subluxation : partielle, spontanément réductible",
+            "mots_cles": [
+              "partielle",
+              "reductible"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 92,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Généralités",
+      "difficulte": 1,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Selon la cause : traumatique (la plus fréquente), sur prothèse totale, congénitale (dysplasie), pathologique (infection, neurologique, tumorale).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle est la cause la plus fréquente de luxation de la hanche ?",
+        "options": [
+          "Congénitale",
+          "Sur prothèse totale de hanche",
+          "Traumatique"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Selon la cause : traumatique (la plus fréquente), sur prothèse, congénitale et ____.",
+        "reponses": [
+          "pathologique"
+        ]
+      },
+      "libre": {
+        "question": "Classez les luxations de la hanche selon la cause.",
+        "reponse_modele": "Traumatique (la plus fréquente), sur prothèse totale de hanche, congénitale (dysplasie de hanche), pathologique (infection, neurologique, tumorale).",
+        "points_cles": [
+          {
+            "idee": "traumatique",
+            "mots_cles": [
+              "traumatique"
+            ]
+          },
+          {
+            "idee": "sur prothèse",
+            "mots_cles": [
+              "prothese"
+            ]
+          },
+          {
+            "idee": "congénitale",
+            "mots_cles": [
+              "congenitale",
+              "dysplasie"
+            ]
+          },
+          {
+            "idee": "pathologique",
+            "mots_cles": [
+              "pathologique"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 93,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Généralités",
+      "difficulte": 1,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Postérieure (iliaque ou ischiatique) : environ 90 % des cas.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle position de la tête fémorale est la plus fréquente ?",
+        "options": [
+          "Postérieure (environ 90 %)",
+          "Antérieure (environ 90 %)",
+          "Centrale (environ 50 %)"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "La luxation postérieure représente environ ____ % des cas.",
+        "reponses": [
+          "90"
+        ]
+      },
+      "libre": {
+        "question": "Classez les luxations selon la position de la tête fémorale, avec les fréquences.",
+        "reponse_modele": "Postérieure (iliaque ou ischiatique) environ 90 % ; antérieure (pubienne ou obturatrice) environ 10 % ; centrale (protrusion dans le bassin).",
+        "points_cles": [
+          {
+            "idee": "postérieure ~90 %",
+            "mots_cles": [
+              "posterieure",
+              "90"
+            ]
+          },
+          {
+            "idee": "antérieure ~10 %",
+            "mots_cles": [
+              "anterieure",
+              "10"
+            ]
+          },
+          {
+            "idee": "centrale",
+            "mots_cles": [
+              "centrale"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 94,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Généralités",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Antérieure : pubienne ou obturatrice, environ 10 % des cas.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "La luxation antérieure de la hanche peut être :",
+        "options": [
+          "Iliaque ou ischiatique",
+          "Pubienne ou obturatrice",
+          "Cotyloïdienne ou fovéale"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Luxation antérieure : pubienne ou ____.",
+        "reponses": [
+          "obturatrice"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les variétés de luxation antérieure ?",
+        "reponse_modele": "Pubienne et obturatrice (environ 10 % des cas).",
+        "points_cles": [
+          {
+            "idee": "pubienne",
+            "mots_cles": [
+              "pubienne"
+            ]
+          },
+          {
+            "idee": "obturatrice",
+            "mots_cles": [
+              "obturatrice"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 95,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Généralités",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Luxation centrale : protrusion de la tête dans le bassin, toujours associée à une fracture du cotyle.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "La luxation centrale de la hanche est toujours associée à :",
+        "options": [
+          "Une fracture du col fémoral",
+          "Une atteinte du nerf fémoral",
+          "Une fracture du cotyle"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Luxation centrale : protrusion de la tête dans le bassin, toujours associée à une fracture du ____.",
+        "reponses": [
+          "cotyle",
+          "acetabulum",
+          "acétabulum"
+        ]
+      },
+      "libre": {
+        "question": "Qu'est-ce qu'une luxation centrale ?",
+        "reponse_modele": "Protrusion de la tête fémorale dans le bassin, toujours associée à une fracture du cotyle.",
+        "points_cles": [
+          {
+            "idee": "protrusion de la tête dans le bassin",
+            "mots_cles": [
+              "protrusion",
+              "bassin"
+            ]
+          },
+          {
+            "idee": "fracture du cotyle",
+            "mots_cles": [
+              "cotyle"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 96,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Anatomie",
+      "difficulte": 1,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Énarthrose (articulation sphéroïde) très congruente, à trois degrés de liberté. Sa stabilité explique qu'il faille une force importante pour la luxer.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel type d'articulation est la hanche ?",
+        "options": [
+          "Une énarthrose (sphéroïde), à trois degrés de liberté",
+          "Une trochoïde à un degré de liberté",
+          "Une articulation plane"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "La hanche est une ____ très congruente, à trois degrés de liberté.",
+        "reponses": [
+          "énarthrose",
+          "enarthrose"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les caractéristiques articulaires de la hanche ?",
+        "reponse_modele": "Énarthrose (sphéroïde) très congruente, à trois degrés de liberté : flexion-extension, abduction-adduction, rotation interne-externe.",
+        "points_cles": [
+          {
+            "idee": "énarthrose",
+            "mots_cles": [
+              "enarthrose",
+              "spheroide"
+            ]
+          },
+          {
+            "idee": "3 degrés de liberté",
+            "mots_cles": [
+              "3",
+              "trois"
+            ]
+          },
+          {
+            "idee": "flexion-extension, abduction-adduction, rotations",
+            "mots_cles": [
+              "flexion",
+              "abduction",
+              "rotation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 97,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Anatomie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Ligament ilio-fémoral (Bertin) : le plus puissant, en Y inversé, limite l'extension et la rotation externe. Sa solidité explique la rareté des luxations antérieures.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel ligament, le plus puissant, explique la rareté des luxations antérieures ?",
+        "options": [
+          "Le ligament ischio-fémoral",
+          "Le ligament ilio-fémoral (Bertin)",
+          "Le ligament rond"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Le ligament ilio-fémoral (de ____) est le plus puissant, en Y inversé.",
+        "reponses": [
+          "Bertin"
+        ]
+      },
+      "libre": {
+        "question": "Que sait-on du ligament ilio-fémoral (Bertin) ?",
+        "reponse_modele": "Le plus puissant, en Y inversé ; limite l'extension et la rotation externe ; sa solidité explique la rareté des luxations antérieures.",
+        "points_cles": [
+          {
+            "idee": "le plus puissant, en Y inversé",
+            "mots_cles": [
+              "puissant",
+              "y inverse"
+            ]
+          },
+          {
+            "idee": "limite extension et rotation externe",
+            "mots_cles": [
+              "extension",
+              "rotation externe"
+            ]
+          },
+          {
+            "idee": "rareté des luxations antérieures",
+            "mots_cles": [
+              "anterieure",
+              "rarete"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 98,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Anatomie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Ligament ischio-fémoral : le plus faible ; limite la rotation interne et l'adduction en flexion, d'où la fréquence des luxations postérieures.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel ligament de la hanche est le plus faible ?",
+        "options": [
+          "Le ligament ilio-fémoral",
+          "Le ligament pubo-fémoral",
+          "Le ligament ischio-fémoral"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Le ligament ____ est le plus faible et explique la fréquence des luxations postérieures.",
+        "reponses": [
+          "ischio-fémoral",
+          "ischio-femoral",
+          "ischio femoral",
+          "ischiofemoral"
+        ]
+      },
+      "libre": {
+        "question": "Quel ligament est le plus faible et pourquoi est-ce important ?",
+        "reponse_modele": "Le ligament ischio-fémoral : il limite la rotation interne et l'adduction en flexion ; sa faiblesse explique la fréquence des luxations postérieures.",
+        "points_cles": [
+          {
+            "idee": "ligament ischio-fémoral",
+            "mots_cles": [
+              "ischio"
+            ]
+          },
+          {
+            "idee": "le plus faible",
+            "mots_cles": [
+              "faible"
+            ]
+          },
+          {
+            "idee": "luxations postérieures fréquentes",
+            "mots_cles": [
+              "posterieure"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 99,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Anatomie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Le ligament rond va de la fovea au ligament transverse, contient l'artère du ligament rond et se rompt lors de la luxation.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Que contient le ligament rond ?",
+        "options": [
+          "L'artère du ligament rond",
+          "Le nerf sciatique",
+          "L'artère circonflexe médiale"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Le ligament rond va de la ____ capitis au ligament transverse.",
+        "reponses": [
+          "fovea"
+        ]
+      },
+      "libre": {
+        "question": "Que sait-on du ligament rond lors d'une luxation ?",
+        "reponse_modele": "Il va de la fovea au ligament transverse, contient l'artère du ligament rond, et il est rompu lors de la luxation.",
+        "points_cles": [
+          {
+            "idee": "de la fovea au ligament transverse",
+            "mots_cles": [
+              "fovea",
+              "transverse"
+            ]
+          },
+          {
+            "idee": "contient l'artère du ligament rond",
+            "mots_cles": [
+              "artere"
+            ]
+          },
+          {
+            "idee": "rompu lors de la luxation",
+            "mots_cles": [
+              "rompu"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 100,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Anatomie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Artère circonflexe fémorale médiale : principale vascularisation de la tête chez l'adulte. Cette vascularisation fragile explique l'ostéonécrose après luxation.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle artère assure la principale vascularisation de la tête fémorale chez l'adulte ?",
+        "options": [
+          "L'artère circonflexe latérale",
+          "L'artère circonflexe fémorale médiale",
+          "L'artère du ligament rond"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "La principale vascularisation de la tête fémorale chez l'adulte vient de l'artère circonflexe fémorale ____.",
+        "reponses": [
+          "médiale",
+          "mediale"
+        ]
+      },
+      "libre": {
+        "question": "Quelle est la vascularisation de la tête fémorale et quelle conséquence en découle ?",
+        "reponse_modele": "Principalement l'artère circonflexe fémorale médiale (branches rétinaculaires) ; la circonflexe latérale et l'artère du ligament rond contribuent peu. Cette fragilité explique le risque d'ostéonécrose.",
+        "points_cles": [
+          {
+            "idee": "circonflexe fémorale médiale",
+            "mots_cles": [
+              "circonflexe",
+              "mediale"
+            ]
+          },
+          {
+            "idee": "contribution faible de la latérale et du ligament rond",
+            "mots_cles": [
+              "laterale",
+              "ligament rond"
+            ]
+          },
+          {
+            "idee": "risque d'ostéonécrose",
+            "mots_cles": [
+              "osteonecrose"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 101,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Anatomie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Le nerf sciatique (L4-S3) sort par le foramen sous-piriforme, passe juste en arrière de l'articulation et est menacé par la tête luxée en arrière. Le contingent fibulaire est le plus souvent atteint.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel nerf est menacé par la luxation postérieure de la hanche ?",
+        "options": [
+          "Le nerf fémoral",
+          "Le nerf obturateur",
+          "Le nerf sciatique"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "La luxation postérieure menace le nerf ____ (L4-S3), surtout son contingent fibulaire.",
+        "reponses": [
+          "sciatique"
+        ]
+      },
+      "libre": {
+        "question": "Quels nerfs sont menacés selon le type de luxation ?",
+        "reponse_modele": "Postérieure : nerf sciatique (contingent fibulaire le plus atteint). Antérieure : nerf et vaisseaux fémoraux (triangle de Scarpa). Obturatrice : nerf et pédicule obturateurs.",
+        "points_cles": [
+          {
+            "idee": "postérieure : sciatique",
+            "mots_cles": [
+              "sciatique"
+            ]
+          },
+          {
+            "idee": "antérieure : fémoraux",
+            "mots_cles": [
+              "femoral",
+              "scarpa"
+            ]
+          },
+          {
+            "idee": "obturatrice : obturateur",
+            "mots_cles": [
+              "obturateur"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 102,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Anatomie",
+      "difficulte": 3,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Capsule et ligament ischio-fémoral plus faibles en arrière ; mécanisme habituel : force axiale sur le fémur, hanche fléchie et en adduction.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Pourquoi la luxation postérieure domine-t-elle ?",
+        "options": [
+          "Capsule et ligament ischio-fémoral plus faibles en arrière, avec une force axiale sur le fémur hanche fléchie en adduction",
+          "Le ligament ilio-fémoral est plus faible en arrière",
+          "Le nerf sciatique tire la tête vers l'arrière"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "La luxation postérieure domine car la capsule et le ligament ischio-fémoral sont plus ____ en arrière.",
+        "reponses": [
+          "faibles",
+          "minces"
+        ]
+      },
+      "libre": {
+        "question": "Pourquoi la luxation postérieure est-elle la plus fréquente ?",
+        "reponse_modele": "La capsule et le ligament ischio-fémoral sont plus faibles en arrière, et le mécanisme habituel est une force axiale sur le fémur, hanche fléchie et en adduction.",
+        "points_cles": [
+          {
+            "idee": "capsule et ligament ischio-fémoral plus faibles en arrière",
+            "mots_cles": [
+              "faible",
+              "ischio",
+              "capsule"
+            ]
+          },
+          {
+            "idee": "force axiale, hanche fléchie et en adduction",
+            "mots_cles": [
+              "axiale",
+              "flechie",
+              "adduction"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 103,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Mécanismes",
+      "difficulte": 1,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Cause principale : accident de la voie publique ; terrain typique : adulte jeune, souvent polytraumatisé. La hanche native est stable : traumatisme à haute énergie.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle est la principale circonstance de luxation traumatique de la hanche ?",
+        "options": [
+          "Une chute de sa hauteur chez le sujet âgé",
+          "L'accident de la voie publique",
+          "Un effort de soulèvement"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Circonstance principale de la luxation de hanche : l'accident de la voie ____.",
+        "reponses": [
+          "publique"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les circonstances de survenue d'une luxation traumatique de la hanche ?",
+        "reponse_modele": "Traumatisme à haute énergie : accident de la voie publique (principale cause), chute de grande hauteur, accident du travail, écrasement, sports à fort impact ; adulte jeune, souvent polytraumatisé.",
+        "points_cles": [
+          {
+            "idee": "AVP",
+            "mots_cles": [
+              "avp",
+              "voie publique"
+            ]
+          },
+          {
+            "idee": "chute de grande hauteur, écrasement",
+            "mots_cles": [
+              "chute",
+              "ecrasement"
+            ]
+          },
+          {
+            "idee": "sports à fort impact",
+            "mots_cles": [
+              "sport"
+            ]
+          },
+          {
+            "idee": "adulte jeune, polytraumatisé",
+            "mots_cles": [
+              "jeune",
+              "polytraumatise"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 104,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Mécanismes",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Postérieure : choc sur le genou fléchi, hanche fléchie et en adduction, force transmise le long du fémur (« dashboard injury »).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel mécanisme produit une luxation postérieure (« dashboard injury ») ?",
+        "options": [
+          "Hyperabduction avec rotation externe",
+          "Choc direct sur le grand trochanter hanche en abduction",
+          "Choc sur le genou fléchi, hanche fléchie et en adduction"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Luxation postérieure : choc sur le genou fléchi, hanche fléchie et en ____ (« dashboard injury »).",
+        "reponses": [
+          "adduction"
+        ]
+      },
+      "libre": {
+        "question": "Décrivez le mécanisme de la luxation postérieure.",
+        "reponse_modele": "Choc sur le genou fléchi, hanche fléchie et en adduction, la force étant transmise le long du fémur : c'est la « dashboard injury ».",
+        "points_cles": [
+          {
+            "idee": "genou fléchi",
+            "mots_cles": [
+              "genou"
+            ]
+          },
+          {
+            "idee": "hanche fléchie et en adduction",
+            "mots_cles": [
+              "flechie",
+              "adduction"
+            ]
+          },
+          {
+            "idee": "dashboard injury",
+            "mots_cles": [
+              "dashboard",
+              "tableau"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 105,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Mécanismes",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Antérieure : hyperabduction avec rotation externe ; hanche en extension (pubienne) ou en flexion (obturatrice).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel mécanisme produit une luxation antérieure ?",
+        "options": [
+          "Hyperabduction avec rotation externe",
+          "Adduction avec rotation interne, hanche fléchie",
+          "Choc direct sur le grand trochanter"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Luxation antérieure : ____ avec rotation externe.",
+        "reponses": [
+          "hyperabduction"
+        ]
+      },
+      "libre": {
+        "question": "Décrivez le mécanisme de la luxation antérieure.",
+        "reponse_modele": "Hyperabduction avec rotation externe ; hanche en extension (pubienne) ou en flexion (obturatrice).",
+        "points_cles": [
+          {
+            "idee": "hyperabduction",
+            "mots_cles": [
+              "hyperabduction",
+              "abduction"
+            ]
+          },
+          {
+            "idee": "rotation externe",
+            "mots_cles": [
+              "rotation externe"
+            ]
+          },
+          {
+            "idee": "extension : pubienne ; flexion : obturatrice",
+            "mots_cles": [
+              "extension",
+              "flexion"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 106,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Mécanismes",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Centrale : choc direct sur le grand trochanter ou sur le genou, hanche en abduction.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel mécanisme produit une luxation centrale ?",
+        "options": [
+          "Hyperabduction avec rotation externe",
+          "Choc direct sur le grand trochanter ou sur le genou, hanche en abduction",
+          "Choc sur le genou fléchi, hanche en adduction"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Luxation centrale : choc direct sur le grand ____ ou sur le genou, hanche en abduction.",
+        "reponses": [
+          "trochanter"
+        ]
+      },
+      "libre": {
+        "question": "Décrivez le mécanisme de la luxation centrale.",
+        "reponse_modele": "Choc direct sur le grand trochanter ou sur le genou, hanche en abduction.",
+        "points_cles": [
+          {
+            "idee": "choc direct sur le grand trochanter ou le genou",
+            "mots_cles": [
+              "trochanter",
+              "genou"
+            ]
+          },
+          {
+            "idee": "hanche en abduction",
+            "mots_cles": [
+              "abduction"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 107,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Mécanismes",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Lésions associées fréquentes : fracture du cotyle (environ 70 % des postérieures selon une source), de la tête ou du col fémoral, lésion du genou, fracture du fémur ou du bassin, traumatisme crânien ou thoracique.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle lésion est fréquemment associée à la luxation postérieure ?",
+        "options": [
+          "La fracture de la clavicule",
+          "La luxation de l'épaule",
+          "La fracture du cotyle"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Lésion associée fréquente : la fracture du ____ (environ 70 % des postérieures selon une source).",
+        "reponses": [
+          "cotyle"
+        ]
+      },
+      "libre": {
+        "question": "Citez les lésions associées à une luxation de la hanche.",
+        "reponse_modele": "Fracture du cotyle, de la tête ou du col fémoral, lésion du genou, fracture du fémur ou du bassin, traumatisme crânien ou thoracique.",
+        "points_cles": [
+          {
+            "idee": "fracture du cotyle",
+            "mots_cles": [
+              "cotyle"
+            ]
+          },
+          {
+            "idee": "fracture de la tête ou du col fémoral",
+            "mots_cles": [
+              "tete",
+              "col"
+            ]
+          },
+          {
+            "idee": "lésion du genou",
+            "mots_cles": [
+              "genou"
+            ]
+          },
+          {
+            "idee": "fémur, bassin",
+            "mots_cles": [
+              "femur",
+              "bassin"
+            ]
+          },
+          {
+            "idee": "crâne, thorax",
+            "mots_cles": [
+              "cranien",
+              "thoracique"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 108,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 1,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Contexte violent, douleur intense, impotence fonctionnelle totale, déformation, parfois engourdissement du pied. À préciser : l'heure du traumatisme (le délai conditionne le pronostic).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle information de l'interrogatoire conditionne le pronostic ?",
+        "options": [
+          "L'heure du traumatisme",
+          "Le métier du patient",
+          "La latéralité"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "À l'interrogatoire, préciser l'____ du traumatisme : le délai conditionne le pronostic.",
+        "reponses": [
+          "heure"
+        ]
+      },
+      "libre": {
+        "question": "Que recherche-t-on à l'interrogatoire devant une luxation de hanche ?",
+        "reponse_modele": "Contexte traumatique violent, douleur intense, impotence fonctionnelle totale, déformation, troubles du pied (sciatique) ; préciser l'heure du traumatisme, le mécanisme, les antécédents, une prothèse.",
+        "points_cles": [
+          {
+            "idee": "contexte traumatique violent",
+            "mots_cles": [
+              "traumatique",
+              "accident"
+            ]
+          },
+          {
+            "idee": "douleur et impotence fonctionnelle totale",
+            "mots_cles": [
+              "douleur",
+              "impotence"
+            ]
+          },
+          {
+            "idee": "engourdissement ou faiblesse du pied",
+            "mots_cles": [
+              "pied",
+              "sciatique"
+            ]
+          },
+          {
+            "idee": "heure du traumatisme",
+            "mots_cles": [
+              "heure"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 109,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Examen après évaluation hémodynamique et antalgie (ABCDE) ; décubitus dorsal, comparatif ; aucune mobilisation forcée ; examen neurovasculaire documenté avant toute réduction.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Avant toute réduction, il faut documenter :",
+        "options": [
+          "Uniquement la mobilité de la hanche",
+          "L'examen neurovasculaire",
+          "Le périmètre de la cuisse"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Aucune mobilisation ____ ; examen neurovasculaire documenté avant toute réduction.",
+        "reponses": [
+          "forcée",
+          "forcee"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les conditions de l'examen d'une luxation de hanche ?",
+        "reponse_modele": "Après évaluation hémodynamique et antalgie (ABCDE), décubitus dorsal, patient déshabillé, comparatif ; aucune mobilisation forcée ; examen neurovasculaire documenté avant toute réduction.",
+        "points_cles": [
+          {
+            "idee": "évaluation hémodynamique et antalgie (ABCDE)",
+            "mots_cles": [
+              "abcde",
+              "hemodynamique"
+            ]
+          },
+          {
+            "idee": "comparatif avec le côté sain",
+            "mots_cles": [
+              "comparatif",
+              "sain"
+            ]
+          },
+          {
+            "idee": "aucune mobilisation forcée",
+            "mots_cles": [
+              "forcee"
+            ]
+          },
+          {
+            "idee": "examen neurovasculaire documenté",
+            "mots_cles": [
+              "neurovasculaire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 110,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Postérieure iliaque : flexion modérée, adduction, rotation interne, raccourcissement marqué.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle est l'attitude vicieuse d'une luxation postérieure iliaque ?",
+        "options": [
+          "Extension, abduction, rotation externe",
+          "Flexion, abduction, rotation externe, membre allongé",
+          "Flexion modérée, adduction, rotation interne, raccourcissement marqué"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Luxation postérieure iliaque : flexion modérée, adduction, rotation ____, raccourcissement marqué.",
+        "reponses": [
+          "interne"
+        ]
+      },
+      "libre": {
+        "question": "Décrivez l'attitude vicieuse de la luxation postérieure iliaque.",
+        "reponse_modele": "Flexion modérée, adduction, rotation interne, avec raccourcissement marqué du membre.",
+        "points_cles": [
+          {
+            "idee": "flexion modérée",
+            "mots_cles": [
+              "flexion"
+            ]
+          },
+          {
+            "idee": "adduction",
+            "mots_cles": [
+              "adduction"
+            ]
+          },
+          {
+            "idee": "rotation interne",
+            "mots_cles": [
+              "rotation interne"
+            ]
+          },
+          {
+            "idee": "raccourcissement marqué",
+            "mots_cles": [
+              "raccourcissement"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 111,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 3,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Postérieure ischiatique : flexion plus marquée, adduction, rotation interne, raccourcissement modéré.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Comment distingue-t-on l'ischiatique de l'iliaque ?",
+        "options": [
+          "Flexion plus marquée et raccourcissement modéré",
+          "Rotation externe et allongement",
+          "Extension et abduction"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Luxation postérieure ischiatique : flexion plus marquée, adduction, rotation interne, raccourcissement ____.",
+        "reponses": [
+          "modéré",
+          "modere"
+        ]
+      },
+      "libre": {
+        "question": "Décrivez l'attitude vicieuse de la luxation postérieure ischiatique.",
+        "reponse_modele": "Flexion plus marquée, adduction, rotation interne, raccourcissement modéré.",
+        "points_cles": [
+          {
+            "idee": "flexion plus marquée",
+            "mots_cles": [
+              "flexion"
+            ]
+          },
+          {
+            "idee": "adduction, rotation interne",
+            "mots_cles": [
+              "adduction",
+              "rotation interne"
+            ]
+          },
+          {
+            "idee": "raccourcissement modéré",
+            "mots_cles": [
+              "modere"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 112,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Antérieure pubienne : extension, abduction modérée, rotation externe ; longueur normale ou léger allongement.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle est l'attitude d'une luxation antérieure pubienne ?",
+        "options": [
+          "Flexion, adduction, rotation interne",
+          "Extension, abduction modérée, rotation externe",
+          "Attitude peu modifiée"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Luxation antérieure pubienne : extension, abduction modérée, rotation ____.",
+        "reponses": [
+          "externe"
+        ]
+      },
+      "libre": {
+        "question": "Décrivez l'attitude vicieuse de la luxation antérieure pubienne.",
+        "reponse_modele": "Extension, abduction modérée, rotation externe ; longueur normale ou léger allongement.",
+        "points_cles": [
+          {
+            "idee": "extension",
+            "mots_cles": [
+              "extension"
+            ]
+          },
+          {
+            "idee": "abduction modérée",
+            "mots_cles": [
+              "abduction"
+            ]
+          },
+          {
+            "idee": "rotation externe",
+            "mots_cles": [
+              "rotation externe"
+            ]
+          },
+          {
+            "idee": "longueur normale ou léger allongement",
+            "mots_cles": [
+              "normale",
+              "allongement"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 113,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Antérieure obturatrice : flexion, abduction, rotation externe ; membre allongé.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle luxation donne flexion, abduction, rotation externe et membre allongé ?",
+        "options": [
+          "Postérieure iliaque",
+          "Centrale",
+          "Antérieure obturatrice"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Luxation obturatrice : flexion, abduction, rotation externe, membre ____.",
+        "reponses": [
+          "allongé",
+          "allonge"
+        ]
+      },
+      "libre": {
+        "question": "Décrivez l'attitude vicieuse de la luxation obturatrice.",
+        "reponse_modele": "Flexion, abduction, rotation externe, membre allongé.",
+        "points_cles": [
+          {
+            "idee": "flexion",
+            "mots_cles": [
+              "flexion"
+            ]
+          },
+          {
+            "idee": "abduction",
+            "mots_cles": [
+              "abduction"
+            ]
+          },
+          {
+            "idee": "rotation externe",
+            "mots_cles": [
+              "rotation externe"
+            ]
+          },
+          {
+            "idee": "allongé",
+            "mots_cles": [
+              "allonge"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 114,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 3,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Luxation centrale : attitude peu modifiée, léger raccourcissement.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle luxation modifie peu l'attitude du membre ?",
+        "options": [
+          "La luxation centrale",
+          "La luxation postérieure iliaque",
+          "La luxation obturatrice"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Luxation centrale : attitude peu ____, léger raccourcissement.",
+        "reponses": [
+          "modifiée",
+          "modifiee"
+        ]
+      },
+      "libre": {
+        "question": "Décrivez l'attitude de la luxation centrale.",
+        "reponse_modele": "Attitude peu modifiée, léger raccourcissement.",
+        "points_cles": [
+          {
+            "idee": "attitude peu modifiée",
+            "mots_cles": [
+              "peu modifiee"
+            ]
+          },
+          {
+            "idee": "léger raccourcissement",
+            "mots_cles": [
+              "raccourcissement"
+            ]
+          }
+        ]
+      },
+      "association": {
+        "consigne": "Associez chaque type de luxation à son attitude.",
+        "paires": [
+          [
+            "Postérieure iliaque",
+            "Flexion, adduction, rotation interne, raccourci"
+          ],
+          [
+            "Antérieure pubienne",
+            "Extension, abduction, rotation externe"
+          ],
+          [
+            "Antérieure obturatrice",
+            "Flexion, abduction, rotation externe, allongé"
+          ],
+          [
+            "Centrale",
+            "Attitude peu modifiée"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 115,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Palpation : grand trochanter ascensionné et saillant en arrière dans la postérieure, comblé dans l'antérieure ; tête parfois palpable sous la fesse (postérieure) ou dans le pli de l'aine / région obturatrice (antérieure).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Dans la luxation postérieure, le grand trochanter est :",
+        "options": [
+          "Comblé",
+          "Ascensionné et saillant en arrière",
+          "Normal"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Luxation postérieure : grand trochanter ascensionné et saillant en ____.",
+        "reponses": [
+          "arrière",
+          "arriere"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les signes de palpation d'une luxation de hanche ?",
+        "reponse_modele": "Grand trochanter ascensionné et saillant en arrière (postérieure) ou comblé (antérieure) ; tête parfois palpable sous la fesse ou dans le pli de l'aine ; triangle de Scarpa comblé ou vide ; pouls comparatifs.",
+        "points_cles": [
+          {
+            "idee": "trochanter ascensionné en arrière (postérieure)",
+            "mots_cles": [
+              "ascensionne",
+              "trochanter"
+            ]
+          },
+          {
+            "idee": "tête palpable sous la fesse / pli de l'aine",
+            "mots_cles": [
+              "fesse",
+              "aine"
+            ]
+          },
+          {
+            "idee": "pouls comparatifs",
+            "mots_cles": [
+              "pouls"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 116,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Le sciatique est atteint dans environ 7 à 18 % des luxations postérieures ; examen à documenter avant et après réduction. Déficit de la dorsiflexion = pied tombant, steppage (contingent fibulaire).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel est le déficit typique d'une atteinte du contingent fibulaire du sciatique ?",
+        "options": [
+          "Impossibilité d'étendre le genou",
+          "Déficit de l'adduction de la cuisse",
+          "Pied tombant (steppage)"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Le nerf sciatique est atteint dans environ 7 à ____ % des luxations postérieures.",
+        "reponses": [
+          "18"
+        ]
+      },
+      "libre": {
+        "question": "Comment explore-t-on le nerf sciatique après une luxation de hanche ?",
+        "reponse_modele": "Dorsiflexion de la cheville et des orteils (fibulaire), éversion du pied, flexion plantaire (tibial), sensibilité du dos du pied et de la plante, réflexe achilléen (S1) ; à documenter avant et après réduction.",
+        "points_cles": [
+          {
+            "idee": "dorsiflexion cheville et orteils (fibulaire)",
+            "mots_cles": [
+              "dorsiflexion",
+              "fibulaire"
+            ]
+          },
+          {
+            "idee": "flexion plantaire (tibial)",
+            "mots_cles": [
+              "plantaire",
+              "tibial"
+            ]
+          },
+          {
+            "idee": "sensibilité dos du pied et plante",
+            "mots_cles": [
+              "sensibilite"
+            ]
+          },
+          {
+            "idee": "réflexe achilléen S1",
+            "mots_cles": [
+              "achilleen",
+              "s1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 117,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Nerf fémoral/obturateur : déficit dans les luxations antérieures (extension du genou, sensibilité de la face antérieure de la cuisse ; adduction de la cuisse).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel nerf explore-t-on dans une luxation obturatrice via l'adduction de la cuisse ?",
+        "options": [
+          "Le nerf obturateur",
+          "Le nerf sciatique",
+          "Le nerf fibulaire"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Nerf fémoral : extension du genou et sensibilité de la face ____ de la cuisse.",
+        "reponses": [
+          "antérieure",
+          "anterieure"
+        ]
+      },
+      "libre": {
+        "question": "Quels nerfs explorer dans une luxation antérieure ?",
+        "reponse_modele": "Nerf fémoral (extension du genou, sensibilité de la face antérieure de la cuisse) et nerf obturateur (adduction de la cuisse).",
+        "points_cles": [
+          {
+            "idee": "nerf fémoral : extension du genou",
+            "mots_cles": [
+              "femoral",
+              "extension du genou"
+            ]
+          },
+          {
+            "idee": "nerf obturateur : adduction",
+            "mots_cles": [
+              "obturateur",
+              "adduction"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 118,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 3,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Vasculaire : pouls fémoral, poplité, tibial postérieur, pédieux, comparatifs ; coloration, température, temps de recoloration. Pouls abolis ou pied froid : écho-Doppler ou angio-scanner.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Devant des pouls abolis ou un pied froid après luxation, on demande :",
+        "options": [
+          "Une IRM de la hanche",
+          "Un écho-Doppler ou un angio-scanner",
+          "Un électromyogramme"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Pouls abolis ou pied froid : écho-Doppler ou ____.",
+        "reponses": [
+          "angio-scanner",
+          "angioscanner",
+          "angio scanner"
+        ]
+      },
+      "libre": {
+        "question": "Comment fait-on l'examen vasculaire d'une luxation de hanche ?",
+        "reponse_modele": "Pouls comparés (fémoral, poplité, tibial postérieur, pédieux), température, coloration, temps de recoloration capillaire, œdème, hématome ; si anomalie : Doppler ou angio-scanner.",
+        "points_cles": [
+          {
+            "idee": "pouls comparés",
+            "mots_cles": [
+              "pouls"
+            ]
+          },
+          {
+            "idee": "coloration, température, recoloration",
+            "mots_cles": [
+              "coloration",
+              "temperature",
+              "recoloration"
+            ]
+          },
+          {
+            "idee": "Doppler ou angio-scanner si anomalie",
+            "mots_cles": [
+              "doppler",
+              "angio"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 119,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 3,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Manœuvres réservées au suivi ou aux séquelles (non réalisables à la phase aiguë) : Thomas (flessum), Trendelenburg (fessier moyen), Ober (tenseur du fascia lata), FABER/Patrick (hanche ou sacro-iliaque), log roll (douleur intra-articulaire, fracture du col).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle manœuvre évalue l'insuffisance du fessier moyen ?",
+        "options": [
+          "Le test de Thomas",
+          "Le test d'Ober",
+          "Le test de Trendelenburg"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Le test de Thomas recherche un ____ de hanche.",
+        "reponses": [
+          "flessum"
+        ]
+      },
+      "libre": {
+        "question": "Associez les manœuvres de la hanche à ce qu'elles évaluent.",
+        "reponse_modele": "Thomas : flessum ; Trendelenburg : insuffisance du fessier moyen ; Ober : rétraction du tenseur du fascia lata ; FABER/Patrick : douleur de hanche ou sacro-iliaque ; log roll : douleur intra-articulaire, fracture du col.",
+        "points_cles": [
+          {
+            "idee": "Thomas : flessum",
+            "mots_cles": [
+              "thomas",
+              "flessum"
+            ]
+          },
+          {
+            "idee": "Trendelenburg : fessier moyen",
+            "mots_cles": [
+              "trendelenburg",
+              "fessier"
+            ]
+          },
+          {
+            "idee": "Ober : tenseur du fascia lata",
+            "mots_cles": [
+              "ober",
+              "fascia"
+            ]
+          },
+          {
+            "idee": "FABER : hanche ou sacro-iliaque",
+            "mots_cles": [
+              "faber",
+              "patrick"
+            ]
+          },
+          {
+            "idee": "log roll : fracture du col",
+            "mots_cles": [
+              "log roll"
+            ]
+          }
+        ]
+      },
+      "association": {
+        "consigne": "Associez chaque manœuvre à ce qu'elle évalue.",
+        "paires": [
+          [
+            "Thomas",
+            "Flessum de hanche"
+          ],
+          [
+            "Trendelenburg",
+            "Insuffisance du fessier moyen"
+          ],
+          [
+            "Ober",
+            "Rétraction du tenseur du fascia lata"
+          ],
+          [
+            "Log roll",
+            "Douleur intra-articulaire, fracture du col"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 120,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Sémiologie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Le diagnostic repose sur l'attitude vicieuse caractéristique et le signe du ressort, confirmés par la radiographie du bassin.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Sur quoi repose le diagnostic clinique d'une luxation de hanche ?",
+        "options": [
+          "L'attitude vicieuse caractéristique et le signe du ressort",
+          "Une fièvre et une douleur inguinale",
+          "Un craquement à la marche"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Diagnostic : attitude vicieuse caractéristique et signe du ____, confirmés par la radiographie du bassin.",
+        "reponses": [
+          "ressort"
+        ]
+      },
+      "libre": {
+        "question": "Sur quoi repose le diagnostic de luxation traumatique de la hanche ?",
+        "reponse_modele": "Sur une attitude vicieuse caractéristique et le signe du ressort, confirmés par la radiographie du bassin.",
+        "points_cles": [
+          {
+            "idee": "attitude vicieuse",
+            "mots_cles": [
+              "attitude"
+            ]
+          },
+          {
+            "idee": "signe du ressort",
+            "mots_cles": [
+              "ressort"
+            ]
+          },
+          {
+            "idee": "confirmation par radio du bassin",
+            "mots_cles": [
+              "radio",
+              "bassin"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 121,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Imagerie",
+      "difficulte": 1,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Radiographie du bassin de face indispensable, complétée par une hanche de face et de profil ; clichés avant et après réduction ; incidences de Judet (obliques à 45°) pour le cotyle.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel est l'examen d'imagerie de première intention ?",
+        "options": [
+          "Le scanner",
+          "La radiographie du bassin de face",
+          "L'IRM"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Première intention : radiographie du ____ de face.",
+        "reponses": [
+          "bassin"
+        ]
+      },
+      "libre": {
+        "question": "Quelle radiographie demander devant une luxation de hanche ?",
+        "reponse_modele": "Bassin de face (indispensable), complété par une hanche de face et de profil, avant et après réduction ; éventuellement incidences de Judet (obliques à 45°) pour le cotyle.",
+        "points_cles": [
+          {
+            "idee": "bassin de face",
+            "mots_cles": [
+              "bassin"
+            ]
+          },
+          {
+            "idee": "hanche de face et de profil",
+            "mots_cles": [
+              "profil"
+            ]
+          },
+          {
+            "idee": "avant et après réduction",
+            "mots_cles": [
+              "avant",
+              "apres"
+            ]
+          },
+          {
+            "idee": "incidences de Judet",
+            "mots_cles": [
+              "judet"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 122,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Imagerie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Rupture de la ligne de Shenton (arc cervico-obturateur) et perte du contact tête-cotyle.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel signe radiologique traduit la perte du contact tête-cotyle ?",
+        "options": [
+          "Une ligne de Shenton harmonieuse",
+          "Un élargissement de la symphyse pubienne",
+          "La rupture de la ligne de Shenton"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Signe radiologique : rupture de la ligne de ____ (arc cervico-obturateur).",
+        "reponses": [
+          "Shenton"
+        ]
+      },
+      "libre": {
+        "question": "Quels signes radiologiques cherche-t-on sur le bassin de face ?",
+        "reponse_modele": "Perte du contact tête-cotyle, rupture de la ligne de Shenton, comparaison de la taille des têtes fémorales, position du petit trochanter, fractures associées.",
+        "points_cles": [
+          {
+            "idee": "perte du contact tête-cotyle",
+            "mots_cles": [
+              "contact"
+            ]
+          },
+          {
+            "idee": "rupture de la ligne de Shenton",
+            "mots_cles": [
+              "shenton"
+            ]
+          },
+          {
+            "idee": "taille des têtes comparée",
+            "mots_cles": [
+              "taille"
+            ]
+          },
+          {
+            "idee": "fractures associées",
+            "mots_cles": [
+              "fracture"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 123,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Imagerie",
+      "difficulte": 3,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Postérieure : tête au-dessus et en arrière du cotyle, petit trochanter masqué (rotation interne), tête plus petite. Antérieure : tête en dedans et en bas près du trou obturé, petit trochanter visible (rotation externe), tête plus grosse.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Sur une luxation postérieure, la tête fémorale paraît :",
+        "options": [
+          "Plus petite, avec le petit trochanter masqué",
+          "Plus grosse, avec le petit trochanter bien visible",
+          "De taille normale, avec protrusion dans le bassin"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Luxation antérieure : petit trochanter bien visible (rotation ____), tête plus grosse.",
+        "reponses": [
+          "externe"
+        ]
+      },
+      "libre": {
+        "question": "Comparez la radiographie d'une luxation postérieure et d'une antérieure.",
+        "reponse_modele": "Postérieure : tête au-dessus et en arrière du cotyle, plus petite, petit trochanter masqué (rotation interne). Antérieure : tête en dedans et en bas près du trou obturé, plus grosse, petit trochanter visible (rotation externe).",
+        "points_cles": [
+          {
+            "idee": "postérieure : tête en haut et arrière, petite, petit trochanter masqué",
+            "mots_cles": [
+              "posterieure",
+              "petite",
+              "masque"
+            ]
+          },
+          {
+            "idee": "antérieure : tête en dedans et en bas, grosse, petit trochanter visible",
+            "mots_cles": [
+              "anterieure",
+              "grosse",
+              "visible"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 124,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Imagerie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fractures associées : mur postérieur du cotyle (la plus fréquente), tête fémorale (classification de Pipkin), col fémoral. Rechercher une fracture du col avant toute réduction.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle classification décrit les fractures de la tête fémorale associées ?",
+        "options": [
+          "La classification de Garden",
+          "La classification de Pipkin",
+          "La classification de Judet"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "La fracture associée la plus fréquente touche le mur ____ du cotyle.",
+        "reponses": [
+          "postérieur",
+          "posterieur"
+        ]
+      },
+      "libre": {
+        "question": "Quelles fractures associées rechercher sur les radiographies ?",
+        "reponse_modele": "Mur postérieur du cotyle (la plus fréquente), tête fémorale (Pipkin), col fémoral ; la fracture du col doit être recherchée avant toute manœuvre de réduction.",
+        "points_cles": [
+          {
+            "idee": "mur postérieur du cotyle",
+            "mots_cles": [
+              "mur",
+              "cotyle"
+            ]
+          },
+          {
+            "idee": "tête fémorale (Pipkin)",
+            "mots_cles": [
+              "pipkin",
+              "tete"
+            ]
+          },
+          {
+            "idee": "col fémoral",
+            "mots_cles": [
+              "col"
+            ]
+          },
+          {
+            "idee": "avant toute réduction",
+            "mots_cles": [
+              "avant",
+              "reduction"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 125,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Imagerie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Scanner obligatoire après réduction pour toute hanche native : fragments intra-articulaires, fractures de la tête ou du cotyle, congruence. Peut être fait avant en cas de doute, sans retarder la réduction.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quand le scanner est-il obligatoire pour une hanche native luxée ?",
+        "options": [
+          "Seulement en cas d'échec de la réduction",
+          "Jamais avant la chirurgie",
+          "Après la réduction"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Le ____ est obligatoire après réduction pour toute hanche native.",
+        "reponses": [
+          "scanner",
+          "tdm"
+        ]
+      },
+      "libre": {
+        "question": "Quel est l'intérêt du scanner après réduction ?",
+        "reponse_modele": "Recherche des fragments osseux ou cartilagineux intra-articulaires, des fractures de la tête ou du cotyle, et vérifie la congruence.",
+        "points_cles": [
+          {
+            "idee": "fragments intra-articulaires",
+            "mots_cles": [
+              "fragment"
+            ]
+          },
+          {
+            "idee": "fractures de la tête ou du cotyle",
+            "mots_cles": [
+              "fracture"
+            ]
+          },
+          {
+            "idee": "congruence",
+            "mots_cles": [
+              "congruence"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 126,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Imagerie",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "IRM : pas d'indication en urgence chez l'adulte ; lésions du labrum et du cartilage ; suivi de l'ostéonécrose. Écho-Doppler ou angio-scanner si lésion artérielle ; EMG à distance si atteinte nerveuse.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle est la place de l'IRM chez l'adulte ?",
+        "options": [
+          "Pas d'indication en urgence ; labrum, cartilage et suivi de l'ostéonécrose",
+          "Examen de première intention",
+          "Obligatoire avant la réduction"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "IRM : pas d'indication en ____ chez l'adulte.",
+        "reponses": [
+          "urgence"
+        ]
+      },
+      "libre": {
+        "question": "Quelle est la place de l'IRM et des autres examens ?",
+        "reponse_modele": "IRM : pas en urgence chez l'adulte ; lésions du labrum et du cartilage, suivi de l'ostéonécrose. Écho-Doppler ou angio-scanner si lésion artérielle ; électromyogramme à distance si atteinte nerveuse ; bilan sanguin et préopératoire.",
+        "points_cles": [
+          {
+            "idee": "IRM pas en urgence",
+            "mots_cles": [
+              "urgence"
+            ]
+          },
+          {
+            "idee": "labrum, cartilage, ostéonécrose",
+            "mots_cles": [
+              "labrum",
+              "osteonecrose"
+            ]
+          },
+          {
+            "idee": "Doppler/angio-scanner si artère",
+            "mots_cles": [
+              "doppler",
+              "angio"
+            ]
+          },
+          {
+            "idee": "EMG à distance",
+            "mots_cles": [
+              "emg",
+              "electromyogramme"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 127,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Prise en charge",
+      "difficulte": 1,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Urgence thérapeutique : réduction le plus tôt possible, de préférence dans les 6 heures (certains auteurs : 12 heures).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Dans quel délai idéal doit-on réduire une luxation traumatique de la hanche ?",
+        "options": [
+          "Dans les 48 heures",
+          "Dans les 6 heures",
+          "Après 72 heures de repos"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Réduction de préférence dans les ____ heures.",
+        "reponses": [
+          "6",
+          "six"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le principe de la prise en charge d'une luxation traumatique de la hanche ?",
+        "reponse_modele": "Urgence thérapeutique : réduction le plus tôt possible, de préférence dans les 6 heures ; au-delà, le risque d'ostéonécrose augmente nettement (certains auteurs retiennent 12 heures).",
+        "points_cles": [
+          {
+            "idee": "urgence thérapeutique",
+            "mots_cles": [
+              "urgence"
+            ]
+          },
+          {
+            "idee": "réduction dans les 6 heures",
+            "mots_cles": [
+              "6",
+              "six"
+            ]
+          },
+          {
+            "idee": "risque d'ostéonécrose après",
+            "mots_cles": [
+              "osteonecrose"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 128,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Prise en charge",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Prise en charge initiale : ABCDE, voie veineuse, antalgie efficace (titration de morphine), immobilisation en position de confort sans manipulation avant le bilan radiographique.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle antalgie initiale est proposée ?",
+        "options": [
+          "Du paracétamol seul par voie orale",
+          "Aucune antalgie avant la réduction",
+          "Une titration de morphine"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Prise en charge initiale : ABCDE, voie veineuse, antalgie par titration de ____.",
+        "reponses": [
+          "morphine"
+        ]
+      },
+      "libre": {
+        "question": "Décrivez la prise en charge initiale.",
+        "reponse_modele": "ABCDE (polytraumatisé), voie veineuse, antalgie efficace (titration de morphine), immobilisation en position de confort sans manipulation avant bilan, radiographies, bilan sanguin, examen neurovasculaire documenté, préparation à l'anesthésie.",
+        "points_cles": [
+          {
+            "idee": "ABCDE",
+            "mots_cles": [
+              "abcde"
+            ]
+          },
+          {
+            "idee": "voie veineuse et morphine",
+            "mots_cles": [
+              "voie veineuse",
+              "morphine"
+            ]
+          },
+          {
+            "idee": "immobilisation sans manipulation",
+            "mots_cles": [
+              "immobilisation"
+            ]
+          },
+          {
+            "idee": "radios, bilan, examen neurovasculaire",
+            "mots_cles": [
+              "radio",
+              "bilan",
+              "neurovasculaire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 129,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Prise en charge",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Réduction à foyer fermé sous anesthésie générale avec curarisation (ou sédation profonde), pour un relâchement musculaire complet. Principes : exagérer la déformation, tirer dans l'axe du fémur, réduire, ne pas forcer (risque de fracture iatrogène du col).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Sous quelle anesthésie réduit-on une luxation de hanche ?",
+        "options": [
+          "Anesthésie générale avec curarisation (ou sédation profonde)",
+          "Anesthésie locale simple",
+          "Sans anesthésie, par traction brusque"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Réduction sous anesthésie générale avec ____ pour obtenir un relâchement musculaire complet.",
+        "reponses": [
+          "curarisation",
+          "curare"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les principes de la réduction à foyer fermé ?",
+        "reponse_modele": "Sous AG avec curarisation (ou sédation profonde) : exagérer la déformation, tirer dans l'axe du fémur, réduire, ne pas forcer (risque de fracture iatrogène du col).",
+        "points_cles": [
+          {
+            "idee": "AG avec curarisation",
+            "mots_cles": [
+              "curarisation",
+              "anesthesie"
+            ]
+          },
+          {
+            "idee": "exagérer la déformation",
+            "mots_cles": [
+              "exagerer"
+            ]
+          },
+          {
+            "idee": "traction dans l'axe du fémur",
+            "mots_cles": [
+              "axe"
+            ]
+          },
+          {
+            "idee": "ne pas forcer",
+            "mots_cles": [
+              "forcer"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 130,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Prise en charge",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Manœuvre d'Allis (la plus utilisée pour la postérieure) : décubitus dorsal, un aide stabilise le bassin, hanche fléchie à 90°, traction dans l'axe du fémur, puis légères rotations ; un claquement signe la réduction.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle manœuvre est la plus utilisée pour la luxation postérieure ?",
+        "options": [
+          "La manœuvre de Stimson",
+          "La manœuvre d'Allis",
+          "La manœuvre de Thomas"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Allis : décubitus ____, aide stabilisant le bassin, hanche fléchie à 90°, traction dans l'axe du fémur.",
+        "reponses": [
+          "dorsal"
+        ]
+      },
+      "libre": {
+        "question": "Décrivez la manœuvre d'Allis.",
+        "reponse_modele": "Décubitus dorsal, un aide stabilise le bassin, hanche fléchie à 90°, traction dans l'axe du fémur puis légères rotations ; un claquement signe la réduction.",
+        "points_cles": [
+          {
+            "idee": "décubitus dorsal, bassin stabilisé",
+            "mots_cles": [
+              "dorsal",
+              "bassin"
+            ]
+          },
+          {
+            "idee": "hanche fléchie à 90°",
+            "mots_cles": [
+              "90"
+            ]
+          },
+          {
+            "idee": "traction dans l'axe du fémur",
+            "mots_cles": [
+              "traction",
+              "axe"
+            ]
+          },
+          {
+            "idee": "claquement",
+            "mots_cles": [
+              "claquement"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 131,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Prise en charge",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Stimson : décubitus ventral, membre pendant hors de la table, hanche et genou à 90°, pression douce sur la jambe. Bigelow : décrite en 1870, la première technique.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle manœuvre se fait en décubitus ventral, membre pendant hors de la table ?",
+        "options": [
+          "La manœuvre d'Allis",
+          "La manœuvre de Bigelow",
+          "La manœuvre de Stimson"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Stimson : décubitus ____, membre pendant hors de la table, hanche et genou à 90°.",
+        "reponses": [
+          "ventral"
+        ]
+      },
+      "libre": {
+        "question": "Décrivez la manœuvre de Stimson et citez Bigelow.",
+        "reponse_modele": "Stimson : décubitus ventral, membre pendant hors de la table, hanche et genou à 90°, pression douce sur la jambe. Bigelow : décrite en 1870, la première technique.",
+        "points_cles": [
+          {
+            "idee": "Stimson : décubitus ventral",
+            "mots_cles": [
+              "ventral"
+            ]
+          },
+          {
+            "idee": "hanche et genou à 90°, pression douce",
+            "mots_cles": [
+              "90",
+              "pression"
+            ]
+          },
+          {
+            "idee": "Bigelow 1870",
+            "mots_cles": [
+              "bigelow",
+              "1870"
+            ]
+          }
+        ]
+      },
+      "association": {
+        "consigne": "Associez chaque manœuvre à sa particularité.",
+        "paires": [
+          [
+            "Allis",
+            "Décubitus dorsal, hanche fléchie à 90°, traction dans l'axe"
+          ],
+          [
+            "Stimson",
+            "Décubitus ventral, membre pendant hors de la table"
+          ],
+          [
+            "Bigelow",
+            "Décrite en 1870, la première technique"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 132,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Prise en charge",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Après réduction : radiographie du bassin et scanner (congruence, fragments, fractures), test de stabilité, nouvel examen neurovasculaire documenté. Luxation antérieure : traction dans l'axe avec rotation externe contrôlée.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Que fait-on après la réduction ?",
+        "options": [
+          "Radiographie du bassin, scanner, test de stabilité et nouvel examen neurovasculaire",
+          "On renvoie le patient sans contrôle",
+          "Un simple pansement"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Après réduction : radiographie du bassin, ____, test de stabilité, examen neurovasculaire.",
+        "reponses": [
+          "scanner",
+          "tdm"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le contrôle après réduction ?",
+        "reponse_modele": "Radiographie du bassin et scanner (congruence, fragments, fractures), test de stabilité, nouvel examen neurovasculaire documenté.",
+        "points_cles": [
+          {
+            "idee": "radiographie du bassin",
+            "mots_cles": [
+              "radio",
+              "bassin"
+            ]
+          },
+          {
+            "idee": "scanner",
+            "mots_cles": [
+              "scanner"
+            ]
+          },
+          {
+            "idee": "test de stabilité",
+            "mots_cles": [
+              "stabilite"
+            ]
+          },
+          {
+            "idee": "examen neurovasculaire",
+            "mots_cles": [
+              "neurovasculaire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 133,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Prise en charge",
+      "difficulte": 3,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Chirurgie : échec de la réduction fermée (interposition de capsule, de muscle ou de fragment), fragment intra-articulaire, instabilité, fracture associée déplacée (cotyle, tête, col), lésion vasculaire ou nerveuse nécessitant exploration, luxation ouverte ; prothèse pour lésions très sévères ou luxations négligées.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Laquelle est une indication chirurgicale ?",
+        "options": [
+          "Une réduction obtenue et stable",
+          "L'échec de la réduction fermée",
+          "Une douleur modérée après réduction"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Indication chirurgicale : échec de la réduction ____.",
+        "reponses": [
+          "fermée",
+          "fermee"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les indications du traitement chirurgical ?",
+        "reponse_modele": "Échec de la réduction fermée (interposition), fragment intra-articulaire empêchant la congruence, instabilité après réduction, fracture associée déplacée (cotyle, tête, col), lésion vasculaire ou nerveuse, luxation ouverte ; prothèse dans les lésions très sévères ou luxations négligées.",
+        "points_cles": [
+          {
+            "idee": "échec de la réduction fermée",
+            "mots_cles": [
+              "echec"
+            ]
+          },
+          {
+            "idee": "fragment intra-articulaire",
+            "mots_cles": [
+              "fragment"
+            ]
+          },
+          {
+            "idee": "instabilité",
+            "mots_cles": [
+              "instabilite"
+            ]
+          },
+          {
+            "idee": "fracture associée déplacée",
+            "mots_cles": [
+              "fracture"
+            ]
+          },
+          {
+            "idee": "lésion vasculaire ou nerveuse",
+            "mots_cles": [
+              "vasculaire",
+              "nerveuse"
+            ]
+          },
+          {
+            "idee": "luxation ouverte",
+            "mots_cles": [
+              "ouverte"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 134,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Prise en charge",
+      "difficulte": 3,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Voies d'abord : postérieure (Kocher-Langenbeck) pour la luxation postérieure, antérieure pour l'antérieure.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle voie d'abord pour une luxation postérieure nécessitant la chirurgie ?",
+        "options": [
+          "La voie antérieure",
+          "La voie latérale directe de Hardinge",
+          "La voie postérieure de Kocher-Langenbeck"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Voie d'abord postérieure : Kocher-____.",
+        "reponses": [
+          "Langenbeck"
+        ]
+      },
+      "libre": {
+        "question": "Quelles voies d'abord utilise-t-on ?",
+        "reponse_modele": "Voie postérieure (Kocher-Langenbeck) pour la luxation postérieure ; voie antérieure pour la luxation antérieure.",
+        "points_cles": [
+          {
+            "idee": "postérieure : Kocher-Langenbeck",
+            "mots_cles": [
+              "kocher",
+              "langenbeck"
+            ]
+          },
+          {
+            "idee": "antérieure pour l'antérieure",
+            "mots_cles": [
+              "anterieure"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 135,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Prise en charge",
+      "difficulte": 1,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Suites : antalgiques, HBPM (prévention thromboembolique), décharge ou appui limité pendant plusieurs semaines, rééducation précoce (mobilisation douce, renforcement, marche), éviter les positions à risque de reluxation, reprise progressive du sport.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle prévention médicamenteuse après réduction ?",
+        "options": [
+          "Les HBPM (prévention thromboembolique)",
+          "Les corticoïdes",
+          "Les antibiotiques systématiques"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Suites : antalgiques, ____ (prévention thromboembolique), décharge, rééducation précoce.",
+        "reponses": [
+          "HBPM"
+        ]
+      },
+      "libre": {
+        "question": "Quelles sont les suites de la prise en charge ?",
+        "reponse_modele": "Antalgiques, HBPM, décharge ou appui limité plusieurs semaines, rééducation précoce (mobilisation douce, renforcement, marche), éviter les positions à risque de reluxation, reprise progressive du sport.",
+        "points_cles": [
+          {
+            "idee": "antalgiques et HBPM",
+            "mots_cles": [
+              "antalgique",
+              "hbpm"
+            ]
+          },
+          {
+            "idee": "décharge ou appui limité",
+            "mots_cles": [
+              "decharge",
+              "appui"
+            ]
+          },
+          {
+            "idee": "rééducation précoce",
+            "mots_cles": [
+              "reeducation"
+            ]
+          },
+          {
+            "idee": "éviter les positions à risque, reprise progressive du sport",
+            "mots_cles": [
+              "reluxation",
+              "sport"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 136,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Complications",
+      "difficulte": 1,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Ostéonécrose de la tête fémorale : risque principal, croissant avec le délai de réduction et la gravité du traumatisme (52,9 % au-delà de 6 h dans une série citée) ; apparition parfois tardive.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle est la complication principale de la luxation de hanche ?",
+        "options": [
+          "La thrombose veineuse profonde",
+          "L'ostéonécrose de la tête fémorale",
+          "La luxation récidivante"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Complication principale : l'____ de la tête fémorale, croissante avec le délai de réduction.",
+        "reponses": [
+          "ostéonécrose",
+          "osteonecrose"
+        ]
+      },
+      "libre": {
+        "question": "Que sait-on de l'ostéonécrose après luxation de hanche ?",
+        "reponse_modele": "Risque principal, croissant avec le délai de réduction et la gravité du traumatisme (52,9 % au-delà de 6 h dans une série citée) ; apparition parfois tardive.",
+        "points_cles": [
+          {
+            "idee": "risque principal",
+            "mots_cles": [
+              "principal"
+            ]
+          },
+          {
+            "idee": "croît avec le délai de réduction",
+            "mots_cles": [
+              "delai"
+            ]
+          },
+          {
+            "idee": "52,9 % au-delà de 6 h",
+            "mots_cles": [
+              "52",
+              "6"
+            ]
+          },
+          {
+            "idee": "apparition parfois tardive",
+            "mots_cles": [
+              "tardive"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 137,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Complications",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Autres complications : coxarthrose post-traumatique (fréquente), atteinte du sciatique (7 à 18 % des postérieures), ossifications hétérotopiques (après chirurgie ou polytraumatisme), instabilité/récidive (plus rare), thrombose veineuse (prévention systématique), lésions vasculaires (rares mais graves).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quelle complication tardive est fréquente après luxation de hanche ?",
+        "options": [
+          "L'hémophilie",
+          "La luxation controlatérale",
+          "La coxarthrose post-traumatique"
+        ],
+        "reponse": 2
+      },
+      "trou": {
+        "texte": "Complications : ostéonécrose, coxarthrose post-traumatique, atteinte du ____, ossifications hétérotopiques, thrombose.",
+        "reponses": [
+          "sciatique"
+        ]
+      },
+      "libre": {
+        "question": "Citez les complications d'une luxation de hanche.",
+        "reponse_modele": "Ostéonécrose de la tête fémorale, coxarthrose post-traumatique, atteinte du nerf sciatique, ossifications hétérotopiques, instabilité/récidive, thrombose veineuse, lésions vasculaires.",
+        "points_cles": [
+          {
+            "idee": "ostéonécrose",
+            "mots_cles": [
+              "osteonecrose"
+            ]
+          },
+          {
+            "idee": "coxarthrose",
+            "mots_cles": [
+              "coxarthrose"
+            ]
+          },
+          {
+            "idee": "atteinte du sciatique",
+            "mots_cles": [
+              "sciatique"
+            ]
+          },
+          {
+            "idee": "ossifications hétérotopiques",
+            "mots_cles": [
+              "ossification",
+              "heterotopique"
+            ]
+          },
+          {
+            "idee": "thrombose veineuse",
+            "mots_cles": [
+              "thrombose"
+            ]
+          },
+          {
+            "idee": "lésions vasculaires",
+            "mots_cles": [
+              "vasculaire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 138,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Complications",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Le pronostic dépend surtout du délai de réduction, de la violence du traumatisme et des lésions associées (cotyle, tête, nerf). Surveillance clinique et radiologique prolongée.",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "De quoi dépend surtout le pronostic ?",
+        "options": [
+          "Du délai de réduction, de la violence du traumatisme et des lésions associées",
+          "De l'âge du patient uniquement",
+          "Du type d'anesthésie"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Le pronostic dépend surtout du ____ de réduction.",
+        "reponses": [
+          "délai",
+          "delai"
+        ]
+      },
+      "libre": {
+        "question": "De quoi dépend le pronostic d'une luxation de hanche ?",
+        "reponse_modele": "Du délai de réduction, de la violence du traumatisme et des lésions associées (cotyle, tête, nerf) ; surveillance clinique et radiologique prolongée.",
+        "points_cles": [
+          {
+            "idee": "délai de réduction",
+            "mots_cles": [
+              "delai"
+            ]
+          },
+          {
+            "idee": "violence du traumatisme",
+            "mots_cles": [
+              "violence"
+            ]
+          },
+          {
+            "idee": "lésions associées",
+            "mots_cles": [
+              "associee",
+              "cotyle",
+              "nerf"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 139,
+      "domaine": "Orthopédie-traumatologie",
+      "sous_theme": "Hanche - Généralités",
+      "difficulte": 2,
+      "source": "Exposé hanche",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Résumé de l'exposé (conclusion).",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "La luxation traumatique de la hanche est :",
+        "options": [
+          "Une affection chronique de la personne âgée",
+          "Une urgence orthopédique après un traumatisme à haute énergie, à réduire de préférence en moins de 6 heures",
+          "Une complication fréquente de l'ostéoporose"
+        ],
+        "reponse": 1
+      },
+      "trou": {
+        "texte": "Luxation traumatique de la hanche : urgence orthopédique, réduction de préférence en moins de ____ heures, sous anesthésie générale.",
+        "reponses": [
+          "6",
+          "six"
+        ]
+      },
+      "libre": {
+        "question": "Résumez la luxation traumatique de la hanche (conclusion).",
+        "reponse_modele": "Urgence orthopédique après un traumatisme à haute énergie ; diagnostic sur l'attitude vicieuse et le signe du ressort, confirmé par la radiographie du bassin ; réduction en urgence (< 6 h) sous AG, contrôle scanographique, surveillance prolongée ; ostéonécrose et arthrose sont les complications majeures.",
+        "points_cles": [
+          {
+            "idee": "urgence, traumatisme à haute énergie",
+            "mots_cles": [
+              "urgence",
+              "haute energie"
+            ]
+          },
+          {
+            "idee": "attitude vicieuse, signe du ressort, radio du bassin",
+            "mots_cles": [
+              "attitude",
+              "ressort",
+              "radio"
+            ]
+          },
+          {
+            "idee": "réduction < 6 h sous AG, scanner de contrôle",
+            "mots_cles": [
+              "6",
+              "scanner"
+            ]
+          },
+          {
+            "idee": "ostéonécrose et arthrose",
+            "mots_cles": [
+              "osteonecrose",
+              "arthrose"
             ]
           }
         ]

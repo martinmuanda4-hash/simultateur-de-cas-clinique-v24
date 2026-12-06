@@ -88,16 +88,18 @@ check("merge: identical file changes nothing", Q.mergeQuiz({ questions: merged.q
 /* ---- picking the next question */
 const bank = { questions: good.questions.slice(), progress: {} };
 bank.questions.forEach((q) => { bank.progress[q.id] = Q.newProgress(q.id, now); });
-let pick = Q.pickNext(bank, { now });
-check("only new questions: a new one is proposed", pick.kind === "new" && pick.question.id === bank.questions[0].id);
+const first = () => 0;                       // random() = 0 : always the first choice (deterministic tests)
+let pick = Q.pickNext(bank, { now, random: first });
+check("only new questions: a new one is proposed", pick.kind === "new" && !!pick.question);
 // Answer two questions
 const [qa, qb] = bank.questions;
 bank.progress[qa.id] = Q.applyAnswer(bank.progress[qa.id], "wrong", day("2026-11-20"));  // due 2026-11-21 (4 days late)
 bank.progress[qb.id] = Q.applyAnswer(bank.progress[qb.id], "wrong", day("2026-11-23"));  // due 2026-11-24 (1 day late)
-pick = Q.pickNext(bank, { now });
-check("due questions first, the most overdue one", pick.kind === "due" && pick.question.id === qa.id);
-pick = Q.pickNext(bank, { now, excludeIds: [qa.id] });
-check("excludeIds skips the question just seen", pick.question.id === qb.id);
+const seen = new Set();
+for (let i = 0; i < 300; i++) seen.add(Q.pickNext(bank, { now }).question.id);
+check("random draw: due and new questions are both in the pool", seen.has(qa.id) && seen.has(qb.id) && seen.size > 3);
+pick = Q.pickNext(bank, { now, excludeIds: [qa.id], random: first });
+check("excludeIds skips the question just seen", pick.question.id !== qa.id);
 check("theme filter", Q.pickNext(bank, { now, theme: "Thème inexistant" }).question === null);
 // Everything answered and not due -> free review in advance
 const calm = { questions: good.questions.slice(), progress: {} };
@@ -116,8 +118,30 @@ check("acquired questions are not due, and come last in free review", Q.dueQuest
 const lim = { questions: good.questions.slice(), progress: {} };
 lim.questions.forEach((q) => { lim.progress[q.id] = Q.newProgress(q.id, now); });
 lim.progress[lim.questions[0].id] = Q.applyAnswer(lim.progress[lim.questions[0].id], "wrong", now);
-check("daily limit reached stops proposing", Q.pickNext(lim, { now, settings: { limiteQuotidienne: 1 } }).limitReached === true);
-check("limit can be ignored on purpose", Q.pickNext(lim, { now, settings: { limiteQuotidienne: 1 }, ignoreLimit: true }).question !== null);
+check("daily goal never stops the quiz", Q.pickNext(lim, { now, settings: { limiteQuotidienne: 1 } }).limitReached === false && Q.pickNext(lim, { now, settings: { limiteQuotidienne: 1 } }).question !== null);
+// Random mix: all boxes and all subjects appear, and the subject changes from one question to the next
+const mix = { questions: [], progress: {} };
+let nextId = 1;
+["Néphrologie", "Neuro", "Anatomie"].forEach((theme) => {
+  for (let box = 1; box <= 5; box++) for (let k = 0; k < 4; k++) {
+    const id = nextId++;
+    mix.questions.push({ id, theme, type: "qcm", difficulte: 1, question: "q" + id });
+    mix.progress[id] = Object.assign(Q.newProgress(id, now), { boite: box, derniere_reponse: day("2026-11-01").toISOString(), prochaine_revue: "2026-11-20" });
+  }
+});
+let seed = 12345; const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+const boxesSeen = new Set(); const themesSeen = new Set(); let sameThemeTwice = 0; let last = null;
+for (let i = 0; i < 120; i++) {
+  const r = Q.pickNext(mix, { now, random: rnd, lastTheme: last, excludeIds: [] });
+  boxesSeen.add(mix.progress[r.question.id].boite); themesSeen.add(r.question.theme);
+  if (r.question.theme === last) sameThemeTwice += 1;
+  last = r.question.theme;
+}
+check("random mix: all 5 boxes and all subjects come up", boxesSeen.size === 5 && themesSeen.size === 3);
+check("random mix: the subject changes from one question to the next", sameThemeTwice === 0);
+check("random mix: a chosen subject restricts the draw", Q.pickNext(mix, { now, theme: "Neuro", random: rnd }).question.theme === "Neuro");
+const fresh1 = { questions: [{ id: 1, theme: "A" }], progress: { 1: Q.newProgress(1, now) } };
+check("a new question starts in box 1", fresh1.progress[1].boite === 1 && Q.pickNext(fresh1, { now }).kind === "new");
 check("limit counts today's answers only", Q.answeredToday(lim.progress, day("2026-11-26")) === 0 && Q.answeredToday(lim.progress, now) === 1);
 
 /* ---- statistics */

@@ -20,6 +20,7 @@ window.QuizUI = (function () {
     theme: null,    // optional theme filter
     session: { answered: 0, correct: 0 },
     lastId: null,
+    lastTheme: null,
     loaded: false
   };
 
@@ -166,7 +167,7 @@ window.QuizUI = (function () {
     const big = el("div", "quiz-hero-count");
     big.append(el("span", "quiz-hero-number", String(stats.due)), el("span", "quiz-hero-unit", stats.due > 1 ? text.questionsDues : text.questionDue));
     hero.append(big);
-    hero.append(el("span", "hero-meta", text.nouvelles.replace("{n}", stats.fresh) + " · " + text.aujourdhuiCompteur.replace("{n}", today).replace("{max}", quiz.bank.settings.limiteQuotidienne)));
+    hero.append(el("span", "hero-meta", text.nouvelles.replace("{n}", stats.fresh) + " · " + (today >= quiz.bank.settings.limiteQuotidienne ? text.objectifAtteint : text.aujourdhuiCompteur).replace("{n}", today).replace("{max}", quiz.bank.settings.limiteQuotidienne)));
     const play = button(text.uneQuestion, "hero-btn quiz-now", () => nextQuestion(false));
     hero.append(play);
     root.append(hero);
@@ -219,20 +220,17 @@ window.QuizUI = (function () {
       if (forced) { showQuestion(forced, quiz.bank.progress[forced.id] && Engine.isDue(quiz.bank.progress[forced.id], Engine.toDateString(now())) ? "due" : Engine.isNew(quiz.bank.progress[forced.id]) ? "new" : "early"); return; }
     }
     const pick = Engine.pickNext({ questions: quiz.bank.questions, progress: quiz.bank.progress }, {
-      now: now(), theme: quiz.theme, excludeIds: quiz.lastId === null ? [] : [quiz.lastId], ignoreLimit, settings: quiz.bank.settings
+      now: now(), theme: quiz.theme, excludeIds: quiz.lastId === null ? [] : [quiz.lastId], lastTheme: quiz.lastTheme, settings: quiz.bank.settings
     });
     if (pick.question) { showQuestion(pick.question, pick.kind); return; }
     // Maybe the only candidate was the one just seen: allow it.
-    if (!pick.limitReached && quiz.lastId !== null) {
-      const again = Engine.pickNext({ questions: quiz.bank.questions, progress: quiz.bank.progress }, { now: now(), theme: quiz.theme, ignoreLimit, settings: quiz.bank.settings });
+    if (quiz.lastId !== null) {
+      const again = Engine.pickNext({ questions: quiz.bank.questions, progress: quiz.bank.progress }, { now: now(), theme: quiz.theme, lastTheme: quiz.lastTheme, settings: quiz.bank.settings });
       if (again.question) { showQuestion(again.question, again.kind); return; }
     }
     const root = page();
-    root.append(el("h1", "home-title", pick.limitReached ? text.limiteAtteinteTitre : text.rienTitre));
-    root.append(el("p", "home-empty", pick.limitReached
-      ? text.limiteAtteinte.replace("{max}", quiz.bank.settings.limiteQuotidienne)
-      : text.rienARevoir));
-    if (pick.limitReached) root.append(button(text.continuerQuandMeme, "btn-primary btn-block", () => nextQuestion(true)));
+    root.append(el("h1", "home-title", text.rienTitre));
+    root.append(el("p", "home-empty", text.rienARevoir));
     root.append(button(text.terminer, "btn-ghost btn-block", showQuizHome));
   }
 
@@ -424,6 +422,7 @@ window.QuizUI = (function () {
     const after = Engine.applyAnswer(before, result, now(), quiz.bank.settings);
     quiz.bank.progress[question.id] = after;
     quiz.lastId = question.id;
+    quiz.lastTheme = question.theme;
     quiz.session.answered += 1;
     if (result === "correct") quiz.session.correct += 1;
     lastMove[question.id] = { from: before.boite, to: after.boite, acquise: after.acquise && !before.acquise, next: after.prochaine_revue };

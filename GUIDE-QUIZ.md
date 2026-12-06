@@ -23,7 +23,8 @@ Comme dans votre cahier des charges. Précisions :
 - Intervalles par défaut : 1, 2, 4, 7, 15 jours (modifiables dans les réglages, ou dans `DEFAULT_SETTINGS` de `quiz-engine.js`).
 - Bonne réponse : boîte + 1. Une réussite en boîte 5 rend la question « acquise » (plus proposée, sauf en révision libre). Mauvaise : boîte 1. Partielle : même boîte.
 - Un retard ne fait jamais descendre une question. Une révision en avance compte normalement.
-- Prochaine question : la plus en retard parmi les dues, sinon une nouvelle, sinon une révision libre. Limite quotidienne : 30 par défaut, jamais bloquante.
+- Prochaine question : tirée au hasard parmi les questions dues et les nouvelles (une nouvelle question démarre en boîte 1) : on tire d'abord une boîte, puis un thème (différent du précédent quand c'est possible), puis une question. Si le thème est choisi, le tirage se fait dans ce thème. Sans rien de dû ni de nouveau : révision libre, au hasard aussi.
+- Objectif quotidien : 30 par défaut, c'est un minimum visé, jamais un arrêt. Le quiz ne s'arrête pas et ne pose plus de question au-delà.
 
 ## Corriger automatiquement plus tard
 L'écran appelle un « correcteur » : `QuizEngine.correctors.autoEvaluation` aujourd'hui. Pour une correction par mots-clés ou IA, ajoutez `QuizEngine.correctors.mots_cles` (ou `.ia`) avec une méthode `grade(question, reponse) -> { result: "correct" | "partial" | "wrong" }` : `quiz-ui.js` l'utilise dès qu'il existe, sans autre changement. `QuizEngine.detectKeyPoints` repère déjà les points clés dans le texte de l'étudiant, à titre indicatif.
@@ -44,3 +45,6 @@ Réglages du quiz → « Exporter ma progression » crée un fichier `medics-pro
 
 ## Cartes de médecine interne (v24)
 `python3 tools/ajouter-cartes-nephro.py` ajoute les cartes de néphrologie et d'HTA secondaire (ids 32 et plus) à `data/quiz.json`, version 2. Une carte peut porter son propre `domaine` (sinon le `theme` du fichier). Pour la suite : ajouter des cartes dans ce script (ou directement dans le JSON) en augmentant `version`.
+
+## Retirer des cartes
+Le fichier peut contenir `"retirer_ids": [90, 91]` : ces cartes sont retirées une fois sur chaque appareil quand la `version` augmente.

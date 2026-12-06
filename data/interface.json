@@ -1894,9 +1894,6 @@
     "dansJours": "dans {n} jours",
     "suivante": "Suivante",
     "terminer": "Terminer",
-    "limiteAtteinteTitre": "Limite du jour atteinte",
-    "limiteAtteinte": "Vous avez répondu à {max} questions aujourd'hui. Bravo ! Vous pouvez vous arrêter là, ou continuer si vous en avez envie.",
-    "continuerQuandMeme": "Continuer quand même",
     "rienTitre": "Rien à réviser",
     "rienARevoir": "Aucune question ne correspond pour le moment. Revenez plus tard, ou changez de thème.",
     "statTotal": "Questions",
@@ -1920,8 +1917,8 @@
     "rappelEnvoye": "Rappel envoyé.",
     "rappelImpossible": "Impossible d'envoyer un rappel (autorisation ou question manquante).",
     "noteRappels": "Pas de rappel s'il n'y a rien à réviser, ni juste après une réponse. Sur téléphone, installez l'application sur l'écran d'accueil : les rappels hors application dépendent du navigateur et ne sont pas garantis à la minute près.",
-    "limite": "Limite quotidienne",
-    "noteLimite": "Nombre de réponses par jour avant que le quiz vous propose de vous arrêter. Vous pouvez toujours continuer.",
+    "limite": "Objectif quotidien (minimum)",
+    "noteLimite": "Nombre de réponses visé chaque jour. C'est un minimum : le quiz ne s'arrête jamais et vous pouvez répondre à autant de questions que vous voulez.",
     "intervalles": "Intervalles entre les revues (en jours)",
     "noteIntervalles": "Une bonne réponse fait monter la question d'une boîte. Une mauvaise la renvoie en boîte 1. Un retard ne fait jamais descendre une question.",
     "parDefaut": "Valeurs par défaut",
@@ -1975,7 +1972,8 @@
     "iaPartiel": "partiel",
     "iaIncorrect": "à revoir",
     "iaManquants": "Points manquants :",
-    "iaAvertissement": "Corrigé d'après la réponse de référence de la carte. Le choix ci-dessous reste le vôtre."
+    "iaAvertissement": "Corrigé d'après la réponse de référence de la carte. Le choix ci-dessous reste le vôtre.",
+    "objectifAtteint": "Aujourd'hui : {n} (objectif de {max} atteint ✓)"
   },
   "reglages": {
     "titre": "Réglages",

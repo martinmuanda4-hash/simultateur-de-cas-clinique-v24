@@ -477,31 +477,57 @@
     return bank.questions.filter((q) => inScope(q, theme) && isNew(bank.progress[q.id]));
   }
 
+  /** Random element of a list (`random` returns a number in [0, 1)). */
+  function sample(list, random) {
+    return list[Math.min(list.length - 1, Math.floor(random() * list.length))];
+  }
+
   /**
-   * Picks the next question. Order: the most overdue due question; else a new one;
-   * else a free review in advance (soonest first, acquired ones last).
-   * Returns { question, kind: "due" | "new" | "early" | null, limitReached }.
-   * The daily limit is a soft cap: with `ignoreLimit` the student can go on.
+   * Picks the next question at random, to switch quickly between boxes and subjects.
+   * Pool = due questions + new ones (a new question counts as box 1). Draw: a box at random among
+   * those present, then a subject at random inside that box (not the subject just seen when another
+   * one is available), then a question at random. With a subject chosen by the student, the same
+   * draw is made inside that subject. If nothing is due or new, a free review in advance is drawn
+   * the same way (acquired questions last).
+   * Returns { question, kind: "due" | "new" | "early" | null, limitReached: false }.
+   * The daily number is a goal, never a stop: `limitReached` is always false.
+   * Options: theme, excludeIds, lastTheme (subject just seen), random (for tests), now.
    */
   function pickNext(bank, options) {
-    const opts = Object.assign({ now: new Date(), theme: null, excludeIds: [], ignoreLimit: false, settings: null }, options);
-    const config = normalizeSettings(opts.settings);
+    const opts = Object.assign({ now: new Date(), theme: null, excludeIds: [], lastTheme: null, random: Math.random, settings: null }, options);
     const exclude = new Set(opts.excludeIds);
-    if (!opts.ignoreLimit && answeredToday(bank.progress, opts.now) >= config.limiteQuotidienne) {
-      return { question: null, kind: null, limitReached: true };
+    const today = toDateString(opts.now);
+
+    function draw(pool) {
+      if (!pool.length) return null;
+      const boxes = Array.from(new Set(pool.map((item) => item.box))).sort((x, y) => x - y);
+      const box = sample(boxes, opts.random);
+      const inBox = pool.filter((item) => item.box === box);
+      let themes = Array.from(new Set(inBox.map((item) => item.question.theme))).sort((x, y) => x.localeCompare(y, "fr"));
+      if (themes.length > 1 && opts.lastTheme) themes = themes.filter((t) => t !== opts.lastTheme);
+      const theme = sample(themes, opts.random);
+      return sample(inBox.filter((item) => item.question.theme === theme).sort((x, y) => x.question.id - y.question.id), opts.random);
     }
-    const due = dueQuestions(bank, opts.now, opts.theme).filter((q) => !exclude.has(q.id));
-    if (due.length) return { question: due[0], kind: "due", limitReached: false };
-    const fresh = newQuestions(bank, opts.theme).filter((q) => !exclude.has(q.id));
-    if (fresh.length) return { question: fresh[0], kind: "new", limitReached: false };
-    const early = bank.questions
-      .filter((q) => inScope(q, opts.theme) && !exclude.has(q.id) && bank.progress[q.id] && !isNew(bank.progress[q.id]))
-      .sort((a, b) => {
-        const pa = bank.progress[a.id];
-        const pb = bank.progress[b.id];
-        return Number(pa.acquise) - Number(pb.acquise) || pa.prochaine_revue.localeCompare(pb.prochaine_revue) || a.id - b.id;
-      });
-    if (early.length) return { question: early[0], kind: "early", limitReached: false };
+
+    const pool = [];
+    bank.questions.forEach((q) => {
+      if (!inScope(q, opts.theme) || exclude.has(q.id)) return;
+      const progress = bank.progress[q.id];
+      if (isNew(progress)) pool.push({ question: q, kind: "new", box: 1 });
+      else if (isDue(progress, today)) pool.push({ question: q, kind: "due", box: progress.boite });
+    });
+    const chosen = draw(pool);
+    if (chosen) return { question: chosen.question, kind: chosen.kind, limitReached: false };
+
+    const early = [];
+    bank.questions.forEach((q) => {
+      const progress = bank.progress[q.id];
+      if (!inScope(q, opts.theme) || exclude.has(q.id) || !progress || isNew(progress)) return;
+      early.push({ question: q, kind: "early", box: progress.boite, acquise: !!progress.acquise });
+    });
+    const notAcquired = early.filter((item) => !item.acquise);
+    const free = draw(notAcquired.length ? notAcquired : early);
+    if (free) return { question: free.question, kind: "early", limitReached: false };
     return { question: null, kind: null, limitReached: false };
   }
 

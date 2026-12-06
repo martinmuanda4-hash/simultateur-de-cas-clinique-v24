@@ -75,8 +75,15 @@ window.QuizUI = (function () {
       if (!check.ok) return null;
       // Optional "retirer_ids": cards the author withdrew from the bank (removed once, when the version rises).
       const withdrawn = Array.isArray(raw.retirer_ids) ? raw.retirer_ids.filter((n) => Number.isInteger(n)) : [];
+      const imposed = raw.reglages_imposes && typeof raw.reglages_imposes === "object" ? raw.reglages_imposes : null;
       const applyBundled = (removeAbsent) => {
         const report = applyImport(check.quiz, removeAbsent);
+        if (imposed) { // settings the author wants applied once, when the version rises
+          const current = quiz.bank || Store.load();
+          current.settings = Engine.normalizeSettings(Object.assign({}, current.settings, imposed));
+          Store.saveSettings(current.settings);
+          quiz.bank = Store.load();
+        }
         if (withdrawn.length) {
           const current = quiz.bank || Store.load();
           const trimmed = Engine.removeQuestions({ questions: current.questions, progress: current.progress }, withdrawn);
@@ -173,6 +180,26 @@ window.QuizUI = (function () {
     root.append(hero);
     if (quiz.session.answered > 0) {
       root.append(el("p", "quiz-session", text.seance.replace("{n}", quiz.session.answered).replace("{ok}", quiz.session.correct)));
+    }
+
+    // Countdown to the exam + planned reviews for the coming days
+    const examDate = quiz.bank.settings.dateExamen;
+    const daysLeft = examDate ? Engine.diffDays(Engine.toDateString(now()), examDate) : null;
+    if (daysLeft !== null && daysLeft >= 0) {
+      root.append(el("p", "quiz-exam", daysLeft === 0 ? text.examenAujourdhui : (daysLeft === 1 ? text.examenDemain : text.examenDans.replace("{n}", daysLeft))));
+    }
+    const plan = Engine.agenda({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now(), 7, quiz.theme);
+    if (plan.some((day) => day.due > 0)) {
+      root.append(el("h2", "home-section", text.calendrier));
+      const strip = el("div", "quiz-agenda");
+      plan.forEach((day, index) => {
+        const cell = el("div", "quiz-agenda-day" + (index === 0 ? " today" : "") + (day.due === 0 ? " empty" : ""));
+        const [y, m, d] = day.date.split("-").map(Number);
+        const label = index === 0 ? text.aujourdhuiCourt : index === 1 ? text.demainCourt : new Date(y, m - 1, d).toLocaleDateString("fr", { weekday: "short" }).replace(".", "");
+        cell.append(el("span", "quiz-agenda-label", label), el("strong", "quiz-agenda-n", String(day.due)));
+        strip.append(cell);
+      });
+      root.append(strip, el("p", "quiz-note", text.calendrierNote));
     }
 
     // Optional theme filter
@@ -629,6 +656,17 @@ window.QuizUI = (function () {
     limitInput.addEventListener("change", () => { settings.limiteQuotidienne = Number(limitInput.value); save(); limitInput.value = String(quiz.bank.settings.limiteQuotidienne); });
     limit.append(limitInput, el("p", "quiz-note", text.noteLimite));
     root.append(limit);
+
+    // --- Exam date
+    const exam = el("section", "quiz-card");
+    exam.append(el("h2", "quiz-card-title", text.dateExamen));
+    const examInput = el("input", "input");
+    examInput.type = "date";
+    examInput.value = settings.dateExamen || "";
+    examInput.setAttribute("aria-label", text.dateExamen);
+    examInput.addEventListener("change", () => { settings.dateExamen = examInput.value || null; save(); });
+    exam.append(examInput, el("p", "quiz-note", text.noteDateExamen));
+    root.append(exam);
 
     // --- Intervals
     const intervals = el("section", "quiz-card");

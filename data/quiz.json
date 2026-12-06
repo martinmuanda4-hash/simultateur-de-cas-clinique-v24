@@ -1,6 +1,6 @@
 {
   "quiz": "MEDIC'S - Révision (anatomie, médecine interne)",
-  "version": 4,
+  "version": 5,
   "theme": "Anatomie",
   "_lisez_moi": "Chaque carte = une seule idée, avec jusqu'à 3 variantes de difficulté croissante: reconnaissance (qcm ou vrai_faux), trou, libre. L'appli choisit la variante selon la boîte Leitner (voir formats_par_boîte). Si une variante manque, prendre la plus proche. 'reponse' d'un qcm = index de l'option correcte (commence à 0). 'a_verifier' = à confirmer avec le cours. Fusion par 'id'.",
   "formats_par_boite": {
@@ -4817,5 +4817,15 @@
     137,
     138,
     139
-  ]
+  ],
+  "reglages_imposes": {
+    "intervalles": [
+      1,
+      2,
+      3,
+      5,
+      8
+    ],
+    "dateExamen": "2027-01-26"
+  }
 }

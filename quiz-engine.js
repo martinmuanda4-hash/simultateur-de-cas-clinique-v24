@@ -21,7 +21,8 @@
 
   /** Every tunable value lives here (and can be overridden by the user's settings). */
   const DEFAULT_SETTINGS = {
-    intervalles: [1, 2, 4, 7, 15], // days, boxes 1 to 5
+    intervalles: [1, 2, 3, 5, 8], // days, boxes 1 to 5 (short: preparing an exam within weeks)
+    dateExamen: null,              // "YYYY-MM-DD": reviews never slip past the days before the exam
     limiteQuotidienne: 30,
     silenceApresReponseMin: 120, // no notification right after an answer
     fenetreRappelMin: 180, // a reminder may fire up to 3 h after its time
@@ -69,6 +70,7 @@
         input.intervalles.every((n) => Number.isInteger(n) && n >= 1 && n <= 365)) {
       base.intervalles = input.intervalles.slice();
     }
+    if (typeof input.dateExamen === "string" && /^\d{4}-\d{2}-\d{2}$/.test(input.dateExamen)) base.dateExamen = input.dateExamen;
     if (Number.isInteger(input.limiteQuotidienne) && input.limiteQuotidienne >= 1 && input.limiteQuotidienne <= 500) {
       base.limiteQuotidienne = input.limiteQuotidienne;
     }
@@ -334,6 +336,35 @@
   const isNew = (progress) => !progress || !progress.derniere_reponse;
 
   /**
+   * Next review date. With an exam date, a review is never pushed past the last days before the exam:
+   * it is pulled back to one of the 5 days before it (spread by question id, so one day is not flooded).
+   */
+  function scheduleDate(now, interval, examDate, id) {
+    const due = addDays(now, interval);
+    if (!examDate) return due;
+    const today = toDateString(now);
+    if (diffDays(today, examDate) <= 1) return due;
+    const [y, m, d] = examDate.split("-").map(Number);
+    const cap = addDays(new Date(y, m - 1, d), -1 - (Math.abs(Number(id) || 0) % 5));
+    return due > cap && cap > today ? cap : due;
+  }
+
+  /** Reviews planned in the coming days: [{ date, due }], the first entry also holds the overdue ones. */
+  function agenda(bank, now, days, theme) {
+    const today = toDateString(now);
+    const out = [];
+    for (let i = 0; i < days; i++) out.push({ date: addDays(now, i), due: 0 });
+    bank.questions.forEach((q) => {
+      const p = bank.progress[q.id];
+      if (!inScope(q, theme) || !p || isNew(p) || p.acquise) return;
+      const gap = diffDays(today, p.prochaine_revue);
+      const slot = gap <= 0 ? 0 : gap;
+      if (slot < days) out[slot].due += 1;
+    });
+    return out;
+  }
+
+  /**
    * Applies one answer. Rules:
    *   correct -> up one box; success in box 5 makes the question "acquise" (stays in box 5)
    *   wrong   -> back to box 1
@@ -357,7 +388,7 @@
     } else {
       throw new Error("Résultat inconnu : " + result);
     }
-    next.prochaine_revue = addDays(now, config.intervalles[next.boite - 1]);
+    next.prochaine_revue = scheduleDate(now, config.intervalles[next.boite - 1], config.dateExamen, next.id);
     next.derniere_reponse = now.toISOString();
     return next;
   }
@@ -681,7 +712,7 @@
     normalizeSettings, validateQuizFile, resolveView, suggestSelfAssessment, MIX, gradeFill, gradeAssociation, VARIANT_ORDER,
     newProgress, applyAnswer, isNew, isDue,
     mergeQuiz, removeQuestions, buildBackup, parseBackup,
-    answeredToday, dueQuestions, newQuestions, pickNext,
+    answeredToday, agenda, scheduleDate, dueQuestions, newQuestions, pickNext,
     themesOf, computeStats, detectKeyPoints, shouldNotify, buildReminderItems, summarizeReminderItems
   };
 });

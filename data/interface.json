@@ -1973,7 +1973,16 @@
     "iaIncorrect": "à revoir",
     "iaManquants": "Points manquants :",
     "iaAvertissement": "Corrigé d'après la réponse de référence de la carte. Le choix ci-dessous reste le vôtre.",
-    "objectifAtteint": "Aujourd'hui : {n} (objectif de {max} atteint ✓)"
+    "objectifAtteint": "Aujourd'hui : {n} (objectif de {max} atteint ✓)",
+    "calendrier": "Révisions prévues",
+    "calendrierNote": "Nombre de questions à revoir chaque jour (les retards sont comptés dans « Auj. »).",
+    "aujourdhuiCourt": "Auj.",
+    "demainCourt": "Dem.",
+    "examenDans": "Jury dans {n} jours",
+    "examenDemain": "Jury demain",
+    "examenAujourdhui": "Jury aujourd'hui",
+    "dateExamen": "Date de l'examen ou du jury",
+    "noteDateExamen": "Avec une date, les révisions ne sont jamais repoussées au-delà des derniers jours avant l'examen : chaque question est revue juste avant."
   },
   "reglages": {
     "titre": "Réglages",

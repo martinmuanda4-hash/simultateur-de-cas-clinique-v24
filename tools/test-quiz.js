@@ -15,8 +15,8 @@ const day = (s, h = 10) => new Date(s + "T" + String(h).padStart(2, "0") + ":00:
 check("addDays", Q.addDays(day("2026-11-29"), 4) === "2026-12-03");
 check("addDays crosses the year", Q.addDays(day("2026-12-30"), 4) === "2027-01-03");
 check("diffDays", Q.diffDays("2026-11-25", "2026-11-29") === 4);
-check("default intervals", JSON.stringify(Q.DEFAULT_SETTINGS.intervalles) === "[1,2,4,7,15]" && Q.DEFAULT_SETTINGS.limiteQuotidienne === 30);
-check("settings: invalid values fall back", JSON.stringify(Q.normalizeSettings({ intervalles: [1, 2], limiteQuotidienne: -3 }).intervalles) === "[1,2,4,7,15]" && Q.normalizeSettings({ limiteQuotidienne: -3 }).limiteQuotidienne === 30);
+check("default intervals", JSON.stringify(Q.DEFAULT_SETTINGS.intervalles) === "[1,2,3,5,8]" && Q.DEFAULT_SETTINGS.limiteQuotidienne === 30);
+check("settings: invalid values fall back", JSON.stringify(Q.normalizeSettings({ intervalles: [1, 2], limiteQuotidienne: -3 }).intervalles) === "[1,2,3,5,8]" && Q.normalizeSettings({ limiteQuotidienne: -3 }).limiteQuotidienne === 30);
 check("settings: custom intervals kept", Q.normalizeSettings({ intervalles: [1, 3, 5, 9, 20] }).intervalles[4] === 20);
 check("settings: hours validated and capped at 3", JSON.stringify(Q.normalizeSettings({ notifications: { actif: true, heures: ["25:00", "07:30", "12:00", "18:00", "21:00"] } }).notifications.heures) === '["07:30","12:00","18:00"]');
 
@@ -27,13 +27,13 @@ check("new progress is box 1, due today, never answered", p.boite === 1 && p.pro
 p = Q.applyAnswer(p, "correct", now);
 check("correct: box 2, +2 days", p.boite === 2 && p.prochaine_revue === "2026-11-27" && p.nb_reussites === 1);
 p = Q.applyAnswer(p, "correct", now);
-check("correct: box 3, +4 days", p.boite === 3 && p.prochaine_revue === "2026-11-29");
+check("correct: box 3, +3 days", p.boite === 3 && p.prochaine_revue === "2026-11-28");
 p = Q.applyAnswer(p, "partial", now);
-check("partial: same box, rescheduled with that box's interval", p.boite === 3 && p.prochaine_revue === "2026-11-29" && p.nb_reussites === 2 && p.nb_echecs === 0 && p.nb_partielles === 1);
+check("partial: same box, rescheduled with that box's interval", p.boite === 3 && p.prochaine_revue === "2026-11-28" && p.nb_reussites === 2 && p.nb_echecs === 0 && p.nb_partielles === 1);
 p = Q.applyAnswer(p, "correct", now);
-check("correct: box 4, +7 days", p.boite === 4 && p.prochaine_revue === "2026-12-02");
+check("correct: box 4, +5 days", p.boite === 4 && p.prochaine_revue === "2026-11-30");
 p = Q.applyAnswer(p, "correct", now);
-check("correct: box 5, +15 days, not acquired yet", p.boite === 5 && p.prochaine_revue === "2026-12-10" && !p.acquise);
+check("correct: box 5, +8 days, not acquired yet", p.boite === 5 && p.prochaine_revue === "2026-12-03" && !p.acquise);
 p = Q.applyAnswer(p, "correct", now);
 check("success in box 5: acquired, stays in box 5", p.boite === 5 && p.acquise === true);
 p = Q.applyAnswer(p, "wrong", now);
@@ -48,7 +48,7 @@ check("lateness never lowers the box", late.boite === 3);
 // Early review goes up normally
 let early = Q.applyAnswer(Q.newProgress(4, now), "correct", now);
 early = Q.applyAnswer(early, "correct", day("2026-11-26"));
-check("early correct answer goes up normally", early.boite === 3 && early.prochaine_revue === "2026-11-30");
+check("early correct answer goes up normally", early.boite === 3 && early.prochaine_revue === "2026-11-29");
 let threw = false;
 try { Q.applyAnswer(p, "???", now); } catch (e) { threw = true; }
 check("unknown result is rejected", threw);
@@ -233,6 +233,23 @@ const dirty = JSON.parse(JSON.stringify(backup)); dirty.progress[1].boite = 99; 
 const cleaned = Q.parseBackup(dirty, fresh, now);
 check("backup: invalid values are cleaned", cleaned.ok && cleaned.progress[1].boite === 1 && cleaned.progress[2].boite === 1);
 check("backup: does not modify the current bank", fresh.progress[1].boite === 1);
+
+
+/* ---- exam date: reviews are pulled back to the last days before the exam */
+const ex = { intervalles: [1, 2, 3, 5, 8], dateExamen: "2027-01-26" };
+check("exam: far from the exam, the normal interval applies", Q.scheduleDate(day("2026-12-07"), 8, ex.dateExamen, 1) === "2026-12-15");
+const near = Q.scheduleDate(day("2027-01-22"), 8, ex.dateExamen, 1); // 01-30 would be after the exam
+check("exam: never after the day before the exam", near <= "2027-01-25" && near > "2027-01-22");
+const spread = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((id) => Q.scheduleDate(day("2027-01-10"), 30, ex.dateExamen, id)));
+check("exam: reviews are spread over the 5 days before the exam", spread.size === 5 && [...spread].every((d) => d >= "2027-01-21" && d <= "2027-01-25"));
+check("exam: the day after the exam date nothing changes", Q.scheduleDate(day("2027-01-27"), 5, ex.dateExamen, 1) === "2027-02-01");
+check("exam date setting is validated", Q.normalizeSettings({ dateExamen: "demain" }).dateExamen === null && Q.normalizeSettings({ dateExamen: "2027-01-26" }).dateExamen === "2027-01-26");
+/* ---- agenda */
+const ag = { questions: [1, 2, 3, 4, 5].map((id) => ({ id, theme: "A" })), progress: {} };
+const dd = ["2026-11-20", "2026-11-25", "2026-11-26", "2026-11-26", "2026-12-20"];
+ag.questions.forEach((q, i) => { ag.progress[q.id] = Object.assign(Q.newProgress(q.id, now), { boite: 2, derniere_reponse: now.toISOString(), prochaine_revue: dd[i] }); });
+const plan = Q.agenda(ag, now, 7);
+check("agenda: overdue and today are counted together, then day by day", plan[0].due === 2 && plan[1].due === 2 && plan.length === 7 && plan.reduce((a, d) => a + d.due, 0) === 4);
 
 console.log(failed === 0 ? passed + "/" + passed + " vérifications OK" : passed + " OK, " + failed + " ÉCHEC(S)");
 process.exit(failed === 0 ? 0 : 1);

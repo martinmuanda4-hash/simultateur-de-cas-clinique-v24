@@ -20,7 +20,7 @@ Comme dans votre cahier des charges. Précisions :
 2. Ou bien, dans l'application : Quiz, Réglages, « Importer des questions ». Le fichier est vérifié, un résumé est affiché, et les questions absentes du nouveau fichier ne sont supprimées que si vous le confirmez.
 
 ## Règles
-- Intervalles par défaut : 1, 2, 4, 7, 15 jours (modifiables dans les réglages, ou dans `DEFAULT_SETTINGS` de `quiz-engine.js`).
+- Intervalles par défaut : 1, 2, 3, 5, 8 jours (courts, pour une préparation d'examen de quelques semaines) (modifiables dans les réglages, ou dans `DEFAULT_SETTINGS` de `quiz-engine.js`).
 - Bonne réponse : boîte + 1. Une réussite en boîte 5 rend la question « acquise » (plus proposée, sauf en révision libre). Mauvaise : boîte 1. Partielle : même boîte.
 - Un retard ne fait jamais descendre une question. Une révision en avance compte normalement.
 - Prochaine question : les questions dont la date de révision est arrivée passent en premier ; quand plus aucune n'est due, les nouvelles (qui démarrent en boîte 1) suivent. Le tirage se fait au hasard : on tire d'abord une boîte, puis un thème (différent du précédent quand c'est possible), puis une question. Si le thème est choisi, le tirage se fait dans ce thème. Sans rien de dû ni de nouveau : révision libre, au hasard aussi.
@@ -48,3 +48,7 @@ Réglages du quiz → « Exporter ma progression » crée un fichier `medics-pro
 
 ## Retirer des cartes
 Le fichier peut contenir `"retirer_ids": [90, 91]` : ces cartes sont retirées une fois sur chaque appareil quand la `version` augmente.
+
+## Date d'examen et calendrier
+- Réglages, « Date de l'examen ou du jury » : les révisions ne sont jamais repoussées au-delà des 5 derniers jours avant l'examen (réparties selon l'id de la question pour ne pas tout concentrer sur un jour). L'accueil du quiz affiche le compte à rebours et le nombre de révisions prévues pour les 7 prochains jours.
+- `"reglages_imposes": {"intervalles": [...], "dateExamen": "AAAA-MM-JJ"}` dans quiz.json : appliqué une fois sur chaque appareil quand la `version` augmente.

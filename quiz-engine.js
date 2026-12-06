@@ -484,7 +484,7 @@
 
   /**
    * Picks the next question at random, to switch quickly between boxes and subjects.
-   * Pool = due questions + new ones (a new question counts as box 1). Draw: a box at random among
+   * Due questions come first; when none is due, the new ones (a new question counts as box 1). Draw: a box at random among
    * those present, then a subject at random inside that box (not the subject just seen when another
    * one is available), then a question at random. With a subject chosen by the student, the same
    * draw is made inside that subject. If nothing is due or new, a free review in advance is drawn
@@ -516,7 +516,9 @@
       if (isNew(progress)) pool.push({ question: q, kind: "new", box: 1 });
       else if (isDue(progress, today)) pool.push({ question: q, kind: "due", box: progress.boite });
     });
-    const chosen = draw(pool);
+    // Due questions come first (they must be seen on their date); new ones follow once none is due.
+    const dueOnly = pool.filter((item) => item.kind === "due");
+    const chosen = draw(dueOnly.length ? dueOnly : pool);
     if (chosen) return { question: chosen.question, kind: chosen.kind, limitReached: false };
 
     const early = [];

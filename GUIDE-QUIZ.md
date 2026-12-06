@@ -23,7 +23,7 @@ Comme dans votre cahier des charges. Précisions :
 - Intervalles par défaut : 1, 2, 4, 7, 15 jours (modifiables dans les réglages, ou dans `DEFAULT_SETTINGS` de `quiz-engine.js`).
 - Bonne réponse : boîte + 1. Une réussite en boîte 5 rend la question « acquise » (plus proposée, sauf en révision libre). Mauvaise : boîte 1. Partielle : même boîte.
 - Un retard ne fait jamais descendre une question. Une révision en avance compte normalement.
-- Prochaine question : tirée au hasard parmi les questions dues et les nouvelles (une nouvelle question démarre en boîte 1) : on tire d'abord une boîte, puis un thème (différent du précédent quand c'est possible), puis une question. Si le thème est choisi, le tirage se fait dans ce thème. Sans rien de dû ni de nouveau : révision libre, au hasard aussi.
+- Prochaine question : les questions dont la date de révision est arrivée passent en premier ; quand plus aucune n'est due, les nouvelles (qui démarrent en boîte 1) suivent. Le tirage se fait au hasard : on tire d'abord une boîte, puis un thème (différent du précédent quand c'est possible), puis une question. Si le thème est choisi, le tirage se fait dans ce thème. Sans rien de dû ni de nouveau : révision libre, au hasard aussi.
 - Objectif quotidien : 30 par défaut, c'est un minimum visé, jamais un arrêt. Le quiz ne s'arrête pas et ne pose plus de question au-delà.
 
 ## Corriger automatiquement plus tard

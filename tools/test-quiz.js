@@ -97,9 +97,11 @@ bank.progress[qa.id] = Q.applyAnswer(bank.progress[qa.id], "wrong", day("2026-11
 bank.progress[qb.id] = Q.applyAnswer(bank.progress[qb.id], "wrong", day("2026-11-23"));  // due 2026-11-24 (1 day late)
 const seen = new Set();
 for (let i = 0; i < 300; i++) seen.add(Q.pickNext(bank, { now }).question.id);
-check("random draw: due and new questions are both in the pool", seen.has(qa.id) && seen.has(qb.id) && seen.size > 3);
+check("due questions come before the new ones", seen.size === 2 && seen.has(qa.id) && seen.has(qb.id));
+const onlyDue = Q.pickNext(bank, { now, excludeIds: [qa.id, qb.id] });
+check("no due question left: a new one is proposed", onlyDue.kind === "new");
 pick = Q.pickNext(bank, { now, excludeIds: [qa.id], random: first });
-check("excludeIds skips the question just seen", pick.question.id !== qa.id);
+check("excludeIds skips the question just seen", pick.question.id === qb.id);
 check("theme filter", Q.pickNext(bank, { now, theme: "Thème inexistant" }).question === null);
 // Everything answered and not due -> free review in advance
 const calm = { questions: good.questions.slice(), progress: {} };

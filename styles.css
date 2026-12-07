@@ -914,3 +914,21 @@ body.no-scroll { overflow: hidden; }
 .quiz-agenda-day.empty { opacity: .55; }
 .quiz-agenda-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: capitalize; }
 .quiz-agenda-n { font-size: 18px; font-weight: 900; color: var(--ink); }
+
+/* Quiz: departments, confidence, jury, own questions */
+.quiz-depts { display: flex; flex-direction: column; gap: 8px; }
+.quiz-dept { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.quiz-dept.on { border-color: var(--blue); background: var(--blue-light); }
+.quiz-dept-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 900; }
+.quiz-dept-count { color: var(--muted); font-weight: 800; }
+.quiz-dept-sub { font-size: 12px; font-weight: 700; color: var(--muted); }
+.quiz-confidence { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.quiz-confidence-label { font-size: 13px; font-weight: 800; color: var(--muted); }
+.quiz-jury-list { display: flex; flex-direction: column; gap: 10px; }
+.quiz-jury-verdict { font-weight: 900; }
+.quiz-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.quiz-field-label { font-size: 13px; font-weight: 800; color: var(--muted); }
+.quiz-mine { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.quiz-mine-text { flex: 1; font-size: 14px; font-weight: 700; }
+.quiz-link:disabled { opacity: .5; }
+.quiz-links { grid-template-columns: 1fr 1fr; }

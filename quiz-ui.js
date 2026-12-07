@@ -12,12 +12,20 @@ window.QuizUI = (function () {
   const Notifications = window.QuizNotifications;
 
   const ICON_QUIZ = "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 17h.01";
+  const ICON_PLUS = "M12 5v14M5 12h14";
+  const ICON_ALERT = "M12 8v5M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z";
+  const ICON_TARGET = "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z";
   const ICON_CHART = "M4 20V10M10 20V4M16 20v-7M22 20H2";
   const ICON_GEAR = "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z";
 
   const quiz = {
     bank: null,     // { meta, questions, progress, settings }
     theme: null,    // optional theme filter
+    domaine: null,  // optional department filter
+    confidence: null, // "sure" | "unsure" | null, for the question on screen
+    mode: null,     // null | "errors" (practice without recording)
+    errorQueue: [],
+    jury: null,
     session: { answered: 0, correct: 0 },
     lastId: null,
     lastTheme: null,
@@ -148,7 +156,7 @@ window.QuizUI = (function () {
   }
 
   function counts() {
-    const stats = Engine.computeStats({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now(), quiz.theme);
+    const stats = Engine.computeStats({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now(), quiz.theme, quiz.domaine);
     return { stats, today: Engine.answeredToday(quiz.bank.progress, now()) };
   }
 
@@ -157,6 +165,8 @@ window.QuizUI = (function () {
   /* ------------------------------------------------------------------ */
 
   function showQuizHome() {
+    quiz.mode = null;
+    quiz.jury = null;
     if (!quiz.bank) loadBank();
     const text = T();
     const root = page();
@@ -182,13 +192,32 @@ window.QuizUI = (function () {
       root.append(el("p", "quiz-session", text.seance.replace("{n}", quiz.session.answered).replace("{ok}", quiz.session.correct)));
     }
 
+    const errorCount = Engine.errorsToday({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now()).length;
+    const row = el("div", "quiz-links");
+    [
+      [text.modeJury, ICON_TARGET, showJurySetup],
+      [errorCount ? text.erreursDuJour.replace("{n}", errorCount) : text.erreursAucune, ICON_ALERT, errorCount ? startErrorSession : null],
+      [text.ajouterQuestion, ICON_PLUS, showAddQuestion],
+      [text.statistiques, ICON_CHART, showStats],
+      [text.reglages, ICON_GEAR, showSettings]
+    ].forEach(([label, icon, action]) => {
+      const tile = el("button", "tile tile-express quiz-link");
+      tile.type = "button";
+      const holder = el("span", "tile-icon");
+      holder.append(iconSvg(icon, 22));
+      tile.append(holder, el("span", "tile-name", label));
+      if (action) tile.addEventListener("click", action); else tile.disabled = true;
+      row.append(tile);
+    });
+    root.append(row);
+
     // Countdown to the exam + planned reviews for the coming days
     const examDate = quiz.bank.settings.dateExamen;
     const daysLeft = examDate ? Engine.diffDays(Engine.toDateString(now()), examDate) : null;
     if (daysLeft !== null && daysLeft >= 0) {
       root.append(el("p", "quiz-exam", daysLeft === 0 ? text.examenAujourdhui : (daysLeft === 1 ? text.examenDemain : text.examenDans.replace("{n}", daysLeft))));
     }
-    const plan = Engine.agenda({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now(), 7, quiz.theme);
+    const plan = Engine.agenda({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now(), 7, quiz.theme, quiz.domaine);
     if (plan.some((day) => day.due > 0)) {
       root.append(el("h2", "home-section", text.calendrier));
       const strip = el("div", "quiz-agenda");
@@ -202,8 +231,29 @@ window.QuizUI = (function () {
       root.append(strip, el("p", "quiz-note", text.calendrierNote));
     }
 
+    // Departments: questions written (target), seen, mastered
+    root.append(el("h2", "home-section", text.departements));
+    const deptList = el("div", "quiz-depts");
+    Engine.domainStats({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now(), quiz.bank.settings).forEach((d) => {
+      if (d.total === 0 && !Engine.JURY_DEPARTMENTS.includes(d.domaine)) return;
+      const card = el("button", "quiz-dept" + (quiz.domaine === d.domaine ? " on" : ""));
+      card.type = "button";
+      card.setAttribute("aria-pressed", quiz.domaine === d.domaine ? "true" : "false");
+      const head = el("span", "quiz-dept-head");
+      head.append(el("strong", null, d.domaine), el("span", "quiz-dept-count", d.total + "/" + d.objectif));
+      const track = el("span", "quiz-bar-track");
+      const fill = el("span", "quiz-bar-fill tone-b3");
+      fill.style.width = Math.min(100, Math.round((100 * d.total) / d.objectif)) + "%";
+      track.append(fill);
+      const sub = el("span", "quiz-dept-sub", text.deptDetail.replace("{vues}", d.seen).replace("{maitrisees}", d.mastered).replace("{dues}", d.due));
+      card.append(head, track, sub);
+      card.addEventListener("click", () => { quiz.domaine = quiz.domaine === d.domaine ? null : d.domaine; quiz.theme = null; showQuizHome(); });
+      deptList.append(card);
+    });
+    root.append(deptList, el("p", "quiz-note", text.deptNote));
+
     // Optional theme filter
-    const themes = Engine.themesOf(quiz.bank);
+    const themes = Engine.themesOf(quiz.bank, quiz.domaine);
     if (themes.length > 1) {
       root.append(el("h2", "home-section", text.filtreTheme));
       const chips = el("div", "quiz-chips");
@@ -217,17 +267,6 @@ window.QuizUI = (function () {
       root.append(chips);
     }
 
-    const row = el("div", "quiz-links");
-    [[text.statistiques, ICON_CHART, showStats], [text.reglages, ICON_GEAR, showSettings]].forEach(([label, icon, action]) => {
-      const tile = el("button", "tile tile-express quiz-link");
-      tile.type = "button";
-      const holder = el("span", "tile-icon");
-      holder.append(iconSvg(icon, 22));
-      tile.append(holder, el("span", "tile-name", label));
-      tile.addEventListener("click", action);
-      row.append(tile);
-    });
-    root.append(row);
   }
 
   /** Back to the main menu of the app (showHome of app.js). */
@@ -242,17 +281,25 @@ window.QuizUI = (function () {
   function nextQuestion(ignoreLimit, forcedId) {
     if (!quiz.bank) loadBank();
     const text = T();
+    if (quiz.mode === "errors") {
+      const stored = quiz.errorQueue.length ? quiz.bank.questions.find((q) => q.id === quiz.errorQueue[0]) : null;
+      if (stored) { showQuestion(stored, "errors"); return; }
+      const done = page();
+      done.append(el("h1", "home-title", text.erreursFiniTitre), el("p", "home-empty", text.erreursFini));
+      done.append(button(text.terminer, "btn-primary btn-block", finishSession));
+      return;
+    }
     if (forcedId !== undefined) {
       const forced = quiz.bank.questions.find((q) => q.id === forcedId);
       if (forced) { showQuestion(forced, quiz.bank.progress[forced.id] && Engine.isDue(quiz.bank.progress[forced.id], Engine.toDateString(now())) ? "due" : Engine.isNew(quiz.bank.progress[forced.id]) ? "new" : "early"); return; }
     }
     const pick = Engine.pickNext({ questions: quiz.bank.questions, progress: quiz.bank.progress }, {
-      now: now(), theme: quiz.theme, excludeIds: quiz.lastId === null ? [] : [quiz.lastId], lastTheme: quiz.lastTheme, settings: quiz.bank.settings
+      now: now(), theme: quiz.theme, domaine: quiz.domaine, excludeIds: quiz.lastId === null ? [] : [quiz.lastId], lastTheme: quiz.lastTheme, settings: quiz.bank.settings
     });
     if (pick.question) { showQuestion(pick.question, pick.kind); return; }
     // Maybe the only candidate was the one just seen: allow it.
     if (quiz.lastId !== null) {
-      const again = Engine.pickNext({ questions: quiz.bank.questions, progress: quiz.bank.progress }, { now: now(), theme: quiz.theme, lastTheme: quiz.lastTheme, settings: quiz.bank.settings });
+      const again = Engine.pickNext({ questions: quiz.bank.questions, progress: quiz.bank.progress }, { now: now(), theme: quiz.theme, domaine: quiz.domaine, lastTheme: quiz.lastTheme, settings: quiz.bank.settings });
       if (again.question) { showQuestion(again.question, again.kind); return; }
     }
     const root = page();
@@ -261,7 +308,7 @@ window.QuizUI = (function () {
     root.append(button(text.terminer, "btn-ghost btn-block", showQuizHome));
   }
 
-  const KIND_LABELS = { due: "kindDue", new: "kindNew", early: "kindEarly" };
+  const KIND_LABELS = { due: "kindDue", new: "kindNew", early: "kindEarly", errors: "kindErreurs" };
 
   function questionHeader(root, question, kind) {
     const text = T();
@@ -273,10 +320,30 @@ window.QuizUI = (function () {
     if (progress && !Engine.isNew(progress)) bar.append(el("span", "quiz-badge", text.boite + " " + progress.boite));
     root.append(bar);
     if (kind === "early") root.append(el("p", "quiz-note", text.noteEnAvance));
+    if (kind === "errors") root.append(el("p", "quiz-note", text.noteErreurs));
     root.append(el("h1", "quiz-question", question.question));
+    if (kind !== "errors" && !quiz.jury) {
+      const row = el("div", "quiz-confidence");
+      row.append(el("span", "quiz-confidence-label", text.confiance));
+      [["sure", text.confianceSure], ["unsure", text.confianceDoute]].forEach(([value, label]) => {
+        const chip = el("button", "quiz-chip" + (quiz.confidence === value ? " on" : ""), label);
+        chip.type = "button";
+        chip.setAttribute("aria-pressed", quiz.confidence === value ? "true" : "false");
+        chip.addEventListener("click", () => {
+          quiz.confidence = quiz.confidence === value ? null : value;
+          Array.from(row.querySelectorAll(".quiz-chip")).forEach((c, i) => {
+            const on = quiz.confidence === ["sure", "unsure"][i];
+            c.classList.toggle("on", on); c.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        });
+        row.append(chip);
+      });
+      root.append(row);
+    }
   }
 
   function showQuestion(stored, kind) {
+    quiz.confidence = null;
     const root = page();
     const progress = quiz.bank.progress[stored.id];
     const attempts = progress ? progress.nb_reussites + progress.nb_echecs + progress.nb_partielles : 0;
@@ -445,8 +512,16 @@ window.QuizUI = (function () {
   const lastMove = {};
 
   function record(question, result) {
+    if (quiz.mode === "errors") { // practice only: the calendar of reviews is left untouched
+      delete lastMove[question.id];
+      quiz.errorQueue = quiz.errorQueue.filter((id) => id !== question.id);
+      if (result !== "correct") quiz.errorQueue.push(question.id);
+      quiz.session.answered += 1;
+      if (result === "correct") quiz.session.correct += 1;
+      return;
+    }
     const before = quiz.bank.progress[question.id] || Engine.newProgress(question.id, now());
-    const after = Engine.applyAnswer(before, result, now(), quiz.bank.settings);
+    const after = Engine.applyAnswer(before, result, now(), quiz.bank.settings, quiz.confidence);
     quiz.bank.progress[question.id] = after;
     quiz.lastId = question.id;
     quiz.lastTheme = question.theme;
@@ -501,12 +576,15 @@ window.QuizUI = (function () {
     }
 
     const move = lastMove[question.id];
+    if (quiz.mode === "errors") root.append(el("p", "quiz-note", result === "correct" ? text.erreursReussie : text.erreursRevient));
     if (move) {
       let line;
       if (move.acquise) line = text.deplacementAcquise;
       else if (result === "wrong") line = text.deplacementRetour.replace("{date}", when(move.next));
-      else if (result === "partial") line = text.deplacementMeme.replace("{b}", move.to).replace("{date}", when(move.next));
+      else if (result === "partial" || move.to === move.from) line = text.deplacementMeme.replace("{b}", move.to).replace("{date}", when(move.next));
       else line = text.deplacementMonte.replace("{b}", move.to).replace("{date}", when(move.next));
+      if (quiz.confidence === "unsure" && result === "correct" && move.to === move.from && !move.acquise) line = text.confianceHesitation + " " + line;
+      if (quiz.confidence === "sure" && result === "wrong") line = text.confianceErreurSure;
       root.append(el("p", "quiz-move", line));
     }
 
@@ -516,7 +594,251 @@ window.QuizUI = (function () {
   }
 
   function finishSession() {
+    quiz.mode = null;
+    quiz.errorQueue = [];
+    quiz.jury = null;
     showQuizHome();
+  }
+
+
+  /* ------------------------------------------------------------------ */
+  /* Error session (practice, the calendar of reviews is not changed)    */
+  /* ------------------------------------------------------------------ */
+
+  function startErrorSession() {
+    quiz.mode = "errors";
+    quiz.errorQueue = Engine.errorsToday({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now()).map((q) => q.id);
+    nextQuestion(false);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Jury mode: mock oral, no correction until the end                   */
+  /* ------------------------------------------------------------------ */
+
+  function showJurySetup() {
+    if (!quiz.bank) loadBank();
+    const text = T();
+    const root = page();
+    root.append(backButton(text.retourQuiz, showQuizHome), el("h1", "home-title", text.modeJury), el("p", "quiz-note", text.juryExplication));
+    let domaine = quiz.domaine;
+    let count = 20;
+    const stats = Engine.domainStats({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now(), quiz.bank.settings).filter((d) => d.total > 0);
+    root.append(el("h2", "home-section", text.juryDepartement));
+    const deptChips = el("div", "quiz-chips");
+    const countChips = el("div", "quiz-chips");
+    const startBtn = button(text.juryCommencer, "btn-primary btn-block", () => startJury(domaine, count));
+    const refresh = () => {
+      Array.from(deptChips.children).forEach((c) => c.classList.toggle("on", c.dataset.value === (domaine || "")));
+      Array.from(countChips.children).forEach((c) => c.classList.toggle("on", Number(c.dataset.value) === count));
+      const available = quiz.bank.questions.filter((q) => !domaine || Engine.domainOf(q) === domaine).length;
+      startBtn.disabled = available === 0;
+      note.textContent = available === 0 ? text.juryAucune : text.juryDisponibles.replace("{n}", Math.min(count, available)).replace("{total}", available);
+    };
+    [[ "", text.tousThemes ]].concat(stats.map((d) => [d.domaine, d.domaine + " (" + d.total + ")"])).forEach(([value, label]) => {
+      const chip = el("button", "quiz-chip", label); chip.type = "button"; chip.dataset.value = value;
+      chip.addEventListener("click", () => { domaine = value || null; refresh(); });
+      deptChips.append(chip);
+    });
+    root.append(deptChips, el("h2", "home-section", text.juryNombre));
+    [10, 20, 30, 50].forEach((n) => {
+      const chip = el("button", "quiz-chip", String(n)); chip.type = "button"; chip.dataset.value = String(n);
+      chip.addEventListener("click", () => { count = n; refresh(); });
+      countChips.append(chip);
+    });
+    const note = el("p", "quiz-note");
+    root.append(countChips, note, startBtn);
+    refresh();
+  }
+
+  /** A view that can be answered without immediate feedback (never a matching exercise). */
+  function juryView(stored) {
+    const progress = quiz.bank.progress[stored.id];
+    const attempts = progress ? progress.nb_reussites + progress.nb_echecs + progress.nb_partielles : 0;
+    for (let k = 0; k < 6; k++) {
+      const view = Engine.resolveView(stored, k % 2 ? 4 : 5, attempts + k);
+      if (view.type !== "association") return view;
+    }
+    return Engine.resolveView(stored, 5, attempts);
+  }
+
+  function startJury(domaine, count) {
+    const ids = Engine.juryPick({ questions: quiz.bank.questions, progress: quiz.bank.progress }, domaine, count);
+    if (!ids.length) return;
+    quiz.mode = null;
+    quiz.jury = {
+      domaine, index: 0,
+      items: ids.map((id) => ({ view: juryView(quiz.bank.questions.find((q) => q.id === id)), result: null, answer: null, recorded: false }))
+    };
+    showJuryQuestion();
+  }
+
+  function showJuryQuestion() {
+    const text = T();
+    const jury = quiz.jury;
+    if (!jury || jury.index >= jury.items.length) { showJuryResult(); return; }
+    const item = jury.items[jury.index];
+    const question = item.view;
+    const root = page();
+    const head = el("div", "quiz-meta");
+    head.append(el("span", "quiz-badge", text.juryQuestionN.replace("{i}", jury.index + 1).replace("{n}", jury.items.length)), el("span", "quiz-badge", question.theme));
+    root.append(head);
+    const track = el("div", "quiz-bar-track");
+    const fill = el("div", "quiz-bar-fill tone-b3");
+    fill.style.width = Math.round((100 * jury.index) / jury.items.length) + "%";
+    track.append(fill);
+    root.append(track, el("h1", "quiz-question", question.question));
+    const answered = (result, answer) => { item.result = result; item.answer = answer; jury.index += 1; showJuryQuestion(); };
+    if (question.type === "qcm") {
+      const list = el("div", "quiz-options");
+      question.options.forEach((option, index) => {
+        const choice = el("button", "quiz-option", option);
+        choice.type = "button";
+        choice.addEventListener("click", () => answered(Engine.correctors.qcm.grade(question, { choix: index }).result, { choix: index }));
+        list.append(choice);
+      });
+      root.append(list);
+    } else if (question.type === "trou") {
+      const input = el("input", "input quiz-fill");
+      input.type = "text"; input.autocomplete = "off"; input.autocapitalize = "none"; input.spellcheck = false;
+      input.placeholder = text.placeholderTrou;
+      const go = (typed) => answered(Engine.gradeFill(question, typed), { typed });
+      const form = el("form", "quiz-fill-form");
+      form.addEventListener("submit", (event) => { event.preventDefault(); go(input.value); });
+      const ok = button(text.valider, "btn-primary", () => go(input.value)); ok.type = "submit";
+      form.append(input, ok);
+      root.append(form, button(text.jeNeSaisPas, "btn-ghost btn-block", () => go("")));
+      setTimeout(() => { try { input.focus(); } catch (error) { /* no focus */ } }, 50);
+    } else {
+      const area = el("textarea", "input quiz-answer");
+      area.rows = 5; area.placeholder = text.placeholderOuverte;
+      root.append(area, button(text.juryReponduSuite, "btn-primary btn-block", () => answered(null, { written: area.value })));
+    }
+    root.append(button(text.juryArreter, "btn-ghost btn-block quiz-quit", () => { jury.items = jury.items.slice(0, Math.max(1, jury.index)); jury.index = jury.items.length; showJuryResult(); }));
+  }
+
+  function showJuryResult() {
+    const text = T();
+    const jury = quiz.jury;
+    const root = page();
+    root.append(el("h1", "home-title", text.juryResultat));
+    // Automatically graded answers are recorded once, with the correction shown below.
+    jury.items.forEach((item) => {
+      if (item.result && !item.recorded) { item.recorded = true; record(item.view, item.result); }
+    });
+    const summary = el("div", "quiz-summary");
+    root.append(summary);
+    const list = el("div", "quiz-jury-list");
+    root.append(list);
+    const render = () => {
+      const graded = jury.items.filter((i) => i.result);
+      const good = graded.filter((i) => i.result === "correct").length;
+      summary.innerHTML = "";
+      [[good + "/" + jury.items.length, text.juryScore], [graded.filter((i) => i.result === "partial").length, text.juryPartiels], [jury.items.length - graded.length, text.juryAJuger]].forEach(([value, label]) => {
+        const cell = el("div", "quiz-summary-cell");
+        cell.append(el("span", "quiz-summary-value", String(value)), el("span", "quiz-summary-label", label));
+        summary.append(cell);
+      });
+      list.innerHTML = "";
+      jury.items.forEach((item, n) => {
+        const q = item.view;
+        const card = el("section", "quiz-card quiz-jury-item" + (item.result ? " tone-" + { correct: "good", partial: "mid", wrong: "bad" }[item.result] : ""));
+        card.append(el("h2", "quiz-card-title", (n + 1) + ". " + q.question));
+        if (q.type === "qcm") {
+          card.append(el("p", "quiz-model-text", text.votreReponse + " : " + (item.answer && item.answer.choix !== undefined ? q.options[item.answer.choix] : "–")));
+          card.append(el("p", "quiz-model-text", text.reponseAttendue + " : " + q.options[q.reponse]));
+        } else if (q.type === "trou") {
+          card.append(el("p", "quiz-model-text", text.votreReponse + " : " + ((item.answer && item.answer.typed) || "–")));
+          card.append(el("p", "quiz-model-text", text.reponseAttendue + " : " + q.reponses[0]));
+        } else {
+          if (item.answer && item.answer.written && item.answer.written.trim()) card.append(el("p", "quiz-model-text", text.votreReponse + " : " + item.answer.written));
+          card.append(el("p", "quiz-model-text", text.reponseModele + " : " + q.reponse_modele));
+          if (!item.result) {
+            const choices = el("div", "quiz-self");
+            [["correct", text.jeSavais, "good"], ["partial", text.partiellement, "mid"], ["wrong", text.jeNeSavaisPas, "bad"]].forEach(([value, label, tone]) => {
+              choices.append(button(label, "quiz-self-btn tone-" + tone, () => {
+                item.result = value; item.recorded = true; record(q, value); render();
+              }));
+            });
+            card.append(el("h3", "quiz-model-sub", text.etesVous), choices);
+          }
+        }
+        if (item.result) card.append(el("strong", "quiz-jury-verdict", text["resultat_" + item.result]));
+        if (q.explication) card.append(el("p", "quiz-note", q.explication));
+        list.append(card);
+      });
+    };
+    render();
+    root.append(button(text.terminer, "btn-primary btn-block", finishSession));
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Adding a question from the phone                                    */
+  /* ------------------------------------------------------------------ */
+
+  const addForm = { domaine: null, theme: "" };
+
+  function showAddQuestion() {
+    if (!quiz.bank) loadBank();
+    const text = T();
+    const root = page();
+    root.append(backButton(text.retourQuiz, showQuizHome), el("h1", "home-title", text.ajouterQuestion), el("p", "quiz-note", text.ajoutExplication));
+    const domains = Array.from(new Set(Engine.JURY_DEPARTMENTS.concat(quiz.bank.questions.map(Engine.domainOf))));
+    if (!addForm.domaine) addForm.domaine = quiz.domaine || domains[0];
+    const card = el("section", "quiz-card");
+    const field = (label, node) => { const wrap = el("label", "quiz-field"); wrap.append(el("span", "quiz-field-label", label), node); card.append(wrap); return node; };
+    const select = el("select", "input");
+    domains.forEach((d) => { const option = el("option", null, d); option.value = d; select.append(option); });
+    select.value = addForm.domaine;
+    field(text.ajoutDepartement, select);
+    const theme = el("input", "input");
+    theme.type = "text"; theme.value = addForm.theme; theme.placeholder = text.ajoutThemePlaceholder; theme.setAttribute("list", "quiz-theme-list");
+    const datalist = el("datalist"); datalist.id = "quiz-theme-list";
+    const fillThemes = () => {
+      datalist.innerHTML = "";
+      Engine.themesOf(quiz.bank, select.value).forEach((t) => { const option = el("option"); option.value = t; datalist.append(option); });
+    };
+    fillThemes();
+    select.addEventListener("change", () => { addForm.domaine = select.value; fillThemes(); });
+    field(text.ajoutTheme, theme); card.append(datalist);
+    const question = el("textarea", "input"); question.rows = 3; question.placeholder = text.ajoutQuestionPlaceholder;
+    field(text.ajoutQuestion, question);
+    const answer = el("textarea", "input"); answer.rows = 4; answer.placeholder = text.ajoutReponsePlaceholder;
+    field(text.ajoutReponse, answer);
+    const message = el("p", "quiz-note");
+    card.append(message);
+    card.append(button(text.ajoutEnregistrer, "btn-primary btn-block", () => {
+      const persoIds = quiz.bank.questions.filter((q) => q.perso).map((q) => q.id);
+      const id = Math.max(Engine.PERSO_FIRST_ID - 1, ...persoIds) + 1;
+      const made = Engine.makePersoQuestion({ id, domaine: select.value, theme: theme.value, question: question.value, reponse: answer.value });
+      if (!made.ok) { message.textContent = made.errors.join(" "); message.className = "quiz-warn"; return; }
+      quiz.bank.questions = quiz.bank.questions.concat([made.question]);
+      quiz.bank.progress[id] = Engine.newProgress(id, now());
+      Store.saveQuestions(quiz.bank.meta || { quiz: "MEDIC'S", version: 1 }, quiz.bank.questions);
+      persist();
+      quiz.bank = Store.load();
+      addForm.domaine = select.value; addForm.theme = theme.value.trim();
+      showToastMessage(text.ajoutFait);
+      showAddQuestion();
+    }));
+    root.append(card);
+
+    const mine = quiz.bank.questions.filter((q) => q.perso).slice(-8).reverse();
+    if (mine.length) {
+      root.append(el("h2", "home-section", text.ajoutMesQuestions.replace("{n}", quiz.bank.questions.filter((q) => q.perso).length)));
+      mine.forEach((q) => {
+        const row = el("div", "quiz-mine");
+        row.append(el("span", "quiz-mine-text", Engine.domainOf(q) + " · " + q.theme + " : " + q.question));
+        row.append(button(text.ajoutSupprimer, "btn-ghost", () => {
+          if (typeof window.confirm === "function" && !window.confirm(text.ajoutSupprimerConfirm)) return;
+          const trimmed = Engine.removeQuestions({ questions: quiz.bank.questions, progress: quiz.bank.progress }, [q.id]);
+          Store.saveQuestions(quiz.bank.meta || { quiz: "MEDIC'S", version: 1 }, trimmed.questions);
+          Store.saveProgress(trimmed.progress);
+          quiz.bank = Store.load();
+          showAddQuestion();
+        }));
+        root.append(row);
+      });
+    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -745,6 +1067,10 @@ window.QuizUI = (function () {
           button(text.restaurerConfirmer, "btn-primary", () => {
             quiz.bank.progress = parsed.progress;
             quiz.bank.settings = parsed.settings;
+            if (parsed.persoAdded.length) {
+              quiz.bank.questions = quiz.bank.questions.concat(parsed.persoAdded);
+              Store.saveQuestions(quiz.bank.meta || { quiz: "MEDIC'S", version: 1 }, quiz.bank.questions);
+            }
             persist();
             Notifications.schedule(quiz.bank.settings).catch(() => {});
             showToastMessage(text.restaurerFait);

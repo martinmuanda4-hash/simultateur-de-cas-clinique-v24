@@ -24,6 +24,7 @@
     intervalles: [1, 2, 3, 5, 8], // days, boxes 1 to 5 (short: preparing an exam within weeks)
     dateExamen: null,              // "YYYY-MM-DD": reviews never slip past the days before the exam
     limiteQuotidienne: 30,
+    objectifParDomaine: 500,       // target number of questions per department
     silenceApresReponseMin: 120, // no notification right after an answer
     fenetreRappelMin: 180, // a reminder may fire up to 3 h after its time
     notifications: { actif: true, heures: ["08:00", "13:00", "19:00"] }
@@ -71,6 +72,7 @@
       base.intervalles = input.intervalles.slice();
     }
     if (typeof input.dateExamen === "string" && /^\d{4}-\d{2}-\d{2}$/.test(input.dateExamen)) base.dateExamen = input.dateExamen;
+    if (Number.isInteger(input.objectifParDomaine) && input.objectifParDomaine >= 1 && input.objectifParDomaine <= 5000) base.objectifParDomaine = input.objectifParDomaine;
     if (Number.isInteger(input.limiteQuotidienne) && input.limiteQuotidienne >= 1 && input.limiteQuotidienne <= 500) {
       base.limiteQuotidienne = input.limiteQuotidienne;
     }
@@ -350,13 +352,13 @@
   }
 
   /** Reviews planned in the coming days: [{ date, due }], the first entry also holds the overdue ones. */
-  function agenda(bank, now, days, theme) {
+  function agenda(bank, now, days, theme, domaine) {
     const today = toDateString(now);
     const out = [];
     for (let i = 0; i < days; i++) out.push({ date: addDays(now, i), due: 0 });
     bank.questions.forEach((q) => {
       const p = bank.progress[q.id];
-      if (!inScope(q, theme) || !p || isNew(p) || p.acquise) return;
+      if (!inScope(q, theme, domaine) || !p || isNew(p) || p.acquise) return;
       const gap = diffDays(today, p.prochaine_revue);
       const slot = gap <= 0 ? 0 : gap;
       if (slot < days) out[slot].due += 1;
@@ -372,24 +374,33 @@
    * Being late NEVER moves a question down: nothing here depends on how overdue it was.
    * A review done early is handled exactly like a normal one.
    */
-  function applyAnswer(progress, result, now, settings) {
+  /**
+   * Applies an answer. `confidence` (optional, "sure" | "unsure") is what the student felt before answering:
+   *   correct but unsure -> counted as partial (stays in its box: not mastered yet);
+   *   wrong but sure     -> back to box 1 and due again today (a confident error is the one that sticks).
+   */
+  function applyAnswer(progress, result, now, settings, confidence) {
     const config = normalizeSettings(settings);
     const next = Object.assign(newProgress(progress.id, now), progress);
-    if (result === "correct") {
+    let effective = result;
+    if (confidence === "unsure" && result === "correct") effective = "partial";
+    if (effective === "correct") {
       if (next.boite >= BOX_COUNT) next.acquise = true;
       else next.boite += 1;
       next.nb_reussites += 1;
-    } else if (result === "wrong") {
+    } else if (effective === "wrong") {
       next.boite = 1;
       next.acquise = false;
       next.nb_echecs += 1;
-    } else if (result === "partial") {
+    } else if (effective === "partial") {
       next.nb_partielles += 1;
     } else {
       throw new Error("Résultat inconnu : " + result);
     }
     next.prochaine_revue = scheduleDate(now, config.intervalles[next.boite - 1], config.dateExamen, next.id);
+    if (effective === "wrong" && confidence === "sure") next.prochaine_revue = toDateString(now);
     next.derniere_reponse = now.toISOString();
+    next.dernier_resultat = effective;
     return next;
   }
 
@@ -421,7 +432,7 @@
       byId.set(q.id, q);
       if (!progress[q.id]) progress[q.id] = newProgress(q.id, now);
     });
-    const absentes = stored.questions.filter((q) => !incomingIds.has(q.id)).map((q) => q.id);
+    const absentes = stored.questions.filter((q) => !incomingIds.has(q.id) && !q.perso).map((q) => q.id);
     // File order first (it is the teaching order), absent questions keep their place at the end.
     const questions = incoming.questions.concat(stored.questions.filter((q) => !incomingIds.has(q.id)));
     return { questions, progress, added, updated, unchanged, absentes };
@@ -432,7 +443,8 @@
     return {
       medics: "sauvegarde-quiz", format: 1, exportedAt: (now || new Date()).toISOString(),
       quiz: bank.meta ? { quiz: bank.meta.quiz, version: bank.meta.version } : null,
-      settings: bank.settings, progress: bank.progress
+      settings: bank.settings, progress: bank.progress,
+      perso: bank.questions.filter((q) => q.perso)
     };
   }
 
@@ -445,6 +457,13 @@
       return { ok: false, errors: ["Ce fichier n'est pas une sauvegarde MEDIC'S (il doit venir du bouton « Exporter ma progression »)."] };
     }
     const known = new Set(bank.questions.map((q) => q.id));
+    // Questions the student wrote on the phone travel with the backup.
+    const persoAdded = [];
+    (Array.isArray(data.perso) ? data.perso : []).forEach((q) => {
+      if (q && q.perso === true && Number.isInteger(q.id) && q.id >= PERSO_FIRST_ID && !known.has(q.id) && isText(q.theme) && isText(q.question) && q.variantes && typeof q.variantes === "object") {
+        persoAdded.push(q); known.add(q.id);
+      }
+    });
     const progress = Object.assign({}, bank.progress);
     const restored = [];
     const ignored = [];
@@ -458,12 +477,13 @@
         boite: box,
         prochaine_revue: typeof entry.prochaine_revue === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.prochaine_revue) ? entry.prochaine_revue : toDateString(now || new Date()),
         nb_reussites: Number(entry.nb_reussites) || 0, nb_echecs: Number(entry.nb_echecs) || 0, nb_partielles: Number(entry.nb_partielles) || 0,
-        acquise: entry.acquise === true, derniere_reponse: typeof entry.derniere_reponse === "string" ? entry.derniere_reponse : null
+        acquise: entry.acquise === true, derniere_reponse: typeof entry.derniere_reponse === "string" ? entry.derniere_reponse : null,
+        dernier_resultat: ["correct", "partial", "wrong"].includes(entry.dernier_resultat) ? entry.dernier_resultat : null
       });
       progress[id] = clean;
       restored.push(id);
     });
-    return { ok: true, errors: [], restored, ignored, progress, settings: normalizeSettings(data.settings), exportedAt: data.exportedAt || null, quiz: data.quiz || null };
+    return { ok: true, errors: [], restored, ignored, persoAdded, progress, settings: normalizeSettings(data.settings), exportedAt: data.exportedAt || null, quiz: data.quiz || null };
   }
 
   /** Removes questions (and their progress) after the user confirmed. */
@@ -478,8 +498,10 @@
   /* Choosing the next question                                          */
   /* ------------------------------------------------------------------ */
 
-  function inScope(question, theme) {
-    return !theme || question.theme === theme;
+  const domainOf = (question) => question.domaine || "Autre";
+
+  function inScope(question, theme, domaine) {
+    return (!theme || question.theme === theme) && (!domaine || domainOf(question) === domaine);
   }
 
   /** How many answers were given today (derniere_reponse is the last one per question). */
@@ -493,10 +515,10 @@
     return !!progress && !isNew(progress) && !progress.acquise && progress.prochaine_revue <= today;
   }
 
-  function dueQuestions(bank, now, theme) {
+  function dueQuestions(bank, now, theme, domaine) {
     const today = toDateString(now);
     return bank.questions
-      .filter((q) => inScope(q, theme) && isDue(bank.progress[q.id], today))
+      .filter((q) => inScope(q, theme, domaine) && isDue(bank.progress[q.id], today))
       .sort((a, b) => {
         const pa = bank.progress[a.id];
         const pb = bank.progress[b.id];
@@ -504,8 +526,8 @@
       });
   }
 
-  function newQuestions(bank, theme) {
-    return bank.questions.filter((q) => inScope(q, theme) && isNew(bank.progress[q.id]));
+  function newQuestions(bank, theme, domaine) {
+    return bank.questions.filter((q) => inScope(q, theme, domaine) && isNew(bank.progress[q.id]));
   }
 
   /** Random element of a list (`random` returns a number in [0, 1)). */
@@ -525,7 +547,7 @@
    * Options: theme, excludeIds, lastTheme (subject just seen), random (for tests), now.
    */
   function pickNext(bank, options) {
-    const opts = Object.assign({ now: new Date(), theme: null, excludeIds: [], lastTheme: null, random: Math.random, settings: null }, options);
+    const opts = Object.assign({ now: new Date(), theme: null, domaine: null, excludeIds: [], lastTheme: null, random: Math.random, settings: null }, options);
     const exclude = new Set(opts.excludeIds);
     const today = toDateString(opts.now);
 
@@ -542,7 +564,7 @@
 
     const pool = [];
     bank.questions.forEach((q) => {
-      if (!inScope(q, opts.theme) || exclude.has(q.id)) return;
+      if (!inScope(q, opts.theme, opts.domaine) || exclude.has(q.id)) return;
       const progress = bank.progress[q.id];
       if (isNew(progress)) pool.push({ question: q, kind: "new", box: 1 });
       else if (isDue(progress, today)) pool.push({ question: q, kind: "due", box: progress.boite });
@@ -555,7 +577,7 @@
     const early = [];
     bank.questions.forEach((q) => {
       const progress = bank.progress[q.id];
-      if (!inScope(q, opts.theme) || exclude.has(q.id) || !progress || isNew(progress)) return;
+      if (!inScope(q, opts.theme, opts.domaine) || exclude.has(q.id) || !progress || isNew(progress)) return;
       early.push({ question: q, kind: "early", box: progress.boite, acquise: !!progress.acquise });
     });
     const notAcquired = early.filter((item) => !item.acquise);
@@ -565,15 +587,93 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Departments, error session, jury mode, own questions                */
+  /* ------------------------------------------------------------------ */
+
+  const PERSO_FIRST_ID = 100000;
+  const JURY_DEPARTMENTS = ["Neuropsychiatrie", "Pédiatrie", "Gynéco-obstétrique", "Chirurgie", "Médecine interne"];
+
+  /** Per department: questions written, seen at least once, mastered (box 4-5 or acquired), due today. */
+  function domainStats(bank, now, settings) {
+    const config = normalizeSettings(settings);
+    const today = toDateString(now);
+    const map = new Map();
+    JURY_DEPARTMENTS.forEach((name) => map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifParDomaine }));
+    bank.questions.forEach((q) => {
+      const name = domainOf(q);
+      if (!map.has(name)) map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifParDomaine });
+      const entry = map.get(name);
+      const p = bank.progress[q.id];
+      entry.total += 1;
+      if (p && !isNew(p)) {
+        entry.seen += 1;
+        if (p.acquise || p.boite >= 4) entry.mastered += 1;
+        if (isDue(p, today)) entry.due += 1;
+      }
+    });
+    return Array.from(map.values());
+  }
+
+  /** Questions missed or hesitated on today (last result wrong or partial), most recent first. */
+  function errorsToday(bank, now) {
+    const today = toDateString(now);
+    return bank.questions.filter((q) => {
+      const p = bank.progress[q.id];
+      if (!p || !p.derniere_reponse || toDateString(new Date(p.derniere_reponse)) !== today) return false;
+      if (p.dernier_resultat) return p.dernier_resultat === "wrong" || p.dernier_resultat === "partial";
+      return p.boite === 1 && p.nb_echecs > 0;
+    }).sort((a, b) => bank.progress[b.id].derniere_reponse.localeCompare(bank.progress[a.id].derniere_reponse));
+  }
+
+  /** Mock oral: `count` ids from a department (or everything), shuffled, subjects alternating. */
+  function juryPick(bank, domaine, count, random) {
+    const rnd = random || Math.random;
+    const groups = new Map();
+    bank.questions.filter((q) => !domaine || domainOf(q) === domaine).forEach((q) => {
+      if (!groups.has(q.theme)) groups.set(q.theme, []);
+      groups.get(q.theme).push(q.id);
+    });
+    const shuffle = (list) => { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } return list; };
+    const queues = shuffle(Array.from(groups.values()).map((ids) => shuffle(ids.slice())));
+    const picked = [];
+    while (picked.length < count && queues.some((queue) => queue.length)) {
+      shuffle(queues).forEach((queue) => { if (queue.length && picked.length < count) picked.push(queue.shift()); });
+    }
+    return picked;
+  }
+
+  /** Builds a question written by the student (same shape as a card of quiz.json, flagged `perso`). */
+  function makePersoQuestion(input) {
+    const text = (value) => String(value || "").trim();
+    const errors = [];
+    if (!text(input.question)) errors.push("La question est vide.");
+    if (!text(input.reponse)) errors.push("La réponse est vide.");
+    if (!text(input.theme)) errors.push("Le thème est vide.");
+    if (!text(input.domaine)) errors.push("Le département est vide.");
+    if (!Number.isInteger(input.id) || input.id < PERSO_FIRST_ID) errors.push("Identifiant invalide.");
+    if (errors.length) return { ok: false, errors };
+    const keywords = Array.from(new Set(normalizeText(input.reponse).split(" ").filter((w) => w.length >= 6))).slice(0, 4);
+    const card = {
+      id: input.id, domaine: text(input.domaine), sous_theme: text(input.theme), difficulte: 2, source: "Mes questions",
+      explication: text(input.explication),
+      libre: { question: text(input.question), reponse_modele: text(input.reponse),
+        points_cles: keywords.length ? [{ idee: text(input.reponse).slice(0, 120), mots_cles: keywords }] : [] }
+    };
+    const check = validateQuizFile({ quiz: "perso", version: 1, theme: text(input.domaine), cartes: [card] });
+    if (!check.ok) return { ok: false, errors: check.errors };
+    return { ok: true, question: Object.assign(check.quiz.questions[0], { perso: true }) };
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Statistics                                                          */
   /* ------------------------------------------------------------------ */
 
-  function themesOf(bank) {
-    return Array.from(new Set(bank.questions.map((q) => q.theme))).sort((a, b) => a.localeCompare(b, "fr"));
+  function themesOf(bank, domaine) {
+    return Array.from(new Set(bank.questions.filter((q) => !domaine || domainOf(q) === domaine).map((q) => q.theme))).sort((a, b) => a.localeCompare(b, "fr"));
   }
 
-  function computeStats(bank, now, theme) {
-    const scope = bank.questions.filter((q) => inScope(q, theme));
+  function computeStats(bank, now, theme, domaine) {
+    const scope = bank.questions.filter((q) => inScope(q, theme, domaine));
     const boxes = [0, 0, 0, 0, 0];
     let acquired = 0;
     let fresh = 0;
@@ -596,7 +696,7 @@
       boxes,
       acquired,
       fresh,
-      due: dueQuestions(bank, now, theme).length,
+      due: dueQuestions(bank, now, theme, domaine).length,
       successes, failures, partials,
       successRate: attempts ? Math.round((100 * successes) / attempts) : null
     };
@@ -712,7 +812,7 @@
     normalizeSettings, validateQuizFile, resolveView, suggestSelfAssessment, MIX, gradeFill, gradeAssociation, VARIANT_ORDER,
     newProgress, applyAnswer, isNew, isDue,
     mergeQuiz, removeQuestions, buildBackup, parseBackup,
-    answeredToday, agenda, scheduleDate, dueQuestions, newQuestions, pickNext,
+    answeredToday, agenda, scheduleDate, domainStats, errorsToday, juryPick, makePersoQuestion, PERSO_FIRST_ID, JURY_DEPARTMENTS, domainOf, dueQuestions, newQuestions, pickNext,
     themesOf, computeStats, detectKeyPoints, shouldNotify, buildReminderItems, summarizeReminderItems
   };
 });

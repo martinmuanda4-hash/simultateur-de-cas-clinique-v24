@@ -251,5 +251,55 @@ ag.questions.forEach((q, i) => { ag.progress[q.id] = Object.assign(Q.newProgress
 const plan = Q.agenda(ag, now, 7);
 check("agenda: overdue and today are counted together, then day by day", plan[0].due === 2 && plan[1].due === 2 && plan.length === 7 && plan.reduce((a, d) => a + d.due, 0) === 4);
 
+
+/* ---- confidence */
+const c0 = Q.newProgress(7, now);
+const unsure = Q.applyAnswer(c0, "correct", now, null, "unsure");
+check("confidence: correct but unsure does not go up", unsure.boite === 1 && unsure.nb_partielles === 1 && unsure.dernier_resultat === "partial");
+const sureWrong = Q.applyAnswer(Q.applyAnswer(c0, "correct", now), "wrong", now, null, "sure");
+check("confidence: a sure mistake is due again today, in box 1", sureWrong.boite === 1 && sureWrong.prochaine_revue === "2026-11-25");
+const plainWrong = Q.applyAnswer(Q.applyAnswer(c0, "correct", now), "wrong", now);
+check("no confidence: a mistake is due tomorrow", plainWrong.prochaine_revue === "2026-11-26");
+check("confidence: sure and correct goes up normally", Q.applyAnswer(c0, "correct", now, null, "sure").boite === 2);
+/* ---- departments */
+const dep = { questions: [
+  { id: 1, theme: "A", domaine: "Médecine interne" }, { id: 2, theme: "B", domaine: "Médecine interne" },
+  { id: 3, theme: "C", domaine: "Pédiatrie" }, { id: 4, theme: "D" }], progress: {} };
+dep.questions.forEach((q) => { dep.progress[q.id] = Q.newProgress(q.id, now); });
+dep.progress[1] = Object.assign(Q.newProgress(1, now), { boite: 4, derniere_reponse: now.toISOString(), prochaine_revue: "2026-11-25" });
+dep.progress[2] = Object.assign(Q.newProgress(2, now), { boite: 2, derniere_reponse: now.toISOString(), prochaine_revue: "2026-12-30" });
+const ds = Q.domainStats(dep, now, null);
+const mi = ds.find((d) => d.domaine === "Médecine interne");
+check("departments: counts written, seen, mastered, due", mi.total === 2 && mi.seen === 2 && mi.mastered === 1 && mi.due === 1 && mi.objectif === 500);
+check("departments: the 5 jury departments always listed, unknown ones as Autre", ds.length >= 6 && ds.some((d) => d.domaine === "Autre" && d.total === 1) && ds.find((d) => d.domaine === "Neuropsychiatrie").total === 0);
+check("department filter restricts the draw", [...Array(40)].every(() => Q.pickNext(dep, { now, domaine: "Pédiatrie" }).question.id === 3));
+check("themes of one department only", JSON.stringify(Q.themesOf(dep, "Médecine interne")) === '["A","B"]');
+/* ---- error session */
+const er = { questions: [1, 2, 3, 4].map((id) => ({ id, theme: "T" })), progress: {} };
+er.questions.forEach((q) => { er.progress[q.id] = Q.newProgress(q.id, now); });
+er.progress[1] = Q.applyAnswer(er.progress[1], "wrong", now);
+er.progress[2] = Q.applyAnswer(er.progress[2], "partial", now);
+er.progress[3] = Q.applyAnswer(er.progress[3], "correct", now);
+er.progress[4] = Q.applyAnswer(Q.newProgress(4, day("2026-11-20")), "wrong", day("2026-11-20"));
+check("errors of the day: wrong and partial answers of today only", JSON.stringify(Q.errorsToday(er, now).map((q) => q.id.toString()).sort()) === '["1","2"]');
+/* ---- jury */
+const big = { questions: [], progress: {} };
+for (let i = 1; i <= 60; i++) big.questions.push({ id: i, theme: "T" + (i % 6), domaine: i % 2 ? "Chirurgie" : "Pédiatrie" });
+const jp = Q.juryPick(big, "Chirurgie", 12, rnd);
+check("jury: right number, only that department, no duplicates", jp.length === 12 && new Set(jp).size === 12 && jp.every((id) => id % 2 === 1));
+check("jury: subjects alternate", new Set(jp.slice(0, 3).map((id) => big.questions[id - 1].theme)).size === 3);
+check("jury: never more than available", Q.juryPick(big, "Chirurgie", 100, rnd).length === 30);
+/* ---- own questions */
+const mp = Q.makePersoQuestion({ id: 100000, domaine: "Pédiatrie", theme: "Convulsion fébrile", question: "Définir la convulsion fébrile ?", reponse: "Crise convulsive avec fièvre chez l'enfant de 6 mois à 5 ans, sans infection du système nerveux central." });
+check("own question: valid card, flagged perso", mp.ok && mp.question.perso === true && mp.question.type === "carte" && mp.question.domaine === "Pédiatrie" && !!mp.question.variantes.libre);
+check("own question: empty fields refused", !Q.makePersoQuestion({ id: 100000, domaine: "X", theme: "", question: "", reponse: "" }).ok && !Q.makePersoQuestion({ id: 5, domaine: "X", theme: "t", question: "q", reponse: "r" }).ok);
+const withPerso = { questions: [mp.question], progress: { 100000: Q.newProgress(100000, now) } };
+const mrg = Q.mergeQuiz(withPerso, { questions: [{ id: 1, type: "carte", theme: "A" }] }, now);
+check("own question: kept by a merge and never proposed for removal", mrg.questions.some((q) => q.id === 100000) && mrg.absentes.length === 0);
+const bkp = JSON.parse(JSON.stringify(Q.buildBackup(Object.assign({ meta: { quiz: "x", version: 1 }, settings: Q.DEFAULT_SETTINGS }, withPerso), now)));
+const empty = { questions: [], progress: {} };
+const back = Q.parseBackup(bkp, empty, now);
+check("own question: restored from a backup on a new phone", back.ok && back.persoAdded.length === 1 && back.restored.includes(100000));
+
 console.log(failed === 0 ? passed + "/" + passed + " vérifications OK" : passed + " OK, " + failed + " ÉCHEC(S)");
 process.exit(failed === 0 ? 0 : 1);

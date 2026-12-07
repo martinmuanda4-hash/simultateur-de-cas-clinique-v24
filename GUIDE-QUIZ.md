@@ -52,3 +52,10 @@ Le fichier peut contenir `"retirer_ids": [90, 91]` : ces cartes sont retirées u
 ## Date d'examen et calendrier
 - Réglages, « Date de l'examen ou du jury » : les révisions ne sont jamais repoussées au-delà des 5 derniers jours avant l'examen (réparties selon l'id de la question pour ne pas tout concentrer sur un jour). L'accueil du quiz affiche le compte à rebours et le nombre de révisions prévues pour les 7 prochains jours.
 - `"reglages_imposes": {"intervalles": [...], "dateExamen": "AAAA-MM-JJ"}` dans quiz.json : appliqué une fois sur chaque appareil quand la `version` augmente.
+
+## Fonctions de préparation d'examen (v30)
+- **Départements** : le champ `domaine` des cartes. Les 5 départements du jury sont toujours listés avec un objectif de 500 questions (`objectifParDomaine`). Toucher un département filtre le quiz.
+- **Mode jury** : série au hasard dans un département (thèmes en alternance), sans correction avant la fin ; les résultats alimentent le calendrier Leitner.
+- **Erreurs du jour** : rattrapage des questions ratées ou hésitées aujourd'hui ; ne modifie pas le calendrier.
+- **Confiance** : « Sûr·e » / « J'hésite » avant de répondre. Réussite hésitante = la question ne monte pas ; erreur sûre = boîte 1 et retour le jour même.
+- **Ajouter une question** : écrite sur le téléphone (ids à partir de 100000, champ `perso`), jamais supprimée par une mise à jour du fichier, incluse dans « Exporter ma progression ».

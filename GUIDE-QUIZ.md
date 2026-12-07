@@ -59,3 +59,8 @@ Le fichier peut contenir `"retirer_ids": [90, 91]` : ces cartes sont retirées u
 - **Erreurs du jour** : rattrapage des questions ratées ou hésitées aujourd'hui ; ne modifie pas le calendrier.
 - **Confiance** : « Sûr·e » / « J'hésite » avant de répondre. Réussite hésitante = la question ne monte pas ; erreur sûre = boîte 1 et retour le jour même.
 - **Ajouter une question** : écrite sur le téléphone (ids à partir de 100000, champ `perso`), jamais supprimée par une mise à jour du fichier, incluse dans « Exporter ma progression ».
+
+## Mettre mes questions écrites sur le téléphone dans le fichier de base
+1. Quiz, « Ajouter une question », « Exporter mes questions » : un fichier `medics-mes-questions-AAAA-MM-JJ.json` est créé (la sauvegarde de progression convient aussi).
+2. Le donner à Claude, ou lancer `python3 tools/importer-questions-perso.py fichier.json` : les questions reçoivent un id officiel, `version` augmente et `migrations_perso` est rempli.
+3. Au prochain chargement, chaque téléphone transfère la progression de la question perso vers la question officielle et supprime la copie perso (aucun doublon, aucune progression perdue).

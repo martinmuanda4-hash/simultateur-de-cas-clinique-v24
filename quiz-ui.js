@@ -22,6 +22,7 @@ window.QuizUI = (function () {
     bank: null,     // { meta, questions, progress, settings }
     theme: null,    // optional theme filter
     domaine: null,  // optional department filter
+    deptOpen: false, // departments list unfolded?
     confidence: null, // "sure" | "unsure" | null, for the question on screen
     mode: null,     // null | "errors" (practice without recording)
     errorQueue: [],
@@ -83,6 +84,7 @@ window.QuizUI = (function () {
       if (!check.ok) return null;
       // Optional "retirer_ids": cards the author withdrew from the bank (removed once, when the version rises).
       const withdrawn = Array.isArray(raw.retirer_ids) ? raw.retirer_ids.filter((n) => Number.isInteger(n)) : [];
+      const migrations = raw.migrations_perso && typeof raw.migrations_perso === "object" ? raw.migrations_perso : null;
       const imposed = raw.reglages_imposes && typeof raw.reglages_imposes === "object" ? raw.reglages_imposes : null;
       const applyBundled = (removeAbsent) => {
         const report = applyImport(check.quiz, removeAbsent);
@@ -91,6 +93,15 @@ window.QuizUI = (function () {
           current.settings = Engine.normalizeSettings(Object.assign({}, current.settings, imposed));
           Store.saveSettings(current.settings);
           quiz.bank = Store.load();
+        }
+        if (migrations) { // own questions now part of the base file: keep their progress, drop the own copy
+          const current = quiz.bank || Store.load();
+          const moved = Engine.migratePerso({ questions: current.questions, progress: current.progress }, migrations);
+          if (moved.moved.length) {
+            Store.saveQuestions({ quiz: check.quiz.quiz, version: check.quiz.version }, moved.questions);
+            Store.saveProgress(moved.progress);
+            quiz.bank = Store.load();
+          }
         }
         if (withdrawn.length) {
           const current = quiz.bank || Store.load();
@@ -231,10 +242,18 @@ window.QuizUI = (function () {
       root.append(strip, el("p", "quiz-note", text.calendrierNote));
     }
 
-    // Departments: questions written (target), seen, mastered
-    root.append(el("h2", "home-section", text.departements));
+    // Departments (folded): questions written (target), seen, mastered
+    const deptStats = Engine.domainStats({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now(), quiz.bank.settings);
+    const fold = el("details", "quiz-fold");
+    fold.open = quiz.deptOpen === true;
+    fold.addEventListener("toggle", () => { quiz.deptOpen = fold.open; });
+    const totalWritten = deptStats.reduce((n, d) => n + d.total, 0);
+    const totalTarget = deptStats.filter((d) => d.total > 0 || Engine.JURY_DEPARTMENTS.includes(d.domaine)).reduce((n, d) => n + d.objectif, 0);
+    fold.append(el("summary", "quiz-fold-summary", quiz.domaine
+      ? text.departementActif.replace("{nom}", quiz.domaine)
+      : text.departements + " · " + totalWritten + "/" + totalTarget));
     const deptList = el("div", "quiz-depts");
-    Engine.domainStats({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now(), quiz.bank.settings).forEach((d) => {
+    deptStats.forEach((d) => {
       if (d.total === 0 && !Engine.JURY_DEPARTMENTS.includes(d.domaine)) return;
       const card = el("button", "quiz-dept" + (quiz.domaine === d.domaine ? " on" : ""));
       card.type = "button";
@@ -250,7 +269,8 @@ window.QuizUI = (function () {
       card.addEventListener("click", () => { quiz.domaine = quiz.domaine === d.domaine ? null : d.domaine; quiz.theme = null; showQuizHome(); });
       deptList.append(card);
     });
-    root.append(deptList, el("p", "quiz-note", text.deptNote));
+    fold.append(deptList, el("p", "quiz-note", text.deptNote));
+    root.append(fold);
 
     // Optional theme filter
     const themes = Engine.themesOf(quiz.bank, quiz.domaine);
@@ -823,6 +843,15 @@ window.QuizUI = (function () {
     root.append(card);
 
     const mine = quiz.bank.questions.filter((q) => q.perso).slice(-8).reverse();
+    if (quiz.bank.questions.some((q) => q.perso)) {
+      const share = el("section", "quiz-card");
+      share.append(el("h2", "quiz-card-title", text.ajoutExportTitre), el("p", "quiz-note", text.ajoutExportNote));
+      share.append(button(text.ajoutExporter, "btn-blue btn-block", () => {
+        downloadJson(Engine.exportPerso(quiz.bank, now()), "medics-mes-questions-" + Engine.toDateString(now()) + ".json");
+        showToastMessage(text.exportFait);
+      }));
+      root.append(share);
+    }
     if (mine.length) {
       root.append(el("h2", "home-section", text.ajoutMesQuestions.replace("{n}", quiz.bank.questions.filter((q) => q.perso).length)));
       mine.forEach((q) => {
@@ -990,6 +1019,29 @@ window.QuizUI = (function () {
     exam.append(examInput, el("p", "quiz-note", text.noteDateExamen));
     root.append(exam);
 
+    // --- Objectives per department
+    const goals = el("section", "quiz-card");
+    goals.append(el("h2", "quiz-card-title", text.objectifsTitre));
+    const goalGrid = el("div", "quiz-goals");
+    Engine.domainStats({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now(), settings).forEach((d) => {
+      if (d.total === 0 && !Engine.JURY_DEPARTMENTS.includes(d.domaine)) return;
+      const cell = el("label", "quiz-goal");
+      const input = el("input", "input");
+      input.type = "number"; input.min = "1"; input.max = "5000"; input.value = String(d.objectif);
+      input.addEventListener("change", () => {
+        const next = Object.assign({}, settings.objectifs);
+        next[d.domaine] = Number(input.value);
+        settings.objectifs = next;
+        save();
+        settings.objectifs = quiz.bank.settings.objectifs;
+        input.value = String(settings.objectifs[d.domaine] || quiz.bank.settings.objectifParDomaine);
+      });
+      cell.append(el("span", null, d.domaine), input);
+      goalGrid.append(cell);
+    });
+    goals.append(goalGrid, el("p", "quiz-note", text.objectifsNote));
+    root.append(goals);
+
     // --- Intervals
     const intervals = el("section", "quiz-card");
     intervals.append(el("h2", "quiz-card-title", text.intervalles));
@@ -1024,6 +1076,17 @@ window.QuizUI = (function () {
   }
 
   /** Export / restore of the student's progress (new phone, cleared browser data). */
+  function downloadJson(data, filename) {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+  }
+
   function buildBackupCard() {
     const text = T();
     const card = el("section", "quiz-card");

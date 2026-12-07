@@ -24,7 +24,8 @@
     intervalles: [1, 2, 3, 5, 8], // days, boxes 1 to 5 (short: preparing an exam within weeks)
     dateExamen: null,              // "YYYY-MM-DD": reviews never slip past the days before the exam
     limiteQuotidienne: 30,
-    objectifParDomaine: 500,       // target number of questions per department
+    objectifParDomaine: 500,       // default target of questions per department
+    objectifs: {},                 // { "Pédiatrie": 600, ... } target of a given department
     silenceApresReponseMin: 120, // no notification right after an answer
     fenetreRappelMin: 180, // a reminder may fire up to 3 h after its time
     notifications: { actif: true, heures: ["08:00", "13:00", "19:00"] }
@@ -72,6 +73,12 @@
       base.intervalles = input.intervalles.slice();
     }
     if (typeof input.dateExamen === "string" && /^\d{4}-\d{2}-\d{2}$/.test(input.dateExamen)) base.dateExamen = input.dateExamen;
+    if (input.objectifs && typeof input.objectifs === "object") {
+      Object.keys(input.objectifs).forEach((name) => {
+        const n = input.objectifs[name];
+        if (typeof name === "string" && name.trim() && Number.isInteger(n) && n >= 1 && n <= 5000) base.objectifs[name] = n;
+      });
+    }
     if (Number.isInteger(input.objectifParDomaine) && input.objectifParDomaine >= 1 && input.objectifParDomaine <= 5000) base.objectifParDomaine = input.objectifParDomaine;
     if (Number.isInteger(input.limiteQuotidienne) && input.limiteQuotidienne >= 1 && input.limiteQuotidienne <= 500) {
       base.limiteQuotidienne = input.limiteQuotidienne;
@@ -591,17 +598,17 @@
   /* ------------------------------------------------------------------ */
 
   const PERSO_FIRST_ID = 100000;
-  const JURY_DEPARTMENTS = ["Neuropsychiatrie", "Pédiatrie", "Gynéco-obstétrique", "Chirurgie", "Médecine interne"];
+  const JURY_DEPARTMENTS = ["Neuropsychiatrie", "Pédiatrie", "Gynéco-obstétrique", "Chirurgie", "Médecine interne", "Sémiologie"];
 
   /** Per department: questions written, seen at least once, mastered (box 4-5 or acquired), due today. */
   function domainStats(bank, now, settings) {
     const config = normalizeSettings(settings);
     const today = toDateString(now);
     const map = new Map();
-    JURY_DEPARTMENTS.forEach((name) => map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifParDomaine }));
+    JURY_DEPARTMENTS.forEach((name) => map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifs[name] || config.objectifParDomaine }));
     bank.questions.forEach((q) => {
       const name = domainOf(q);
-      if (!map.has(name)) map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifParDomaine });
+      if (!map.has(name)) map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifs[name] || config.objectifParDomaine });
       const entry = map.get(name);
       const p = bank.progress[q.id];
       entry.total += 1;
@@ -662,6 +669,39 @@
     const check = validateQuizFile({ quiz: "perso", version: 1, theme: text(input.domaine), cartes: [card] });
     if (!check.ok) return { ok: false, errors: check.errors };
     return { ok: true, question: Object.assign(check.quiz.questions[0], { perso: true }) };
+  }
+
+  /** Questions written on the phone, as cards ready to be merged into the base file (see tools/importer-questions-perso.py). */
+  function exportPerso(bank, now) {
+    return {
+      medics: "questions-perso", format: 1, exportedAt: (now || new Date()).toISOString(),
+      cartes: bank.questions.filter((q) => q.perso && q.variantes && q.variantes.libre).map((q) => ({
+        perso_id: q.id, domaine: domainOf(q), sous_theme: q.theme, difficulte: q.difficulte || 2, source: "Mes questions",
+        explication: q.explication || "", libre: q.variantes.libre
+      }))
+    };
+  }
+
+  /**
+   * After the author merged written-on-the-phone questions into quiz.json: { "100000": 140 } moves the
+   * progress of the own question 100000 to the official question 140 and removes the own copy.
+   */
+  function migratePerso(bank, map) {
+    const questions = bank.questions.slice();
+    const progress = Object.assign({}, bank.progress);
+    const moved = [];
+    Object.keys(map || {}).forEach((key) => {
+      const oldId = Number(key);
+      const newId = Number(map[key]);
+      const index = questions.findIndex((q) => q.id === oldId && q.perso);
+      if (index < 0 || !questions.some((q) => q.id === newId)) return;
+      const before = progress[oldId];
+      if (before && !isNew(before) && isNew(progress[newId])) progress[newId] = Object.assign({}, before, { id: newId });
+      questions.splice(index, 1);
+      delete progress[oldId];
+      moved.push(oldId);
+    });
+    return { questions, progress, moved };
   }
 
   /* ------------------------------------------------------------------ */
@@ -812,7 +852,7 @@
     normalizeSettings, validateQuizFile, resolveView, suggestSelfAssessment, MIX, gradeFill, gradeAssociation, VARIANT_ORDER,
     newProgress, applyAnswer, isNew, isDue,
     mergeQuiz, removeQuestions, buildBackup, parseBackup,
-    answeredToday, agenda, scheduleDate, domainStats, errorsToday, juryPick, makePersoQuestion, PERSO_FIRST_ID, JURY_DEPARTMENTS, domainOf, dueQuestions, newQuestions, pickNext,
+    answeredToday, agenda, scheduleDate, domainStats, errorsToday, juryPick, makePersoQuestion, exportPerso, migratePerso, PERSO_FIRST_ID, JURY_DEPARTMENTS, domainOf, dueQuestions, newQuestions, pickNext,
     themesOf, computeStats, detectKeyPoints, shouldNotify, buildReminderItems, summarizeReminderItems
   };
 });

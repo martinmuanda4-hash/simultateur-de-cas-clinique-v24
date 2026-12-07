@@ -301,5 +301,16 @@ const empty = { questions: [], progress: {} };
 const back = Q.parseBackup(bkp, empty, now);
 check("own question: restored from a backup on a new phone", back.ok && back.persoAdded.length === 1 && back.restored.includes(100000));
 
+
+/* ---- per-department objectives, export and migration of own questions */
+check("objectives: per department, default 500", (() => { const st = Q.domainStats({ questions: [], progress: {} }, now, { objectifs: { "Pédiatrie": 700 } }); return st.find((d) => d.domaine === "Pédiatrie").objectif === 700 && st.find((d) => d.domaine === "Chirurgie").objectif === 500 && st.some((d) => d.domaine === "Sémiologie"); })());
+check("objectives: invalid values ignored", JSON.stringify(Q.normalizeSettings({ objectifs: { A: 0, B: "x", C: 300 } }).objectifs) === '{"C":300}');
+const ex2 = Q.exportPerso(withPerso, now);
+check("export of own questions", ex2.medics === "questions-perso" && ex2.cartes.length === 1 && ex2.cartes[0].perso_id === 100000 && !!ex2.cartes[0].libre);
+const official = { id: 140, type: "carte", theme: "Convulsion fébrile", domaine: "Pédiatrie" };
+const bankM = { questions: [mp.question, official], progress: { 100000: Object.assign(Q.newProgress(100000, now), { boite: 3, derniere_reponse: now.toISOString() }), 140: Q.newProgress(140, now) } };
+const mig = Q.migratePerso(bankM, { "100000": 140 });
+check("migration: progress moves to the official question, own copy removed", mig.moved.length === 1 && mig.progress[140].boite === 3 && mig.progress[140].id === 140 && !mig.progress[100000] && !mig.questions.some((q) => q.id === 100000));
+check("migration: nothing happens if the official question is missing", Q.migratePerso({ questions: [mp.question], progress: {} }, { "100000": 999 }).moved.length === 0);
 console.log(failed === 0 ? passed + "/" + passed + " vérifications OK" : passed + " OK, " + failed + " ÉCHEC(S)");
 process.exit(failed === 0 ? 0 : 1);

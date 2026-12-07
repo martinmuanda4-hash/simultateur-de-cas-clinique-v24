@@ -932,3 +932,11 @@ body.no-scroll { overflow: hidden; }
 .quiz-mine-text { flex: 1; font-size: 14px; font-weight: 700; }
 .quiz-link:disabled { opacity: .5; }
 .quiz-links { grid-template-columns: 1fr 1fr; }
+
+/* Quiz: folded departments, objectives */
+.quiz-fold { border: 2px solid var(--line); border-radius: 14px; background: var(--surface); padding: 0 12px; }
+.quiz-fold[open] { padding-bottom: 12px; }
+.quiz-fold-summary { min-height: 48px; display: flex; align-items: center; font-weight: 900; cursor: pointer; color: var(--ink); }
+.quiz-fold .quiz-depts { margin-top: 4px; }
+.quiz-goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.quiz-goal { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 800; color: var(--muted); }

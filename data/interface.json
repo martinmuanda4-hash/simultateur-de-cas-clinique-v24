@@ -2026,7 +2026,13 @@
     "ajoutFait": "Question ajoutée en boîte 1.",
     "ajoutMesQuestions": "Mes questions ({n})",
     "ajoutSupprimer": "Supprimer",
-    "ajoutSupprimerConfirm": "Supprimer cette question et sa progression ?"
+    "ajoutSupprimerConfirm": "Supprimer cette question et sa progression ?",
+    "departementActif": "Département : {nom} (touchez pour changer)",
+    "objectifsTitre": "Objectif de questions par département",
+    "objectifsNote": "Nombre de questions que vous voulez avoir écrites dans chaque département. Il sert à remplir la barre de l'accueil.",
+    "ajoutExportTitre": "Mettre mes questions dans le fichier de base",
+    "ajoutExportNote": "Ce fichier contient les questions que vous avez écrites ici. Envoyez-le à Claude : elles seront ajoutées au fichier de base du projet, avec leur progression conservée.",
+    "ajoutExporter": "Exporter mes questions"
   },
   "reglages": {
     "titre": "Réglages",

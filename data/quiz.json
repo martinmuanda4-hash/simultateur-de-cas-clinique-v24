@@ -1,6 +1,6 @@
 {
   "quiz": "MEDIC'S - Révision (anatomie, médecine interne)",
-  "version": 5,
+  "version": 6,
   "theme": "Anatomie",
   "_lisez_moi": "Chaque carte = une seule idée, avec jusqu'à 3 variantes de difficulté croissante: reconnaissance (qcm ou vrai_faux), trou, libre. L'appli choisit la variante selon la boîte Leitner (voir formats_par_boîte). Si une variante manque, prendre la plus proche. 'reponse' d'un qcm = index de l'option correcte (commence à 0). 'a_verifier' = à confirmer avec le cours. Fusion par 'id'.",
   "formats_par_boite": {
@@ -4764,6 +4764,765 @@
           }
         ]
       }
+    },
+    {
+      "id": 140,
+      "domaine": "Médecine interne",
+      "sous_theme": "Choc septique",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Pourquoi donne-t-on des corticoïdes en cas de choc septique ?",
+        "reponse_modele": "1. Restauration de la sensibilité aux catécholamines\n2. Insuffisance surrénalienne relative\n3. Modulation de l'inflammation et de la microcirculation\n4. Effet minéralocorticoïde",
+        "points_cles": [
+          {
+            "idee": "Restauration de la sensibilité aux catécholamines",
+            "mots_cles": [
+              "catécholamines",
+              "sensibilité"
+            ]
+          },
+          {
+            "idee": "Insuffisance surrénalienne relative",
+            "mots_cles": [
+              "surrénalienne",
+              "surrénale",
+              "insuffisance"
+            ]
+          },
+          {
+            "idee": "Modulation de l'inflammation et de la microcirculation",
+            "mots_cles": [
+              "inflammation",
+              "microcirculation"
+            ]
+          },
+          {
+            "idee": "Effet minéralocorticoïde",
+            "mots_cles": [
+              "minéralocorticoïde"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 141,
+      "domaine": "Médecine interne",
+      "sous_theme": "Choc septique",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Expliquez la restauration de la sensibilité aux catécholamines par les corticoïdes dans le choc septique.",
+        "reponse_modele": "Au cours du choc septique, les récepteurs adrénergiques vasculaires peuvent être désensibilisés ou sous-exprimés. Les corticoïdes restaurent la réponse vasoconstrictrice à la noradrénaline.",
+        "points_cles": [
+          {
+            "idee": "Récepteurs adrénergiques vasculaires désensibilisés ou sous-exprimés",
+            "mots_cles": [
+              "récepteurs adrénergiques",
+              "désensibilisés",
+              "sous-exprimés"
+            ]
+          },
+          {
+            "idee": "Restauration de la réponse vasoconstrictrice à la noradrénaline",
+            "mots_cles": [
+              "vasoconstrictrice",
+              "noradrénaline",
+              "vasoconstriction"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 142,
+      "domaine": "Médecine interne",
+      "sous_theme": "Choc septique",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Titre corrigé à partir de « Réponses surrénalienne relative » : à relire.",
+      "libre": {
+        "question": "Expliquez l'insuffisance surrénalienne relative dans le choc septique.",
+        "reponse_modele": "L'agression septique peut entraîner une réponse corticoïde insuffisante par rapport aux besoins métaboliques et hémodynamiques du patient. L'apport d'hydrocortisone compense ce déficit fonctionnel.",
+        "points_cles": [
+          {
+            "idee": "Réponse corticoïde insuffisante par rapport aux besoins métaboliques et hémodynamiques",
+            "mots_cles": [
+              "insuffisante",
+              "besoins",
+              "réponse corticoïde"
+            ]
+          },
+          {
+            "idee": "L'hydrocortisone compense le déficit fonctionnel",
+            "mots_cles": [
+              "hydrocortisone",
+              "compense",
+              "déficit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 143,
+      "domaine": "Médecine interne",
+      "sous_theme": "Choc septique",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Expliquez l'effet anti-inflammatoire des corticoïdes dans le choc septique.",
+        "reponse_modele": "Les corticoïdes freinent l'activation des facteurs pro-inflammatoires et limitent l'excès de monoxyde d'azote, inhibant ainsi la vasoplégie.",
+        "points_cles": [
+          {
+            "idee": "Frein de l'activation des facteurs pro-inflammatoires",
+            "mots_cles": [
+              "pro-inflammatoires",
+              "inflammatoires",
+              "freinent"
+            ]
+          },
+          {
+            "idee": "Limitation de l'excès de monoxyde d'azote : moins de vasoplégie",
+            "mots_cles": [
+              "monoxyde d'azote",
+              "NO",
+              "vasoplégie"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 144,
+      "domaine": "Médecine interne",
+      "sous_theme": "Choc septique",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "trou": {
+        "texte": "L'effet minéralocorticoïde des corticoïdes dans le choc septique est la ____ sodée.",
+        "reponses": [
+          "rétention"
+        ]
+      },
+      "libre": {
+        "question": "Expliquez l'effet minéralocorticoïde des corticoïdes dans le choc septique.",
+        "reponse_modele": "La rétention sodée.",
+        "points_cles": [
+          {
+            "idee": "Rétention sodée",
+            "mots_cles": [
+              "rétention",
+              "sodée",
+              "sodium"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 145,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Terminologie obstétricale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Définissez la parité.",
+        "reponse_modele": "C'est le nombre d'accouchements (grossesses ayant atteint l'âge de viabilité).",
+        "points_cles": [
+          {
+            "idee": "Nombre d'accouchements / grossesses ayant atteint l'âge de viabilité",
+            "mots_cles": [
+              "accouchements",
+              "grossesses",
+              "viabilité"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 146,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Terminologie obstétricale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Sujet « la grande multiparité » ajouté (absent de l'original), « agonie » lu comme atonie, « post parfum » comme post-partum : à relire.",
+      "libre": {
+        "question": "Pourquoi dit-on que la grande multiparité est un facteur de risque de certaines pathologies obstétricales ?",
+        "reponse_modele": "1. À cause des multiples cicatrices dans la muqueuse utérine (placenta praevia)\n2. À cause de l'atonie utérine (hémorragie du post-partum)",
+        "points_cles": [
+          {
+            "idee": "Multiples cicatrices de la muqueuse utérine : placenta praevia",
+            "mots_cles": [
+              "cicatrices",
+              "placenta praevia",
+              "placenta prævia",
+              "muqueuse"
+            ]
+          },
+          {
+            "idee": "Atonie utérine : hémorragie du post-partum",
+            "mots_cles": [
+              "atonie",
+              "hémorragie",
+              "post-partum"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 147,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Terminologie obstétricale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Définissez la gestité.",
+        "reponse_modele": "C'est le nombre de grossesses déjà portées.",
+        "points_cles": [
+          {
+            "idee": "Nombre de grossesses déjà portées",
+            "mots_cles": [
+              "grossesses",
+              "portées",
+              "nombre"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 148,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Terminologie obstétricale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Définissez l'abortus (nombre d'avortements, identité gynécologique).",
+        "reponse_modele": "C'est le nombre d'expulsions du produit de conception avant l'âge de viabilité fœtale, qu'elles soient provoquées ou spontanées.",
+        "points_cles": [
+          {
+            "idee": "Expulsion du produit de conception avant l'âge de viabilité",
+            "mots_cles": [
+              "expulsion",
+              "produit de conception",
+              "avortement"
+            ]
+          },
+          {
+            "idee": "Qu'elle soit provoquée ou spontanée",
+            "mots_cles": [
+              "provoquée",
+              "spontanée"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 149,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Terminologie obstétricale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Qu'entendez-vous par viabilité ?",
+        "reponse_modele": "La viabilité est l'âge à partir duquel le fœtus peut survivre en dehors de l'utérus.",
+        "points_cles": [
+          {
+            "idee": "Âge à partir duquel le fœtus peut survivre hors de l'utérus",
+            "mots_cles": [
+              "survivre",
+              "en dehors de l'utérus",
+              "hors de l'utérus",
+              "âge"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 150,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Terminologie obstétricale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Qu'entendez-vous par vitalité ?",
+        "reponse_modele": "La vitalité renvoie à la présence de signes de vie du fœtus (activité cardiaque, mouvements).",
+        "points_cles": [
+          {
+            "idee": "Présence de signes de vie du fœtus",
+            "mots_cles": [
+              "signes de vie",
+              "vivant"
+            ]
+          },
+          {
+            "idee": "Activité cardiaque et mouvements",
+            "mots_cles": [
+              "activité cardiaque",
+              "mouvements",
+              "BCF"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 151,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Terminologie obstétricale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "trou": {
+        "texte": "Le terme probable est la ____ estimée de l'accouchement.",
+        "reponses": [
+          "date"
+        ]
+      },
+      "libre": {
+        "question": "Qu'entendez-vous par terme probable ?",
+        "reponse_modele": "Le terme probable est la date estimée de l'accouchement.",
+        "points_cles": [
+          {
+            "idee": "Date estimée de l'accouchement",
+            "mots_cles": [
+              "date",
+              "estimée",
+              "accouchement"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 152,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Terminologie obstétricale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Différenciez le terme du terme probable.",
+        "reponse_modele": "Le terme est la période à laquelle la femme est censée accoucher (de 37 SA à 42 SA), tandis que le terme probable est la date estimée de l'accouchement.",
+        "points_cles": [
+          {
+            "idee": "Terme : période où la femme est censée accoucher (37 à 42 SA)",
+            "mots_cles": [
+              "période",
+              "37",
+              "42",
+              "censée accoucher"
+            ]
+          },
+          {
+            "idee": "Terme probable : date estimée de l'accouchement",
+            "mots_cles": [
+              "date",
+              "estimée"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 153,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Quelles informations peut-on tirer de la hauteur utérine ?",
+        "reponse_modele": "1. Le nombre de fœtus\n2. La quantité de liquide amniotique\n3. Elle oriente sur les dimensions du fœtus",
+        "points_cles": [
+          {
+            "idee": "Nombre de fœtus",
+            "mots_cles": [
+              "nombre de fœtus",
+              "grossesse multiple"
+            ]
+          },
+          {
+            "idee": "Quantité de liquide amniotique",
+            "mots_cles": [
+              "liquide amniotique",
+              "amniotique"
+            ]
+          },
+          {
+            "idee": "Dimensions du fœtus",
+            "mots_cles": [
+              "dimensions",
+              "taille"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 154,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Qu'entendez-vous par manœuvres de Léopold ?",
+        "reponse_modele": "Ce sont l'ensemble des gestes réalisés par l'examinateur lors de l'examen de l'abdomen d'une gestante aux 2e et 3e trimestres de la grossesse.",
+        "points_cles": [
+          {
+            "idee": "Ensemble de gestes de l'examinateur sur l'abdomen",
+            "mots_cles": [
+              "gestes",
+              "examinateur",
+              "abdomen"
+            ]
+          },
+          {
+            "idee": "Chez la gestante, aux 2e et 3e trimestres",
+            "mots_cles": [
+              "2e et 3e trimestre",
+              "deuxième et troisième trimestre",
+              "gestante"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 155,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "À quoi consiste la 1re manœuvre de Léopold ?",
+        "reponse_modele": "La 1re manœuvre de Léopold consiste à délimiter le fond utérin et à déterminer la partie fœtale qui l'occupe.",
+        "points_cles": [
+          {
+            "idee": "Délimiter le fond utérin",
+            "mots_cles": [
+              "délimiter",
+              "fond utérin"
+            ]
+          },
+          {
+            "idee": "Déterminer la partie fœtale qui l'occupe",
+            "mots_cles": [
+              "partie fœtale",
+              "déterminer"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 156,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "trou": {
+        "texte": "La 1re manœuvre de Léopold est associée à la mesure de la ____ utérine.",
+        "reponses": [
+          "hauteur"
+        ]
+      },
+      "libre": {
+        "question": "Quel paramètre est associé à la 1re manœuvre de Léopold ?",
+        "reponse_modele": "La hauteur utérine.",
+        "points_cles": [
+          {
+            "idee": "Hauteur utérine",
+            "mots_cles": [
+              "hauteur utérine",
+              "hauteur"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 157,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "« Macrospore » lu comme macrosomie, « foeutal » comme fœtal : à relire.",
+      "libre": {
+        "question": "Quel est le diagnostic différentiel d'un fond utérin élevé (hauteur utérine trop grande) ?",
+        "reponse_modele": "1. Grossesse multiple\n2. Hydramnios (polyhydramnios)\n3. Macrosomie fœtale\n4. Grossesse sur utérus myomateux\n5. Panicule adipeux important",
+        "points_cles": [
+          {
+            "idee": "Grossesse multiple",
+            "mots_cles": [
+              "grossesse multiple",
+              "gémellaire",
+              "jumeaux"
+            ]
+          },
+          {
+            "idee": "Hydramnios (polyhydramnios)",
+            "mots_cles": [
+              "hydramnios",
+              "polyhydramnios"
+            ]
+          },
+          {
+            "idee": "Macrosomie fœtale",
+            "mots_cles": [
+              "macrosomie",
+              "gros fœtus"
+            ]
+          },
+          {
+            "idee": "Grossesse sur utérus myomateux",
+            "mots_cles": [
+              "myomateux",
+              "myome",
+              "fibrome"
+            ]
+          },
+          {
+            "idee": "Panicule adipeux important",
+            "mots_cles": [
+              "panicule adipeux",
+              "obésité",
+              "graisse"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 158,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Quel est le diagnostic différentiel d'un fond utérin faible (hauteur utérine trop petite) ?",
+        "reponse_modele": "1. Retard de croissance intra-utérin (RCIU)\n2. Oligoamnios (oligohydramnios)\n3. Mort fœtale in utero (MFIU)\n4. Erreur de terme",
+        "points_cles": [
+          {
+            "idee": "Retard de croissance intra-utérin (RCIU)",
+            "mots_cles": [
+              "RCIU",
+              "retard de croissance"
+            ]
+          },
+          {
+            "idee": "Oligoamnios (oligohydramnios)",
+            "mots_cles": [
+              "oligoamnios",
+              "oligohydramnios"
+            ]
+          },
+          {
+            "idee": "Mort fœtale in utero",
+            "mots_cles": [
+              "mort fœtale",
+              "MFIU",
+              "MIU",
+              "mort in utero"
+            ]
+          },
+          {
+            "idee": "Erreur de terme",
+            "mots_cles": [
+              "erreur de terme",
+              "terme"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 159,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "À quoi consiste la 2e manœuvre de Léopold ?",
+        "reponse_modele": "La 2e manœuvre consiste à déterminer de quel côté de l'abdomen de la mère se trouve le dos du fœtus.",
+        "points_cles": [
+          {
+            "idee": "Déterminer le côté de l'abdomen où se trouve le dos du fœtus",
+            "mots_cles": [
+              "côté",
+              "dos",
+              "déterminer"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 160,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "trou": {
+        "texte": "Le paramètre associé à la 2e manœuvre de Léopold est le ____ du cœur fœtal (BCF).",
+        "reponses": [
+          "bruits",
+          "bruit"
+        ]
+      },
+      "libre": {
+        "question": "Quel paramètre est associé à la 2e manœuvre de Léopold ?",
+        "reponse_modele": "Les bruits du cœur fœtal (BCF).",
+        "points_cles": [
+          {
+            "idee": "Bruits du cœur fœtal (BCF)",
+            "mots_cles": [
+              "BCF",
+              "bruits du cœur fœtal",
+              "bruits du cœur"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 161,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "trou": {
+        "texte": "Les BCF normaux sont compris entre 120 et ____ bpm.",
+        "reponses": [
+          "160"
+        ]
+      },
+      "libre": {
+        "question": "Quelle est la valeur normale des BCF ?",
+        "reponse_modele": "120 à 160 battements par minute (bpm).",
+        "points_cles": [
+          {
+            "idee": "120 à 160 bpm",
+            "mots_cles": [
+              "120",
+              "160"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 162,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "libre": {
+        "question": "Quel est le diagnostic différentiel d'une tachycardie fœtale ?",
+        "reponse_modele": "1. Souffrance fœtale aiguë (SFA)\n2. Fièvre maternelle\n3. Anémie maternelle\n4. Hyperthyroïdie maternelle\n5. Cardiopathie fœtale",
+        "points_cles": [
+          {
+            "idee": "Souffrance fœtale aiguë (SFA)",
+            "mots_cles": [
+              "souffrance fœtale",
+              "SFA"
+            ]
+          },
+          {
+            "idee": "Fièvre maternelle",
+            "mots_cles": [
+              "fièvre"
+            ]
+          },
+          {
+            "idee": "Anémie maternelle",
+            "mots_cles": [
+              "anémie"
+            ]
+          },
+          {
+            "idee": "Hyperthyroïdie maternelle",
+            "mots_cles": [
+              "hyperthyroïdie"
+            ]
+          },
+          {
+            "idee": "Cardiopathie fœtale",
+            "mots_cles": [
+              "cardiopathie"
+            ]
+          }
+        ]
+      }
     }
   ],
   "retirer_ids": [
@@ -4827,5 +5586,30 @@
       8
     ],
     "dateExamen": "2027-01-26"
+  },
+  "migrations_perso": {
+    "100000": 140,
+    "100001": 141,
+    "100002": 142,
+    "100003": 143,
+    "100004": 144,
+    "100005": 145,
+    "100006": 146,
+    "100007": 147,
+    "100008": 148,
+    "100009": 149,
+    "100010": 150,
+    "100011": 151,
+    "100012": 152,
+    "100013": 153,
+    "100014": 154,
+    "100015": 155,
+    "100016": 156,
+    "100017": 157,
+    "100018": 158,
+    "100019": 159,
+    "100020": 160,
+    "100021": 161,
+    "100022": 162
   }
 }

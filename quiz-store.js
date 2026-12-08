@@ -15,7 +15,8 @@
   const KEYS = {
     questions: "medics:quiz:questions",
     progress: "medics:quiz:progress",
-    settings: "medics:quiz:settings"
+    settings: "medics:quiz:settings",
+    edits: "medics:quiz:edits"
   };
   const memory = {};
 
@@ -38,9 +39,11 @@
   function load() {
     const file = read(KEYS.questions, null);
     const progress = read(KEYS.progress, {});
+    const edits = read(KEYS.edits, {}) || {};
     return {
       meta: file ? { quiz: file.quiz, version: file.version, importedAt: file.importedAt } : null,
-      questions: file && Array.isArray(file.questions) ? file.questions : [],
+      questions: file && Array.isArray(file.questions) ? Engine.applyEdits(file.questions, edits) : [],
+      edits,
       progress: progress && typeof progress === "object" ? progress : {},
       settings: Engine.normalizeSettings(read(KEYS.settings, null))
     };
@@ -49,6 +52,8 @@
   function saveQuestions(meta, questions) {
     return write(KEYS.questions, { quiz: meta.quiz, version: meta.version, importedAt: new Date().toISOString(), questions });
   }
+
+  function saveEdits(edits) { return write(KEYS.edits, edits || {}); }
 
   function saveProgress(progress) { return write(KEYS.progress, progress); }
 
@@ -60,5 +65,5 @@
     return write(KEYS.progress, progress) && progress;
   }
 
-  return { KEYS, load, saveQuestions, saveProgress, saveSettings, resetProgress };
+  return { KEYS, load, saveEdits, saveQuestions, saveProgress, saveSettings, resetProgress };
 });

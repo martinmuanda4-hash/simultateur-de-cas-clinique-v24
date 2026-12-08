@@ -963,3 +963,5 @@ body.no-scroll { overflow: hidden; }
 .scan-card textarea { margin-bottom: 8px; }
 .scan-state { font-weight: 800; }
 :root[data-style="neon"] .quiz-tile-cta, :root[data-style="menthe"] .quiz-tile-cta { color: var(--neon-cyan); }
+
+.quiz-edit-btn { margin-top: 10px; }

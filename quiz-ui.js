@@ -613,6 +613,72 @@ window.QuizUI = (function () {
     const actions = el("div", "quiz-actions");
     actions.append(button(text.suivante, "btn-primary", () => nextQuestion(false)), button(text.terminer, "btn-ghost", finishSession));
     root.append(actions);
+    if (question.type !== "association") {
+      root.append(button(text.modifierQuestion, "btn-ghost btn-block quiz-edit-btn", () => showEditQuestion(question, () => showCorrection(refreshView(question), kind, result, detail))));
+    }
+  }
+
+  /** Rebuilds a shown question from the stored card (after a correction), keeping the same variant. */
+  function refreshView(view) {
+    const raw = quiz.bank.questions.find((q) => q.id === view.id);
+    return raw && raw.variantes[view.variante] ? Engine.variantView(raw, view.variante) : view;
+  }
+
+  /* ---------------- Edit a question (typo, wrong answer…) ---------------- */
+  function showEditQuestion(view, back) {
+    const text = T();
+    const raw = quiz.bank.questions.find((q) => q.id === view.id);
+    const v = raw && raw.variantes[view.variante];
+    if (!v) { back(); return; }
+    const root = page();
+    root.append(backButton(text.retourQuestion, back), el("h1", "home-title", text.modifierTitre), el("p", "quiz-note", text.modifierExplication));
+    const card = el("section", "quiz-card");
+    const fields = {};
+    const add = (key, label, rows, value, hint) => {
+      const wrap = el("label", "quiz-field");
+      const input = rows ? el("textarea", "input") : el("input", "input");
+      if (rows) input.rows = rows; else input.type = "text";
+      input.value = value || "";
+      wrap.append(el("span", "quiz-field-label", label), input);
+      if (hint) wrap.append(el("span", "quiz-note", hint));
+      card.append(wrap); fields[key] = input;
+    };
+    let kind = view.variante;
+    if (kind === "libre") {
+      add("question", text.ajoutQuestion, 3, v.question);
+      add("reponse", text.ajoutReponse, 5, v.reponse_modele);
+      add("points", text.modifierPoints, 5, (v.points_cles || []).map((pt) => pt.idee.replace(/\|/g, "/") + " | " + (pt.mots_cles || []).join(", ")).join("\n"), text.modifierPointsAide);
+    } else if (kind === "trou") {
+      add("question", text.modifierTexteTrou, 3, v.texte, text.modifierTrouAide);
+      add("reponses", text.modifierReponsesAcceptees, 3, v.reponses.join("\n"), text.modifierUneParLigne);
+    } else if (v.type === "vrai_faux") {
+      add("question", text.modifierAffirmation, 3, v.affirmation);
+      const wrap = el("label", "quiz-field"); const sel = el("select", "input");
+      [["vrai", text.vrai], ["faux", text.faux]].forEach(([val, label]) => { const o = el("option", null, label); o.value = val; sel.append(o); });
+      sel.value = v.reponse ? "vrai" : "faux";
+      wrap.append(el("span", "quiz-field-label", text.modifierBonneReponse), sel); card.append(wrap); fields.vraiSel = sel;
+    } else {
+      add("question", text.ajoutQuestion, 3, v.question);
+      add("options", text.modifierPropositions, 5, v.options.join("\n"), text.modifierUneParLigne);
+      add("bonne", text.modifierBonneNumero, 0, String(v.reponse + 1));
+    }
+    add("explication", text.explication, 3, raw.explication);
+    const message = el("p", "quiz-warn");
+    const save = button(text.modifierEnregistrer, "btn-primary btn-block", () => {
+      const input = {};
+      Object.keys(fields).forEach((k) => { input[k] = fields[k].value; });
+      if (fields.vraiSel) input.vrai = fields.vraiSel.value;
+      const built = Engine.buildEdit(raw, kind, input);
+      if (!built.ok) { message.textContent = built.errors.join(" "); return; }
+      const previous = quiz.bank.edits && quiz.bank.edits[raw.id] ? quiz.bank.edits[raw.id] : { variantes: {} };
+      const merged = { variantes: Object.assign({}, previous.variantes, built.edit.variantes), explication: built.edit.explication };
+      const edits = Object.assign({}, quiz.bank.edits || {}, { [raw.id]: merged });
+      Store.saveEdits(edits);
+      quiz.bank = Store.load();
+      showToastMessage(text.modifierFait);
+      back();
+    });
+    root.append(card, message, save, button(text.annuler, "btn-ghost btn-block", back));
   }
 
   function finishSession() {
@@ -1254,6 +1320,11 @@ window.QuizUI = (function () {
             if (parsed.persoAdded.length) {
               quiz.bank.questions = quiz.bank.questions.concat(parsed.persoAdded);
               Store.saveQuestions(quiz.bank.meta || { quiz: "MEDIC'S", version: 1 }, quiz.bank.questions);
+            }
+            if (data.corrections && typeof data.corrections === "object" && Object.keys(data.corrections).length) {
+              Store.saveEdits(Object.assign({}, quiz.bank.edits || {}, data.corrections));
+              const keepProgress = quiz.bank.progress, keepSettings = quiz.bank.settings;
+              quiz.bank = Store.load(); quiz.bank.progress = keepProgress; quiz.bank.settings = keepSettings;
             }
             persist();
             Notifications.schedule(quiz.bank.settings).catch(() => {});

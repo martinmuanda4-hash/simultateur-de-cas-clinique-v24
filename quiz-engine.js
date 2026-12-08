@@ -219,6 +219,11 @@
       if (roll < weights[i]) { name = have[i]; break; }
       roll -= weights[i];
     }
+    return variantView(q, name);
+  }
+
+  /** The question as shown for one given variant of the card. */
+  function variantView(q, name) {
     const base = { id: q.id, theme: q.theme, difficulte: q.difficulte, explication: q.explication, a_verifier: q.a_verifier, variante: name };
     const v = q.variantes[name];
     if (name === "reconnaissance") {
@@ -228,6 +233,65 @@
     if (name === "trou") return Object.assign(base, { type: "trou", question: v.texte, reponses: v.reponses });
     if (name === "association") return Object.assign(base, { type: "association", question: v.consigne, paires: v.paires });
     return Object.assign(base, { type: "ouverte", question: v.question, reponse_modele: v.reponse_modele, points_cles: v.points_cles || [] });
+  }
+
+
+  /* ---- Corrections made by the user on a card (kept apart, re-applied after every update of the base) ---- */
+  const lines = (value) => String(value || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+
+  /** Fields typed in the edit form -> { ok, edit:{variantes:{name:{...}}, explication} } or { ok:false, errors }. */
+  function buildEdit(raw, variantName, fields) {
+    const text = (v) => String(v || "").trim();
+    const errors = [];
+    const v = raw.variantes[variantName];
+    const out = {};
+    if (!v) return { ok: false, errors: ["Cette question ne peut pas être modifiée ici."] };
+    if (variantName === "libre") {
+      if (!text(fields.question)) errors.push("La question est vide.");
+      if (!text(fields.reponse)) errors.push("La réponse est vide.");
+      const points = lines(fields.points).map((line) => {
+        const [idee, mots] = line.split("|");
+        return { idee: text(idee), mots_cles: text(mots).split(",").map(text).filter(Boolean) };
+      }).filter((pt) => pt.idee);
+      Object.assign(out, { question: text(fields.question), reponse_modele: text(fields.reponse), points_cles: points });
+    } else if (variantName === "trou") {
+      const answers = lines(fields.reponses);
+      if (!text(fields.question)) errors.push("Le texte est vide.");
+      else if (text(fields.question).indexOf("____") < 0) errors.push("Le texte doit contenir ____ à l'endroit du trou.");
+      if (!answers.length) errors.push("Indiquez au moins une réponse acceptée.");
+      Object.assign(out, { texte: text(fields.question), reponses: answers });
+    } else if (variantName === "reconnaissance" && v.type === "vrai_faux") {
+      if (!text(fields.question)) errors.push("L'affirmation est vide.");
+      Object.assign(out, { affirmation: text(fields.question), reponse: fields.vrai === true || fields.vrai === "vrai" });
+    } else if (variantName === "reconnaissance") {
+      const options = lines(fields.options);
+      const right = Number(fields.bonne) - 1;
+      if (!text(fields.question)) errors.push("La question est vide.");
+      if (options.length < 2) errors.push("Au moins deux propositions sont nécessaires (une par ligne).");
+      else if (!Number.isInteger(right) || right < 0 || right >= options.length) errors.push("Le numéro de la bonne proposition doit être entre 1 et " + options.length + ".");
+      Object.assign(out, { question: text(fields.question), options, reponse: right });
+    } else return { ok: false, errors: ["Ce type de question n'est pas modifiable ici."] };
+    if (errors.length) return { ok: false, errors };
+    const edit = { variantes: {} };
+    edit.variantes[variantName] = out;
+    if (fields.explication !== undefined) edit.explication = text(fields.explication);
+    return { ok: true, edit };
+  }
+
+  /** Questions with the user's corrections applied (originals untouched). */
+  function applyEdits(questions, edits) {
+    if (!edits || typeof edits !== "object") return questions;
+    return questions.map((q) => {
+      const e = edits[q.id];
+      if (!e || !q.variantes) return q;
+      const copy = JSON.parse(JSON.stringify(q));
+      Object.keys(e.variantes || {}).forEach((name) => { if (copy.variantes[name]) Object.assign(copy.variantes[name], e.variantes[name]); });
+      if (typeof e.explication === "string") copy.explication = e.explication;
+      const v = copy.variantes;
+      copy.question = v.libre ? v.libre.question : v.reconnaissance ? (v.reconnaissance.question || v.reconnaissance.affirmation) : v.association ? v.association.consigne : v.trou ? v.trou.texte : copy.question;
+      copy.corrigee = true;
+      return copy;
+    });
   }
 
   function distance(a, b) {
@@ -450,7 +514,8 @@
       medics: "sauvegarde-quiz", format: 1, exportedAt: (now || new Date()).toISOString(),
       quiz: bank.meta ? { quiz: bank.meta.quiz, version: bank.meta.version } : null,
       settings: bank.settings, progress: bank.progress,
-      perso: bank.questions.filter((q) => q.perso)
+      perso: bank.questions.filter((q) => q.perso),
+      corrections: bank.edits || {}
     };
   }
 
@@ -960,7 +1025,7 @@
   return {
     BOX_COUNT, DEFAULT_SETTINGS, correctors,
     toDateString, addDays, diffDays,
-    normalizeSettings, validateQuizFile, resolveView, suggestSelfAssessment, MIX, gradeFill, gradeAssociation, VARIANT_ORDER,
+    normalizeSettings, validateQuizFile, resolveView, variantView, buildEdit, applyEdits, suggestSelfAssessment, MIX, gradeFill, gradeAssociation, VARIANT_ORDER,
     newProgress, applyAnswer, isNew, isDue,
     mergeQuiz, removeQuestions, buildBackup, parseBackup,
     answeredToday, agenda, scheduleDate, domainStats, errorsToday, juryPick, makePersoQuestion, exportPerso, migratePerso, PERSO_FIRST_ID, JURY_DEPARTMENTS, domainOf, dueQuestions, newQuestions, pickNext,

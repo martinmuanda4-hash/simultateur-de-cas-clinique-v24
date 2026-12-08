@@ -31,7 +31,7 @@ def main():
     nouvelles = lire(sys.argv[1])
     d = json.load(open(PATH, encoding="utf-8"))
     migr = d.setdefault("migrations_perso", {})
-    prochain = max(c["id"] for c in d["cartes"]) + 1
+    prochain = max([c["id"] for c in d["cartes"]] + d.get("retirer_ids", [])) + 1  # jamais un id retiré
     ajoutees = 0
     for perso_id, c in nouvelles:
         if str(perso_id) in migr:

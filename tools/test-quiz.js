@@ -334,5 +334,19 @@ check("réponse libre: 3 points trouvés malgré fautes/synonymes", Q.suggestSel
 check("réponse libre: un seul point -> à relire", Q.suggestSelfAssessment(qFree, "des oedemes") !== "savais");
 check("réponse libre: sans mots-clés, on compare avec l'idée", Q.detectKeyPoints({ points_cles: [{ idee: "Fièvre élevée persistante" }] }, "fievre persistante")[0].trouve === true);
 check("question perso: mots-clés fournis par l'IA gardés", (() => { const m = Q.makePersoQuestion({ id: Q.PERSO_FIRST_ID, domaine: "Pédiatrie", theme: "Test", question: "Q ?", reponse: "Une réponse assez longue", motsCles: ["rougeole", "koplik"] }); return m.ok && JSON.stringify(m.question).includes("koplik"); })());
+
+// ---- Edit a question ----
+{
+  const raw = { id: 7, type: "carte", theme: "T", variantes: { libre: { question: "Q ?", reponse_modele: "R", points_cles: [{ idee: "R", mots_cles: ["r"] }] }, trou: { texte: "A ____ B", reponses: ["x"] }, reconnaissance: { type: "qcm", question: "Q", options: ["a", "b"], reponse: 0 } }, question: "Q ?", explication: "" };
+  const built = Q.buildEdit(raw, "libre", { question: "Nouvelle ?", reponse: "Nouvelle R", points: "Idée un | alpha, beta\nIdée deux | gamma", explication: "note" });
+  check("édition: libre acceptée", built.ok && built.edit.variantes.libre.points_cles.length === 2 && built.edit.variantes.libre.points_cles[0].mots_cles[1] === "beta");
+  const out = Q.applyEdits([raw, { id: 8, variantes: { libre: raw.variantes.libre } }], { 7: built.edit });
+  check("édition: appliquée sans toucher l'original", out[0].variantes.libre.question === "Nouvelle ?" && raw.variantes.libre.question === "Q ?" && out[0].question === "Nouvelle ?" && out[0].explication === "note" && out[1].variantes.libre.question === "Q ?");
+  check("édition: question vide refusée", !Q.buildEdit(raw, "libre", { question: " ", reponse: "x" }).ok);
+  check("édition: trou sans ____ refusé", !Q.buildEdit(raw, "trou", { question: "A B", reponses: "x" }).ok && Q.buildEdit(raw, "trou", { question: "A ____ B", reponses: "x\ny" }).ok);
+  check("édition: QCM numéro invalide refusé", !Q.buildEdit(raw, "reconnaissance", { question: "Q", options: "a\nb", bonne: "3" }).ok && Q.buildEdit(raw, "reconnaissance", { question: "Q", options: "a\nb", bonne: "2" }).edit.variantes.reconnaissance.reponse === 1);
+  check("édition: variantView garde la variante", Q.variantView(out[0], "libre").question === "Nouvelle ?");
+}
+check("aucune carte de la base n'a un id listé dans retirer_ids", !(cardsFile.retirer_ids || []).some((id) => cardsFile.cartes.some((c) => c.id === id)));
 console.log(failed === 0 ? passed + "/" + passed + " vérifications OK" : passed + " OK, " + failed + " ÉCHEC(S)");
 process.exit(failed === 0 ? 0 : 1);

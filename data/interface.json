@@ -2078,7 +2078,12 @@
     "modifierEnregistrer": "Enregistrer la correction",
     "modifierFait": "Question corrigée.",
     "vrai": "Vrai",
-    "faux": "Faux"
+    "faux": "Faux",
+    "melangeTitre": "Mélange : questions récentes / anciennes",
+    "melangeOption": "{r} % récentes / {a} % anciennes",
+    "melangeAnciennes": "Ancien comportement (échéances d'abord)",
+    "melangeNote": "Les questions récentes (ajoutées ou vues pour la première fois ces derniers jours, pas encore bien connues) passent en priorité pour ne pas oublier la matière fraîche. Le reste du temps, l'appli reprend les questions plus anciennes en retard.",
+    "melangeJours": "Une question reste « récente » pendant (jours)"
   },
   "reglages": {
     "titre": "Réglages",

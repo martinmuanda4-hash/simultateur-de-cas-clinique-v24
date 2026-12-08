@@ -24,6 +24,8 @@
     intervalles: [1, 2, 3, 5, 8], // days, boxes 1 to 5 (short: preparing an exam within weeks)
     dateExamen: null,              // "YYYY-MM-DD": reviews never slip past the days before the exam
     limiteQuotidienne: 30,
+    partRecentes: 0.8,             // share of questions drawn among the recent ones (new material), the rest among older ones
+    recentesJours: 7,              // a question is "recent" for this many days after it was added
     objectifParDomaine: 500,       // default target of questions per department
     objectifs: {},                 // { "Pédiatrie": 600, ... } target of a given department
     silenceApresReponseMin: 120, // no notification right after an answer
@@ -83,6 +85,8 @@
     if (Number.isInteger(input.limiteQuotidienne) && input.limiteQuotidienne >= 1 && input.limiteQuotidienne <= 500) {
       base.limiteQuotidienne = input.limiteQuotidienne;
     }
+    if (typeof input.partRecentes === "number" && input.partRecentes >= 0 && input.partRecentes <= 1) base.partRecentes = Math.round(input.partRecentes * 100) / 100;
+    if (Number.isInteger(input.recentesJours) && input.recentesJours >= 1 && input.recentesJours <= 60) base.recentesJours = input.recentesJours;
     if (Number.isInteger(input.silenceApresReponseMin) && input.silenceApresReponseMin >= 0) {
       base.silenceApresReponseMin = input.silenceApresReponseMin;
     }
@@ -171,6 +175,7 @@
         id: c.id, type: "carte", theme: isText(c.sous_theme) ? c.sous_theme : data.theme, domaine: isText(c.domaine) ? c.domaine : (data.theme || null),
         difficulte: c.difficulte, source: c.source || null, lies: Array.isArray(c.lies) ? c.lies : [],
         a_verifier: c.a_verifier === true, explication: typeof c.explication === "string" ? c.explication : "",
+        ajoute_le: typeof c.ajoute_le === "string" && /^\d{4}-\d{2}-\d{2}$/.test(c.ajoute_le) ? c.ajoute_le : null,
         question: first, formats, variantes
       });
     });
@@ -469,6 +474,7 @@
     }
     next.prochaine_revue = scheduleDate(now, config.intervalles[next.boite - 1], config.dateExamen, next.id);
     if (effective === "wrong" && confidence === "sure") next.prochaine_revue = toDateString(now);
+    if (!next.premiere_vue) next.premiere_vue = toDateString(now);
     next.derniere_reponse = now.toISOString();
     next.dernier_resultat = effective;
     return next;
@@ -633,17 +639,33 @@
       return sample(inBox.filter((item) => item.question.theme === theme).sort((x, y) => x.question.id - y.question.id), opts.random);
     }
 
-    const pool = [];
+    const config = normalizeSettings(opts.settings);
+    const recentLimit = config.recentesJours;
+    // "Recent" = added lately, or first answered lately, and not yet well known (box 1-3, not acquired).
+    const isRecent = (q, progress) => {
+      if (progress && (progress.acquise || progress.boite > 3)) return false;
+      const dates = [q.ajoute_le, progress && progress.premiere_vue].filter(Boolean);
+      return dates.some((day) => diffDays(day, today) >= 0 && diffDays(day, today) < recentLimit);
+    };
+
+    const recentPool = [], olderPool = [];
     bank.questions.forEach((q) => {
       if (!inScope(q, opts.theme, opts.domaine) || exclude.has(q.id)) return;
       const progress = bank.progress[q.id];
-      if (isNew(progress)) pool.push({ question: q, kind: "new", box: 1 });
-      else if (isDue(progress, today)) pool.push({ question: q, kind: "due", box: progress.boite });
+      let item = null;
+      if (isNew(progress)) item = { question: q, kind: "new", box: 1 };
+      else if (isDue(progress, today)) item = { question: q, kind: "due", box: progress.boite };
+      if (!item) return;
+      (isRecent(q, progress) ? recentPool : olderPool).push(item);
     });
-    // Due questions come first (they must be seen on their date); new ones follow once none is due.
-    const dueOnly = pool.filter((item) => item.kind === "due");
-    const chosen = draw(dueOnly.length ? dueOnly : pool);
-    if (chosen) return { question: chosen.question, kind: chosen.kind, limitReached: false };
+    // Mix: part of the draws (default 80 %) come from recent material, the rest from older questions.
+    // Inside a lane, due questions come before brand-new ones. If a lane is empty, the other one is used.
+    const lane = (items) => { const dueOnly = items.filter((item) => item.kind === "due"); return dueOnly.length ? dueOnly : items; };
+    const wantRecent = opts.random() < config.partRecentes;
+    const order = wantRecent ? [recentPool, olderPool] : [olderPool, recentPool];
+    const firstLane = order.find((items) => items.length);
+    const chosen = firstLane ? draw(lane(firstLane)) : null;
+    if (chosen) return { question: chosen.question, kind: chosen.kind, recent: firstLane === recentPool, limitReached: false };
 
     const early = [];
     bank.questions.forEach((q) => {
@@ -728,7 +750,7 @@
       : Array.from(new Set(normalizeText(input.reponse).split(" ").filter((w) => w.length >= 6 && !STOP_WORDS.has(w)))).slice(0, 4);
     const card = {
       id: input.id, domaine: text(input.domaine), sous_theme: text(input.theme), difficulte: 2, source: "Mes questions",
-      explication: text(input.explication),
+      explication: text(input.explication), ajoute_le: toDateString(input.now || new Date()),
       libre: { question: text(input.question), reponse_modele: text(input.reponse),
         points_cles: keywords.length ? [{ idee: text(input.reponse).slice(0, 120), mots_cles: keywords }] : [] }
     };
@@ -743,7 +765,7 @@
       medics: "questions-perso", format: 1, exportedAt: (now || new Date()).toISOString(),
       cartes: bank.questions.filter((q) => q.perso && q.variantes && q.variantes.libre).map((q) => ({
         perso_id: q.id, domaine: domainOf(q), sous_theme: q.theme, difficulte: q.difficulte || 2, source: "Mes questions",
-        explication: q.explication || "", libre: q.variantes.libre
+        explication: q.explication || "", ajoute_le: q.ajoute_le || undefined, libre: q.variantes.libre
       }))
     };
   }

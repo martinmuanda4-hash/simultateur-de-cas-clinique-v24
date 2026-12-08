@@ -113,7 +113,7 @@ n = 0
 for pid, dom, theme, libre, trou, verif, expl in CARTES:
     if str(pid) in migr: continue
     card = {"id": nxt, "domaine": dom, "sous_theme": theme, "difficulte": 2, "source": "Mes questions", "lies": [],
-            "a_verifier": verif, "explication": expl}
+            "a_verifier": verif, "explication": expl, "ajoute_le": "2026-12-08"}
     if trou: card["trou"] = trou
     card["libre"] = libre
     d["cartes"].append(card); migr[str(pid)] = nxt; nxt += 1; n += 1

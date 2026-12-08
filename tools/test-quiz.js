@@ -96,8 +96,8 @@ const [qa, qb] = bank.questions;
 bank.progress[qa.id] = Q.applyAnswer(bank.progress[qa.id], "wrong", day("2026-11-20"));  // due 2026-11-21 (4 days late)
 bank.progress[qb.id] = Q.applyAnswer(bank.progress[qb.id], "wrong", day("2026-11-23"));  // due 2026-11-24 (1 day late)
 const seen = new Set();
-for (let i = 0; i < 300; i++) seen.add(Q.pickNext(bank, { now }).question.id);
-check("due questions come before the new ones", seen.size === 2 && seen.has(qa.id) && seen.has(qb.id));
+for (let i = 0; i < 300; i++) seen.add(Q.pickNext(bank, { now, settings: { partRecentes: 1 } }).question.id);
+check("due questions come before the new ones (recent lane only)", seen.size === 2 && seen.has(qa.id) && seen.has(qb.id));
 const onlyDue = Q.pickNext(bank, { now, excludeIds: [qa.id, qb.id] });
 check("no due question left: a new one is proposed", onlyDue.kind === "new");
 pick = Q.pickNext(bank, { now, excludeIds: [qa.id], random: first });
@@ -348,5 +348,33 @@ check("question perso: mots-clés fournis par l'IA gardés", (() => { const m = 
   check("édition: variantView garde la variante", Q.variantView(out[0], "libre").question === "Nouvelle ?");
 }
 check("aucune carte de la base n'a un id listé dans retirer_ids", !(cardsFile.retirer_ids || []).some((id) => cardsFile.cartes.some((c) => c.id === id)));
+
+// ---- Recent / older mix ----
+{
+  const now0 = new Date(2026, 11, 8, 12, 0, 0);
+  const mk = (id, ajoute) => ({ id, theme: "T" + (id % 3), domaine: "X", ajoute_le: ajoute, variantes: { libre: { question: "q", reponse_modele: "r", points_cles: [] } } });
+  const recent = [1, 2, 3, 4].map((id) => mk(id, "2026-12-08"));
+  const older = [10, 11, 12, 13].map((id) => mk(id, null));
+  const progress = {};
+  older.forEach((q) => { progress[q.id] = Object.assign(Q.newProgress(q.id, now0), { boite: 2, prochaine_revue: "2026-12-01", derniere_reponse: "2026-11-29T10:00:00.000Z" }); });
+  recent.forEach((q) => { progress[q.id] = Q.newProgress(q.id, now0); });
+  const bank = { questions: recent.concat(older), progress };
+  let fromRecent = 0; const N = 600; let seed = 1;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  for (let i = 0; i < N; i++) { const pick = Q.pickNext(bank, { now: now0, random: rnd, settings: {} }); if (pick.question.id < 10) fromRecent++; }
+  check("mélange: ~80 % de questions récentes par défaut", fromRecent / N > 0.72 && fromRecent / N < 0.88);
+  let onlyOlder = 0;
+  for (let i = 0; i < 200; i++) { const pick = Q.pickNext(bank, { now: now0, random: rnd, settings: { partRecentes: 0 } }); if (pick.question.id >= 10) onlyOlder++; }
+  check("mélange: partRecentes = 0 -> anciennes d'abord", onlyOlder === 200);
+  const none = Q.pickNext({ questions: older, progress }, { now: now0, random: rnd, settings: {} });
+  check("mélange: sans questions récentes on prend les anciennes", none.question && none.question.id >= 10);
+  const onlyRecent = Q.pickNext({ questions: recent, progress }, { now: now0, random: rnd, settings: { partRecentes: 0 } });
+  check("mélange: sans anciennes on prend les récentes", onlyRecent.question && onlyRecent.question.id < 10);
+  const old2 = Object.assign({}, progress[1], { boite: 4, derniere_reponse: "2026-12-07T10:00:00.000Z", prochaine_revue: "2026-12-08" });
+  const known = Q.pickNext({ questions: [recent[0], older[0]], progress: Object.assign({}, progress, { 1: old2 }) }, { now: now0, random: () => 0, settings: {} });
+  check("mélange: une question de boîte 4+ n'est plus « récente »", (() => { const r = Q.pickNext({ questions: [recent[0]], progress: { 1: old2 } }, { now: now0, random: () => 0.1, settings: {} }); return !r.recent; })());
+  check("réglage partRecentes borné", Q.normalizeSettings({ partRecentes: 3 }).partRecentes === 0.8 && Q.normalizeSettings({ partRecentes: 0.5 }).partRecentes === 0.5);
+  check("première vue enregistrée", Q.applyAnswer(Q.newProgress(5, now0), "correct", now0, {}).premiere_vue === "2026-12-08");
+}
 console.log(failed === 0 ? passed + "/" + passed + " vérifications OK" : passed + " OK, " + failed + " ÉCHEC(S)");
 process.exit(failed === 0 ? 0 : 1);

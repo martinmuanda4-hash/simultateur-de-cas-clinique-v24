@@ -1195,6 +1195,24 @@ window.QuizUI = (function () {
     limit.append(limitInput, el("p", "quiz-note", text.noteLimite));
     root.append(limit);
 
+    // --- Recent vs older questions
+    const mix = el("section", "quiz-card");
+    mix.append(el("h2", "quiz-card-title", text.melangeTitre));
+    const mixSelect = el("select", "input");
+    [[0.5, "50 / 50"], [0.7, "70 / 30"], [0.8, "80 / 20"], [0.9, "90 / 10"], [0, text.melangeAnciennes]].forEach(([value, label]) => {
+      const o = el("option", null, value === 0 ? label : text.melangeOption.replace("{r}", Math.round(value * 100)).replace("{a}", 100 - Math.round(value * 100)));
+      o.value = String(value); mixSelect.append(o);
+    });
+    mixSelect.value = String(settings.partRecentes);
+    if (mixSelect.value !== String(settings.partRecentes)) mixSelect.value = "0.8";
+    mixSelect.addEventListener("change", () => { settings.partRecentes = Number(mixSelect.value); save(); });
+    const daysInput = el("input", "input");
+    daysInput.type = "number"; daysInput.min = "1"; daysInput.max = "60"; daysInput.value = String(settings.recentesJours);
+    daysInput.setAttribute("aria-label", text.melangeJours);
+    daysInput.addEventListener("change", () => { settings.recentesJours = Number(daysInput.value); save(); daysInput.value = String(quiz.bank.settings.recentesJours); });
+    mix.append(mixSelect, el("p", "quiz-note", text.melangeNote), el("span", "quiz-field-label", text.melangeJours), daysInput);
+    root.append(mix);
+
     // --- Exam date
     const exam = el("section", "quiz-card");
     exam.append(el("h2", "quiz-card-title", text.dateExamen));

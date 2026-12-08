@@ -1,6 +1,6 @@
 {
   "quiz": "MEDIC'S - Révision (anatomie, médecine interne)",
-  "version": 6,
+  "version": 7,
   "theme": "Anatomie",
   "_lisez_moi": "Chaque carte = une seule idée, avec jusqu'à 3 variantes de difficulté croissante: reconnaissance (qcm ou vrai_faux), trou, libre. L'appli choisit la variante selon la boîte Leitner (voir formats_par_boîte). Si une variante manque, prendre la plus proche. 'reponse' d'un qcm = index de l'option correcte (commence à 0). 'a_verifier' = à confirmer avec le cours. Fusion par 'id'.",
   "formats_par_boite": {
@@ -4807,7 +4807,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 141,
@@ -4839,7 +4840,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 142,
@@ -4871,7 +4873,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 143,
@@ -4903,7 +4906,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 144,
@@ -4933,7 +4937,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 145,
@@ -4957,7 +4962,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 146,
@@ -4990,7 +4996,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 147,
@@ -5014,7 +5021,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 148,
@@ -5045,7 +5053,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 149,
@@ -5070,7 +5079,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 150,
@@ -5101,7 +5111,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 151,
@@ -5131,7 +5142,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 152,
@@ -5163,7 +5175,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 153,
@@ -5200,7 +5213,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 154,
@@ -5232,7 +5246,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 155,
@@ -5262,7 +5277,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 156,
@@ -5291,7 +5307,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 157,
@@ -5345,7 +5362,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 158,
@@ -5391,7 +5409,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 159,
@@ -5415,7 +5434,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 160,
@@ -5446,7 +5466,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 161,
@@ -5475,7 +5496,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     },
     {
       "id": 162,
@@ -5522,7 +5544,8 @@
             ]
           }
         ]
-      }
+      },
+      "ajoute_le": "2026-12-08"
     }
   ],
   "retirer_ids": [

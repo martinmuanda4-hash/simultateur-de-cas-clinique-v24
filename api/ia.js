@@ -2,7 +2,7 @@
  * MEDIC'S – fonction serveur IA (Vercel). La clé ANTHROPIC_API_KEY reste ici, jamais dans l'application.
  *
  *   GET  /api/ia            -> { enabled: true|false }   (l'appli sait si l'IA est branchée)
- *   POST /api/ia  { mode: "quiz" | "debrief", payload: {...} }
+ *   POST /api/ia  { mode: "quiz" | "debrief" | "generate", payload: {...} }
  *
  * Règle d'or : l'IA ne s'appuie QUE sur la référence envoyée (réponse modèle du quiz, points clés
  * du cas). Elle n'invente ni définition ni source ; ce qui n'est pas dans la référence est signalé
@@ -17,6 +17,7 @@
 
 const API_URL = "https://api.anthropic.com/v1/messages";
 const MAX_BODY = 20000;
+const MAX_BODY_GENERATE = 3000000; // photo d'un résumé (réduite côté appli) + texte
 const hits = new Map(); // limite simple par adresse (au mieux : l'instance peut être recréée)
 
 function limited(ip) {
@@ -46,6 +47,20 @@ function buildQuiz(p) {
     model: process.env.ANTHROPIC_MODEL_QUIZ || "claude-haiku-5-5",
     system: RULES + '\nTâche : corriger une réponse libre de quiz.\nFormat : {"verdict":"correct"|"partiel"|"incorrect","points_trouves":[texte],"points_manquants":[texte],"commentaire":"2 phrases maximum, tutoiement interdit, vouvoiement"}.\n"correct" = tous les points clés essentiels présents ; "partiel" = une partie ; "incorrect" = rien d\'essentiel ou contradiction avec la référence.',
     user: "<question>" + clip(p.question, 600) + "</question>\n<reference>\nRéponse modèle : " + clip(p.reponse_modele, 800) + "\nPoints clés :\n" + points + "\nExplication : " + clip(p.explication, 800) + "\n</reference>\n<reponse_etudiant>" + clip(p.reponse, 1200) + "</reponse_etudiant>"
+  };
+}
+
+function buildGenerate(p) {
+  const n = Math.max(3, Math.min(20, Number(p.nombre) || 10));
+  const image = typeof p.image === "string" ? /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(p.image) : null;
+  const content = [];
+  if (image) content.push({ type: "image", source: { type: "base64", media_type: image[1], data: image[2] } });
+  content.push({ type: "text", text: "<departement>" + clip(p.domaine, 80) + "</departement>\n<theme>" + clip(p.theme, 120) + "</theme>\n<resume>" + clip(p.texte, 12000) + "</resume>" + (image ? "\n(Le résumé est aussi sur l'image jointe : lis-la.)" : "") });
+  return {
+    max_tokens: 3000,
+    model: process.env.ANTHROPIC_MODEL_GENERATE || "claude-sonnet-5-5",
+    system: RULES + "\nTâche : transformer le RÉSUMÉ de révision de l'étudiant (texte et/ou image) en cartes de quiz à réponse libre.\nRègles : une idée par carte ; la réponse tient en 1 à 3 phrases courtes tirées UNIQUEMENT du résumé (rien d'ajouté de ta connaissance) ; questions claires et utiles pour un oral d'examen ; pas de doublon ; au plus " + n + " cartes. Si le résumé est illisible ou ne contient rien d'exploitable, renvoie une liste vide.\nFormat : {\"cartes\":[{\"question\":texte,\"reponse\":texte,\"mots_cles\":[2 à 4 mots ou expressions courtes essentiels de la réponse]}]}.",
+    content
   };
 }
 
@@ -96,7 +111,8 @@ module.exports = async function handler(req, res) {
   if (limited(ip)) { res.status(429).json({ error: "trop-de-demandes" }); return; }
 
   const body = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch (e) { return null; } })() : req.body;
-  if (!body || JSON.stringify(body).length > MAX_BODY || typeof body.payload !== "object" || body.payload === null) {
+  const limit = body && body.mode === "generate" ? MAX_BODY_GENERATE : MAX_BODY;
+  if (!body || JSON.stringify(body).length > limit || typeof body.payload !== "object" || body.payload === null) {
     res.status(400).json({ error: "requete-invalide" });
     return;
   }
@@ -105,13 +121,17 @@ module.exports = async function handler(req, res) {
     if (!String(body.payload.reponse || "").trim() || !body.payload.reponse_modele) { res.status(400).json({ error: "requete-invalide" }); return; }
     job = buildQuiz(body.payload);
   } else if (body.mode === "debrief") job = buildDebrief(body.payload);
+  else if (body.mode === "generate") {
+    if (!String(body.payload.texte || "").trim() && !body.payload.image) { res.status(400).json({ error: "requete-invalide" }); return; }
+    job = buildGenerate(body.payload);
+  }
   else { res.status(400).json({ error: "mode" }); return; }
 
   try {
     const reply = await fetch(API_URL, {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: job.model, max_tokens: job.max_tokens, system: job.system, messages: [{ role: "user", content: job.user }] })
+      body: JSON.stringify({ model: job.model, max_tokens: job.max_tokens, system: job.system, messages: [{ role: "user", content: job.content || job.user }] })
     });
     if (!reply.ok) { res.status(502).json({ error: "ia-indisponible", status: reply.status }); return; }
     const data = await reply.json();

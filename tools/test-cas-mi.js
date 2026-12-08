@@ -20,8 +20,17 @@ const api = new Function(helpers + ";" + adapt + "; return {normalize, hasKeywor
 
 const results = [];
 const check = (name, ok) => results.push([name, !!ok]);
+// Les cas générés sont archivés dans sources-cas/archive-cas-mi/ (retirés de l'appli, à retravailler un par un).
+// Les cas encore présents dans l'index sont contrôlés comme avant ; les archives sont contrôlées en plus (contenu).
 const entries = index.cas.filter((c) => c.id.startsWith("cas-mi-"));
-check("12 cas de médecine interne dans l'index", entries.length === 12);
+const archiveDir = path.join(ROOT, "sources-cas", "archive-cas-mi");
+const archived = fs.existsSync(archiveDir) ? fs.readdirSync(archiveDir).filter((f) => /^cas-mi-\d+\.json$/.test(f)) : [];
+archived.forEach((f) => {
+  if (!entries.some((e) => e.fichier === "data/" + f)) {
+    entries.push({ id: f.replace(".json", ""), fichier: "sources-cas/archive-cas-mi/" + f, archive: true });
+  }
+});
+check("aucun cas généré actif dans l'index (seul le cas 0 est en ligne)", !index.cas.some((c) => c.id.startsWith("cas-mi-")));
 check("ids uniques dans l'index", new Set(index.cas.map((c) => c.id)).size === index.cas.length);
 const sw = read("sw.js");
 
@@ -31,7 +40,7 @@ entries.forEach((entry) => {
   const e = data.etapes;
   const male = data.introduction.patient.sexe === "M";
   const caseUi = api.interfaceForCase(ui, data);
-  check(tag + "fichier dans le cache hors ligne (sw.js)", sw.includes(entry.fichier));
+  if (!entry.archive) check(tag + "fichier dans le cache hors ligne (sw.js)", sw.includes(entry.fichier));
   check(tag + "masculin cohérent avec l'identité", male === /^Homme/.test(data.introduction.patient.identite));
   // anamnèse
   const items = api.buildAnamnesisItems(e.etape1_anamnese, caseUi.anamnese);

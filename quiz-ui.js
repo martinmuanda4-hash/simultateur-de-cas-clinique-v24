@@ -13,6 +13,7 @@ window.QuizUI = (function () {
 
   const ICON_QUIZ = "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 17h.01";
   const ICON_PLUS = "M12 5v14M5 12h14";
+  const ICON_SCAN = "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10";
   const ICON_ALERT = "M12 8v5M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z";
   const ICON_TARGET = "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z";
   const ICON_CHART = "M4 20V10M10 20V4M16 20v-7M22 20H2";
@@ -208,6 +209,7 @@ window.QuizUI = (function () {
     [
       [text.modeJury, ICON_TARGET, showJurySetup],
       [errorCount ? text.erreursDuJour.replace("{n}", errorCount) : text.erreursAucune, ICON_ALERT, errorCount ? startErrorSession : null],
+      [text.scanTitre, ICON_SCAN, showScan],
       [text.ajouterQuestion, ICON_PLUS, showAddQuestion],
       [text.statistiques, ICON_CHART, showStats],
       [text.reglages, ICON_GEAR, showSettings]
@@ -868,6 +870,125 @@ window.QuizUI = (function () {
         root.append(row);
       });
     }
+  }
+
+
+  /* ------------------------------------------------------------------ */
+  /* Scan / paste a revision summary -> cards (needs the AI; UI is ready) */
+  /* ------------------------------------------------------------------ */
+
+  const scanForm = { domaine: null, theme: "", texte: "", image: null, cards: null };
+
+  function showScan() {
+    if (!quiz.bank) loadBank();
+    const text = T();
+    const root = page();
+    root.append(backButton(text.retourQuiz, showQuizHome), el("h1", "home-title", text.scanTitre), el("p", "quiz-note", text.scanExplication));
+    const ia = window.MedicsIA;
+    const aiState = el("p", "quiz-note scan-state", text.scanVerification);
+    root.append(aiState);
+    const card = el("section", "quiz-card");
+    const field = (label, node) => { const wrap = el("label", "quiz-field"); wrap.append(el("span", "quiz-field-label", label), node); card.append(wrap); return node; };
+    const domains = Array.from(new Set(Engine.JURY_DEPARTMENTS.concat(quiz.bank.questions.map(Engine.domainOf))));
+    if (!scanForm.domaine) scanForm.domaine = quiz.domaine || domains[0];
+    const select = el("select", "input");
+    domains.forEach((d) => { const option = el("option", null, d); option.value = d; select.append(option); });
+    select.value = scanForm.domaine;
+    select.addEventListener("change", () => { scanForm.domaine = select.value; });
+    field(text.ajoutDepartement, select);
+    const theme = el("input", "input");
+    theme.type = "text"; theme.value = scanForm.theme; theme.placeholder = text.ajoutThemePlaceholder;
+    theme.addEventListener("input", () => { scanForm.theme = theme.value; });
+    field(text.ajoutTheme, theme);
+
+    // Photo / scan of the summary (camera on phones, file picker elsewhere)
+    const photoWrap = el("div", "scan-photo");
+    const file = el("input"); file.type = "file"; file.accept = "image/*"; file.setAttribute("capture", "environment"); file.hidden = true;
+    const preview = el("img", "scan-preview"); preview.alt = text.scanApercuAlt; preview.hidden = !scanForm.image;
+    if (scanForm.image) preview.src = scanForm.image;
+    const pick = button(scanForm.image ? text.scanChanger : text.scanPhoto, "btn-blue btn-block", () => file.click());
+    const clear = button(text.scanRetirerPhoto, "btn-ghost", () => { scanForm.image = null; showScan(); });
+    clear.hidden = !scanForm.image;
+    file.addEventListener("change", async () => {
+      const chosen = file.files && file.files[0];
+      if (!chosen) return;
+      const data = ia && ia.shrinkImage ? await ia.shrinkImage(chosen, 1400) : null;
+      if (!data) { showToastMessage(text.scanPhotoIllisible); return; }
+      scanForm.image = data;
+      showScan();
+    });
+    photoWrap.append(pick, clear, preview, file);
+    card.append(el("span", "quiz-field-label", text.scanPhotoTitre), photoWrap);
+
+    const area = el("textarea", "input"); area.rows = 8; area.value = scanForm.texte; area.placeholder = text.scanTextePlaceholder;
+    area.addEventListener("input", () => { scanForm.texte = area.value; });
+    field(text.scanTexte, area);
+
+    const message = el("p", "quiz-note");
+    const generate = button(text.scanGenerer, "btn-primary btn-block", async () => {
+      if (!scanForm.texte.trim() && !scanForm.image) { message.textContent = text.scanVide; message.className = "quiz-warn"; return; }
+      if (!theme.value.trim()) { message.textContent = text.scanThemeManquant; message.className = "quiz-warn"; return; }
+      generate.disabled = true; generate.textContent = text.scanEnCours; message.textContent = ""; message.className = "quiz-note";
+      const result = ia && ia.generateCards ? await ia.generateCards({ texte: scanForm.texte, image: scanForm.image, domaine: select.value, theme: theme.value.trim(), nombre: 10 }) : null;
+      generate.disabled = false; generate.textContent = text.scanGenerer;
+      const cards = result && Array.isArray(result.cartes) ? result.cartes.filter((c) => c && String(c.question || "").trim() && String(c.reponse || "").trim()) : [];
+      if (!result) { message.textContent = text.scanEchec; message.className = "quiz-warn"; return; }
+      if (!cards.length) { message.textContent = text.scanAucune; message.className = "quiz-warn"; return; }
+      scanForm.cards = cards.map((c) => ({ question: String(c.question), reponse: String(c.reponse), motsCles: Array.isArray(c.mots_cles) ? c.mots_cles.map(String) : [], keep: true }));
+      showScanReview();
+    });
+    generate.disabled = true;
+    card.append(message, generate);
+    root.append(card);
+    root.append(el("p", "quiz-note", text.scanConfidentialite));
+    if (ia && ia.enabled) {
+      ia.enabled().then((on) => {
+        if (!on) { aiState.textContent = text.scanBientot; aiState.className = "quiz-warn scan-state"; return; }
+        aiState.textContent = text.scanPret; aiState.className = "quiz-note scan-state";
+        generate.disabled = false;
+      });
+    } else { aiState.textContent = text.scanBientot; aiState.className = "quiz-warn scan-state"; }
+  }
+
+  function showScanReview() {
+    const text = T();
+    const root = page();
+    const cards = scanForm.cards || [];
+    root.append(backButton(text.scanRetour, showScan), el("h1", "home-title", text.scanApercuTitre), el("p", "quiz-note", text.scanApercuNote.replace("{domaine}", scanForm.domaine).replace("{theme}", scanForm.theme.trim())));
+    cards.forEach((c, i) => {
+      const box = el("section", "quiz-card scan-card");
+      const head = el("label", "scan-keep");
+      const check = el("input"); check.type = "checkbox"; check.checked = c.keep;
+      check.addEventListener("change", () => { c.keep = check.checked; update(); });
+      head.append(check, el("span", null, text.scanCarte.replace("{n}", i + 1)));
+      const q = el("textarea", "input"); q.rows = 2; q.value = c.question; q.addEventListener("input", () => { c.question = q.value; });
+      const a = el("textarea", "input"); a.rows = 3; a.value = c.reponse; a.addEventListener("input", () => { c.reponse = a.value; });
+      box.append(head, el("span", "quiz-field-label", text.ajoutQuestion), q, el("span", "quiz-field-label", text.ajoutReponse), a);
+      root.append(box);
+    });
+    const add = button("", "btn-primary btn-block", () => {
+      let added = 0;
+      const persoIds = quiz.bank.questions.filter((q) => q.perso).map((q) => q.id);
+      let id = Math.max(Engine.PERSO_FIRST_ID - 1, ...persoIds);
+      const fresh = [];
+      cards.filter((c) => c.keep).forEach((c) => {
+        const made = Engine.makePersoQuestion({ id: id + 1, domaine: scanForm.domaine, theme: scanForm.theme, question: c.question, reponse: c.reponse, motsCles: c.motsCles });
+        if (!made.ok) return;
+        id += 1; added += 1; fresh.push(made.question);
+        quiz.bank.progress[made.question.id] = Engine.newProgress(made.question.id, now());
+      });
+      if (!added) { showToastMessage(text.scanRienChoisi); return; }
+      quiz.bank.questions = quiz.bank.questions.concat(fresh);
+      Store.saveQuestions(quiz.bank.meta || { quiz: "MEDIC'S", version: 1 }, quiz.bank.questions);
+      persist();
+      quiz.bank = Store.load();
+      scanForm.cards = null; scanForm.texte = ""; scanForm.image = null;
+      showToastMessage(text.scanAjoutees.replace("{n}", added));
+      showQuizHome();
+    });
+    const update = () => { const n = cards.filter((c) => c.keep).length; add.textContent = text.scanAjouter.replace("{n}", n); add.disabled = n === 0; };
+    update();
+    root.append(add);
   }
 
   /* ------------------------------------------------------------------ */

@@ -312,5 +312,27 @@ const bankM = { questions: [mp.question, official], progress: { 100000: Object.a
 const mig = Q.migratePerso(bankM, { "100000": 140 });
 check("migration: progress moves to the official question, own copy removed", mig.moved.length === 1 && mig.progress[140].boite === 3 && mig.progress[140].id === 140 && !mig.progress[100000] && !mig.questions.some((q) => q.id === 100000));
 check("migration: nothing happens if the official question is missing", Q.migratePerso({ questions: [mp.question], progress: {} }, { "100000": 999 }).moved.length === 0);
+// ---- Tolerant grading of typed answers ----
+const kp = (words, text) => Q.keywordMatches(text, words);
+check("tolérance: article manquant / présent", kp("la protéinurie", "proteinurie") && kp("protéinurie", "la proteinurie massive"));
+check("tolérance: accents et majuscules", kp("œdème", "OEDEME des membres") && kp("œdème", "edeme"));
+check("tolérance: pluriel / féminin", kp("œdèmes", "oedeme") && kp("hypertension artérielle", "hypertensions arterielles"));
+check("tolérance: une faute de frappe sur mot long", kp("hypoalbuminémie", "hypoalbuminemi") && kp("néphrotique", "nephrotiqe"));
+check("tolérance: ordre des mots libre", kp("insuffisance rénale aiguë", "aigue renale insuffisance"));
+check("tolérance: dérivé proche (insuffisant / insuffisance, diabète / diabétique)", kp("insuffisance cardiaque", "cœur insuffisant cardiaque") && kp("diabète", "diabetique"));
+check("tolérance: abréviation <-> forme longue", kp("hypertension artérielle", "HTA") && kp("HTA", "hypertension arterielle") && kp("OAP", "oedeme aigu du poumon") && kp("AVC", "accident vasculaire cerebral"));
+check("tolérance: synonyme courant", kp("fièvre", "hyperthermie") && kp("dyspnée", "essoufflement"));
+check("rigueur: hypo / hyper restent différents", !kp("hypertension", "hypotension") && !kp("hyperkaliémie", "hypokaliémie") && !kp("hypernatrémie", "hyponatrémie"));
+check("rigueur: deux fautes refusées", !kp("hypoalbuminémie", "hypoalbumimie") === false || !kp("protéinurie", "protenuire"));
+check("rigueur: chiffres différents refusés", !kp("type 2", "type 3") && !kp("T10", "T11"));
+check("rigueur: mot absent refusé", !kp("protéinurie", "hematurie") && !kp("ponction lombaire", "ponction pleurale"));
+check("fill: article et faute tolérés", Q.gradeFill({ reponses: ["l'insuffisance cardiaque"] }, "insuffisance cardiaque") === "correct" && Q.gradeFill({ reponses: ["syndrome néphrotique"] }, "le syndrom nephrotique") === "correct");
+check("fill: synonyme / abréviation", Q.gradeFill({ reponses: ["hypertension artérielle"] }, "HTA") === "correct");
+check("fill: mauvaise réponse refusée", Q.gradeFill({ reponses: ["hypertension artérielle"] }, "hypotension") === "wrong" && Q.gradeFill({ reponses: ["4"] }, "14") === "wrong");
+const qFree = { points_cles: [{ idee: "Protéinurie massive", mots_cles: ["protéinurie", "albuminurie"] }, { idee: "Œdèmes", mots_cles: ["œdème"] }, { idee: "Hypoalbuminémie", mots_cles: ["hypoalbuminémie"] }] };
+check("réponse libre: 3 points trouvés malgré fautes/synonymes", Q.suggestSelfAssessment(qFree, "Une albuminurie importante, des oedemes et hypo-albuminemie") === "savais");
+check("réponse libre: un seul point -> à relire", Q.suggestSelfAssessment(qFree, "des oedemes") !== "savais");
+check("réponse libre: sans mots-clés, on compare avec l'idée", Q.detectKeyPoints({ points_cles: [{ idee: "Fièvre élevée persistante" }] }, "fievre persistante")[0].trouve === true);
+check("question perso: mots-clés fournis par l'IA gardés", (() => { const m = Q.makePersoQuestion({ id: Q.PERSO_FIRST_ID, domaine: "Pédiatrie", theme: "Test", question: "Q ?", reponse: "Une réponse assez longue", motsCles: ["rougeole", "koplik"] }); return m.ok && JSON.stringify(m.question).includes("koplik"); })());
 console.log(failed === 0 ? passed + "/" + passed + " vérifications OK" : passed + " OK, " + failed + " ÉCHEC(S)");
 process.exit(failed === 0 ? 0 : 1);

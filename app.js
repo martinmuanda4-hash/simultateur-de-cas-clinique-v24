@@ -1618,6 +1618,7 @@ function renderExamination(step) {
     sheet.hidden = !sheetOpen;
     openButton.textContent = sheetOpen ? labels.boutonFermer : labels.boutonOuvrir;
     openButton.classList.toggle("open", sheetOpen);
+    wrapper.classList.toggle("sheet-open", sheetOpen);
     openButton.setAttribute("aria-expanded", sheetOpen ? "true" : "false");
     renderFileCard();
   }
@@ -2441,12 +2442,12 @@ function showHome() {
     const tile = el("button", "tile quiz-tile");
     tile.type = "button";
     const icon = el("span", "tile-icon");
-    icon.append(iconSvg(QuizUI.ICON_QUIZ, 24));
+    icon.append(iconSvg(QuizUI.ICON_QUIZ, 38));
     const label = el("span", "tile-label");
     const sub = info.empty ? labels.sousVide
       : info.due > 0 ? formatText(labels.sousAReviser, { n: info.due })
       : info.fresh > 0 ? formatText(labels.sousNouvelles, { n: info.fresh }) : labels.sousRien;
-    label.append(el("span", "tile-name", labels.titre), el("span", "tile-sub", sub));
+    label.append(el("span", "tile-name", labels.titre), el("span", "tile-sub", sub), el("span", "quiz-tile-cta", labels.bouton + " ›"));
     tile.append(icon, label);
     if (info.due > 0) tile.append(el("span", "quiz-tile-badge", String(info.due)));
     tile.addEventListener("click", () => QuizUI.open());

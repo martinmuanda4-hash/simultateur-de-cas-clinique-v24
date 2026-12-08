@@ -1,12 +1,11 @@
 /* MEDIC'S service worker: offline cache (network first) + quiz reminders. */
 importScripts("quiz-engine.js", "quiz-notifications.js");
 
-const CACHE_NAME = "medics-v31";
+const CACHE_NAME = "medics-v32";
 const PRECACHE = [
   "./", "index.html", "styles.css", "theme-neon.css", "theme-menthe.css", "app.js",
   "ia-client.js", "quiz-engine.js", "quiz-store.js", "quiz-notifications.js", "quiz-ui.js",
   "data/interface.json", "data/cas-index.json", "data/cas-zero-medecine-interne.json", "data/quiz.json",
-  "data/cas-mi-01.json", "data/cas-mi-03.json", "data/cas-mi-04.json", "data/cas-mi-06.json", "data/cas-mi-07.json", "data/cas-mi-08.json", "data/cas-mi-09.json", "data/cas-mi-10.json", "data/cas-mi-11.json", "data/cas-mi-12.json", "data/cas-mi-13.json", "data/cas-mi-14.json",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"
 ];
 

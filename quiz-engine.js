@@ -253,7 +253,7 @@
     return found === points.length ? "savais" : found * 2 >= points.length ? "partiel" : "ignorais";
   }
 
-  /** Fill-in-the-blank: accents, case and punctuation ignored; one typo tolerated on long words. */
+  /** Fill-in-the-blank: accents, case, articles, plurals, word order, synonyms and one typo (5+ letters) tolerated. */
   function gradeFill(view, typed) {
     const given = normalizeText(typed);
     if (!given) return "wrong";
@@ -261,8 +261,7 @@
       const wanted = normalizeText(answer);
       if (!wanted) return false;
       if (given === wanted) return true;
-      if ((" " + given + " ").includes(" " + wanted + " ") && wanted.length >= 4) return true;
-      return wanted.length >= 6 && given.split(" ").concat([given]).some((word) => distance(word, wanted) <= 1);
+      return keywordMatches(typed, answer, 1);
     });
     return ok ? "correct" : "wrong";
   }
@@ -659,7 +658,9 @@
     if (!text(input.domaine)) errors.push("Le département est vide.");
     if (!Number.isInteger(input.id) || input.id < PERSO_FIRST_ID) errors.push("Identifiant invalide.");
     if (errors.length) return { ok: false, errors };
-    const keywords = Array.from(new Set(normalizeText(input.reponse).split(" ").filter((w) => w.length >= 6))).slice(0, 4);
+    const given = Array.isArray(input.motsCles) ? input.motsCles.map((w) => text(w)).filter((w) => normalizeText(w) && w.length <= 60) : [];
+    const keywords = given.length ? Array.from(new Set(given)).slice(0, 6)
+      : Array.from(new Set(normalizeText(input.reponse).split(" ").filter((w) => w.length >= 6 && !STOP_WORDS.has(w)))).slice(0, 4);
     const card = {
       id: input.id, domaine: text(input.domaine), sous_theme: text(input.theme), difficulte: 2, source: "Mes questions",
       explication: text(input.explication),
@@ -774,7 +775,115 @@
   };
 
   function normalizeText(text) {
-    return String(text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    return String(text || "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  /* ---- Tolerant matching of typed answers (keywords, fill-in-the-blank) ----
+   * Accents/case/punctuation ignored, articles and small words dropped, plurals and feminine forms
+   * folded, one typo tolerated on words of 5+ letters, word order free, and a short list of medical
+   * synonyms/abbreviations. Never two typos (hypo-/hyper- must stay different), numbers must match exactly. */
+  const STOP_WORDS = new Set(("le la les l un une des de du d et ou a au aux en dans sur sous pour par avec sans est sont etre ete ce cet cette ces se sa son ses leur leurs qui que qu quoi on il elle ils elles y s c n m t j se ne pas plus").split(" "));
+  // Groups of equivalent expressions (already without accents). Any member matches any other.
+  const SYNONYM_GROUPS = [
+    ["hta", "hypertension arterielle", "hypertension"],
+    ["oap", "oedeme aigu du poumon", "oedeme pulmonaire aigu"],
+    ["avc", "accident vasculaire cerebral", "attaque cerebrale"],
+    ["ait", "accident ischemique transitoire"],
+    ["irc", "insuffisance renale chronique"],
+    ["ira", "insuffisance renale aigue"],
+    ["ic", "insuffisance cardiaque"],
+    ["ecg", "electrocardiogramme", "electrocardiographie"],
+    ["tdm", "scanner", "tomodensitometrie", "tomodensitometrique", "ct scan"],
+    ["irm", "imagerie par resonance magnetique", "imagerie a resonance magnetique"],
+    ["pl", "ponction lombaire"],
+    ["nfs", "numeration formule sanguine", "hemogramme", "numeration sanguine"],
+    ["crp", "proteine c reactive"],
+    ["vs", "vitesse de sedimentation"],
+    ["ras", "rien a signaler"],
+    ["tb", "tuberculose"],
+    ["vih", "hiv"],
+    ["sida", "syndrome d immunodeficience acquise"],
+    ["dt2", "diabete de type 2", "diabete type 2", "diabete non insulinodependant"],
+    ["dt1", "diabete de type 1", "diabete type 1", "diabete insulinodependant"],
+    ["ep", "embolie pulmonaire"],
+    ["tvp", "thrombose veineuse profonde", "phlebite"],
+    ["idm", "infarctus du myocarde", "infarctus myocardique"],
+    ["sca", "syndrome coronarien aigu"],
+    ["bpco", "bronchopneumopathie chronique obstructive"],
+    ["rgo", "reflux gastro oesophagien"],
+    ["hbp", "hypertrophie benigne de la prostate", "adenome de la prostate"],
+    ["iu", "infection urinaire"],
+    ["sn", "syndrome nephrotique"],
+    ["gn", "glomerulonephrite"],
+    ["fievre", "hyperthermie", "temperature elevee"],
+    ["cephalee", "mal de tete", "maux de tete"],
+    ["dyspnee", "essoufflement", "difficulte respiratoire", "gene respiratoire"],
+    ["oedeme", "gonflement"],
+    ["pa", "pression arterielle", "tension arterielle", "ta"],
+    ["fc", "frequence cardiaque", "pouls"],
+    ["fr", "frequence respiratoire"],
+    ["sao2", "saturation en oxygene", "saturation", "spo2"],
+    ["hemorragie", "saignement"],
+    ["antibiotique", "antibiotherapie", "atb"],
+    ["anti inflammatoire", "ains", "aine"]
+  ];
+  const SYNONYM_INDEX = (() => {
+    const map = new Map();
+    SYNONYM_GROUPS.forEach((group, g) => group.forEach((member) => { if (!map.has(member)) map.set(member, []); map.get(member).push(g); }));
+    return map;
+  })();
+
+  function stemWord(word) {
+    let w = word;
+    if (w.length > 3 && /(s|x)$/.test(w)) w = w.slice(0, -1);
+    if (w.length > 4 && /e$/.test(w)) w = w.slice(0, -1);
+    return w;
+  }
+
+  /** Significant words of a text: normalized, stop words removed, stemmed. */
+  function significantWords(text) {
+    const words = normalizeText(text).split(" ").filter(Boolean);
+    const kept = words.filter((w) => !STOP_WORDS.has(w));
+    return (kept.length ? kept : words).map((w) => stemWord(w.replace(/oe/g, "e")));
+  }
+
+  function wordsMatch(wanted, given) {
+    if (wanted === given) return true;
+    if (/[0-9]/.test(wanted) || /[0-9]/.test(given)) return false;
+    const shorter = Math.min(wanted.length, given.length);
+    if (shorter >= 5 && (wanted.startsWith(given) || given.startsWith(wanted))) return true; // albumin / albuminurie, diabete / diabetique
+    if (shorter >= 7) {
+      let common = 0;
+      while (common < shorter && wanted[common] === given[common]) common += 1;
+      if (common >= 6 && common >= 0.8 * shorter) return true; // insuffisance / insuffisant
+    }
+    return wanted.length >= 5 && given.length >= 5 && Math.abs(wanted.length - given.length) <= 1 && distance(wanted, given) <= 1;
+  }
+
+  /** Does the student's text contain this phrase (all its significant words, any order, typos tolerated)? */
+  function phraseInWords(givenWords, phrase, ratio) {
+    const wanted = significantWords(phrase);
+    if (!wanted.length) return false;
+    const need = ratio ? Math.ceil(wanted.length * ratio) : wanted.length <= 2 ? wanted.length : Math.ceil(wanted.length * 0.7);
+    const found = wanted.filter((w) => givenWords.some((g) => wordsMatch(w, g))).length;
+    return found >= need;
+  }
+
+  function variantsOf(phrase) {
+    const key = normalizeText(phrase);
+    const list = [phrase];
+    (SYNONYM_INDEX.get(key) || []).forEach((g) => SYNONYM_GROUPS[g].forEach((member) => { if (!list.includes(member)) list.push(member); }));
+    return list;
+  }
+
+  /** True if `text` expresses `keyword` (or one of its known synonyms / abbreviations). */
+  function keywordMatches(text, keyword, ratio) {
+    const given = significantWords(text);
+    if (!given.length) return false;
+    // « hypo-albuminémie » typed with a hyphen or a space: also try two neighbouring words glued together.
+    const base = given.length;
+    for (let i = 0; i + 1 < base; i++) given.push(given[i] + given[i + 1]);
+    return variantsOf(keyword).some((variant) => phraseInWords(given, variant, ratio));
   }
 
   /**
@@ -782,11 +891,13 @@
    * appear in the student's text. The UI may show it as a hint next to the self-assessment.
    */
   function detectKeyPoints(question, text) {
-    const normalized = " " + normalizeText(text) + " ";
     return (question.points_cles || []).map((point) => {
-      const words = point.mots_cles || [];
-      const found = words.some((word) => normalized.includes(" " + normalizeText(word) + " ") || normalized.includes(normalizeText(word)));
-      return { idee: point.idee, trouve: words.length > 0 && found };
+      const words = (point.mots_cles || []).filter((w) => normalizeText(w));
+      // No keyword given: compare with the idea itself (60 % of its significant words is enough).
+      const found = words.length
+        ? words.some((word) => keywordMatches(text, word))
+        : keywordMatches(text, point.idee || "", 0.6);
+      return { idee: point.idee, trouve: Boolean(found) };
     });
   }
 
@@ -853,6 +964,6 @@
     newProgress, applyAnswer, isNew, isDue,
     mergeQuiz, removeQuestions, buildBackup, parseBackup,
     answeredToday, agenda, scheduleDate, domainStats, errorsToday, juryPick, makePersoQuestion, exportPerso, migratePerso, PERSO_FIRST_ID, JURY_DEPARTMENTS, domainOf, dueQuestions, newQuestions, pickNext,
-    themesOf, computeStats, detectKeyPoints, shouldNotify, buildReminderItems, summarizeReminderItems
+    themesOf, computeStats, detectKeyPoints, keywordMatches, normalizeText, shouldNotify, buildReminderItems, summarizeReminderItems
   };
 });

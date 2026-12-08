@@ -16,6 +16,30 @@
     return status;
   }
 
+  // Réduit une photo (File) à 1400 px max en JPEG pour l'envoyer légère : renvoie un data URL ou null.
+  function shrinkImage(file, maxSide) {
+    return new Promise((resolve) => {
+      if (!file || typeof FileReader === "undefined") { resolve(null); return; }
+      const reader = new FileReader();
+      reader.onerror = () => resolve(null);
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => resolve(null);
+        img.onload = () => {
+          const side = maxSide || 1400;
+          const ratio = Math.min(1, side / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * ratio));
+          canvas.height = Math.max(1, Math.round(img.height * ratio));
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          try { resolve(canvas.toDataURL("image/jpeg", 0.8)); } catch (error) { resolve(null); }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   async function call(mode, payload, timeoutMs) {
     if (!(await enabled())) return null;
     const controller = new AbortController();
@@ -36,8 +60,9 @@
   }
 
   root.MedicsIA = {
-    enabled,
+    enabled, shrinkImage,
     gradeFree: (payload) => call("quiz", payload, 25000),
-    debrief: (payload) => call("debrief", payload, 40000)
+    debrief: (payload) => call("debrief", payload, 40000),
+    generateCards: (payload) => call("generate", payload, 60000)
   };
 })(typeof self !== "undefined" ? self : this);

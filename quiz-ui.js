@@ -11,7 +11,7 @@ window.QuizUI = (function () {
   const Store = window.QuizStore;
   const Notifications = window.QuizNotifications;
 
-  const ICON_QUIZ = "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 17h.01";
+  const ICON_QUIZ = "M8 7h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM9 4h8a2 2 0 0 1 2 2M9.5 14l2 2 3.5-4";
   const ICON_PLUS = "M12 5v14M5 12h14";
   const ICON_SCAN = "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10";
   const ICON_ALERT = "M12 8v5M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z";

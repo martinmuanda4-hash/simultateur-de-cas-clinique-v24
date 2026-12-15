@@ -1,6 +1,6 @@
 {
   "quiz": "MEDIC'S - Révision (anatomie, médecine interne)",
-  "version": 7,
+  "version": 8,
   "theme": "Anatomie",
   "_lisez_moi": "Chaque carte = une seule idée, avec jusqu'à 3 variantes de difficulté croissante: reconnaissance (qcm ou vrai_faux), trou, libre. L'appli choisit la variante selon la boîte Leitner (voir formats_par_boîte). Si une variante manque, prendre la plus proche. 'reponse' d'un qcm = index de l'option correcte (commence à 0). 'a_verifier' = à confirmer avec le cours. Fusion par 'id'.",
   "formats_par_boite": {
@@ -5546,6 +5546,1058 @@
         ]
       },
       "ajoute_le": "2026-12-08"
+    },
+    {
+      "id": 163,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-09",
+      "libre": {
+        "question": "À quoi consiste la 3e manœuvre de Léopold ?",
+        "reponse_modele": "Elle consiste à déterminer la partie fœtale (présentation) qui se trouve au niveau du détroit supérieur, c'est-à-dire dans le bassin maternel.",
+        "points_cles": [
+          {
+            "idee": "Déterminer la partie fœtale (la présentation)",
+            "mots_cles": [
+              "présentation",
+              "partie fœtale",
+              "déterminer"
+            ]
+          },
+          {
+            "idee": "Celle qui est au niveau du détroit supérieur (bassin maternel)",
+            "mots_cles": [
+              "détroit supérieur",
+              "bassin"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 164,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-09",
+      "trou": {
+        "texte": "Le paramètre évalué à la 3e manœuvre de Léopold est la ____.",
+        "reponses": [
+          "présentation"
+        ]
+      },
+      "libre": {
+        "question": "Quel paramètre évalue-t-on à la 3e manœuvre de Léopold ?",
+        "reponse_modele": "La présentation.",
+        "points_cles": [
+          {
+            "idee": "La présentation",
+            "mots_cles": [
+              "présentation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 165,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Terminologie obstétricale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "« noves » lu comme « niveau » dans ta réponse d'origine : à relire.",
+      "ajoute_le": "2026-12-09",
+      "libre": {
+        "question": "Qu'entendez-vous par présentation ?",
+        "reponse_modele": "La présentation est la partie du fœtus qui se trouve au niveau du détroit supérieur (bassin maternel) et qui s'y engage.",
+        "points_cles": [
+          {
+            "idee": "Partie du fœtus au niveau du détroit supérieur (bassin maternel)",
+            "mots_cles": [
+              "partie du fœtus",
+              "détroit supérieur",
+              "bassin"
+            ]
+          },
+          {
+            "idee": "Celle qui s'y engage",
+            "mots_cles": [
+              "engage",
+              "engager"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 166,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Terminologie obstétricale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-09",
+      "libre": {
+        "question": "Qu'entendez-vous par position ?",
+        "reponse_modele": "La position est le rapport entre les repères de la présentation et les repères du bassin maternel.",
+        "points_cles": [
+          {
+            "idee": "Rapport entre les repères de la présentation…",
+            "mots_cles": [
+              "repères",
+              "présentation",
+              "rapport"
+            ]
+          },
+          {
+            "idee": "… et les repères du bassin maternel",
+            "mots_cles": [
+              "bassin",
+              "bassin maternel"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 167,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-09",
+      "libre": {
+        "question": "À quoi consiste la 4e manœuvre de Léopold ?",
+        "reponse_modele": "Elle consiste à déterminer le degré de descente (degré d'engagement) de la présentation.",
+        "points_cles": [
+          {
+            "idee": "Déterminer le degré de descente",
+            "mots_cles": [
+              "degré de descente",
+              "descente",
+              "déterminer"
+            ]
+          },
+          {
+            "idee": "C'est-à-dire le degré d'engagement",
+            "mots_cles": [
+              "engagement",
+              "degré d'engagement"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 168,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Examen obstétrical",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-09",
+      "trou": {
+        "texte": "On distingue ____ degrés d'engagement : mobile, amorcé, fixé, engagé.",
+        "reponses": [
+          "4",
+          "quatre"
+        ]
+      },
+      "libre": {
+        "question": "Combien de degrés d'engagement distingue-t-on ?",
+        "reponse_modele": "4 degrés : mobile, amorcé, fixé, engagé.",
+        "points_cles": [
+          {
+            "idee": "4 degrés",
+            "mots_cles": [
+              "4",
+              "quatre"
+            ]
+          },
+          {
+            "idee": "Mobile",
+            "mots_cles": [
+              "mobile"
+            ]
+          },
+          {
+            "idee": "Amorcé",
+            "mots_cles": [
+              "amorcé",
+              "amorce"
+            ]
+          },
+          {
+            "idee": "Fixé",
+            "mots_cles": [
+              "fixé",
+              "fixe"
+            ]
+          },
+          {
+            "idee": "Engagé",
+            "mots_cles": [
+              "engagé"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 169,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Terminologie obstétricale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-09",
+      "trou": {
+        "texte": "L'engagement est le franchissement du ____ supérieur par le plus grand diamètre de la présentation.",
+        "reponses": [
+          "détroit",
+          "detroit"
+        ]
+      },
+      "libre": {
+        "question": "Qu'appelle-t-on engagement ?",
+        "reponse_modele": "C'est le franchissement du détroit supérieur par la présentation (par le plus grand diamètre de la présentation).",
+        "points_cles": [
+          {
+            "idee": "Franchissement du détroit supérieur par la présentation",
+            "mots_cles": [
+              "franchissement",
+              "détroit supérieur",
+              "présentation"
+            ]
+          },
+          {
+            "idee": "Par le plus grand diamètre de la présentation",
+            "mots_cles": [
+              "plus grand diamètre",
+              "diamètre"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 170,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-12",
+      "trou": {
+        "texte": "La pré-éclampsie associe une HTA à partir de la 20e semaine de grossesse et une ____.",
+        "reponses": [
+          "protéinurie",
+          "proteinurie"
+        ]
+      },
+      "libre": {
+        "question": "Définissez la pré-éclampsie.",
+        "reponse_modele": "La pré-éclampsie est une pathologie gravidique caractérisée par une HTA apparaissant à partir de la 20e semaine de grossesse, associée à une protéinurie.",
+        "points_cles": [
+          {
+            "idee": "Pathologie gravidique",
+            "mots_cles": [
+              "gravidique",
+              "pathologie de la grossesse"
+            ]
+          },
+          {
+            "idee": "HTA à partir de la 20e semaine",
+            "mots_cles": [
+              "HTA",
+              "20",
+              "20 SA"
+            ]
+          },
+          {
+            "idee": "Associée à une protéinurie",
+            "mots_cles": [
+              "protéinurie"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 171,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-12",
+      "libre": {
+        "question": "Qu'entendez-vous par HTA gravidique ?",
+        "reponse_modele": "C'est une HTA apparaissant à partir de la 20e SA, sans protéinurie.",
+        "points_cles": [
+          {
+            "idee": "HTA à partir de la 20e SA",
+            "mots_cles": [
+              "HTA",
+              "20",
+              "20 SA"
+            ]
+          },
+          {
+            "idee": "Sans protéinurie",
+            "mots_cles": [
+              "sans protéinurie",
+              "protéinurie"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 172,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Ta réponse d'origine disait « femme non connue hypertendue », ce qui contredit « reste HTA toute sa vie » et la définition de la pré-éclampsie surajoutée : reformulé en « HTA avant 20 SA / préexistante ». À confirmer avec ton cours.",
+      "ajoute_le": "2026-12-12",
+      "libre": {
+        "question": "Qu'entendez-vous par HTA chronique (ou essentielle) ?",
+        "reponse_modele": "C'est une HTA présente avant la 20e SA (préexistante à la grossesse) ; la femme reste hypertendue toute sa vie.",
+        "points_cles": [
+          {
+            "idee": "HTA présente avant la 20e SA (préexistante)",
+            "mots_cles": [
+              "avant 20",
+              "avant la 20",
+              "préexistante",
+              "20 SA"
+            ]
+          },
+          {
+            "idee": "Elle persiste toute la vie (après la grossesse)",
+            "mots_cles": [
+              "persiste",
+              "toute sa vie",
+              "reste"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 173,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-12",
+      "libre": {
+        "question": "Qu'entendez-vous par pré-éclampsie surajoutée ?",
+        "reponse_modele": "C'est la survenue d'une protéinurie chez une femme connue hypertendue (HTA chronique).",
+        "points_cles": [
+          {
+            "idee": "Survenue d'une protéinurie",
+            "mots_cles": [
+              "protéinurie",
+              "s'ajoute"
+            ]
+          },
+          {
+            "idee": "Chez une femme connue hypertendue (HTA chronique)",
+            "mots_cles": [
+              "hypertendue",
+              "HTA chronique",
+              "connue"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 174,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fusion de tes deux versions de cette question (12-12 et 12-15).",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Citez les facteurs de risque de la pré-éclampsie.",
+        "reponse_modele": "1. Antécédent de pré-éclampsie\n2. Primiparité\n3. Âge extrême (< 18-20 ans et > 35-40 ans)\n4. Grossesse gémellaire\n5. Espace intergénésique > 5 ans\n6. Comorbidités (HTA, diabète, obésité)",
+        "points_cles": [
+          {
+            "idee": "Antécédent de pré-éclampsie",
+            "mots_cles": [
+              "antécédent",
+              "atcd",
+              "pré-éclampsie"
+            ]
+          },
+          {
+            "idee": "Primiparité",
+            "mots_cles": [
+              "primiparité",
+              "primipare",
+              "première grossesse"
+            ]
+          },
+          {
+            "idee": "Âge extrême (< 18-20 ans et > 35-40 ans)",
+            "mots_cles": [
+              "âge extrême",
+              "âge",
+              "extrême"
+            ]
+          },
+          {
+            "idee": "Grossesse gémellaire",
+            "mots_cles": [
+              "gémellaire",
+              "jumeaux",
+              "multiple"
+            ]
+          },
+          {
+            "idee": "Espace intergénésique > 5 ans",
+            "mots_cles": [
+              "intergénésique",
+              "espace",
+              "5 ans"
+            ]
+          },
+          {
+            "idee": "Comorbidités : HTA, diabète, obésité",
+            "mots_cles": [
+              "comorbidités",
+              "HTA",
+              "diabète",
+              "DBT",
+              "obésité"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 175,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fusion de tes deux versions de cette question (12-12 et 12-15).",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Qui peut bénéficier du traitement préventif de la pré-éclampsie ?",
+        "reponse_modele": "1. Les femmes avec un antécédent de pré-éclampsie\n2. Les femmes avec plusieurs facteurs de risque",
+        "points_cles": [
+          {
+            "idee": "Les femmes avec un antécédent de pré-éclampsie",
+            "mots_cles": [
+              "antécédent",
+              "atcd",
+              "pré-éclampsie"
+            ]
+          },
+          {
+            "idee": "Les femmes avec plusieurs facteurs de risque",
+            "mots_cles": [
+              "plusieurs facteurs",
+              "facteurs de risque",
+              "plusieurs"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 176,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "« > 160 » écrit dans tes notes, remplacé par « ≥ 160 et/ou TAD ≥ 110 » (seuils usuels) : à confirmer avec ton cours.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quelles sont les formes cliniques de la pré-éclampsie ?",
+        "reponse_modele": "Deux formes :\n- Modérée : TAS 140-159 mmHg, TAD 90-109 mmHg, œdèmes modérés, protéinurie modérée\n- Sévère : TAS ≥ 160 et/ou TAD ≥ 110 mmHg, œdèmes généralisés, protéinurie massive, ou signes de pré-éclampsie + au moins une complication",
+        "points_cles": [
+          {
+            "idee": "Deux formes : modérée et sévère",
+            "mots_cles": [
+              "modérée",
+              "sévère",
+              "deux"
+            ]
+          },
+          {
+            "idee": "Modérée : TAS 140-159, TAD 90-109, œdèmes et protéinurie modérés",
+            "mots_cles": [
+              "140",
+              "159",
+              "90",
+              "109",
+              "modérés"
+            ]
+          },
+          {
+            "idee": "Sévère : TAS ≥ 160 et/ou TAD ≥ 110",
+            "mots_cles": [
+              "160",
+              "110"
+            ]
+          },
+          {
+            "idee": "Sévère : œdèmes généralisés, protéinurie massive",
+            "mots_cles": [
+              "généralisés",
+              "massive"
+            ]
+          },
+          {
+            "idee": "Ou signes de pré-éclampsie + au moins une complication",
+            "mots_cles": [
+              "complication"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 177,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quelles sont les complications maternelles de la pré-éclampsie ?",
+        "reponse_modele": "Tête : éclampsie, AVC, rétinopathie hypertensive.\nThorax : OAP, cardiopathie hypertensive.\nAbdomen : IRA, HELLP syndrome, ascite.",
+        "points_cles": [
+          {
+            "idee": "Tête : éclampsie",
+            "mots_cles": [
+              "éclampsie"
+            ]
+          },
+          {
+            "idee": "Tête : AVC",
+            "mots_cles": [
+              "AVC",
+              "accident vasculaire"
+            ]
+          },
+          {
+            "idee": "Tête : rétinopathie hypertensive",
+            "mots_cles": [
+              "rétinopathie"
+            ]
+          },
+          {
+            "idee": "Thorax : OAP",
+            "mots_cles": [
+              "OAP",
+              "œdème aigu du poumon"
+            ]
+          },
+          {
+            "idee": "Thorax : cardiopathie hypertensive",
+            "mots_cles": [
+              "cardiopathie"
+            ]
+          },
+          {
+            "idee": "Abdomen : IRA",
+            "mots_cles": [
+              "IRA",
+              "insuffisance rénale"
+            ]
+          },
+          {
+            "idee": "Abdomen : HELLP syndrome",
+            "mots_cles": [
+              "HELLP"
+            ]
+          },
+          {
+            "idee": "Abdomen : ascite",
+            "mots_cles": [
+              "ascite"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 178,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-15",
+      "trou": {
+        "texte": "L'éclampsie est la complication ultime de la pré-éclampsie, caractérisée par des ____.",
+        "reponses": [
+          "convulsions"
+        ]
+      },
+      "libre": {
+        "question": "Qu'est-ce que l'éclampsie ?",
+        "reponse_modele": "L'éclampsie est la complication ultime de la pré-éclampsie, caractérisée par des convulsions.",
+        "points_cles": [
+          {
+            "idee": "Complication ultime de la pré-éclampsie",
+            "mots_cles": [
+              "complication",
+              "ultime",
+              "pré-éclampsie"
+            ]
+          },
+          {
+            "idee": "Caractérisée par des convulsions",
+            "mots_cles": [
+              "convulsions",
+              "crises convulsives"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 179,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Qu'entendez-vous par prodrome éclamptique ?",
+        "reponse_modele": "C'est l'ensemble des signes qui précèdent l'éclampsie.",
+        "points_cles": [
+          {
+            "idee": "Ensemble des signes qui précèdent l'éclampsie",
+            "mots_cles": [
+              "signes",
+              "précèdent",
+              "éclampsie"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 180,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "« en barre de chaussure » abrégé en « en barre » (formule classique) : à relire.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quels sont les signes du prodrome éclamptique ?",
+        "reponse_modele": "1. Céphalées\n2. Vertiges\n3. Flou visuel\n4. Acouphènes\n5. Épigastralgie en barre",
+        "points_cles": [
+          {
+            "idee": "Céphalées",
+            "mots_cles": [
+              "céphalées",
+              "maux de tête"
+            ]
+          },
+          {
+            "idee": "Vertiges",
+            "mots_cles": [
+              "vertiges"
+            ]
+          },
+          {
+            "idee": "Flou visuel",
+            "mots_cles": [
+              "flou visuel",
+              "troubles visuels",
+              "visuel"
+            ]
+          },
+          {
+            "idee": "Acouphènes",
+            "mots_cles": [
+              "acouphènes",
+              "bourdonnements"
+            ]
+          },
+          {
+            "idee": "Épigastralgie en barre",
+            "mots_cles": [
+              "épigastralgie",
+              "épigastrique",
+              "barre"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 181,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-15",
+      "trou": {
+        "texte": "Le HELLP syndrome associe une hémolyse, une élévation des transaminases et une ____.",
+        "reponses": [
+          "thrombopénie",
+          "thrombopenie"
+        ]
+      },
+      "libre": {
+        "question": "Qu'entendez-vous par HELLP syndrome ?",
+        "reponse_modele": "C'est un syndrome associant : hémolyse, élévation des transaminases et thrombopénie.\nCliniquement : ictère, douleur de l'épigastre et de l'hypocondre droit.",
+        "points_cles": [
+          {
+            "idee": "Hémolyse",
+            "mots_cles": [
+              "hémolyse"
+            ]
+          },
+          {
+            "idee": "Élévation des transaminases",
+            "mots_cles": [
+              "transaminases",
+              "cytolyse hépatique"
+            ]
+          },
+          {
+            "idee": "Thrombopénie",
+            "mots_cles": [
+              "thrombopénie",
+              "plaquettes"
+            ]
+          },
+          {
+            "idee": "Cliniquement : ictère",
+            "mots_cles": [
+              "ictère"
+            ]
+          },
+          {
+            "idee": "Cliniquement : douleur de l'épigastre et de l'hypocondre droit",
+            "mots_cles": [
+              "épigastre",
+              "hypocondre droit",
+              "épigastralgie"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 182,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "HTA et grossesse",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quelles sont les complications fœtales de la pré-éclampsie ?",
+        "reponse_modele": "1. Souffrance fœtale chronique (SFC)\n2. Retard de croissance intra-utérin (RCIU)\n3. Hématome rétroplacentaire (HRP)\n4. Mort fœtale in utero (MFIU)\n5. Prématurité",
+        "points_cles": [
+          {
+            "idee": "Souffrance fœtale chronique (SFC)",
+            "mots_cles": [
+              "souffrance fœtale",
+              "SFC"
+            ]
+          },
+          {
+            "idee": "Retard de croissance intra-utérin (RCIU)",
+            "mots_cles": [
+              "RCIU",
+              "retard de croissance"
+            ]
+          },
+          {
+            "idee": "Hématome rétroplacentaire (HRP)",
+            "mots_cles": [
+              "HRP",
+              "hématome rétroplacentaire"
+            ]
+          },
+          {
+            "idee": "Mort fœtale in utero (MFIU)",
+            "mots_cles": [
+              "MIU",
+              "MFIU",
+              "mort fœtale",
+              "mort in utero"
+            ]
+          },
+          {
+            "idee": "Prématurité",
+            "mots_cles": [
+              "prématurité",
+              "prématuré"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 183,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Surveillance fœtale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "« no stress test » corrigé en « non stress test ».",
+      "ajoute_le": "2026-12-15",
+      "trou": {
+        "texte": "Le NST est la surveillance du rythme cardiaque fœtal en ____ des contractions utérines.",
+        "reponses": [
+          "dehors"
+        ]
+      },
+      "libre": {
+        "question": "Qu'entendez-vous par NST (non stress test) ?",
+        "reponse_modele": "C'est la surveillance du rythme cardiaque fœtal en dehors des contractions utérines.",
+        "points_cles": [
+          {
+            "idee": "Surveillance du rythme cardiaque fœtal",
+            "mots_cles": [
+              "rythme cardiaque",
+              "RCF",
+              "surveillance"
+            ]
+          },
+          {
+            "idee": "En dehors des contractions utérines",
+            "mots_cles": [
+              "en dehors",
+              "hors contractions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 184,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Surveillance fœtale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Qu'entendez-vous par CST (contraction stress test) ?",
+        "reponse_modele": "C'est la surveillance du rythme cardiaque fœtal pendant les contractions utérines spontanées.",
+        "points_cles": [
+          {
+            "idee": "Surveillance du rythme cardiaque fœtal",
+            "mots_cles": [
+              "rythme cardiaque",
+              "RCF",
+              "surveillance"
+            ]
+          },
+          {
+            "idee": "Pendant les contractions utérines spontanées",
+            "mots_cles": [
+              "pendant",
+              "spontanées"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 185,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Surveillance fœtale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Développé : OCT = oxytocin challenge test (contractions provoquées par l'ocytocine).",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Qu'entendez-vous par OCT (oxytocin challenge test) ?",
+        "reponse_modele": "C'est la surveillance du rythme cardiaque fœtal pendant les contractions utérines provoquées (par l'ocytocine).",
+        "points_cles": [
+          {
+            "idee": "Surveillance du rythme cardiaque fœtal",
+            "mots_cles": [
+              "rythme cardiaque",
+              "RCF",
+              "surveillance"
+            ]
+          },
+          {
+            "idee": "Pendant les contractions utérines provoquées (ocytocine)",
+            "mots_cles": [
+              "provoquées",
+              "ocytocine"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 186,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Surveillance fœtale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "« maning » corrigé en Manning : à relire.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Qu'est-ce que le score de Manning ?",
+        "reponse_modele": "C'est le score biophysique à partir duquel on peut décider d'un accouchement par voie basse chez une femme pré-éclamptique modérée.",
+        "points_cles": [
+          {
+            "idee": "Score biophysique",
+            "mots_cles": [
+              "biophysique",
+              "score"
+            ]
+          },
+          {
+            "idee": "Permet de décider de l'accouchement par voie basse",
+            "mots_cles": [
+              "voie basse",
+              "accouchement"
+            ]
+          },
+          {
+            "idee": "Chez une pré-éclamptique modérée",
+            "mots_cles": [
+              "modérée",
+              "pré-éclamptique"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 187,
+      "domaine": "Gynéco-obstétrique",
+      "sous_theme": "Surveillance fœtale",
+      "difficulte": 2,
+      "source": "Mes questions",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Seuil « au moins 7/10 » repris de tes notes ; beaucoup de sources donnent ≥ 8/10 comme score normal : à vérifier dans ton cours.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "De quoi est composé le score de Manning ?",
+        "reponse_modele": "4 éléments échographiques (liquide amniotique, mouvements fœtaux, mouvements respiratoires diaphragmatiques, tonus fœtal) + le NST. Chaque élément est coté de 0 à 2. Le score est bon s'il est coté à au moins 7/10.",
+        "points_cles": [
+          {
+            "idee": "4 éléments échographiques : liquide amniotique",
+            "mots_cles": [
+              "liquide amniotique",
+              "LA"
+            ]
+          },
+          {
+            "idee": "Mouvements fœtaux",
+            "mots_cles": [
+              "mouvements fœtaux"
+            ]
+          },
+          {
+            "idee": "Mouvements respiratoires diaphragmatiques",
+            "mots_cles": [
+              "respiratoires",
+              "diaphragmatiques"
+            ]
+          },
+          {
+            "idee": "Tonus fœtal",
+            "mots_cles": [
+              "tonus"
+            ]
+          },
+          {
+            "idee": "NST",
+            "mots_cles": [
+              "NST",
+              "non stress test"
+            ]
+          },
+          {
+            "idee": "Chaque élément coté de 0 à 2",
+            "mots_cles": [
+              "0",
+              "2",
+              "coté"
+            ]
+          },
+          {
+            "idee": "Bon si au moins 7/10",
+            "mots_cles": [
+              "7",
+              "10"
+            ]
+          }
+        ]
+      }
     }
   ],
   "retirer_ids": [
@@ -5611,28 +6663,32 @@
     "dateExamen": "2027-01-26"
   },
   "migrations_perso": {
-    "100000": 140,
-    "100001": 141,
-    "100002": 142,
-    "100003": 143,
-    "100004": 144,
-    "100005": 145,
-    "100006": 146,
-    "100007": 147,
-    "100008": 148,
-    "100009": 149,
-    "100010": 150,
-    "100011": 151,
-    "100012": 152,
-    "100013": 153,
-    "100014": 154,
-    "100015": 155,
-    "100016": 156,
-    "100017": 157,
-    "100018": 158,
-    "100019": 159,
-    "100020": 160,
-    "100021": 161,
-    "100022": 162
+    "100000": 163,
+    "100001": 164,
+    "100002": 165,
+    "100003": 166,
+    "100004": 167,
+    "100005": 168,
+    "100006": 169,
+    "100007": 170,
+    "100008": 171,
+    "100009": 172,
+    "100010": 173,
+    "100011": 174,
+    "100013": 174,
+    "100012": 175,
+    "100014": 175,
+    "100015": 176,
+    "100016": 177,
+    "100017": 178,
+    "100018": 179,
+    "100019": 180,
+    "100020": 181,
+    "100021": 182,
+    "100022": 183,
+    "100023": 184,
+    "100024": 185,
+    "100025": 186,
+    "100026": 187
   }
 }

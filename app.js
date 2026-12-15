@@ -2472,15 +2472,15 @@ function showHome() {
   page.append(el("h2", "home-section", text.titreServices));
   const grid = el("div", "service-grid");
   text.services.forEach((service) => {
-    const open = casesOfService(service.id).length > 0;
-    const tile = el(open ? "button" : "div", "tile tile-service tone-" + service.couleur + (open ? "" : " is-soon"));
+    const open = service.action === "fiches" || casesOfService(service.id).length > 0;
+    const tile = el(open ? "button" : "div", "tile tile-service tone-" + service.couleur + (open ? "" : " is-soon") + (service.action ? " tile-wide" : ""));
     if (open) tile.type = "button";
     const icon = el("span", "tile-icon");
     icon.append(iconSvg(service.icone, 24));
     const label = el("span", "tile-label");
-    label.append(el("span", "tile-name", service.nom), el("span", "tile-sub", serviceCountLabel(service.id)));
+    label.append(el("span", "tile-name", service.nom), el("span", "tile-sub", service.sous || serviceCountLabel(service.id)));
     tile.append(icon, label);
-    if (open) tile.addEventListener("click", () => showService(service.id));
+    if (open) tile.addEventListener("click", () => (service.action === "fiches" ? FichesUI.open(service.id) : showService(service.id)));
     grid.append(tile);
   });
   page.append(grid);

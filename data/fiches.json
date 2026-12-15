@@ -1,0 +1,46 @@
+{
+  "branches": [
+    {
+      "id": "pharmacologie",
+      "nom": "Pharmacologie",
+      "domaine": "Pharmacologie",
+      "classes": [
+        {
+          "id": "antihypertenseurs",
+          "nom": "Antihypertenseurs",
+          "theme": "Antihypertenseurs",
+          "fiches": [
+            {
+              "titre": "Les terminaisons : la classe d'un coup d'œil",
+              "image": "fiches/pharmacologie/antihypertenseurs/fiche-1.webp"
+            },
+            {
+              "titre": "Thiazidiques (-thiazide)",
+              "image": "fiches/pharmacologie/antihypertenseurs/fiche-2.webp"
+            },
+            {
+              "titre": "Diurétiques de l'anse (-émide)",
+              "image": "fiches/pharmacologie/antihypertenseurs/fiche-3.webp"
+            },
+            {
+              "titre": "Anti-aldostérone (-actone)",
+              "image": "fiches/pharmacologie/antihypertenseurs/fiche-4.webp"
+            },
+            {
+              "titre": "Antihypertenseurs centraux (-idine)",
+              "image": "fiches/pharmacologie/antihypertenseurs/fiche-5.webp"
+            },
+            {
+              "titre": "α1-bloquants (-osine)",
+              "image": "fiches/pharmacologie/antihypertenseurs/fiche-6.webp"
+            },
+            {
+              "titre": "Les pièges à connaître pour l'oral",
+              "image": "fiches/pharmacologie/antihypertenseurs/fiche-7.webp"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

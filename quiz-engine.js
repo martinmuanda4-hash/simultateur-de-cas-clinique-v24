@@ -684,17 +684,18 @@
   /* ------------------------------------------------------------------ */
 
   const PERSO_FIRST_ID = 100000;
-  const JURY_DEPARTMENTS = ["Neuropsychiatrie", "Pédiatrie", "Gynéco-obstétrique", "Chirurgie", "Médecine interne", "Sémiologie"];
+  const JURY_DEPARTMENTS = ["Neuropsychiatrie", "Pédiatrie", "Gynéco-obstétrique", "Chirurgie", "Médecine interne", "Sémiologie", "Pharmacologie"];
+  const DEFAULT_OBJECTIFS = { "Pharmacologie": 100 }; // branche d'appoint : cible plus modeste que les jurys
 
   /** Per department: questions written, seen at least once, mastered (box 4-5 or acquired), due today. */
   function domainStats(bank, now, settings) {
     const config = normalizeSettings(settings);
     const today = toDateString(now);
     const map = new Map();
-    JURY_DEPARTMENTS.forEach((name) => map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifs[name] || config.objectifParDomaine }));
+    JURY_DEPARTMENTS.forEach((name) => map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifs[name] || DEFAULT_OBJECTIFS[name] || config.objectifParDomaine }));
     bank.questions.forEach((q) => {
       const name = domainOf(q);
-      if (!map.has(name)) map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifs[name] || config.objectifParDomaine });
+      if (!map.has(name)) map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifs[name] || DEFAULT_OBJECTIFS[name] || config.objectifParDomaine });
       const entry = map.get(name);
       const p = bank.progress[q.id];
       entry.total += 1;

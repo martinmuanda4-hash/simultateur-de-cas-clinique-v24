@@ -1239,7 +1239,7 @@ window.QuizUI = (function () {
         settings.objectifs = next;
         save();
         settings.objectifs = quiz.bank.settings.objectifs;
-        input.value = String(settings.objectifs[d.domaine] || quiz.bank.settings.objectifParDomaine);
+        input.value = String(settings.objectifs[d.domaine] || d.objectif);
       });
       cell.append(el("span", null, d.domaine), input);
       goalGrid.append(cell);
@@ -1485,5 +1485,13 @@ window.QuizUI = (function () {
     return { empty: false, due: stats.due, fresh: stats.fresh };
   }
 
-  return { open, summary, ICON_QUIZ, _state: quiz };
+  /** Opens the quiz already filtered on a department (and optionally a theme), e.g. from the revision sheets. */
+  async function openDomain(domaine, theme) {
+    loadBank();
+    quiz.domaine = domaine || null;
+    quiz.theme = theme || null;
+    return open();
+  }
+
+  return { open, openDomain, summary, ICON_QUIZ, _state: quiz };
 })();

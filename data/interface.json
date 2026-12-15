@@ -1550,6 +1550,14 @@
         "nom": "Chirurgie",
         "couleur": "vert",
         "icone": "M3 21l6-6M9 15l-2-2 9.5-9.5a2.1 2.1 0 0 1 3 3L10 16z"
+      },
+      {
+        "id": "pharmacologie",
+        "nom": "Pharmacologie",
+        "couleur": "menthe",
+        "action": "fiches",
+        "sous": "Fiches + questions",
+        "icone": "M10.5 20.5a4.95 4.95 0 0 1-7-7l10-10a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7"
       }
     ],
     "express": [
@@ -1576,7 +1584,7 @@
     "quizTuile": {
       "titre": "Quiz de révision",
       "bouton": "Réviser maintenant",
-      "sousVide": "Importez vos questions pour commencer",
+      "sousVide": "Touchez pour charger les questions",
       "sousAReviser": "{n} à réviser",
       "sousNouvelles": "{n} nouvelles questions",
       "sousRien": "Rien à réviser pour le moment"
@@ -2117,5 +2125,20 @@
     "ameliorations": "À améliorer",
     "aReviser": "À réviser",
     "avertissement": "Généré par IA à partir des éléments du cas : vérifiez avec votre cours avant d'apprendre quoi que ce soit."
+  },
+  "fiches": {
+    "retour": "Menu",
+    "titre": "Fiches de révision",
+    "fichesN": "{n} fiches",
+    "questionsN": "{n} questions",
+    "voir": "Voir les fiches",
+    "entrainer": "S'entraîner (questions)",
+    "precedent": "Précédent",
+    "suivant": "Suivant",
+    "fiche": "Fiche {i}/{n}",
+    "retourClasse": "Retour aux fiches",
+    "reviser": "Réviser les questions de cette classe",
+    "vide": "Les fiches arrivent bientôt.",
+    "note": "Fiches rédigées pour la révision : à valider avec ton cours."
   }
 }

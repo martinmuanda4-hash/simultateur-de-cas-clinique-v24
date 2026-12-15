@@ -1,6 +1,6 @@
 {
   "quiz": "MEDIC'S - Révision (anatomie, médecine interne)",
-  "version": 8,
+  "version": 9,
   "theme": "Anatomie",
   "_lisez_moi": "Chaque carte = une seule idée, avec jusqu'à 3 variantes de difficulté croissante: reconnaissance (qcm ou vrai_faux), trou, libre. L'appli choisit la variante selon la boîte Leitner (voir formats_par_boîte). Si une variante manque, prendre la plus proche. 'reponse' d'un qcm = index de l'option correcte (commence à 0). 'a_verifier' = à confirmer avec le cours. Fusion par 'id'.",
   "formats_par_boite": {
@@ -6598,6 +6598,1604 @@
           }
         ]
       }
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 1/7.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Les médicaments en -lol (aténolol, bisoprolol…) sont :",
+        "options": [
+          "Des β-bloquants",
+          "Des IEC",
+          "Des ARA II",
+          "Des inhibiteurs calciques"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Les médicaments dont le nom se termine en -lol sont des ____.",
+        "reponses": [
+          "β-bloquants",
+          "bêtabloquants",
+          "bêta-bloquants",
+          "beta-bloquants"
+        ]
+      },
+      "libre": {
+        "question": "À quelle classe appartiennent les médicaments en -lol (aténolol, bisoprolol, nébivolol) ?",
+        "reponse_modele": "Aux β-bloquants.",
+        "points_cles": [
+          {
+            "idee": "β-bloquants",
+            "mots_cles": [
+              "β-bloquant",
+              "bêtabloquant",
+              "bêta-bloquant",
+              "beta-bloquant",
+              "bêta bloquant"
+            ]
+          }
+        ]
+      },
+      "id": 188
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 1/7.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Les médicaments en -pril (ramipril, périndopril…) sont :",
+        "options": [
+          "Des IEC",
+          "Des β-bloquants",
+          "Des ARA II",
+          "Des diurétiques thiazidiques"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Les médicaments en -pril sont des ____ (inhibiteurs de l'enzyme de conversion).",
+        "reponses": [
+          "IEC"
+        ]
+      },
+      "libre": {
+        "question": "À quelle classe appartiennent les médicaments en -pril (énalapril, périndopril, ramipril) ?",
+        "reponse_modele": "Aux IEC (inhibiteurs de l'enzyme de conversion).",
+        "points_cles": [
+          {
+            "idee": "IEC : inhibiteurs de l'enzyme de conversion",
+            "mots_cles": [
+              "IEC",
+              "enzyme de conversion"
+            ]
+          }
+        ]
+      },
+      "id": 189
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 1/7.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Les médicaments en -sartan sont :",
+        "options": [
+          "Des ARA II",
+          "Des IEC",
+          "Des α1-bloquants",
+          "Des diurétiques de l'anse"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Les médicaments en -sartan sont des ____ (antagonistes des récepteurs de l'angiotensine II).",
+        "reponses": [
+          "ARA II",
+          "ARAII",
+          "ARA 2"
+        ]
+      },
+      "libre": {
+        "question": "À quelle classe appartiennent les médicaments en -sartan (candésartan, irbésartan, telmisartan) ?",
+        "reponse_modele": "Aux ARA II (antagonistes des récepteurs de l'angiotensine II).",
+        "points_cles": [
+          {
+            "idee": "ARA II : antagonistes des récepteurs de l'angiotensine II",
+            "mots_cles": [
+              "ARA II",
+              "ARAII",
+              "sartan",
+              "récepteurs de l'angiotensine"
+            ]
+          }
+        ]
+      },
+      "id": 190
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 1/7.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Les médicaments en -dipine (amlodipine, nicardipine…) sont :",
+        "options": [
+          "Des inhibiteurs calciques",
+          "Des β-bloquants",
+          "Des IEC",
+          "Des anti-aldostérone"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Les médicaments en -dipine sont des inhibiteurs ____ (dihydropyridines).",
+        "reponses": [
+          "calciques",
+          "calcique"
+        ]
+      },
+      "libre": {
+        "question": "À quelle classe appartiennent les médicaments en -dipine (amlodipine, nicardipine) ?",
+        "reponse_modele": "Aux inhibiteurs calciques (dihydropyridines).",
+        "points_cles": [
+          {
+            "idee": "Inhibiteurs calciques (dihydropyridines)",
+            "mots_cles": [
+              "inhibiteurs calciques",
+              "inhibiteur calcique",
+              "ICa",
+              "dihydropyridine"
+            ]
+          }
+        ]
+      },
+      "id": 191
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 2/7.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "L'hydrochlorothiazide est :",
+        "options": [
+          "Un diurétique thiazidique",
+          "Un diurétique de l'anse",
+          "Un anti-aldostérone",
+          "Un β-bloquant"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Les médicaments en -thiazide sont des diurétiques ____.",
+        "reponses": [
+          "thiazidiques",
+          "thiazidique"
+        ]
+      },
+      "libre": {
+        "question": "À quelle classe appartiennent l'hydrochlorothiazide et les médicaments en -thiazide ?",
+        "reponse_modele": "Aux diurétiques thiazidiques (l'indapamide est un diurétique apparenté).",
+        "points_cles": [
+          {
+            "idee": "Diurétiques thiazidiques",
+            "mots_cles": [
+              "thiazidique",
+              "thiazide"
+            ]
+          },
+          {
+            "idee": "Indapamide : apparenté",
+            "mots_cles": [
+              "indapamide",
+              "apparenté"
+            ]
+          }
+        ]
+      },
+      "id": 192
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 4/7.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "La spironolactone est :",
+        "options": [
+          "Un anti-aldostérone",
+          "Un diurétique de l'anse",
+          "Un thiazidique",
+          "Un antihypertenseur central"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "La spironolactone est un diurétique ____ de potassium.",
+        "reponses": [
+          "épargneur",
+          "epargneur"
+        ]
+      },
+      "libre": {
+        "question": "À quelle classe appartiennent la spironolactone et l'éplérénone ?",
+        "reponse_modele": "Aux anti-aldostérone (diurétiques épargneurs de potassium).",
+        "points_cles": [
+          {
+            "idee": "Anti-aldostérone",
+            "mots_cles": [
+              "anti-aldostérone",
+              "antialdostérone",
+              "aldostérone"
+            ]
+          },
+          {
+            "idee": "Épargneurs de potassium",
+            "mots_cles": [
+              "épargneurs de potassium",
+              "épargneur",
+              "potassium"
+            ]
+          }
+        ]
+      },
+      "id": 193
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 6/7.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Les médicaments en -osine (prazosine, doxazosine) sont :",
+        "options": [
+          "Des α1-bloquants",
+          "Des β-bloquants",
+          "Des IEC",
+          "Des diurétiques thiazidiques"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Les médicaments en -osine sont des ____-bloquants.",
+        "reponses": [
+          "α1",
+          "alpha1",
+          "alpha 1",
+          "alpha"
+        ]
+      },
+      "libre": {
+        "question": "À quelle classe appartiennent les médicaments en -osine (prazosine, doxazosine) ?",
+        "reponse_modele": "Aux α1-bloquants.",
+        "points_cles": [
+          {
+            "idee": "α1-bloquants",
+            "mots_cles": [
+              "α1",
+              "alpha 1",
+              "alpha-1",
+              "alpha bloquant",
+              "α-bloquant"
+            ]
+          }
+        ]
+      },
+      "id": 194
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 3/7.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Le furosémide est :",
+        "options": [
+          "Un diurétique de l'anse",
+          "Un diurétique thiazidique",
+          "Un anti-aldostérone",
+          "Un IEC"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "Le furosémide est un diurétique de l'____.",
+        "reponses": [
+          "anse"
+        ]
+      },
+      "libre": {
+        "question": "À quelle classe appartiennent le furosémide et le bumétanide ?",
+        "reponse_modele": "Aux diurétiques de l'anse.",
+        "points_cles": [
+          {
+            "idee": "Diurétiques de l'anse",
+            "mots_cles": [
+              "anse",
+              "anse de Henlé"
+            ]
+          }
+        ]
+      },
+      "id": 195
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 5/7.",
+      "ajoute_le": "2026-12-15",
+      "trou": {
+        "texte": "La clonidine, la rilménidine et la moxonidine sont des antihypertenseurs ____.",
+        "reponses": [
+          "centraux",
+          "central"
+        ]
+      },
+      "libre": {
+        "question": "Citez des antihypertenseurs centraux.",
+        "reponse_modele": "Clonidine, rilménidine, moxonidine, méthyldopa.",
+        "points_cles": [
+          {
+            "idee": "Clonidine",
+            "mots_cles": [
+              "clonidine"
+            ]
+          },
+          {
+            "idee": "Rilménidine",
+            "mots_cles": [
+              "rilménidine"
+            ]
+          },
+          {
+            "idee": "Moxonidine",
+            "mots_cles": [
+              "moxonidine"
+            ]
+          },
+          {
+            "idee": "Méthyldopa",
+            "mots_cles": [
+              "méthyldopa"
+            ]
+          }
+        ]
+      },
+      "id": 196
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche Anti-HTA · β-bloquants.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quel est le mécanisme d'action des β-bloquants ?",
+        "reponse_modele": "Antagonistes compétitifs réversibles des récepteurs β1 du cœur : diminution de la fréquence cardiaque et de la pression artérielle.",
+        "points_cles": [
+          {
+            "idee": "Antagonistes compétitifs réversibles des récepteurs β1 du cœur",
+            "mots_cles": [
+              "β1",
+              "bêta 1",
+              "récepteurs β",
+              "antagonistes"
+            ]
+          },
+          {
+            "idee": "Diminution de la pression artérielle",
+            "mots_cles": [
+              "pression artérielle",
+              "diminution"
+            ]
+          }
+        ]
+      },
+      "id": 197
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche Anti-HTA · IEC.",
+      "ajoute_le": "2026-12-15",
+      "trou": {
+        "texte": "Les IEC bloquent la formation d'____ II, ce qui entraîne une vasodilatation.",
+        "reponses": [
+          "angiotensine"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme d'action des IEC ?",
+        "reponse_modele": "Ils inhibent l'enzyme de conversion : blocage de la formation d'angiotensine II, donc vasodilatation et baisse de la pression artérielle.",
+        "points_cles": [
+          {
+            "idee": "Inhibition de l'enzyme de conversion",
+            "mots_cles": [
+              "enzyme de conversion",
+              "inhibition"
+            ]
+          },
+          {
+            "idee": "Blocage de la formation d'angiotensine II",
+            "mots_cles": [
+              "angiotensine II",
+              "angiotensine 2"
+            ]
+          },
+          {
+            "idee": "Vasodilatation",
+            "mots_cles": [
+              "vasodilatation"
+            ]
+          }
+        ]
+      },
+      "id": 198
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche Anti-HTA · ARA II.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quel est le mécanisme d'action des ARA II ?",
+        "reponse_modele": "Ils bloquent les récepteurs AT1 de l'angiotensine II : vasodilatation et baisse de la pression artérielle.",
+        "points_cles": [
+          {
+            "idee": "Blocage des récepteurs AT1 de l'angiotensine II",
+            "mots_cles": [
+              "AT1",
+              "récepteurs",
+              "angiotensine II"
+            ]
+          },
+          {
+            "idee": "Vasodilatation",
+            "mots_cles": [
+              "vasodilatation"
+            ]
+          }
+        ]
+      },
+      "id": 199
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche Anti-HTA · Inhibiteurs calciques.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quel est le mécanisme d'action des inhibiteurs calciques (dihydropyridines) ?",
+        "reponse_modele": "Blocage des canaux calciques des cellules musculaires lisses vasculaires : vasodilatation et baisse de la pression artérielle.",
+        "points_cles": [
+          {
+            "idee": "Blocage des canaux calciques des cellules musculaires lisses vasculaires",
+            "mots_cles": [
+              "canaux calciques",
+              "cellules musculaires lisses",
+              "muscle lisse vasculaire"
+            ]
+          },
+          {
+            "idee": "Vasodilatation",
+            "mots_cles": [
+              "vasodilatation"
+            ]
+          }
+        ]
+      },
+      "id": 200
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 2/7.",
+      "ajoute_le": "2026-12-15",
+      "trou": {
+        "texte": "Les thiazidiques bloquent le cotransporteur Na⁺/Cl⁻ du tube contourné ____.",
+        "reponses": [
+          "distal"
+        ]
+      },
+      "libre": {
+        "question": "Quel est le mécanisme d'action des diurétiques thiazidiques ?",
+        "reponse_modele": "Ils bloquent le cotransporteur Na⁺/Cl⁻ du tube contourné distal : natriurèse, baisse de la volémie puis des résistances vasculaires.",
+        "points_cles": [
+          {
+            "idee": "Blocage du cotransporteur Na⁺/Cl⁻",
+            "mots_cles": [
+              "Na/Cl",
+              "Na+/Cl-",
+              "cotransporteur",
+              "sodium chlore"
+            ]
+          },
+          {
+            "idee": "Au niveau du tube contourné distal",
+            "mots_cles": [
+              "tube contourné distal",
+              "TCD",
+              "distal"
+            ]
+          },
+          {
+            "idee": "Natriurèse puis baisse de la volémie",
+            "mots_cles": [
+              "natriurèse",
+              "volémie"
+            ]
+          }
+        ]
+      },
+      "id": 201
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 3/7.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quel est le mécanisme d'action des diurétiques de l'anse ?",
+        "reponse_modele": "Ils bloquent le cotransporteur Na⁺/K⁺/2Cl⁻ de la branche ascendante large de l'anse de Henlé : diurèse puissante mais de courte durée.",
+        "points_cles": [
+          {
+            "idee": "Blocage du cotransporteur Na⁺/K⁺/2Cl⁻",
+            "mots_cles": [
+              "Na/K/2Cl",
+              "Na+/K+/2Cl-",
+              "cotransporteur"
+            ]
+          },
+          {
+            "idee": "Branche ascendante large de l'anse de Henlé",
+            "mots_cles": [
+              "Henlé",
+              "branche ascendante",
+              "anse"
+            ]
+          },
+          {
+            "idee": "Diurèse puissante, de courte durée",
+            "mots_cles": [
+              "puissante",
+              "courte durée"
+            ]
+          }
+        ]
+      },
+      "id": 202
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 4/7.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quel est le mécanisme d'action de la spironolactone ?",
+        "reponse_modele": "Elle antagonise les récepteurs de l'aldostérone dans le tube collecteur : diminution de la réabsorption de Na⁺ et de l'excrétion de K⁺.",
+        "points_cles": [
+          {
+            "idee": "Antagoniste des récepteurs de l'aldostérone (tube collecteur)",
+            "mots_cles": [
+              "aldostérone",
+              "récepteurs",
+              "tube collecteur"
+            ]
+          },
+          {
+            "idee": "Baisse de la réabsorption de Na⁺ et de l'excrétion de K⁺",
+            "mots_cles": [
+              "excrétion de K",
+              "potassium",
+              "réabsorption"
+            ]
+          }
+        ]
+      },
+      "id": 203
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 5/7.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quel est le mécanisme d'action des antihypertenseurs centraux ?",
+        "reponse_modele": "Agonistes des récepteurs α2 / imidazoliniques centraux : baisse du tonus sympathique, vasodilatation et ralentissement du cœur.",
+        "points_cles": [
+          {
+            "idee": "Agonistes des récepteurs α2 / imidazoliniques centraux",
+            "mots_cles": [
+              "α2",
+              "alpha 2",
+              "imidazoline",
+              "agonistes",
+              "centraux"
+            ]
+          },
+          {
+            "idee": "Baisse du tonus sympathique",
+            "mots_cles": [
+              "tonus sympathique",
+              "sympathique"
+            ]
+          }
+        ]
+      },
+      "id": 204
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 6/7.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quel est le mécanisme d'action des α1-bloquants ?",
+        "reponse_modele": "Antagonistes post-synaptiques des récepteurs α1 des vaisseaux : vasodilatation artérielle et veineuse.",
+        "points_cles": [
+          {
+            "idee": "Antagonistes post-synaptiques des récepteurs α1",
+            "mots_cles": [
+              "α1",
+              "alpha 1",
+              "post-synaptiques",
+              "antagonistes"
+            ]
+          },
+          {
+            "idee": "Vasodilatation artérielle et veineuse",
+            "mots_cles": [
+              "vasodilatation"
+            ]
+          }
+        ]
+      },
+      "id": 205
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche Anti-HTA · IEC.",
+      "ajoute_le": "2026-12-15",
+      "trou": {
+        "texte": "L'effet indésirable le plus fréquent des IEC est la toux ____.",
+        "reponses": [
+          "sèche",
+          "seche"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les principaux effets indésirables des IEC ?",
+        "reponse_modele": "Toux sèche, angio-œdème, hyperkaliémie ; contre-indiqués pendant la grossesse.",
+        "points_cles": [
+          {
+            "idee": "Toux sèche",
+            "mots_cles": [
+              "toux"
+            ]
+          },
+          {
+            "idee": "Angio-œdème",
+            "mots_cles": [
+              "angio-œdème",
+              "angioœdème",
+              "œdème de Quincke",
+              "angioedème"
+            ]
+          },
+          {
+            "idee": "Hyperkaliémie",
+            "mots_cles": [
+              "hyperkaliémie",
+              "potassium"
+            ]
+          },
+          {
+            "idee": "Contre-indiqués pendant la grossesse",
+            "mots_cles": [
+              "grossesse"
+            ]
+          }
+        ]
+      },
+      "id": 206
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche Anti-HTA · ARA II.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quelles différences y a-t-il entre les effets indésirables des ARA II et ceux des IEC ?",
+        "reponse_modele": "Les ARA II ne donnent pas (ou très rarement) de toux, mais comme les IEC ils exposent à l'hyperkaliémie et sont contre-indiqués pendant la grossesse.",
+        "points_cles": [
+          {
+            "idee": "Pas de toux sèche (ou très rare)",
+            "mots_cles": [
+              "pas de toux",
+              "sans toux",
+              "toux"
+            ]
+          },
+          {
+            "idee": "Hyperkaliémie comme les IEC",
+            "mots_cles": [
+              "hyperkaliémie",
+              "potassium"
+            ]
+          },
+          {
+            "idee": "Contre-indiqués pendant la grossesse",
+            "mots_cles": [
+              "grossesse"
+            ]
+          }
+        ]
+      },
+      "id": 207
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche Anti-HTA · Inhibiteurs calciques.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel effet indésirable est typique des dihydropyridines ?",
+        "options": [
+          "Œdèmes des chevilles",
+          "Toux sèche",
+          "Gynécomastie",
+          "Hypokaliémie"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "L'effet indésirable typique des dihydropyridines est l'____ des chevilles.",
+        "reponses": [
+          "œdème",
+          "oedème",
+          "edème"
+        ]
+      },
+      "libre": {
+        "question": "Quel est l'effet indésirable typique des dihydropyridines ?",
+        "reponse_modele": "Les œdèmes des membres inférieurs (chevilles), avec céphalées, bouffées de chaleur et tachycardie réflexe.",
+        "points_cles": [
+          {
+            "idee": "Œdèmes des membres inférieurs (chevilles)",
+            "mots_cles": [
+              "œdèmes",
+              "oedèmes",
+              "chevilles",
+              "membres inférieurs"
+            ]
+          },
+          {
+            "idee": "Céphalées, flush, tachycardie réflexe",
+            "mots_cles": [
+              "céphalées",
+              "flush",
+              "tachycardie"
+            ]
+          }
+        ]
+      },
+      "id": 208
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche Anti-HTA · β-bloquants.",
+      "ajoute_le": "2026-12-15",
+      "trou": {
+        "texte": "Les β-bloquants peuvent provoquer une ____ et un bronchospasme.",
+        "reponses": [
+          "bradycardie"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les principaux effets indésirables des β-bloquants ?",
+        "reponse_modele": "Bradycardie, bronchospasme, bloc auriculo-ventriculaire, fatigue, troubles sexuels ; ils peuvent masquer les signes d'hypoglycémie.",
+        "points_cles": [
+          {
+            "idee": "Bradycardie",
+            "mots_cles": [
+              "bradycardie"
+            ]
+          },
+          {
+            "idee": "Bronchospasme",
+            "mots_cles": [
+              "bronchospasme",
+              "asthme"
+            ]
+          },
+          {
+            "idee": "Bloc auriculo-ventriculaire",
+            "mots_cles": [
+              "bloc",
+              "BAV"
+            ]
+          },
+          {
+            "idee": "Fatigue, troubles sexuels",
+            "mots_cles": [
+              "fatigue",
+              "impuissance",
+              "troubles sexuels"
+            ]
+          }
+        ]
+      },
+      "id": 209
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 2/7.",
+      "ajoute_le": "2026-12-15",
+      "trou": {
+        "texte": "Les thiazidiques donnent une hypo____ et une hyperuricémie.",
+        "reponses": [
+          "kaliémie",
+          "kaliemie"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les principaux effets indésirables des diurétiques thiazidiques ?",
+        "reponse_modele": "Hypokaliémie, hyponatrémie, hyperuricémie (goutte), hyperglycémie, hypercalcémie.",
+        "points_cles": [
+          {
+            "idee": "Hypokaliémie",
+            "mots_cles": [
+              "hypokaliémie"
+            ]
+          },
+          {
+            "idee": "Hyponatrémie",
+            "mots_cles": [
+              "hyponatrémie"
+            ]
+          },
+          {
+            "idee": "Hyperuricémie (crise de goutte)",
+            "mots_cles": [
+              "hyperuricémie",
+              "goutte"
+            ]
+          },
+          {
+            "idee": "Hyperglycémie, hypercalcémie",
+            "mots_cles": [
+              "hyperglycémie",
+              "hypercalcémie"
+            ]
+          }
+        ]
+      },
+      "id": 210
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 3/7.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quels sont les principaux effets indésirables des diurétiques de l'anse ?",
+        "reponse_modele": "Hypokaliémie, hypomagnésémie, déshydratation avec hypotension, ototoxicité (forte dose ou injection IV rapide).",
+        "points_cles": [
+          {
+            "idee": "Hypokaliémie, hypomagnésémie",
+            "mots_cles": [
+              "hypokaliémie",
+              "hypomagnésémie"
+            ]
+          },
+          {
+            "idee": "Déshydratation, hypotension",
+            "mots_cles": [
+              "déshydratation",
+              "hypotension"
+            ]
+          },
+          {
+            "idee": "Ototoxicité",
+            "mots_cles": [
+              "ototoxicité",
+              "surdité",
+              "audition"
+            ]
+          }
+        ]
+      },
+      "id": 211
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 4/7.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "qcm",
+        "question": "Quel effet indésirable est typique de la spironolactone ?",
+        "options": [
+          "Hyperkaliémie",
+          "Hypokaliémie",
+          "Toux sèche",
+          "Œdèmes des chevilles"
+        ],
+        "reponse": 0
+      },
+      "trou": {
+        "texte": "La spironolactone expose à l'hyper____, surtout associée à un IEC.",
+        "reponses": [
+          "kaliémie",
+          "kaliemie"
+        ]
+      },
+      "libre": {
+        "question": "Quels sont les principaux effets indésirables de la spironolactone ?",
+        "reponse_modele": "Hyperkaliémie (surtout associée aux IEC / ARA II), gynécomastie et troubles des règles ; contre-indiquée en insuffisance rénale sévère.",
+        "points_cles": [
+          {
+            "idee": "Hyperkaliémie",
+            "mots_cles": [
+              "hyperkaliémie",
+              "potassium"
+            ]
+          },
+          {
+            "idee": "Gynécomastie, troubles des règles",
+            "mots_cles": [
+              "gynécomastie",
+              "règles"
+            ]
+          },
+          {
+            "idee": "Contre-indication : insuffisance rénale sévère",
+            "mots_cles": [
+              "insuffisance rénale"
+            ]
+          }
+        ]
+      },
+      "id": 212
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 5/7.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quels sont les effets indésirables des antihypertenseurs centraux ?",
+        "reponse_modele": "Somnolence, sécheresse buccale, bradycardie, hypotension orthostatique ; rebond d'HTA à l'arrêt brutal (clonidine).",
+        "points_cles": [
+          {
+            "idee": "Somnolence, sécheresse buccale",
+            "mots_cles": [
+              "somnolence",
+              "sécheresse buccale"
+            ]
+          },
+          {
+            "idee": "Bradycardie, hypotension orthostatique",
+            "mots_cles": [
+              "bradycardie",
+              "hypotension"
+            ]
+          },
+          {
+            "idee": "Rebond d'HTA à l'arrêt brutal (clonidine)",
+            "mots_cles": [
+              "rebond",
+              "arrêt brutal",
+              "clonidine"
+            ]
+          }
+        ]
+      },
+      "id": 213
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 6/7.",
+      "ajoute_le": "2026-12-15",
+      "trou": {
+        "texte": "Les α1-bloquants exposent à l'hypotension ____, surtout à la première prise.",
+        "reponses": [
+          "orthostatique"
+        ]
+      },
+      "libre": {
+        "question": "Quel est l'effet indésirable majeur des α1-bloquants et comment l'éviter ?",
+        "reponse_modele": "L'hypotension orthostatique, surtout à la première prise : prendre la première dose au coucher.",
+        "points_cles": [
+          {
+            "idee": "Hypotension orthostatique",
+            "mots_cles": [
+              "hypotension orthostatique",
+              "orthostatique"
+            ]
+          },
+          {
+            "idee": "Surtout à la première prise : au coucher",
+            "mots_cles": [
+              "première prise",
+              "coucher",
+              "première dose"
+            ]
+          }
+        ]
+      },
+      "id": 214
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Fiche 7/7. Selon les recommandations en vigueur : à confirmer avec ton cours.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quelles sont les classes d'antihypertenseurs de première intention ?",
+        "reponse_modele": "IEC / ARA II, inhibiteurs calciques et diurétiques thiazidiques ; les β-bloquants seulement s'il existe une indication particulière.",
+        "points_cles": [
+          {
+            "idee": "IEC / ARA II",
+            "mots_cles": [
+              "IEC",
+              "ARA II"
+            ]
+          },
+          {
+            "idee": "Inhibiteurs calciques",
+            "mots_cles": [
+              "calciques",
+              "ICa"
+            ]
+          },
+          {
+            "idee": "Diurétiques thiazidiques",
+            "mots_cles": [
+              "thiazidiques",
+              "thiazide"
+            ]
+          },
+          {
+            "idee": "β-bloquants seulement si indication",
+            "mots_cles": [
+              "β-bloquants",
+              "indication"
+            ]
+          }
+        ]
+      },
+      "id": 215
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 7/7.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "vrai_faux",
+        "affirmation": "On recommande d'associer un IEC et un ARA II pour mieux contrôler la pression artérielle.",
+        "reponse": false
+      },
+      "libre": {
+        "question": "Peut-on associer un IEC et un ARA II ?",
+        "reponse_modele": "Non : le double blocage du système rénine-angiotensine-aldostérone n'est pas recommandé (hyperkaliémie, insuffisance rénale).",
+        "points_cles": [
+          {
+            "idee": "Non, association déconseillée",
+            "mots_cles": [
+              "non",
+              "déconseillée",
+              "pas recommandé"
+            ]
+          },
+          {
+            "idee": "Double blocage du SRAA : hyperkaliémie, insuffisance rénale",
+            "mots_cles": [
+              "double blocage",
+              "SRAA",
+              "hyperkaliémie",
+              "insuffisance rénale"
+            ]
+          }
+        ]
+      },
+      "id": 216
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Fiche 7/7. Liste à confirmer avec ton cours de gynéco-obstétrique.",
+      "ajoute_le": "2026-12-15",
+      "trou": {
+        "texte": "Pendant la grossesse, les IEC et les ____ II sont contre-indiqués.",
+        "reponses": [
+          "ARA",
+          "ARA II"
+        ]
+      },
+      "libre": {
+        "question": "Quels antihypertenseurs sont contre-indiqués pendant la grossesse, et lesquels sont possibles ?",
+        "reponse_modele": "Contre-indiqués : IEC et ARA II. Possibles : méthyldopa, labétalol, nicardipine.",
+        "points_cles": [
+          {
+            "idee": "Contre-indiqués : IEC et ARA II",
+            "mots_cles": [
+              "IEC",
+              "ARA II"
+            ]
+          },
+          {
+            "idee": "Possibles : méthyldopa",
+            "mots_cles": [
+              "méthyldopa"
+            ]
+          },
+          {
+            "idee": "Possibles : labétalol",
+            "mots_cles": [
+              "labétalol"
+            ]
+          },
+          {
+            "idee": "Possibles : nicardipine",
+            "mots_cles": [
+              "nicardipine"
+            ]
+          }
+        ]
+      },
+      "id": 217
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 7/7.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Pourquoi surveille-t-on la kaliémie sous IEC, ARA II ou spironolactone ?",
+        "reponse_modele": "Ces médicaments diminuent l'élimination du potassium : risque d'hyperkaliémie, surtout s'ils sont associés ou en cas d'insuffisance rénale.",
+        "points_cles": [
+          {
+            "idee": "Risque d'hyperkaliémie",
+            "mots_cles": [
+              "hyperkaliémie",
+              "potassium"
+            ]
+          },
+          {
+            "idee": "Risque majoré par l'association ou l'insuffisance rénale",
+            "mots_cles": [
+              "association",
+              "insuffisance rénale"
+            ]
+          }
+        ]
+      },
+      "id": 218
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": true,
+      "explication": "Fiche 3/7. À confirmer avec ton cours.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Quand utilise-t-on un diurétique de l'anse dans l'HTA ?",
+        "reponse_modele": "En cas d'insuffisance rénale sévère ou d'œdèmes (la classe thiazidique est alors peu efficace).",
+        "points_cles": [
+          {
+            "idee": "Insuffisance rénale sévère",
+            "mots_cles": [
+              "insuffisance rénale"
+            ]
+          },
+          {
+            "idee": "Ou œdèmes",
+            "mots_cles": [
+              "œdèmes",
+              "oedèmes"
+            ]
+          }
+        ]
+      },
+      "id": 219
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 4/7.",
+      "ajoute_le": "2026-12-15",
+      "libre": {
+        "question": "Dans quelles situations utilise-t-on la spironolactone ?",
+        "reponse_modele": "Dans l'HTA résistante et dans l'insuffisance cardiaque.",
+        "points_cles": [
+          {
+            "idee": "HTA résistante",
+            "mots_cles": [
+              "résistante"
+            ]
+          },
+          {
+            "idee": "Insuffisance cardiaque",
+            "mots_cles": [
+              "insuffisance cardiaque"
+            ]
+          }
+        ]
+      },
+      "id": 220
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 6/7.",
+      "ajoute_le": "2026-12-15",
+      "reconnaissance": {
+        "type": "vrai_faux",
+        "affirmation": "Les α1-bloquants sont des antihypertenseurs de première intention.",
+        "reponse": false
+      },
+      "libre": {
+        "question": "Les α1-bloquants sont-ils des antihypertenseurs de première intention ?",
+        "reponse_modele": "Non : ils ne sont jamais utilisés en première intention ; ils sont utiles si un adénome de la prostate est associé.",
+        "points_cles": [
+          {
+            "idee": "Non, jamais en première intention",
+            "mots_cles": [
+              "non",
+              "jamais",
+              "première intention"
+            ]
+          },
+          {
+            "idee": "Utiles si adénome prostatique associé",
+            "mots_cles": [
+              "adénome",
+              "prostate",
+              "prostatique"
+            ]
+          }
+        ]
+      },
+      "id": 221
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 2,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiche 1/7 : la terminaison donne la classe.",
+      "ajoute_le": "2026-12-15",
+      "association": {
+        "consigne": "Relie chaque terminaison à sa classe d'antihypertenseurs.",
+        "paires": [
+          [
+            "-lol",
+            "β-bloquants"
+          ],
+          [
+            "-pril",
+            "IEC"
+          ],
+          [
+            "-sartan",
+            "ARA II"
+          ],
+          [
+            "-dipine",
+            "Inhibiteurs calciques"
+          ],
+          [
+            "-thiazide",
+            "Thiazidiques"
+          ],
+          [
+            "-actone",
+            "Anti-aldostérone"
+          ],
+          [
+            "-osine",
+            "α1-bloquants"
+          ]
+        ]
+      },
+      "libre": {
+        "question": "Donnez la classe correspondant à chaque terminaison : -lol, -pril, -sartan, -dipine, -thiazide, -actone, -osine.",
+        "reponse_modele": "-lol : β-bloquants. -pril : IEC. -sartan : ARA II. -dipine : inhibiteurs calciques. -thiazide : thiazidiques. -actone : anti-aldostérone. -osine : α1-bloquants.",
+        "points_cles": [
+          {
+            "idee": "-lol : β-bloquants",
+            "mots_cles": [
+              "lol",
+              "bloquants"
+            ]
+          },
+          {
+            "idee": "-pril : IEC",
+            "mots_cles": [
+              "pril",
+              "IEC"
+            ]
+          },
+          {
+            "idee": "-sartan : ARA II",
+            "mots_cles": [
+              "sartan",
+              "ARA"
+            ]
+          },
+          {
+            "idee": "-dipine : inhibiteurs calciques",
+            "mots_cles": [
+              "dipine",
+              "calciques"
+            ]
+          },
+          {
+            "idee": "-thiazide : thiazidiques",
+            "mots_cles": [
+              "thiazide",
+              "thiazidiques"
+            ]
+          },
+          {
+            "idee": "-actone : anti-aldostérone",
+            "mots_cles": [
+              "actone",
+              "aldostérone"
+            ]
+          },
+          {
+            "idee": "-osine : α1-bloquants",
+            "mots_cles": [
+              "osine",
+              "α1",
+              "alpha"
+            ]
+          }
+        ]
+      },
+      "id": 222
+    },
+    {
+      "domaine": "Pharmacologie",
+      "sous_theme": "Antihypertenseurs",
+      "difficulte": 3,
+      "source": "Fiches pharmacologie",
+      "lies": [],
+      "a_verifier": false,
+      "explication": "Fiches 1/7 à 7/7 : effet indésirable typique de chaque classe.",
+      "ajoute_le": "2026-12-15",
+      "association": {
+        "consigne": "Relie chaque classe à son effet indésirable typique.",
+        "paires": [
+          [
+            "IEC",
+            "Toux sèche"
+          ],
+          [
+            "Dihydropyridines",
+            "Œdèmes des chevilles"
+          ],
+          [
+            "Spironolactone",
+            "Hyperkaliémie"
+          ],
+          [
+            "Thiazidiques",
+            "Hypokaliémie, hyperuricémie"
+          ],
+          [
+            "β-bloquants",
+            "Bradycardie"
+          ],
+          [
+            "α1-bloquants",
+            "Hypotension orthostatique"
+          ]
+        ]
+      },
+      "libre": {
+        "question": "Donnez l'effet indésirable typique de chaque classe : IEC, dihydropyridines, spironolactone, thiazidiques, β-bloquants, α1-bloquants.",
+        "reponse_modele": "IEC : toux sèche. Dihydropyridines : œdèmes des chevilles. Spironolactone : hyperkaliémie. Thiazidiques : hypokaliémie, hyperuricémie. β-bloquants : bradycardie. α1-bloquants : hypotension orthostatique.",
+        "points_cles": [
+          {
+            "idee": "IEC : toux sèche",
+            "mots_cles": [
+              "toux"
+            ]
+          },
+          {
+            "idee": "Dihydropyridines : œdèmes des chevilles",
+            "mots_cles": [
+              "œdèmes",
+              "chevilles"
+            ]
+          },
+          {
+            "idee": "Spironolactone : hyperkaliémie",
+            "mots_cles": [
+              "hyperkaliémie"
+            ]
+          },
+          {
+            "idee": "Thiazidiques : hypokaliémie, hyperuricémie",
+            "mots_cles": [
+              "hypokaliémie",
+              "hyperuricémie"
+            ]
+          },
+          {
+            "idee": "β-bloquants : bradycardie",
+            "mots_cles": [
+              "bradycardie"
+            ]
+          },
+          {
+            "idee": "α1-bloquants : hypotension orthostatique",
+            "mots_cles": [
+              "orthostatique",
+              "hypotension"
+            ]
+          }
+        ]
+      },
+      "id": 223
     }
   ],
   "retirer_ids": [

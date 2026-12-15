@@ -6,7 +6,7 @@ const FichesUI = (() => {
   const FALLBACK = {
     retour: "Menu", titre: "Fiches de révision", fichesN: "{n} fiches", questionsN: "{n} questions", voir: "Voir les fiches",
     entrainer: "S'entraîner", precedent: "Précédent", suivant: "Suivant", fiche: "Fiche {i}/{n}", retourClasse: "Retour aux fiches",
-    reviser: "Réviser les questions de cette classe", vide: "Les fiches arrivent bientôt.", note: "Fiches rédigées pour la révision : à valider avec ton cours."
+    reviser: "Réviser les questions de cette classe", vide: "Les fiches arrivent bientôt.", note: "Les questions de pharmacologie sont dans le Quiz de révision (département Pharmacologie). Fiches à valider avec ton cours."
   };
   let data = null;
 
@@ -22,22 +22,6 @@ const FichesUI = (() => {
       data = { branches: [] };
     }
     return data;
-  }
-
-  /** Questions of a department/theme: from the local bank, else (first launch) from the bundled file. */
-  async function questionCount(domaine, theme) {
-    const match = (q) => (q.domaine || "Autre") === domaine && (!theme || (q.theme || q.sous_theme) === theme);
-    try {
-      const local = QuizStore.load().questions.filter(match).length;
-      if (local > 0) return local;
-    } catch (error) { /* fall through */ }
-    try {
-      const response = await fetch("data/quiz.json");
-      const raw = response.ok ? await response.json() : null;
-      return raw && Array.isArray(raw.cartes) ? raw.cartes.filter(match).length : 0;
-    } catch (error) {
-      return 0;
-    }
   }
 
   function page() {
@@ -68,22 +52,15 @@ const FichesUI = (() => {
     if (!branch) { root.append(el("p", "home-empty", text.vide)); return; }
     root.append(el("h1", "home-title", branch.nom), el("h2", "home-section", text.titre));
     for (const cls of branch.classes) {
-      const nQuestions = await questionCount(branch.domaine, cls.theme);
       const card = el("div", "case-card fiches-class");
       card.append(el("h3", "case-title", cls.nom));
       const chips = el("div", "meta-chips");
-      chips.append(el("span", "meta-chip", fill(text.fichesN, { n: cls.fiches.length })),
-        el("span", "meta-chip", fill(text.questionsN, { n: nQuestions })));
+      chips.append(el("span", "meta-chip", fill(text.fichesN, { n: cls.fiches.length })));
       card.append(chips);
       card.append(btn(text.voir, "btn-primary btn-block", () => viewer(branch, cls, 0)));
-      card.append(btn(text.entrainer, "btn-ghost btn-block", () => train(branch, cls)));
       root.append(card);
     }
     root.append(el("p", "quiz-note", text.note));
-  }
-
-  function train(branch, cls) {
-    if (window.QuizUI && QuizUI.openDomain) QuizUI.openDomain(branch.domaine, cls.theme);
   }
 
   function viewer(branch, cls, index) {
@@ -115,7 +92,6 @@ const FichesUI = (() => {
       dots.append(dot);
     });
     root.append(dots);
-    root.append(btn(text.reviser, "btn-ghost btn-block", () => train(branch, cls)));
     // preload the next sheet, swipe left / right
     if (index < total - 1) { const pre = new Image(); pre.src = cls.fiches[index + 1].image; }
     let startX = null;

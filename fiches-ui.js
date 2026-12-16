@@ -48,7 +48,7 @@ const FichesUI = (() => {
     const all = await load();
     const branch = all.branches.find((b) => b.id === branchId) || all.branches[0];
     const root = page();
-    root.append(btn("← " + text.retour, "btn-ghost back-btn", () => window.showHome()));
+    root.append(btn("← " + text.retour, "btn-ghost back-btn", () => (window.showCases || window.showHome)()));
     if (!branch) { root.append(el("p", "home-empty", text.vide)); return; }
     root.append(el("h1", "home-title", branch.nom), el("h2", "home-section", text.titre));
     for (const cls of branch.classes) {

@@ -1498,7 +1498,7 @@
   },
   "accueil": {
     "salutation": "Bonjour, Docteur",
-    "accroche": "On s'entraîne ?",
+    "accroche": "Que voulez-vous faire ?",
     "casDuJour": "Cas du jour",
     "jouer": "Jouer",
     "titreServices": "Services",
@@ -1588,6 +1588,33 @@
       "sousAReviser": "{n} à réviser",
       "sousNouvelles": "{n} nouvelles questions",
       "sousRien": "Rien à réviser pour le moment"
+    },
+    "duo": {
+      "cas": {
+        "titre": "Cas cliniques",
+        "sous": "Raisonne comme au lit du patient",
+        "pastille": "1 cas du jour"
+      },
+      "revision": {
+        "titre": "Révision",
+        "sous": "Teste tes connaissances",
+        "pastilleDue": "{n} à réviser",
+        "pastilleNeuves": "{n} nouvelles",
+        "pastilleVide": "Commencer",
+        "pastilleRien": "À jour"
+      }
+    },
+    "parcourir": "Parcourir par spécialité",
+    "nav": {
+      "accueil": "Accueil",
+      "cas": "Cas",
+      "revision": "Révision",
+      "progres": "Progrès"
+    },
+    "pageCas": {
+      "titre": "Cas cliniques",
+      "specialites": "Spécialités",
+      "casDuJourMeta": "Cas du jour"
     }
   },
   "slogan": "Du symptôme au diagnostic.",

@@ -1493,5 +1493,11 @@ window.QuizUI = (function () {
     return open();
   }
 
-  return { open, openDomain, summary, ICON_QUIZ, _state: quiz };
+  /** Opens the statistics screen directly (bottom navigation "Progrès"). */
+  async function openStats() {
+    await open();
+    showStats();
+  }
+
+  return { open, openDomain, openStats, summary, ICON_QUIZ, _state: quiz };
 })();

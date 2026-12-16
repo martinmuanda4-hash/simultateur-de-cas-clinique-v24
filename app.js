@@ -2419,40 +2419,29 @@ function showHome() {
   head.append(hello, tools);
   page.append(head);
 
-  // Case of the day
+  const duo = text.duo;
   const featured = state.index.cas.find((entry) => entry.aLaUne) || state.index.cas[0];
-  if (featured) {
-    const hero = el("div", "hero");
-    hero.append(
-      el("span", "hero-kicker", text.casDuJour),
-      el("h2", "hero-title", featured.titre),
-      el("span", "hero-meta", [serviceName(featured.service), featured.duree].filter(Boolean).join(" · "))
-    );
-    const play = el("button", "btn hero-btn", text.jouer);
-    play.type = "button";
-    play.addEventListener("click", () => openCase(featured));
-    hero.append(play);
-    page.append(hero);
-  }
+  const info = window.QuizUI ? QuizUI.summary() : { empty: true, due: 0, fresh: 0 };
 
-  // Quiz (spaced revision)
-  if (window.QuizUI) {
-    const info = QuizUI.summary();
-    const labels = text.quizTuile;
-    const tile = el("button", "tile quiz-tile");
-    tile.type = "button";
-    const icon = el("span", "tile-icon");
-    icon.append(iconSvg(QuizUI.ICON_QUIZ, 38));
-    const label = el("span", "tile-label");
-    const sub = info.empty ? labels.sousVide
-      : info.due > 0 ? formatText(labels.sousAReviser, { n: info.due })
-      : info.fresh > 0 ? formatText(labels.sousNouvelles, { n: info.fresh }) : labels.sousRien;
-    label.append(el("span", "tile-name", labels.titre), el("span", "tile-sub", sub), el("span", "quiz-tile-cta", labels.bouton + " ›"));
-    tile.append(icon, label);
-    if (info.due > 0) tile.append(el("span", "quiz-tile-badge", String(info.due)));
-    tile.addEventListener("click", () => QuizUI.open());
-    page.append(tile);
-  }
+  // Two paths: clinical cases / revision
+  const pair = el("div", "home-duo");
+  const casCard = el("button", "duo-card duo-cas");
+  casCard.type = "button";
+  const casIcon = el("span", "duo-icon");
+  casIcon.append(iconSvg(NAV_ICONS.cas, 30));
+  casCard.append(casIcon, el("span", "duo-title", duo.cas.titre), el("span", "duo-sub", duo.cas.sous), el("span", "duo-pill", duo.cas.pastille));
+  casCard.addEventListener("click", showCases);
+  const revCard = el("button", "duo-card duo-rev");
+  revCard.type = "button";
+  const revIcon = el("span", "duo-icon");
+  revIcon.append(iconSvg(window.QuizUI ? QuizUI.ICON_QUIZ : NAV_ICONS.revision, 30));
+  const pillText = info.empty ? duo.revision.pastilleVide
+    : info.due > 0 ? formatText(duo.revision.pastilleDue, { n: info.due })
+    : info.fresh > 0 ? formatText(duo.revision.pastilleNeuves, { n: info.fresh }) : duo.revision.pastilleRien;
+  revCard.append(revIcon, el("span", "duo-title", duo.revision.titre), el("span", "duo-sub", duo.revision.sous), el("span", "duo-pill", pillText));
+  revCard.addEventListener("click", () => { if (window.QuizUI) QuizUI.open(); });
+  pair.append(casCard, revCard);
+  page.append(pair);
 
   // Express modes (coming soon)
   page.append(el("h2", "home-section", text.titreExpress));
@@ -2468,8 +2457,76 @@ function showHome() {
   });
   page.append(express);
 
-  // Services
-  page.append(el("h2", "home-section", text.titreServices));
+  const browse = el("button", "browse-row");
+  browse.type = "button";
+  browse.append(el("span", "", text.parcourir), el("span", "browse-arrow", "›"));
+  browse.addEventListener("click", showCases);
+  page.append(browse);
+  appendBottomNav(page, "accueil");
+
+  stage.append(page);
+  window.scrollTo({ top: 0 });
+}
+
+const NAV_ICONS = {
+  accueil: "M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  cas: "M6 3H5a1 1 0 0 0-1 1v5a5 5 0 0 0 10 0V4a1 1 0 0 0-1-1h-1M9 14v1a5 5 0 0 0 10 0v-2M19 11a2 2 0 1 1 0 4",
+  revision: "M8 7h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM9 4h8a2 2 0 0 1 2 2M9.5 14l2 2 3.5-4",
+  progres: "M4 20V10M10 20V4M16 20v-7M22 20H2"
+};
+
+/** Bottom navigation of the home and of the "Cas cliniques" page (44 px touch targets). */
+function appendBottomNav(page, active) {
+  const labels = state.ui.accueil.nav;
+  const nav = el("nav", "bottom-nav");
+  nav.setAttribute("aria-label", "Navigation");
+  [
+    ["accueil", showHome],
+    ["cas", showCases],
+    ["revision", () => { if (window.QuizUI) QuizUI.open(); }],
+    ["progres", () => { if (window.QuizUI) QuizUI.openStats(); }]
+  ].forEach(([key, action]) => {
+    const item = el("button", "bottom-nav-item" + (key === active ? " on" : ""));
+    item.type = "button";
+    item.append(iconSvg(NAV_ICONS[key], 22), el("span", "", labels[key]));
+    if (key === active) item.setAttribute("aria-current", "page");
+    item.addEventListener("click", action);
+    nav.append(item);
+  });
+  page.append(nav);
+  page.classList.add("has-nav");
+}
+
+/** "Cas cliniques" page: case of the day + specialties (moved off the home screen). */
+function showCases() {
+  stopMonitor();
+  $("#topbar").hidden = true;
+  $("#monitor").hidden = true;
+  const text = state.ui.accueil;
+  const stage = $("#stage");
+  stage.innerHTML = "";
+  const page = el("section", "home enter");
+  const back = el("button", "btn btn-ghost back-btn", "← " + text.retourMenu);
+  back.type = "button";
+  back.addEventListener("click", showHome);
+  page.append(back, el("h1", "home-title", text.pageCas.titre));
+
+  const featured = state.index.cas.find((entry) => entry.aLaUne) || state.index.cas[0];
+  if (featured) {
+    const hero = el("div", "hero");
+    hero.append(
+      el("span", "hero-kicker", text.pageCas.casDuJourMeta + (featured.duree ? " · " + featured.duree : "")),
+      el("h2", "hero-title", featured.titre),
+      el("span", "hero-meta", serviceName(featured.service))
+    );
+    const play = el("button", "btn hero-btn", text.jouer);
+    play.type = "button";
+    play.addEventListener("click", () => openCase(featured));
+    hero.append(play);
+    page.append(hero);
+  }
+
+  page.append(el("h2", "home-section", text.pageCas.specialites));
   const grid = el("div", "service-grid");
   text.services.forEach((service) => {
     const open = service.action === "fiches" || casesOfService(service.id).length > 0;
@@ -2484,7 +2541,7 @@ function showHome() {
     grid.append(tile);
   });
   page.append(grid);
-
+  appendBottomNav(page, "cas");
   stage.append(page);
   window.scrollTo({ top: 0 });
 }
@@ -2509,7 +2566,7 @@ function showService(serviceId) {
 
   const back = el("button", "btn btn-ghost back-btn", "← " + text.retourMenu);
   back.type = "button";
-  back.addEventListener("click", showHome);
+  back.addEventListener("click", showCases);
   page.append(back, el("h1", "home-title", serviceName(serviceId)), el("h2", "home-section", text.titreCasService));
 
   const cases = casesOfService(serviceId);

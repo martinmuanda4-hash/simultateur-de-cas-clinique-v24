@@ -200,6 +200,8 @@ window.QuizUI = (function () {
     const play = button(text.uneQuestion, "hero-btn quiz-now", () => nextQuestion(false));
     hero.append(play);
     root.append(hero);
+    const nudge = backupReminder(text);
+    if (nudge) root.append(nudge);
     if (quiz.session.answered > 0) {
       root.append(el("p", "quiz-session", text.seance.replace("{n}", quiz.session.answered).replace("{ok}", quiz.session.correct)));
     }
@@ -1110,6 +1112,7 @@ window.QuizUI = (function () {
       Store.saveSettings(quiz.bank.settings);
       Notifications.syncSnapshot(quiz.bank, quiz.bank.settings).catch(() => {});
       Notifications.schedule(quiz.bank.settings).catch(() => {});
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (error) { /* ignore */ }
     };
 
     // --- Notifications
@@ -1292,6 +1295,22 @@ window.QuizUI = (function () {
     setTimeout(() => URL.revokeObjectURL(link.href), 4000);
   }
 
+  const BACKUP_KEY = "medics:quiz:lastbackup";
+
+  /** Banner on the quiz home when answers exist but no backup was exported for 7 days. */
+  function backupReminder(text) {
+    const answered = Object.values(quiz.bank.progress).filter((p) => p && p.derniere_reponse).length;
+    if (answered < 10) return null;
+    let last = null;
+    try { last = localStorage.getItem(BACKUP_KEY); } catch (error) { /* ignore */ }
+    const age = last ? Engine.diffDays(last, Engine.toDateString(now())) : null;
+    if (age !== null && age < 7) return null;
+    const box = el("div", "quiz-backup-nudge");
+    box.append(el("span", "", age === null ? text.rappelSauvegardeJamais : text.rappelSauvegarde.replace("{n}", age)));
+    box.append(button(text.rappelSauvegardeBouton, "btn-ghost", showSettings));
+    return box;
+  }
+
   function buildBackupCard() {
     const text = T();
     const card = el("section", "quiz-card");
@@ -1309,6 +1328,7 @@ window.QuizUI = (function () {
       setTimeout(() => URL.revokeObjectURL(link.href), 4000);
       result.innerHTML = "";
       result.append(el("p", "quiz-note", text.exportFait));
+      try { localStorage.setItem(BACKUP_KEY, Engine.toDateString(now())); } catch (error) { /* private mode */ }
     }));
     const input = el("input");
     input.type = "file";

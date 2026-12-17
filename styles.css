@@ -1002,3 +1002,4 @@ body.no-scroll { overflow: hidden; }
 .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: space-around; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: rgba(10,13,44,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid rgba(255,255,255,.1); }
 .bottom-nav-item { flex: 1; min-height: 48px; min-width: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: none; border: 0; color: #A9B0D6; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
 .bottom-nav-item.on { color: #22D3EE; }
+.quiz-backup-nudge { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid rgba(251,191,36,.5); background: rgba(251,191,36,.1); font-size: 14px; font-weight: 700; }

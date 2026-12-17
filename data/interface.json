@@ -2118,7 +2118,10 @@
     "melangeOption": "{r} % récentes / {a} % anciennes",
     "melangeAnciennes": "Ancien comportement (échéances d'abord)",
     "melangeNote": "Les questions récentes (ajoutées ou vues pour la première fois ces derniers jours, pas encore bien connues) passent en priorité pour ne pas oublier la matière fraîche. Le reste du temps, l'appli reprend les questions plus anciennes en retard.",
-    "melangeJours": "Une question reste « récente » pendant (jours)"
+    "melangeJours": "Une question reste « récente » pendant (jours)",
+    "rappelSauvegardeJamais": "Ta progression n'est pas encore sauvegardée : exporte-la pour ne pas la perdre.",
+    "rappelSauvegarde": "Dernière sauvegarde il y a {n} jours : pense à exporter ta progression.",
+    "rappelSauvegardeBouton": "Sauvegarder"
   },
   "reglages": {
     "titre": "Réglages",

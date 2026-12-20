@@ -23,3 +23,22 @@ L'application fonctionne sans IA. Dès que la clé est ajoutée, deux choses app
 - Une limite simple de 12 demandes par minute et par adresse est appliquée, et seul le site lui-même peut appeler la fonction. Ce n'est pas une protection absolue : gardez votre plafond de dépense.
 - Sans connexion, ou si le service est indisponible, l'application revient au fonctionnement normal (auto-évaluation, débriefing standard).
 - Les réponses des étudiants envoyées à l'IA quittent l'appareil : prévenez les utilisateurs dans vos conditions d'utilisation. Aucune donnée n'est enregistrée par l'application.
+
+---
+
+## IA gratuite pour l'anamnèse (Groq, avec Gemini en secours)
+
+Le moteur local comprend déjà la plupart des questions. L'IA gratuite n'intervient que lorsque le moteur n'est pas sûr : elle choisit, parmi les questions connues du cas, celle que l'étudiant a voulu poser. Elle ne rédige aucune réponse médicale et ne peut rien inventer (le serveur refuse tout identifiant qui n'est pas dans la liste). Sans clé, l'application fonctionne exactement comme avant.
+
+1. Créez une clé gratuite sur **console.groq.com** (API Keys), sans carte bancaire. Facultatif, en secours : une clé gratuite sur **aistudio.google.com**.
+2. Sur Vercel : Settings → Environment Variables → ajoutez `GROQ_API_KEY` (et éventuellement `GEMINI_API_KEY`). Production cochée. Ne mettez jamais la clé dans GitHub.
+3. Redéployez une fois (Deployments → ⋯ → Redeploy).
+4. Test : ouvrez `https://votre-site/api/anamnese`. Vous devez voir `{"enabled":true,"provider":"groq"}`.
+
+Réglages facultatifs : `GROQ_MODEL_ANAMNESE` (défaut `llama-3.1-8b-instant`), `GEMINI_MODEL_ANAMNESE` (défaut `gemini-2.5-flash-lite`, à vérifier dans AI Studio car les noms changent), `IA_PROVIDER` (`groq` ou `gemini`).
+
+Limites : les quotas gratuits sont partagés entre tous vos utilisateurs et peuvent changer ; une même question n'est jamais envoyée deux fois (mémoire du serveur). Si le quota est atteint, l'application continue avec le moteur local. Ne mettez jamais de données réelles de patients dans un cas : les textes des cas partent vers le fournisseur.
+
+Tests sans réseau : `node tools/test-anamnese-api.js` (serveur) et `node tools/test-anamnese-phrases.js` (compréhension des phrases ; ajoutez-y chaque phrase mal comprise rencontrée en vrai).
+
+Les étudiants peuvent signaler une réponse qui ne correspond pas à leur question : les phrases sont enregistrées sur leur appareil (`medics:anamnese:signalements`) en attendant un export.

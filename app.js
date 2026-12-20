@@ -191,6 +191,8 @@ function buildAnamnesisItems(step, config) {
       pourquoi: element.pourquoi || base.pourquoi || "",
       keywords: (base.motsCles || []).concat(element.motsCles || []),
       exclusions: (base.exclusions || []).concat(element.exclusions || []),
+      patterns: (base.patterns || []).concat(element.patterns || []),
+      phrases: (base.phrases || []).concat(element.phrases || []),
       reponse: answer,
       fromDefault: element.reponse === undefined,
       note: element.note || base.noteDefaut || answer,
@@ -229,6 +231,90 @@ function matchAnamnesisItems(items, text) {
   const normalized = normalize(text);
   const found = (keyword) => findKeyword(normalized, keyword) !== -1;
   return items.filter((item) => item.keywords.some(found) && !(item.exclusions || []).some(found));
+}
+
+/* ---- Understanding of free questions, v2 ----------------------------------------------------
+ * Each item gets a score: keywords (2 points each, 3 hits max), question patterns (3 points each,
+ * regular expressions on the normalized text) and similarity with example phrases (up to 4 points).
+ * The best items answer; a weak match asks "did you mean...?"; no match gives a useful hint.
+ * Everything is pure (no DOM) so it is tested by tools/test-anamnese-phrases.js. */
+
+const ANSWER_MIN_SCORE = 2;     // below: not an answer
+const CLARIFY_MIN_SCORE = 0.9;  // between this and ANSWER_MIN_SCORE: "did you mean?"
+const ANSWER_RATIO = 0.4;       // other items answer too when they reach 40 % of the best score
+const STOPWORDS = new Set(("le la les l un une des de du d et ou a au aux en y est elle il ils elles on que qu qui quoi se s sa son ses " +
+  "ce c cela ca t m ne n pas plus avez vous vos votre ete etre avoir fait faire dit dire pour par sur dans avec sans si mais donc comme " +
+  "tres bien alors quelque chose docteur patiente patient madame monsieur mademoiselle j ai as ont eu fais font va vont tout toute oui non " +
+  "est ce que qu est ce").split(" "));
+
+/** Replace familiar or local wordings by the words the keywords know ("d'un coup" -> "brutalement"). */
+function applySynonyms(normalized, synonyms) {
+  let text = " " + normalized + " ";
+  (synonyms || []).forEach((pair) => {
+    const from = normalize(pair[0]);
+    if (from) text = text.split(" " + from + " ").join(" " + normalize(pair[1]) + " ");
+  });
+  return text.trim();
+}
+
+function contentTokens(normalized) {
+  return normalized.split(" ").filter((word) => word.length > 1 && !STOPWORDS.has(word))
+    .map((word) => (word.length > 5 ? word.slice(0, 5) : word));
+}
+
+function phraseSimilarity(tokens, phrase) {
+  const other = contentTokens(normalize(phrase));
+  if (tokens.length === 0 || other.length === 0) return 0;
+  const set = new Set(other);
+  const common = tokens.filter((token) => set.has(token)).length;
+  return (2 * common) / (tokens.length + other.length);
+}
+
+function scoreAnamnesisItem(item, normalized, tokens) {
+  const found = (keyword) => findKeyword(normalized, keyword) !== -1;
+  if ((item.exclusions || []).some(found)) return 0;
+  let score = 0;
+  const hits = item.keywords.filter(found).length;
+  score += Math.min(hits, 3) * 2;
+  let patternHits = 0;
+  (item.patterns || []).forEach((pattern) => {
+    try { if (new RegExp(pattern).test(normalized)) patternHits += 1; } catch (error) { /* bad pattern: ignored */ }
+  });
+  score += Math.min(patternHits, 2) * 3;
+  let best = 0;
+  [item.questionExemple].concat(item.phrases || []).forEach((phrase) => {
+    if (phrase) best = Math.max(best, phraseSimilarity(tokens, phrase));
+  });
+  if (best >= 0.25) score += best * 4;
+  return score;
+}
+
+/**
+ * What the student's question means.
+ * Returns { kind: "answer" | "clarify" | "none", items: [...], candidates: [...] }.
+ * - answer: items answer (best score, plus the items that reach 40 % of it);
+ * - clarify: nothing certain, but one to three weak candidates to propose;
+ * - none: nothing close.
+ * `context.last` (last item revealed) breaks ties in favour of the same rubric.
+ */
+function understandQuestion(items, text, config, context) {
+  const normalized = applySynonyms(normalize(text), config && config.synonymes);
+  const tokens = contentTokens(normalized);
+  const last = context && context.last;
+  const scored = items.map((item) => {
+    let score = scoreAnamnesisItem(item, normalized, tokens);
+    if (score > 0 && last && item !== last && item.rubrique === last.rubrique) score += 0.2;
+    return { item, score };
+  }).filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score);
+
+  const top = scored.length ? scored[0].score : 0;
+  if (top >= ANSWER_MIN_SCORE) {
+    const chosen = scored.filter((entry) => entry.score >= ANSWER_MIN_SCORE && entry.score >= top * ANSWER_RATIO);
+    return { kind: "answer", items: chosen.map((entry) => entry.item), candidates: [] };
+  }
+  const weak = scored.filter((entry) => entry.score >= CLARIFY_MIN_SCORE).slice(0, 3).map((entry) => entry.item);
+  if (weak.length > 0) return { kind: "clarify", items: [], candidates: weak };
+  return { kind: "none", items: [], candidates: [] };
 }
 
 /** Which communication behaviours (greeting, introduction, empathy, summary) the message shows. */
@@ -983,6 +1069,19 @@ function prefersReducedMotion() {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/** Asks the AI (free provider, server side) which known question the student meant. Null when unavailable. */
+async function askAnamnesisAI(text, items, context) {
+  try {
+    if (!window.MedicsIA || !window.MedicsIA.anamnese || !(await window.MedicsIA.enabled("anamnese"))) return null;
+    const options = items.map((item) => ({ id: item.id, q: item.libelle }));
+    const reply = await window.MedicsIA.anamnese({ question: text, options, derniere: context && context.last ? context.last.id : null });
+    if (!reply || !reply.id) return null;
+    return items.find((item) => item.id === reply.id) || null;
+  } catch (error) {
+    return null;
+  }
+}
+
 function renderAnamnesis(step) {
   const ui = state.ui;
   const config = ui.anamnese;
@@ -1050,7 +1149,7 @@ function renderAnamnesis(step) {
   if (step.accueil) shell.addMessage("sim", step.accueil, ui.libellesMessages.famille);
 
   /** The family "types" for a moment, then answers. */
-  function respond(texts) {
+  function respond(texts, extra) {
     const typing = el("div", "msg msg-sim msg-typing");
     typing.setAttribute("aria-label", config.ecrit);
     typing.append(el("span", "dot"), el("span", "dot"), el("span", "dot"));
@@ -1063,6 +1162,7 @@ function renderAnamnesis(step) {
       typing.remove();
       if (!active) return;
       texts.forEach((text) => shell.addMessage("sim", text, ui.libellesMessages.famille));
+      if (extra) { shell.addBlock(extra); extra.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
       renderNotebook();
       if (shell.input) {
         shell.input.disabled = false;
@@ -1076,7 +1176,104 @@ function renderAnamnesis(step) {
     item.question = question;
   }
 
-  shell.onSubmit = (text) => {
+  const context = { last: null };
+
+  function waitingDots() {
+    const typing = el("div", "msg msg-sim msg-typing");
+    typing.setAttribute("aria-label", config.ecrit);
+    typing.append(el("span", "dot"), el("span", "dot"), el("span", "dot"));
+    shell.chat.append(typing);
+    typing.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (shell.input) shell.input.disabled = true;
+    return () => typing.remove();
+  }
+
+  /** The answer of the family for the chosen items (and the other replies that go with it). */
+  function answerWith(chosen, text, replies, extra) {
+    let fresh = chosen.filter((item) => !item.revealed);
+    const alreadyKnown = chosen.filter((item) => item.revealed);
+    let overflow = false;
+    if (fresh.length > MAX_ANSWERS_PER_QUESTION) {
+      fresh = fresh.slice(0, MAX_ANSWERS_PER_QUESTION);
+      overflow = true;
+    }
+    fresh.forEach((item) => {
+      reveal(item, text);
+      item.inclut.forEach((id) => {
+        if (byId[id] && !byId[id].revealed) reveal(byId[id], text);
+      });
+    });
+    if (fresh.length > 0) context.last = fresh[fresh.length - 1];
+    session.questions.push({ text, ids: fresh.map((item) => item.id) });
+    if (fresh.length > 0) replies.push(fresh.map((item) => item.reponse).join(" "));
+    else if (alreadyKnown.length > 0) replies.push(nextVariant(config.reponses.dejaDit));
+    if (overflow) replies.push(nextVariant(config.reponses.tropDeQuestions));
+    respond(replies, extra);
+  }
+
+  /** "Did you mean...?" : the family is unsure and offers what it understood. */
+  function clarify(candidates, text, replies) {
+    const box = el("div", "msg msg-sim clarify");
+    box.append(el("span", "clarify-title", config.clarif.titre));
+    const row = el("div", "clarify-row");
+    candidates.forEach((item) => {
+      const button = el("button", "clarify-btn", item.libelle);
+      button.type = "button";
+      button.addEventListener("click", () => {
+        box.remove();
+        answerWith([item], text, [], null);
+      });
+      row.append(button);
+    });
+    const other = el("button", "clarify-btn clarify-other", config.clarif.aucun);
+    other.type = "button";
+    other.addEventListener("click", () => {
+      box.remove();
+      if (shell.input) shell.input.focus();
+    });
+    row.append(other);
+    box.append(row);
+    session.questions.push({ text, ids: [] });
+    replies.push(nextVariant(config.reponses.clarification));
+    respond(replies, box);
+  }
+
+  /** The "not understood" reply is useful: it says what kind of question works and offers ideas. */
+  function notUnderstood(text, replies, alreadyAsked) {
+    session.questions.push({ text, ids: [] });
+    replies.push(nextVariant(alreadyAsked ? config.reponses.dejaDit : config.reponses.nonCompris));
+    const hint = el("div", "msg msg-hint not-understood");
+    hint.append(document.createTextNode(config.reponses.nonComprisAide + " "));
+    const more = el("button", "link-btn", config.idees.bouton);
+    more.type = "button";
+    more.addEventListener("click", () => { ideas.open = true; ideas.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    hint.append(more);
+    respond(replies, hint);
+  }
+
+  function logReport(text, answeredIds) {
+    try {
+      const key = "medics:anamnese:signalements";
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      list.push({ date: new Date().toISOString(), cas: state.caseData && state.caseData.id, question: text, reponses: answeredIds });
+      localStorage.setItem(key, JSON.stringify(list.slice(-200)));
+    } catch (error) { /* private mode: nothing to save */ }
+  }
+
+  /** A small link under an answer: "this answer does not match my question". */
+  function reportLink(text, answeredIds) {
+    const line = el("div", "report-line");
+    const link = el("button", "link-btn", config.signalement.lien);
+    link.type = "button";
+    link.addEventListener("click", () => {
+      logReport(text, answeredIds);
+      line.textContent = config.signalement.merci;
+    });
+    line.append(link);
+    return line;
+  }
+
+  shell.onSubmit = async (text) => {
     shell.addMessage("student", text);
 
     const detected = detectCommunication(text, config);
@@ -1090,43 +1287,72 @@ function renderAnamnesis(step) {
       replies.push(nextVariant(config.reponses.salutation));
     }
 
-    const candidates = matchAnamnesisItems(items, text);
-    let fresh = candidates.filter((item) => !item.revealed);
-    const alreadyKnown = candidates.filter((item) => item.revealed);
-
-    // Too many questions at once: the family only answers the first ones.
-    let overflow = false;
-    if (fresh.length > MAX_ANSWERS_PER_QUESTION) {
-      fresh = fresh.slice(0, MAX_ANSWERS_PER_QUESTION);
-      overflow = true;
+    // Age or name of the patient: answered from the case introduction.
+    if (config.identite && hasKeyword(text, config.identite.motsCles)) {
+      const identity = (state.caseData.introduction && state.caseData.introduction.patient && state.caseData.introduction.patient.identite) || "";
+      const age = /(\d+)\s*ans/.exec(identity);
+      session.questions.push({ text, ids: [] });
+      replies.push(age ? "Elle a " + age[1] + " ans, docteur." : formatText(config.identite.reponse, { identite: identity }));
+      respond(replies);
+      return;
     }
+
+    let result = understandQuestion(items, text, config, context);
+    const isOpenQuestion = hasKeyword(text, config.questionsOuvertes || []);
 
     // A vague open question ("racontez-moi") makes the family tell the story.
-    const isOpenQuestion = hasKeyword(text, config.questionsOuvertes || []);
-    if (fresh.length === 0 && alreadyKnown.length === 0 && isOpenQuestion) {
-      fresh = (step.recitSpontane || [])
-        .map((id) => byId[id])
-        .filter((item) => item && !item.revealed)
-        .slice(0, OPEN_QUESTION_REVEAL_COUNT);
+    if (result.kind !== "answer" && isOpenQuestion) {
+      const story = (step.recitSpontane || []).map((id) => byId[id]).filter((item) => item && !item.revealed).slice(0, OPEN_QUESTION_REVEAL_COUNT);
+      if (story.length > 0) result = { kind: "answer", items: story, candidates: [] };
+      else { notUnderstood(text, replies, true); return; }
     }
 
-    fresh.forEach((item) => {
-      reveal(item, text);
-      item.inclut.forEach((id) => {
-        if (byId[id] && !byId[id].revealed) reveal(byId[id], text);
-      });
-    });
-    session.questions.push({ text, ids: fresh.map((item) => item.id) });
-
-    if (fresh.length > 0) {
-      replies.push(fresh.map((item) => item.reponse).join(" "));
-    } else if (replies.length === 0) {
-      replies.push(nextVariant(alreadyKnown.length > 0 || isOpenQuestion ? config.reponses.dejaDit : config.reponses.nonCompris));
+    // Nothing certain: the AI (when plugged in) may recognise the question; otherwise we ask or explain.
+    if (result.kind !== "answer" && window.MedicsIA) {
+      const stopWaiting = waitingDots();
+      const picked = await askAnamnesisAI(text, items, context);
+      stopWaiting();
+      if (picked) result = { kind: "answer", items: [picked], candidates: [] };
     }
-    if (overflow) replies.push(nextVariant(config.reponses.tropDeQuestions));
 
-    respond(replies);
+    if (result.kind === "answer") {
+      answerWith(result.items, text, replies, reportLink(text, result.items.map((item) => item.id)));
+    } else if (result.kind === "clarify") {
+      clarify(result.candidates, text, replies);
+    } else {
+      notUnderstood(text, replies, false);
+    }
   };
+
+  // Ideas of questions (beginner help): standard questions not asked yet, as examples to adapt.
+  const ideas = el("details", "ideas");
+  ideas.append(el("summary", "ideas-summary", config.idees.bouton));
+  const ideasBody = el("div", "ideas-body");
+  ideas.append(ideasBody);
+  function renderIdeas() {
+    ideasBody.innerHTML = "";
+    ideasBody.append(el("p", "ideas-help", config.idees.consigne));
+    const pool = items.filter((item) => item.standard && !item.revealed && item.questionExemple);
+    const seen = new Set();
+    const picks = [];
+    pool.forEach((item) => {
+      if (picks.length >= 5 || seen.has(item.rubrique)) return;
+      seen.add(item.rubrique);
+      picks.push(item);
+    });
+    if (picks.length === 0) { ideasBody.append(el("p", "ideas-help", config.idees.vide)); return; }
+    picks.forEach((item) => {
+      const chip = el("button", "idea-chip", item.questionExemple);
+      chip.type = "button";
+      chip.addEventListener("click", () => {
+        if (shell.input) { shell.input.value = item.questionExemple; shell.input.focus(); }
+      });
+      ideasBody.append(chip);
+    });
+  }
+  renderIdeas();
+  ideas.addEventListener("toggle", () => { if (ideas.open) renderIdeas(); });
+  shell.card.insertBefore(ideas, shell.card.querySelector(".chat"));
 
   // The student decides when the history is complete (remarks come at the debriefing).
   shell.nextButton.textContent = config.boutonTerminer;
@@ -2462,6 +2688,12 @@ function showHome() {
   browse.append(el("span", "", text.parcourir), el("span", "browse-arrow", "›"));
   browse.addEventListener("click", showCases);
   page.append(browse);
+  if (window.Onboarding && text.aide) {
+    const help = el("button", "link-btn help-link", text.aide);
+    help.type = "button";
+    help.addEventListener("click", () => window.Onboarding.show(state.ui, { force: true }));
+    page.append(help);
+  }
   appendBottomNav(page, "accueil");
 
   stage.append(page);
@@ -2825,6 +3057,7 @@ async function init() {
     await openCase(entry);
   } else {
     showHome();
+    if (window.Onboarding) window.Onboarding.show(state.ui, {});
   }
 }
 

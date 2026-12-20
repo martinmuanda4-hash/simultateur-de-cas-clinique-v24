@@ -49,15 +49,12 @@
           "pertinence": "cle",
           "libelle": "Installation du trouble de la conscience",
           "questionExemple": "Depuis quand ne répond-elle plus comme d'habitude ? Comment cela est-il arrivé ?",
-          "motsCles": [
-            "conscience", "eveill", "reveil", "repond", "reagit", "somnol", "coma", "inconscien",
-            "evanou", "connaissance", "vigilance", "reconnait", "n est plus comme",
-            "ne repond plus", "fatigue", "endormie"
-          ],
+          "motsCles": ["conscience", "eveill", "reveil", "repond", "reagit", "somnol", "coma", "inconscien", "evanou", "connaissance", "vigilance", "reconnait", "n est plus comme", "ne repond plus", "fatigue", "endormie", "confus", "desorient"],
           "reponse": "Hier soir elle parlait encore, mais elle était de plus en plus fatiguée. Ce matin elle répondait à peine, c'est pour ça qu'on l'a amenée.",
           "note": "Baisse progressive de la vigilance (hier soir, puis ce matin)",
           "pourquoi": "Dater et caractériser l'installation du trouble de la conscience (brutale ou progressive) oriente fortement vers sa cause.",
-          "aValider": true
+          "aValider": true,
+          "patterns": ["repond (quand|a)", "(elle )?est (confuse|desorientee|somnolente|consciente|reveillee)", "perdu connaissance", "reconnait"]
         },
         {
           "id": "allergies",
@@ -154,7 +151,8 @@
           "motsCles": ["fievre", "chaud", "temperature", "frisson", "thermometre", "brulante"],
           "reponse": "Oui, elle avait de la fièvre, pas très forte, mais sans horaire précis : elle pouvait être chaude à n'importe quel moment.",
           "note": "Fièvre modérée, sans horaire précis",
-          "pourquoi": "Une fièvre associée à des céphalées et à des troubles de la conscience doit faire évoquer une infection du système nerveux ou un paludisme grave."
+          "pourquoi": "Une fièvre associée à des céphalées et à des troubles de la conscience doit faire évoquer une infection du système nerveux ou un paludisme grave.",
+          "patterns": ["(elle )?(a|avait) (de la |la )?(fievre|temperature)", "fievre depuis"]
         },
         {
           "id": "agitation",
@@ -163,7 +161,7 @@
           "pertinence": "utile",
           "libelle": "Agitation ou trouble du comportement",
           "questionExemple": "S'est-elle agitée ? Son comportement a-t-il changé ?",
-          "motsCles": ["agitee", "agitation", "agite", "nerveu", "delir", "hallucin", "confus", "comportement"],
+          "motsCles": ["agitee", "agitation", "agite", "nerveu", "delir", "hallucin", "comportement", "trouble du comportement"],
           "reponse": "Oui, elle s'est mise à s'agiter, elle ne tenait plus en place.",
           "note": "Agitation",
           "pourquoi": "L'agitation est un trouble du comportement qui peut accompagner une atteinte cérébrale ou une infection sévère."
@@ -199,12 +197,7 @@
           "pertinence": "cle",
           "libelle": "Automédication",
           "questionExemple": "A-t-elle pris des médicaments pour ses maux de tête ? Lesquels ?",
-          "motsCles": [
-            "=ains", "anti inflammatoire", "automedication", "paracetamol", "ibuprofene",
-            "aspirine", "diclofenac", "antidouleur", "antalgique", "comprime", "medicament",
-            "pris quelque chose", "pris pour", "pour soulager", "elle pris", "a pris", "ont pris",
-            "cachet", "sans ordonnance", "pharmacie"
-          ],
+          "motsCles": ["=ains", "anti inflammatoire", "automedication", "paracetamol", "ibuprofene", "aspirine", "diclofenac", "antidouleur", "antalgique", "comprime", "medicament", "pris quelque chose", "pris pour", "pour soulager", "elle pris", "a pris", "ont pris", "cachet", "sans ordonnance", "pharmacie"],
           "reponse": "Oui, pour les maux de tête elle a pris des anti-inflammatoires qu'on avait à la maison, sans demander l'avis d'un médecin.",
           "note": "Automédication par AINS",
           "pourquoi": "L'automédication par anti-inflammatoires peut masquer la fièvre et retarder la prise en charge.",
@@ -217,17 +210,12 @@
           "pertinence": "cle",
           "libelle": "Traitement reçu à domicile avant le transfert",
           "questionExemple": "Lui a-t-on donné quelque chose avant de l'amener ?",
-          "motsCles": [
-            "midazolam", "hypnovel", "sedatif", "sedation", "calmant", "calmer", "piqure",
-            "injection", "avant de venir", "avant de l amener", "avant l hopital",
-            "donne quelque chose", "donne un traitement", "donne un medicament", "a la maison",
-            "domicile", "premiers soins", "on lui a donne", "lui a ete donne",
-            "lui avez vous donne", "endormir", "benzodiazepine", "diazepam", "valium"
-          ],
+          "motsCles": ["midazolam", "hypnovel", "sedatif", "sedation", "calmant", "piqure", "injection", "avant de venir", "avant de l amener", "avant l hopital", "donne quelque chose", "donne un traitement", "donne un medicament", "a la maison", "domicile", "premiers soins", "on lui a donne", "lui a ete donne", "lui avez vous donne", "endormir", "benzodiazepine", "diazepam", "valium"],
           "reponse": "Oui, avant de venir on lui a donné du midazolam à la maison pour la calmer, parce qu'elle s'agitait beaucoup.",
           "note": "Midazolam reçu à domicile avant le transfert",
           "pourquoi": "Un sédatif donné avant l'arrivée peut aggraver la baisse de la conscience et fausse l'examen neurologique.",
-          "exclusions": ["autres personnes", "d autres", "entourage", "autres malades"]
+          "exclusions": ["autres personnes", "d autres", "entourage", "autres malades"],
+          "phrases": ["Lui a-t-on donné quelque chose pour la calmer avant de venir ?"]
         },
         {
           "id": "prevention_palu",
@@ -359,10 +347,7 @@
         "fond_oeil": {
           "libelle": "Fond d'œil",
           "groupeAlternatif": "exclusion_engagement",
-          "motsCles": [
-            "fond d oeil", "fond oeil", "fo", "fundus", "fundoscopie", "ophtalmoscopie", "papille",
-            "oedeme papillaire"
-          ],
+          "motsCles": ["fond d oeil", "fond oeil", "fo", "fundus", "fundoscopie", "ophtalmoscopie", "papille", "oedeme papillaire"],
           "resultat": "Pas d'œdème papillaire.",
           "pourquoi": "Un œdème papillaire contre-indique la ponction lombaire : c'est l'alternative quand l'imagerie n'est pas disponible rapidement.",
           "aValider": true
@@ -391,10 +376,7 @@
       "examensAcceptables": [
         {
           "nom": "Bilan sanguin standard",
-          "motsCles": [
-            "nfs", "fns", "hemogramme", "numeration", "formule sanguine", "ionogramme",
-            "creatinine", "uree", "crp", "bilan biologique"
-          ],
+          "motsCles": ["nfs", "fns", "hemogramme", "numeration", "formule sanguine", "ionogramme", "creatinine", "uree", "crp", "bilan biologique"],
           "malus": 0
         },
         {
@@ -472,12 +454,7 @@
     },
     "etape6_debriefing": {
       "titre": "Débriefing Pédagogique",
-      "pointsCles": [
-        "Piège des AINS : L'automédication a masqué l'évolution initiale de l'infection.",
-        "Danger du Midazolam : Donner un sédatif à domicile sur un cerveau en souffrance a aggravé le fléchissement de la conscience.",
-        "Règle d'or : Une goutte épaisse positive n'exclut jamais une méningite bactérienne ou virale associée (co-infection).",
-        "Sécurité de la PL : Éliminer un engagement cérébral (imagerie, à défaut fond d'œil) avant toute ponction lombaire."
-      ]
+      "pointsCles": ["Piège des AINS : L'automédication a masqué l'évolution initiale de l'infection.", "Danger du Midazolam : Donner un sédatif à domicile sur un cerveau en souffrance a aggravé le fléchissement de la conscience.", "Règle d'or : Une goutte épaisse positive n'exclut jamais une méningite bactérienne ou virale associée (co-infection).", "Sécurité de la PL : Éliminer un engagement cérébral (imagerie, à défaut fond d'œil) avant toute ponction lombaire."]
     }
   }
 }

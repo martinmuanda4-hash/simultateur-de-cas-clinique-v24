@@ -1,10 +1,10 @@
 /* MEDIC'S service worker: offline cache (network first) + quiz reminders. */
 importScripts("quiz-engine.js", "quiz-notifications.js");
 
-const CACHE_NAME = "medics-v40";
+const CACHE_NAME = "medics-v41";
 const PRECACHE = [
   "./", "index.html", "styles.css", "theme-neon.css", "theme-menthe.css", "app.js",
-  "ia-client.js", "quiz-engine.js", "quiz-store.js", "quiz-notifications.js", "quiz-ui.js", "fiches-ui.js", "data/fiches.json",
+  "ia-client.js", "onboarding.js", "quiz-engine.js", "quiz-store.js", "quiz-notifications.js", "quiz-ui.js", "fiches-ui.js", "data/fiches.json",
   "data/interface.json", "data/cas-index.json", "data/cas-zero-medecine-interne.json", "data/quiz.json",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
   "fiches/pharmacologie/antihypertenseurs/fiche-1.webp", "fiches/pharmacologie/antihypertenseurs/fiche-2.webp", "fiches/pharmacologie/antihypertenseurs/fiche-3.webp", "fiches/pharmacologie/antihypertenseurs/fiche-4.webp", "fiches/pharmacologie/antihypertenseurs/fiche-5.webp", "fiches/pharmacologie/antihypertenseurs/fiche-6.webp", "fiches/pharmacologie/antihypertenseurs/fiche-7.webp"

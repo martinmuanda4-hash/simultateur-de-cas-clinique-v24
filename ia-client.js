@@ -4,16 +4,37 @@
  */
 (function (root) {
   "use strict";
-  let status = null; // promise of boolean
+  const statuses = {}; // promise of boolean, per service
 
-  function enabled() {
-    if (!status) {
-      status = fetch("api/ia", { cache: "no-store" })
+  function enabled(kind) {
+    const url = kind === "anamnese" ? "api/anamnese" : "api/ia";
+    if (!statuses[url]) {
+      statuses[url] = fetch(url, { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : { enabled: false }))
         .then((d) => d.enabled === true)
         .catch(() => false);
     }
-    return status;
+    return statuses[url];
+  }
+
+  // Anamnesis: which known question did the student mean? Null when the free AI is not plugged in.
+  async function anamnese(payload) {
+    if (!(await enabled("anamnese"))) return null;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const r = await fetch("api/anamnese", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload), signal: controller.signal
+      });
+      if (!r.ok) return null;
+      const d = await r.json();
+      return d && d.ok ? { id: d.id || null } : null;
+    } catch (error) {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   // Réduit une photo (File) à 1400 px max en JPEG pour l'envoyer légère : renvoie un data URL ou null.
@@ -60,7 +81,7 @@
   }
 
   root.MedicsIA = {
-    enabled, shrinkImage,
+    enabled, shrinkImage, anamnese,
     gradeFree: (payload) => call("quiz", payload, 25000),
     debrief: (payload) => call("debrief", payload, 40000),
     generateCards: (payload) => call("generate", payload, 60000)

@@ -14,13 +14,7 @@
   "labelMeilleurScore": "Meilleur score",
   "labelScoreFinal": "Score final",
   "labelEtape": "Étape",
-  "etapesCourtes": [
-    "Anamnèse",
-    "Examen",
-    "Diagnostic",
-    "Traitement",
-    "Débriefing"
-  ],
+  "etapesCourtes": ["Anamnèse", "Examen", "Diagnostic", "Traitement", "Débriefing"],
   "placeholders": {
     "etape1_anamnese": "Posez votre question à la famille…",
     "etape2_examen_physique": "Quel examen réalisez-vous ?",
@@ -93,11 +87,7 @@
     "resumeInsuffisant": "Résumé du cas insuffisant"
   },
   "conversation": {
-    "nonCompris": [
-      "Je ne suis pas sûr de comprendre, docteur. Pouvez-vous préciser ?",
-      "Excusez-moi docteur, je n'ai pas bien compris votre question.",
-      "Pouvez-vous me le demander autrement, docteur ?"
-    ],
+    "nonCompris": ["Je ne suis pas sûr de comprendre, docteur. Pouvez-vous préciser ?", "Excusez-moi docteur, je n'ai pas bien compris votre question.", "Pouvez-vous me le demander autrement, docteur ?"],
     "dejaRepondu": "Je vous l'ai déjà dit, docteur. {reponse}",
     "attente": "Oui, docteur ?",
     "salutation": "Bonjour docteur.",
@@ -105,109 +95,40 @@
   },
   "communication": {
     "titre": "Communication",
-    "debutsQuestionsOuvertes": [
-      "comment",
-      "qu est ce",
-      "que",
-      "racontez",
-      "decrivez",
-      "expliquez",
-      "parlez moi",
-      "dites moi",
-      "pouvez vous me dire",
-      "pouvez vous me raconter",
-      "pouvez vous me decrire",
-      "pouvez vous m expliquer",
-      "quels sont",
-      "quelles sont",
-      "qu avez vous",
-      "pourquoi"
-    ],
+    "debutsQuestionsOuvertes": ["comment", "qu est ce", "que", "racontez", "decrivez", "expliquez", "parlez moi", "dites moi", "pouvez vous me dire", "pouvez vous me raconter", "pouvez vous me decrire", "pouvez vous m expliquer", "quels sont", "quelles sont", "qu avez vous", "pourquoi"],
     "criteres": [
       {
         "id": "salutation",
         "libelle": "Salutation",
-        "motsCles": [
-          "bonjour",
-          "bonsoir",
-          "salut"
-        ],
+        "motsCles": ["bonjour", "bonsoir", "salut"],
         "ok": "Vous avez salué la famille dès le début.",
         "ko": "Vous n'avez pas salué la famille. Commencez toujours par un « Bonjour »."
       },
       {
         "id": "nom",
         "libelle": "Présentation par votre nom",
-        "motsCles": [
-          "je m appelle",
-          "mon nom est",
-          "moi c est",
-          "je me presente",
-          "je suis le dr",
-          "je suis dr"
-        ],
+        "motsCles": ["je m appelle", "mon nom est", "moi c est", "je me presente", "je suis le dr", "je suis dr"],
         "ok": "Vous vous êtes présenté(e) par votre nom.",
         "ko": "Vous ne vous êtes pas présenté(e). Essayez : « Bonjour, je m'appelle [votre nom] ». Cela rassure et installe la confiance."
       },
       {
         "id": "role",
         "libelle": "Rôle et but de l'entretien",
-        "motsCles": [
-          "je suis le docteur",
-          "je suis docteur",
-          "je suis le medecin",
-          "je suis medecin",
-          "je suis interne",
-          "je suis l interne",
-          "je suis etudiant",
-          "je suis stagiaire",
-          "je suis externe",
-          "je suis le dr",
-          "je vais vous poser",
-          "quelques questions",
-          "je suis la pour",
-          "je vais m occuper",
-          "je m occupe de"
-        ],
+        "motsCles": ["je suis le docteur", "je suis docteur", "je suis le medecin", "je suis medecin", "je suis interne", "je suis l interne", "je suis etudiant", "je suis stagiaire", "je suis externe", "je suis le dr", "je vais vous poser", "quelques questions", "je suis la pour", "je vais m occuper", "je m occupe de"],
         "ok": "Vous avez expliqué votre rôle ou le but de l'entretien.",
         "ko": "Vous n'avez pas précisé votre rôle ni le but de l'entretien. Essayez : « Je suis le médecin de garde, je vais vous poser quelques questions »."
       },
       {
         "id": "empathie",
         "libelle": "Empathie",
-        "motsCles": [
-          "desole",
-          "je comprends",
-          "courage",
-          "ca doit etre",
-          "difficile",
-          "inquiet",
-          "inquietude",
-          "rassurer",
-          "on va s occuper",
-          "nous allons nous occuper",
-          "je vais tout faire",
-          "faire de notre mieux",
-          "ne vous inquietez pas",
-          "soutien"
-        ],
+        "motsCles": ["desole", "je comprends", "courage", "ca doit etre", "difficile", "inquiet", "inquietude", "rassurer", "on va s occuper", "nous allons nous occuper", "je vais tout faire", "faire de notre mieux", "ne vous inquietez pas", "soutien"],
         "ok": "Vous avez reconnu l'inquiétude de la famille.",
         "ko": "Vous n'avez pas reconnu l'inquiétude de la famille. Un mot comme « Je comprends que vous soyez inquiets » crée de la confiance."
       },
       {
         "id": "reformulation",
         "libelle": "Reformulation avec la famille",
-        "motsCles": [
-          "si je resume",
-          "pour resumer",
-          "si je comprends bien",
-          "donc si je comprends",
-          "en resume",
-          "si j ai bien compris",
-          "je recapitule",
-          "si je recapitule",
-          "c est bien ca"
-        ],
+        "motsCles": ["si je resume", "pour resumer", "si je comprends bien", "donc si je comprends", "en resume", "si j ai bien compris", "je recapitule", "si je recapitule", "c est bien ca"],
         "ok": "Vous avez vérifié votre compréhension avec la famille.",
         "ko": "Vous n'avez pas résumé l'histoire avec la famille. Essayez : « Si je comprends bien, tout a commencé il y a… »."
       },
@@ -224,14 +145,7 @@
   },
   "moniteur": {
     "titre": "Moniteur des signes vitaux",
-    "ordre": [
-      "frequenceCardiaque",
-      "tension",
-      "saturation",
-      "frequenceRespiratoire",
-      "temperature",
-      "glycemieCapillaire"
-    ],
+    "ordre": ["frequenceCardiaque", "tension", "saturation", "frequenceRespiratoire", "temperature", "glycemieCapillaire"],
     "libelles": {
       "frequenceCardiaque": "FC",
       "tension": "TA",
@@ -374,66 +288,30 @@
         "rubrique": "symptome_dominant",
         "sousRubrique": null,
         "libelle": "Motif de consultation",
-        "motsCles": [
-          "motif",
-          "plainte",
-          "se plaint",
-          "amene",
-          "probleme",
-          "ne va pas"
-        ],
+        "motsCles": ["motif", "plainte", "se plaint", "amene", "probleme", "ne va pas"],
         "questionExemple": "Qu'est-ce qui vous amène aujourd'hui ?",
-        "pourquoi": "Le motif de consultation est le point de départ de tout le raisonnement clinique."
+        "pourquoi": "Le motif de consultation est le point de départ de tout le raisonnement clinique.",
+        "patterns": ["(^| )(elle )?se plaint de quoi", "qu est ce qui ne va pas", "pourquoi (l |vous l )?amen", "qu est ce qui l amene", "(^| )que se passe t il"],
+        "phrases": ["Pourquoi l'avez-vous amenée ?", "De quoi se plaint-elle ?"]
       },
       "atcd_medicaux": {
         "rubrique": "antecedents",
         "sousRubrique": "medicaux",
         "libelle": "Maladies chroniques et antécédents médicaux",
-        "motsCles": [
-          "antecedent",
-          "atcd",
-          "maladie chronique",
-          "maladies chroniques",
-          "maladie connue",
-          "maladies connues",
-          "probleme de sante",
-          "problemes de sante",
-          "diabete",
-          "hypertension",
-          "drepanocytose",
-          "asthme",
-          "vih",
-          "suivie pour",
-          "suivi pour",
-          "deja malade",
-          "deja ete malade",
-          "ses maladies",
-          "sante habituelle",
-          "bonne sante"
-        ],
+        "motsCles": ["antecedent", "atcd", "maladie chronique", "maladies chroniques", "maladie connue", "maladies connues", "probleme de sante", "problemes de sante", "diabete", "hypertension", "drepanocytose", "asthme", "vih", "suivie pour", "suivi pour", "deja malade", "deja ete malade", "ses maladies", "sante habituelle", "bonne sante"],
         "questionExemple": "A-t-elle des maladies connues, comme le diabète ou l'hypertension ?",
         "pourquoi": "Les antécédents médicaux peuvent expliquer ou aggraver la maladie actuelle et influencent le choix du traitement.",
         "defaut": "Non, elle n'a aucune maladie connue, elle n'a jamais été suivie pour quelque chose de particulier.",
         "noteDefaut": "Pas de maladie connue",
-        "exclusions": [
-          "familia",
-          "chirurgi",
-          "gyneco",
-          "obstetri"
-        ]
+        "exclusions": ["familia", "chirurgi", "gyneco", "obstetri"],
+        "patterns": ["deja (fait|eu|vecu) (ca|cela|cet|une crise|des crises)", "episode (similaire|semblable)", "(meme|memes) (crise|crises|episode|probleme)", "suivie? pour", "maladie"],
+        "phrases": ["Est-ce déjà arrivé ?", "A-t-elle une maladie ?"]
       },
       "atcd_hospitalisations": {
         "rubrique": "antecedents",
         "sousRubrique": "medicaux",
         "libelle": "Hospitalisations antérieures",
-        "motsCles": [
-          "hospitalis",
-          "deja ete hospital",
-          "admise a l hopital",
-          "sejour a l hopital",
-          "deja a l hopital",
-          "transfusion"
-        ],
+        "motsCles": ["hospitalis", "deja ete hospital", "admise a l hopital", "sejour a l hopital", "deja a l hopital", "transfusion"],
         "questionExemple": "A-t-elle déjà été hospitalisée ?",
         "pourquoi": "Une hospitalisation antérieure peut révéler une maladie connue ou un épisode semblable.",
         "defaut": "Non, elle n'a jamais été hospitalisée.",
@@ -443,16 +321,7 @@
         "rubrique": "antecedents",
         "sousRubrique": "chirurgicaux",
         "libelle": "Chirurgies antérieures",
-        "motsCles": [
-          "operee",
-          "opere",
-          "operation",
-          "chirurgie",
-          "chirurgical",
-          "intervention",
-          "cesarienne",
-          "anesthesie"
-        ],
+        "motsCles": ["operee", "opere", "operation", "chirurgie", "chirurgical", "intervention", "cesarienne", "anesthesie"],
         "questionExemple": "A-t-elle déjà été opérée ?",
         "pourquoi": "Une chirurgie antérieure peut expliquer des symptômes et compte avant toute anesthésie.",
         "defaut": "Non, elle n'a jamais été opérée.",
@@ -462,18 +331,7 @@
         "rubrique": "antecedents",
         "sousRubrique": "gyneco",
         "libelle": "Grossesse et cycle menstruel",
-        "motsCles": [
-          "enceinte",
-          "grossesse",
-          "gestation",
-          "regles",
-          "=ddr",
-          "menstru",
-          "accouch",
-          "contracepti",
-          "pilule",
-          "derniere regle"
-        ],
+        "motsCles": ["enceinte", "grossesse", "gestation", "regles", "=ddr", "menstru", "accouch", "contracepti", "pilule", "derniere regle"],
         "questionExemple": "Est-elle enceinte ? Quand ont eu lieu ses dernières règles ?",
         "pourquoi": "Chez une femme en âge de procréer, la grossesse peut modifier le choix des examens et des médicaments."
       },
@@ -481,38 +339,19 @@
         "rubrique": "antecedents",
         "sousRubrique": "medicaments",
         "libelle": "Médicaments habituels",
-        "motsCles": [
-          "traitement habituel",
-          "traitement au long cours",
-          "traitement en cours",
-          "traitement regulier",
-          "medicament",
-          "suivie par",
-          "suivi par"
-        ],
+        "motsCles": ["traitement habituel", "traitement au long cours", "traitement en cours", "traitement regulier", "medicament", "suivie par", "suivi par"],
         "questionExemple": "Prend-elle des médicaments de façon habituelle ?",
         "pourquoi": "Les médicaments habituels peuvent expliquer des symptômes ou interagir avec les traitements à prescrire.",
         "defaut": "Non, elle ne prend aucun traitement au long cours.",
         "noteDefaut": "Pas de traitement habituel",
-        "exclusions": [
-          "elle pris",
-          "a pris",
-          "pour soulager",
-          "avant de venir"
-        ]
+        "exclusions": ["elle pris", "a pris", "pour soulager", "avant de venir"],
+        "phrases": ["Prend-elle un traitement ?"]
       },
       "allergies": {
         "rubrique": "antecedents",
         "sousRubrique": "allergies",
         "libelle": "Allergies",
-        "motsCles": [
-          "allergi",
-          "intolerance",
-          "reaction a un medicament",
-          "reaction medicamenteuse",
-          "penicilline",
-          "anaphyla"
-        ],
+        "motsCles": ["allergi", "intolerance", "reaction a un medicament", "reaction medicamenteuse", "penicilline", "anaphyla"],
         "questionExemple": "A-t-elle des allergies, notamment aux médicaments ?",
         "pourquoi": "Il faut connaître les allergies avant toute prescription.",
         "defaut": "Non, on ne lui connaît aucune allergie.",
@@ -522,31 +361,19 @@
         "rubrique": "antecedents",
         "sousRubrique": "familiaux",
         "libelle": "Antécédents familiaux",
-        "motsCles": [
-          "dans la famille",
-          "familiaux",
-          "familial",
-          "heredit",
-          "ses parents",
-          "son pere",
-          "sa mere",
-          "frere",
-          "soeur"
-        ],
+        "motsCles": ["dans la famille", "familiaux", "familial", "heredit", "ses parents", "son pere", "sa mere", "frere", "soeur"],
         "questionExemple": "Y a-t-il des maladies particulières dans la famille ?",
         "pourquoi": "Certaines maladies sont familiales ou touchent plusieurs membres d'une même famille.",
         "defaut": "Non, pas de maladie particulière dans la famille, à ma connaissance.",
-        "noteDefaut": "Pas d'antécédent familial notable"
+        "noteDefaut": "Pas d'antécédent familial notable",
+        "patterns": ["famille"],
+        "phrases": ["Quelqu'un dans la famille a la même maladie ?"]
       },
       "vaccination": {
         "rubrique": "antecedents",
         "sousRubrique": "vaccination",
         "libelle": "Statut vaccinal",
-        "motsCles": [
-          "vaccin",
-          "immunisation",
-          "carnet"
-        ],
+        "motsCles": ["vaccin", "immunisation", "carnet"],
         "questionExemple": "Est-elle à jour de ses vaccins ?",
         "pourquoi": "Le statut vaccinal change la probabilité de certaines infections.",
         "defaut": "Je ne sais pas exactement, son carnet de vaccination n'est pas avec nous.",
@@ -556,107 +383,37 @@
         "rubrique": "histoire_maladie",
         "sousRubrique": "caracterisation",
         "libelle": "Apparition (début et mode d'installation)",
-        "motsCles": [
-          "depuis quand",
-          "depuis combien",
-          "quand est ce que",
-          "quand ca a commence",
-          "quand cela a commence",
-          "commence",
-          "debut",
-          "apparu",
-          "apparition",
-          "premiers signes",
-          "premier signe",
-          "il y a combien",
-          "remonte",
-          "brutal",
-          "brusque",
-          "progressif",
-          "soudain",
-          "installe"
-        ],
+        "motsCles": ["depuis quand", "depuis combien", "quand est ce que", "quand ca a commence", "quand cela a commence", "commence", "debut", "apparu", "apparition", "premiers signes", "premier signe", "il y a combien", "remonte", "brutal", "brusque", "progressif", "soudain", "installe"],
         "questionExemple": "Depuis quand cela a-t-il commencé ? Comment cela s'est-il installé ?",
-        "pourquoi": "Dater le début et le mode d'installation permet de juger de la durée d'évolution et d'orienter la cause."
+        "pourquoi": "Dater le début et le mode d'installation permet de juger de la durée d'évolution et d'orienter la cause.",
+        "patterns": ["arrive comment", "comment (ca|cela|c est) (a |s est )?(commence|passe|arrive|installe)", "(brutalement|progressivement)", "ca date de quand", "depuis quand"],
+        "phrases": ["Quand tout a commencé ?", "C'est arrivé comment ?"]
       },
       "localisation": {
         "rubrique": "histoire_maladie",
         "sousRubrique": "caracterisation",
         "libelle": "Localisation",
-        "motsCles": [
-          "ou a t elle mal",
-          "ou avait elle mal",
-          "ou est la douleur",
-          "ou se situe",
-          "ou se trouve",
-          "localis",
-          "siege",
-          "endroit",
-          "quel cote",
-          "ou fait mal",
-          "ou ca fait mal",
-          "ou elle a mal",
-          "front",
-          "=tempe",
-          "=tempes",
-          "occiput"
-        ],
+        "motsCles": ["ou a t elle mal", "ou avait elle mal", "ou est la douleur", "ou se situe", "ou se trouve", "localis", "siege", "endroit", "quel cote", "ou fait mal", "ou ca fait mal", "ou elle a mal", "front", "=tempe", "=tempes", "occiput"],
         "questionExemple": "Où a-t-elle mal exactement ?",
-        "pourquoi": "La localisation d'un symptôme aide à identifier l'organe ou la région en cause."
+        "pourquoi": "La localisation d'un symptôme aide à identifier l'organe ou la région en cause.",
+        "patterns": ["(^| )mal ou", "ou (est |a |avait |fait |se |elle ).*mal", "(a|au|aux) quel (endroit|niveau)", "(a )?mal (a|au|aux|dans) (la |le |les |l )?(tete|crane|front)", "ou (est|se trouve) la douleur"],
+        "phrases": ["Elle a mal où ?", "Où est la douleur ?"]
       },
       "duree": {
         "rubrique": "histoire_maladie",
         "sousRubrique": "caracterisation",
         "libelle": "Durée et évolution",
-        "motsCles": [
-          "combien de temps",
-          "evolu",
-          "empire",
-          "s aggrave",
-          "s est aggrave",
-          "plus fort",
-          "s ameliore",
-          "s est ameliore",
-          "=constant",
-          "permanent",
-          "intermittent",
-          "chaque episode",
-          "par crise",
-          "au fil",
-          "d un jour a l autre",
-          "depuis lors",
-          "plus intense",
-          "de pire en pire",
-          "s intensifie"
-        ],
+        "motsCles": ["combien de temps", "evolu", "empire", "s aggrave", "s est aggrave", "plus fort", "s ameliore", "s est ameliore", "=constant", "permanent", "intermittent", "chaque episode", "par crise", "au fil", "d un jour a l autre", "depuis lors", "plus intense", "de pire en pire", "s intensifie"],
         "questionExemple": "Comment cela a-t-il évolué depuis le début ? Est-ce permanent ou par épisodes ?",
-        "pourquoi": "La durée et l'évolution (stable, qui s'aggrave, qui s'améliore) renseignent sur la gravité et la nature du processus."
+        "pourquoi": "La durée et l'évolution (stable, qui s'aggrave, qui s'améliore) renseignent sur la gravité et la nature du processus.",
+        "patterns": ["ca (empire|s ameliore)", "(est ce que )?ca (a )?change", "evolue"],
+        "phrases": ["Est-ce que ça empire ?"]
       },
       "caractere": {
         "rubrique": "histoire_maladie",
         "sousRubrique": "caracterisation",
         "libelle": "Caractère ou qualité",
-        "motsCles": [
-          "caractere",
-          "qualite",
-          "comment est la douleur",
-          "comment etait la douleur",
-          "comment est le mal",
-          "comment etait le mal",
-          "comment est ce mal",
-          "type de douleur",
-          "pulsatile",
-          "battement",
-          "etau",
-          "serre",
-          "serrement",
-          "brulure",
-          "poignard",
-          "pesanteur",
-          "elancement",
-          "comment la decrit",
-          "decrit elle"
-        ],
+        "motsCles": ["caractere", "qualite", "comment est la douleur", "comment etait la douleur", "comment est le mal", "comment etait le mal", "comment est ce mal", "type de douleur", "pulsatile", "battement", "etau", "serre", "serrement", "brulure", "poignard", "pesanteur", "elancement", "comment la decrit", "decrit elle"],
         "questionExemple": "Comment décrit-elle sa douleur : battante, en étau, brûlante ?",
         "pourquoi": "Le caractère du symptôme (type de douleur, qualité) aide à distinguer les causes possibles."
       },
@@ -664,44 +421,16 @@
         "rubrique": "histoire_maladie",
         "sousRubrique": "caracterisation",
         "libelle": "Facteurs aggravants ou atténuants",
-        "motsCles": [
-          "aggravant",
-          "qu est ce qui aggrave",
-          "ce qui aggrave",
-          "qu est ce qui soulage",
-          "ce qui soulage",
-          "soulage",
-          "ce qui calme",
-          "calme la douleur",
-          "apaise",
-          "facteur",
-          "declenche",
-          "provoque",
-          "lumiere",
-          "bruit",
-          "position",
-          "repos",
-          "effort",
-          "ce qui change",
-          "attenu"
-        ],
+        "motsCles": ["aggravant", "qu est ce qui aggrave", "ce qui aggrave", "qu est ce qui soulage", "ce qui soulage", "soulage", "ce qui calme", "calme la douleur", "apaise", "facteur", "declenche", "provoque", "lumiere", "bruit", "position", "repos", "effort", "ce qui change", "attenu"],
         "questionExemple": "Qu'est-ce qui aggrave ou soulage la douleur ?",
-        "pourquoi": "Ce qui aggrave ou soulage un symptôme éclaire son mécanisme et l'efficacité des traitements déjà pris."
+        "pourquoi": "Ce qui aggrave ou soulage un symptôme éclaire son mécanisme et l'efficacité des traitements déjà pris.",
+        "phrases": ["Qu'est-ce qui la soulage ?", "Qu'est-ce qui calme la douleur ?"]
       },
       "irradiation": {
         "rubrique": "histoire_maladie",
         "sousRubrique": "caracterisation",
         "libelle": "Irradiation",
-        "motsCles": [
-          "irradi",
-          "se propage",
-          "s etend",
-          "descend",
-          "douleur ailleurs",
-          "ailleurs",
-          "=dos",
-          "epaule"
-        ],
+        "motsCles": ["irradi", "se propage", "s etend", "descend", "douleur ailleurs", "ailleurs", "=dos", "epaule"],
         "questionExemple": "La douleur se propage-t-elle ailleurs ?",
         "pourquoi": "L'irradiation d'un symptôme peut orienter vers certaines causes."
       },
@@ -709,23 +438,7 @@
         "rubrique": "histoire_maladie",
         "sousRubrique": "caracterisation",
         "libelle": "Chronologie (horaire, rythme)",
-        "motsCles": [
-          "horaire",
-          "moment de la journee",
-          "a quel moment",
-          "le matin",
-          "le soir",
-          "la nuit",
-          "nocturne",
-          "a quelle heure",
-          "tout le temps",
-          "en continu",
-          "par moments",
-          "rythme",
-          "irregulier",
-          "variation",
-          "dans la journee"
-        ],
+        "motsCles": ["horaire", "moment de la journee", "a quel moment", "le matin", "le soir", "la nuit", "nocturne", "a quelle heure", "tout le temps", "en continu", "par moments", "rythme", "irregulier", "variation", "dans la journee"],
         "questionExemple": "À quels moments de la journée est-ce le plus fort ?",
         "pourquoi": "Le rythme (horaire, périodicité) d'un symptôme aide à en reconnaître la cause."
       },
@@ -733,63 +446,27 @@
         "rubrique": "histoire_maladie",
         "sousRubrique": "caracterisation",
         "libelle": "Intensité et retentissement",
-        "motsCles": [
-          "intense",
-          "intensite",
-          "sur 10",
-          "sur une echelle",
-          "echelle",
-          "tres forte",
-          "tres mal",
-          "insupportable",
-          "severe",
-          "gravite",
-          "retentissement",
-          "empeche",
-          "dormir",
-          "sommeil",
-          "activites",
-          "travailler",
-          "quotidien",
-          "handicap",
-          "=fort",
-          "=forte"
-        ],
+        "motsCles": ["intense", "intensite", "sur 10", "sur une echelle", "echelle", "tres forte", "tres mal", "insupportable", "severe", "gravite", "retentissement", "empeche", "dormir", "sommeil", "activites", "travailler", "quotidien", "handicap", "=fort", "=forte"],
         "questionExemple": "Sur une échelle de 0 à 10, quelle est l'intensité ? Cela l'empêche-t-il de dormir ou de s'activer ?",
-        "pourquoi": "L'intensité et le retentissement sur la vie quotidienne mesurent la gravité de la plainte."
+        "pourquoi": "L'intensité et le retentissement sur la vie quotidienne mesurent la gravité de la plainte.",
+        "exclusions": ["travaille dans", "travaille comme", "travaille ou", "metier", "profession", "moustiquaire"],
+        "patterns": ["(^| )dort( |$)", "(^| )dort elle"]
       },
       "symptomes_associes": {
         "rubrique": "histoire_maladie",
         "sousRubrique": "associes",
         "libelle": "Symptômes associés",
-        "motsCles": [
-          "autre symptome",
-          "autres symptomes",
-          "autres signes",
-          "autre signe",
-          "associe",
-          "accompagne",
-          "en plus de",
-          "d autres plaintes",
-          "autre plainte",
-          "rien d autre"
-        ],
+        "motsCles": ["autre symptome", "autres symptomes", "autres signes", "autre signe", "associe", "accompagne", "en plus de", "d autres plaintes", "autre plainte", "rien d autre"],
         "questionExemple": "A-t-elle d'autres symptômes en plus ?",
-        "pourquoi": "Les symptômes associés permettent de regrouper les signes en syndrome et d'orienter le diagnostic."
+        "pourquoi": "Les symptômes associés permettent de regrouper les signes en syndrome et d'orienter le diagnostic.",
+        "patterns": ["raideur nuque", "nuque", "(mal|douleur) (a|au) (la )?(cou|nuque)", "photophobie", "(elle )?a (autre chose|quelque chose d autre)", "autre chose"],
+        "phrases": ["A-t-elle autre chose ?"]
       },
       "traumatisme": {
         "rubrique": "histoire_maladie",
         "sousRubrique": "associes",
         "libelle": "Traumatisme ou chute",
-        "motsCles": [
-          "traumat",
-          "chute",
-          "tombee",
-          "=coup",
-          "=choc",
-          "accident",
-          "bagarre"
-        ],
+        "motsCles": ["traumat", "chute", "tombee", "=coup", "=choc", "accident", "bagarre"],
         "questionExemple": "A-t-elle fait une chute ou reçu un coup à la tête ?",
         "pourquoi": "Devant un trouble de la conscience ou des maux de tête, il faut toujours rechercher un traumatisme.",
         "defaut": "Non, elle n'est pas tombée et elle n'a reçu aucun coup à la tête.",
@@ -799,95 +476,51 @@
         "rubrique": "complements",
         "sousRubrique": "mode_vie",
         "libelle": "Tabac, alcool et autres substances",
-        "motsCles": [
-          "fume",
-          "fumer",
-          "tabac",
-          "cigarette",
-          "alcool",
-          "=boit",
-          "boisson",
-          "drogue",
-          "substance",
-          "toxique",
-          "cannabis",
-          "habitudes",
-          "mode de vie"
-        ],
+        "motsCles": ["fume", "fumer", "tabac", "cigarette", "alcool", "=boit", "boisson", "drogue", "substance", "toxique", "cannabis", "habitudes", "mode de vie"],
         "questionExemple": "Fume-t-elle ? Boit-elle de l'alcool ? Prend-elle des drogues ?",
         "pourquoi": "Le tabac, l'alcool et les autres substances modifient le risque de nombreuses maladies.",
         "defaut": "Elle ne fume pas, ne boit pas d'alcool et ne prend aucune drogue.",
-        "noteDefaut": "Ni tabac, ni alcool, ni drogue"
+        "noteDefaut": "Ni tabac, ni alcool, ni drogue",
+        "patterns": ["travaill", "metier", "profession", "alimentation", "(elle )?mange", "(elle )?habite", "vit (avec|seule)"],
+        "phrases": ["Que fait-elle dans la vie ?", "Mange-t-elle normalement ?"]
       },
       "voyage": {
         "rubrique": "complements",
         "sousRubrique": "environnement",
         "libelle": "Voyage ou séjour récent",
-        "motsCles": [
-          "voyage",
-          "deplacement",
-          "sejour",
-          "retour de",
-          "est elle partie",
-          "provenance",
-          "quitte la ville"
-        ],
+        "motsCles": ["voyage", "deplacement", "sejour", "retour de", "est elle partie", "provenance", "quitte la ville"],
         "questionExemple": "A-t-elle voyagé ou séjourné ailleurs récemment ?",
         "pourquoi": "Un voyage ou un séjour récent peut faire évoquer certaines infections.",
         "defaut": "Non, elle n'a pas quitté la ville récemment, elle vit ici avec nous.",
-        "noteDefaut": "Pas de voyage récent"
+        "noteDefaut": "Pas de voyage récent",
+        "patterns": ["revient d", "(elle )?vient d ou", "revenue? de", "d ou (elle )?(vient|revient|arrive)", "(a )?voyage"],
+        "phrases": ["Elle revient d'où ?"]
       },
       "contage": {
         "rubrique": "complements",
         "sousRubrique": "environnement",
         "libelle": "Contact avec des personnes malades",
-        "motsCles": [
-          "contage",
-          "contact avec",
-          "personne malade",
-          "autres malades",
-          "quelqu un d autre",
-          "entourage",
-          "autres cas",
-          "memes symptomes",
-          "meme symptome",
-          "d autres personnes",
-          "autour d elle"
-        ],
+        "motsCles": ["contage", "contact avec", "personne malade", "autres malades", "quelqu un d autre", "entourage", "autres cas", "memes symptomes", "meme symptome", "d autres personnes", "autour d elle"],
         "questionExemple": "D'autres personnes sont-elles malades autour d'elle ?",
         "pourquoi": "D'autres personnes malades dans l'entourage peuvent signaler une infection contagieuse.",
         "defaut": "Non, personne d'autre n'est malade à la maison.",
-        "noteDefaut": "Pas de contage"
+        "noteDefaut": "Pas de contage",
+        "phrases": ["Quelqu'un d'autre est malade à la maison ?"]
       },
       "prevention_palu": {
         "rubrique": "complements",
         "sousRubrique": "environnement",
         "libelle": "Prévention du paludisme",
-        "motsCles": [
-          "moustiquaire",
-          "moustique",
-          "prophylaxie",
-          "preventif",
-          "prevention",
-          "insecticide",
-          "repulsif"
-        ],
+        "motsCles": ["moustiquaire", "moustique", "prophylaxie", "preventif", "prevention", "insecticide", "repulsif", "paludisme", "=palu"],
         "questionExemple": "Dort-elle sous moustiquaire ? Prend-elle un traitement préventif contre le paludisme ?",
-        "pourquoi": "En zone d'endémie, l'absence de moustiquaire ou de prévention augmente le risque de paludisme."
+        "pourquoi": "En zone d'endémie, l'absence de moustiquaire ou de prévention augmente le risque de paludisme.",
+        "phrases": ["A-t-elle fait un test du paludisme ?"]
       },
       "revue_respiratoire": {
         "rubrique": "complements",
         "sousRubrique": "systemes",
         "libelle": "Appareil respiratoire",
-        "motsCles": [
-          "toux",
-          "tousse",
-          "respirer",
-          "respiration",
-          "essouffl",
-          "dyspnee",
-          "crachat"
-        ],
+        "motsCles": ["toux", "tousse", "respirer", "respiration", "essouffl", "dyspnee", "crachat"],
         "questionExemple": "A-t-elle de la toux ou du mal à respirer ?",
         "pourquoi": "La revue des systèmes recherche des signes que la famille n'a pas pensé à signaler.",
         "defaut": "Non, pas de toux ni de difficulté pour respirer.",
@@ -897,15 +530,7 @@
         "rubrique": "complements",
         "sousRubrique": "systemes",
         "libelle": "Appareil digestif",
-        "motsCles": [
-          "diarrhee",
-          "selles",
-          "ventre",
-          "abdomen",
-          "abdominal",
-          "transit",
-          "constipation"
-        ],
+        "motsCles": ["diarrhee", "selles", "ventre", "abdomen", "abdominal", "transit", "constipation"],
         "questionExemple": "A-t-elle de la diarrhée ou mal au ventre ?",
         "pourquoi": "La revue des systèmes recherche des signes que la famille n'a pas pensé à signaler.",
         "defaut": "Non, pas de diarrhée ni de douleur au ventre.",
@@ -915,13 +540,7 @@
         "rubrique": "complements",
         "sousRubrique": "systemes",
         "libelle": "Appareil urinaire",
-        "motsCles": [
-          "urine",
-          "uriner",
-          "miction",
-          "urinaire",
-          "pipi"
-        ],
+        "motsCles": ["urine", "uriner", "miction", "urinaire", "pipi"],
         "questionExemple": "Comment sont ses urines ?",
         "pourquoi": "La revue des systèmes recherche des signes que la famille n'a pas pensé à signaler.",
         "defaut": "Rien de particulier du côté des urines.",
@@ -931,37 +550,14 @@
         "rubrique": "complements",
         "sousRubrique": "systemes",
         "libelle": "Peau",
-        "motsCles": [
-          "eruption",
-          "bouton",
-          "taches",
-          "peau",
-          "rash",
-          "plaque"
-        ],
+        "motsCles": ["eruption", "bouton", "taches", "peau", "rash", "plaque"],
         "questionExemple": "A-t-elle des boutons ou des taches sur la peau ?",
         "pourquoi": "La revue des systèmes recherche des signes que la famille n'a pas pensé à signaler.",
         "defaut": "Non, pas de boutons ni de taches sur la peau.",
         "noteDefaut": "Pas d'éruption cutanée"
       }
     },
-    "questionsOuvertes": [
-      "racontez",
-      "raconter",
-      "expliquez",
-      "dites moi tout",
-      "dites moi ce qui",
-      "que s est il passe",
-      "qu est ce qui s est passe",
-      "qu est ce qui se passe",
-      "comment ca s est passe",
-      "parlez moi",
-      "depuis le debut",
-      "decrivez moi ce qui",
-      "ce qui est arrive",
-      "que lui arrive",
-      "qu est ce qui lui arrive"
-    ],
+    "questionsOuvertes": ["racontez", "raconter", "expliquez", "dites moi tout", "dites moi ce qui", "que s est il passe", "qu est ce qui s est passe", "qu est ce qui se passe", "comment ca s est passe", "parlez moi", "depuis le debut", "decrivez moi ce qui", "ce qui est arrive", "que lui arrive", "qu est ce qui lui arrive"],
     "pertinences": {
       "cle": "Question clé",
       "utile": "Utile",
@@ -985,83 +581,20 @@
       "complet": "Vous avez couvert l'essentiel des questions clés. Vous pouvez passer à la suite quand vous le souhaitez."
     },
     "reponses": {
-      "salutation": [
-        "Bonjour docteur. Aidez-nous, s'il vous plaît, on est très inquiets.",
-        "Bonjour docteur, merci de vous occuper d'elle.",
-        "Bonjour docteur. S'il vous plaît, faites vite, elle ne va pas bien."
-      ],
-      "nonCompris": [
-        "Je ne sais pas trop quoi vous répondre, docteur… Vous pouvez me poser la question autrement ?",
-        "Euh… je ne vois pas bien ce que vous voulez savoir, docteur.",
-        "Pardon docteur, je ne sais pas. Peut-être que je n'ai pas remarqué."
-      ],
-      "dejaDit": [
-        "Je vous l'ai déjà dit, docteur.",
-        "Comme je vous l'ai expliqué tout à l'heure, docteur.",
-        "Je n'ai rien à ajouter là-dessus, docteur, je vous ai tout dit."
-      ],
-      "tropDeQuestions": [
-        "Docteur, vous me posez beaucoup de questions d'un coup, je m'y perds. Posez-les-moi une par une, s'il vous plaît.",
-        "Doucement docteur, je ne peux pas répondre à tout en même temps. Une question à la fois, s'il vous plaît."
-      ]
+      "salutation": ["Bonjour docteur. Aidez-nous, s'il vous plaît, on est très inquiets.", "Bonjour docteur, merci de vous occuper d'elle.", "Bonjour docteur. S'il vous plaît, faites vite, elle ne va pas bien."],
+      "nonCompris": ["Je ne sais pas trop quoi vous répondre, docteur… Vous pouvez me poser la question autrement ?", "Euh… je ne vois pas bien ce que vous voulez savoir, docteur.", "Pardon docteur, je ne sais pas. Peut-être que je n'ai pas remarqué."],
+      "dejaDit": ["Je vous l'ai déjà dit, docteur.", "Comme je vous l'ai expliqué tout à l'heure, docteur.", "Je n'ai rien à ajouter là-dessus, docteur, je vous ai tout dit."],
+      "tropDeQuestions": ["Docteur, vous me posez beaucoup de questions d'un coup, je m'y perds. Posez-les-moi une par une, s'il vous plaît.", "Doucement docteur, je ne peux pas répondre à tout en même temps. Une question à la fois, s'il vous plaît."],
+      "nonComprisAide": "Astuce : posez une question précise sur un symptôme, une durée, un antécédent ou un traitement.",
+      "clarification": ["Je ne suis pas sûre de bien comprendre, docteur. Vous voulez parler de quoi exactement ?", "Pardon docteur, vous voulez dire…"]
     },
     "communication": {
       "titre": "Communication (retour non noté)",
       "motsCles": {
-        "salutation": [
-          "bonjour",
-          "bonsoir",
-          "salut",
-          "bonne journee",
-          "bienvenue"
-        ],
-        "presentation": [
-          "je suis le docteur",
-          "je suis docteur",
-          "je suis le medecin",
-          "je suis medecin",
-          "je suis l interne",
-          "je suis l externe",
-          "je suis etudiant",
-          "je suis infirmier",
-          "je suis stagiaire",
-          "je m appelle",
-          "moi c est",
-          "mon nom est",
-          "medecin de garde",
-          "medecin des urgences"
-        ],
-        "empathie": [
-          "desole",
-          "je comprends",
-          "comprends votre",
-          "courage",
-          "rassur",
-          "ne vous inquietez",
-          "c est difficile",
-          "doit etre difficile",
-          "doit etre dur",
-          "tout faire pour",
-          "on va tout faire",
-          "faire de notre mieux",
-          "inquietude",
-          "angoisse",
-          "soutien"
-        ],
-        "synthese": [
-          "si je resume",
-          "pour resumer",
-          "en resume",
-          "recapitul",
-          "si je comprends bien",
-          "si j ai bien compris",
-          "laissez moi verifier",
-          "resumons",
-          "pour etre sur de bien comprendre",
-          "autre chose a ajouter",
-          "quelque chose a ajouter",
-          "souhaitez vous ajouter"
-        ]
+        "salutation": ["bonjour", "bonsoir", "salut", "bonne journee", "bienvenue"],
+        "presentation": ["je suis le docteur", "je suis docteur", "je suis le medecin", "je suis medecin", "je suis l interne", "je suis l externe", "je suis etudiant", "je suis infirmier", "je suis stagiaire", "je m appelle", "moi c est", "mon nom est", "medecin de garde", "medecin des urgences"],
+        "empathie": ["desole", "je comprends", "comprends votre", "courage", "rassur", "ne vous inquietez", "c est difficile", "doit etre difficile", "doit etre dur", "tout faire pour", "on va tout faire", "faire de notre mieux", "inquietude", "angoisse", "soutien"],
+        "synthese": ["si je resume", "pour resumer", "en resume", "recapitul", "si je comprends bien", "si j ai bien compris", "laissez moi verifier", "resumons", "pour etre sur de bien comprendre", "autre chose a ajouter", "quelque chose a ajouter", "souhaitez vous ajouter"]
       },
       "retours": {
         "salutation": {
@@ -1096,6 +629,47 @@
       "questionAPoser": "Question à poser",
       "pourquoi": "Pourquoi c'est important",
       "note": "Noté"
+    },
+    "synonymes": [
+      ["d un coup", "brutalement"],
+      ["tout d un coup", "brutalement"],
+      ["d un seul coup", "brutalement"],
+      ["petit a petit", "progressivement"],
+      ["corps chaud", "fievre"],
+      ["elle chauffe", "fievre"],
+      ["ca chauffe", "fievre"],
+      ["fievreuse", "fievre"],
+      ["selles liquides", "diarrhee"],
+      ["maux de ventre", "ventre"],
+      ["etourdie", "evanouie"],
+      ["palu", "paludisme"],
+      ["goutte epaisse", "paludisme"],
+      ["tdr", "paludisme"],
+      ["cou raide", "raideur nuque"],
+      ["nuque raide", "raideur nuque"],
+      ["raideur de la nuque", "raideur nuque"],
+      ["raideur du cou", "raideur nuque"],
+      ["ca s aggrave", "ca empire"],
+      ["ca va de mal en pis", "ca empire"],
+      ["ca se calme", "ca s ameliore"]
+    ],
+    "identite": {
+      "motsCles": ["quel age", "quel est son age", "son age", "age a t elle", "a quel age", "comment s appelle", "son nom", "son prenom"],
+      "reponse": "{identite}, docteur."
+    },
+    "clarif": {
+      "titre": "Vous voulez dire :",
+      "aucun": "Autre chose"
+    },
+    "idees": {
+      "bouton": "Besoin d'idées ?",
+      "titre": "Idées de questions",
+      "consigne": "Touchez une idée pour la reprendre dans le champ, puis modifiez-la avec vos mots.",
+      "vide": "Vous avez déjà couvert les grands thèmes. Pensez aux examens ou à terminer l'anamnèse."
+    },
+    "signalement": {
+      "lien": "Cette réponse ne correspond pas à ma question",
+      "merci": "Merci, c'est noté pour améliorer l'application."
     }
   },
   "examenPhysique": {
@@ -1378,42 +952,31 @@
       {
         "id": "inspect",
         "nom": "Inspecter",
-        "techniques": [
-          "Inspection"
-        ],
+        "techniques": ["Inspection"],
         "icone": "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
       },
       {
         "id": "palp",
         "nom": "Palper",
-        "techniques": [
-          "Palpation"
-        ],
+        "techniques": ["Palpation"],
         "icone": "M8 13V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v8M16 12V7a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"
       },
       {
         "id": "perc",
         "nom": "Percuter",
-        "techniques": [
-          "Percussion"
-        ],
+        "techniques": ["Percussion"],
         "icone": "M4 20l8-8M14 4l6 6M12 12l4-4M3 21l3-1"
       },
       {
         "id": "ausc",
         "nom": "Ausculter",
-        "techniques": [
-          "Auscultation"
-        ],
+        "techniques": ["Auscultation"],
         "icone": "M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2M20 11a2 2 0 1 0 0 4"
       },
       {
         "id": "neuro",
         "nom": "Neuro",
-        "techniques": [
-          "Manœuvre",
-          "Évaluation"
-        ],
+        "techniques": ["Manœuvre", "Évaluation"],
         "icone": "M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"
       }
     ],
@@ -1615,7 +1178,8 @@
       "titre": "Cas cliniques",
       "specialites": "Spécialités",
       "casDuJourMeta": "Cas du jour"
-    }
+    },
+    "aide": "Comment ça marche ?"
   },
   "slogan": "Du symptôme au diagnostic.",
   "bilan": {
@@ -2170,5 +1734,51 @@
     "reviser": "Réviser les questions de cette classe",
     "vide": "Les fiches arrivent bientôt.",
     "note": "Les questions de pharmacologie sont dans le Quiz de révision (département Pharmacologie). Fiches à valider avec ton cours."
+  },
+  "onboarding": {
+    "titreAria": "Présentation de l'application",
+    "passer": "Passer",
+    "suivant": "Suivant",
+    "commencer": "Commencer",
+    "pages": [
+      {
+        "visuel": "cas",
+        "titre": "Soigne des patients simulés",
+        "texte": "Interroge la patiente, examine-la, demande les bons examens, pose ton diagnostic et choisis le traitement. Six étapes, comme aux urgences.",
+        "donnees": {
+          "patient": "Femme, 29 ans",
+          "service": "Urgences",
+          "q1": "Docteur, aidez-la s'il vous plaît !",
+          "q2": "Elle a mal où ?",
+          "q3": "Elle se tenait la tête à deux mains.",
+          "etapes": ["Anamnèse", "Examen", "Bilan", "Diagnostic", "Traitement", "Bilan final"]
+        }
+      },
+      {
+        "visuel": "parler",
+        "titre": "Pose tes questions avec tes mots",
+        "texte": "Écris ou dicte comme à l'oral. Si la famille hésite, elle te propose ce qu'elle a compris. Besoin d'une idée ? Touche « Besoin d'idées ? ».",
+        "donnees": {
+          "question": "Depuis quand ça dure ?",
+          "hesite": "Je ne suis pas sûre de bien comprendre, docteur.",
+          "choix": ["Début des symptômes", "Évolution", "Autre chose"],
+          "idees": "Besoin d'idées ?",
+          "saisie": "Pose ta question…",
+          "envoyer": "Envoyer"
+        }
+      },
+      {
+        "visuel": "revision",
+        "titre": "Révise un peu chaque jour",
+        "texte": "Réponds aux questions à l'écrit : celles que tu rates reviennent bientôt, celles que tu maîtrises s'espacent. Exporte ta progression chaque semaine pour ne rien perdre.",
+        "donnees": {
+          "badge": "Médecine interne",
+          "question": "Quels sont les signes de gravité d'une méningite ?",
+          "reveler": "Voir la réponse",
+          "boites": [3, 5, 4, 2, 1],
+          "serie": "12 questions à revoir aujourd'hui"
+        }
+      }
+    ]
   }
 }

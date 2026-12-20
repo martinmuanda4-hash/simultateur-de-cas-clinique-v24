@@ -8,7 +8,7 @@
   <title>MEDIC'S – Simulateur de cas cliniques</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme-neon.css">
   <link rel="stylesheet" href="theme-menthe.css">
@@ -48,6 +48,7 @@
       <div class="splash-word"><span style="--i:0">M</span><span style="--i:1">E</span><span style="--i:2">D</span><span style="--i:3">I</span><span style="--i:4">C</span><span style="--i:5">'</span><span style="--i:6">S</span></div>
       <div class="splash-tag">Du symptôme au diagnostic.</div>
     </div>
+    <div class="splash-by">By Martin Muanda</div>
     <div class="splash-skip">Touchez pour passer</div>
   </div>
   <header class="topbar" id="topbar" hidden>
@@ -55,8 +56,6 @@
       <ol class="tracker" id="tracker"></ol>
       <div class="topbar-tools">
         <button type="button" class="theme-toggle" id="themeToggle"></button>
-        <button type="button" class="theme-toggle dossier-btn" id="interviewButton" hidden></button>
-        <button type="button" class="theme-toggle dossier-btn" id="dossierButton" hidden></button>
         <button type="button" class="theme-toggle menu-btn" id="menuButton"></button>
       </div>
       <div class="score" id="score" aria-live="polite">
@@ -68,6 +67,11 @@
     <div class="current-name" id="currentName"></div>
     <div class="monitor" id="monitor" role="group" hidden></div>
   </header>
+
+  <div class="side-tabs" id="sideTabs">
+    <button type="button" class="side-tab side-left" id="dossierButton" hidden></button>
+    <button type="button" class="side-tab side-right" id="interviewButton" hidden></button>
+  </div>
 
   <main id="stage" class="stage"></main>
   <div id="toastLayer" class="toast-layer" aria-hidden="true"></div>

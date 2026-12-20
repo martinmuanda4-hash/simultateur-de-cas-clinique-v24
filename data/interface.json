@@ -1804,7 +1804,7 @@
     "reste": "Il manque encore {n} diagnostic(s) important(s). Relisez le dossier, complétez vos lignes puis validez de nouveau.",
     "resteFin": "Vous pouvez aussi continuer : la réponse sera alors donnée et comptée au score.",
     "tous": "Tous les diagnostics importants sont retenus.",
-    "dossierRappel": "Astuce : le bouton dossier, en haut, rassemble tout ce que vous avez trouvé."
+    "dossierRappel": "Astuce : l’onglet « Dossier », sur le bord de l’écran, rassemble tout ce que vous avez trouvé."
   },
   "quiz": {
     "titre": "Quiz de révision",
@@ -2098,9 +2098,18 @@
     "commencer": "Commencer",
     "pages": [
       {
+        "visuel": "accueil",
+        "titre": "Bienvenue dans MEDIC'S",
+        "texte": "Ton entraînement aux oraux, dans ta poche. Tu soignes des patients simulés, tu révises par petites séances, tu retiens l'essentiel. Du symptôme au diagnostic.",
+        "donnees": {
+          "slogan": "Du symptôme au diagnostic.",
+          "piliers": [["Cas cliniques", "Un patient, six étapes"], ["Quiz de révision", "Les questions reviennent au bon moment"], ["Fiches pharmaco", "Les médicaments en un coup d'œil"]]
+        }
+      },
+      {
         "visuel": "cas",
         "titre": "Soigne des patients simulés",
-        "texte": "Interroge la patiente, examine-la, demande les bons examens, pose ton diagnostic et choisis le traitement. Six étapes, comme aux urgences.",
+        "texte": "Interroge avec tes mots (écrits ou dictés), examine sur le mannequin, demande les bons examens, pose ton diagnostic puis choisis le traitement : le moniteur et le patient réagissent. Le dossier et l'entretien restent à portée de main sur les bords de l'écran.",
         "donnees": {
           "patient": "Femme, 29 ans",
           "service": "Urgences",
@@ -2111,28 +2120,14 @@
         }
       },
       {
-        "visuel": "parler",
-        "titre": "Pose tes questions avec tes mots",
-        "texte": "Écris ou dicte comme à l'oral. Si la famille hésite, elle te propose ce qu'elle a compris. Besoin d'une idée ? Touche « Besoin d'idées ? ».",
+        "visuel": "carte",
+        "titre": "Révise avec la carte de l'appli",
+        "texte": "Cinq départements de quiz, des fiches de pharmacologie et tes cas cliniques : tout est sur l'écran d'accueil. Les questions ratées reviennent bientôt, celles que tu maîtrises s'espacent. Exporte ta progression chaque semaine.",
         "donnees": {
-          "question": "Depuis quand ça dure ?",
-          "hesite": "Je ne suis pas sûre de bien comprendre, docteur.",
-          "choix": ["Début des symptômes", "Évolution", "Autre chose"],
-          "idees": "Besoin d'idées ?",
-          "saisie": "Pose ta question…",
-          "envoyer": "Envoyer"
-        }
-      },
-      {
-        "visuel": "revision",
-        "titre": "Révise un peu chaque jour",
-        "texte": "Réponds aux questions à l'écrit : celles que tu rates reviennent bientôt, celles que tu maîtrises s'espacent. Exporte ta progression chaque semaine pour ne rien perdre.",
-        "donnees": {
-          "badge": "Médecine interne",
-          "question": "Quels sont les signes de gravité d'une méningite ?",
-          "reveler": "Voir la réponse",
+          "departements": ["Neuropsychiatrie", "Pédiatrie", "Gynéco-obstétrique", "Chirurgie", "Médecine interne"],
+          "autres": ["Pharmacologie", "Cas cliniques"],
           "boites": [3, 5, 4, 2, 1],
-          "serie": "12 questions à revoir aujourd'hui"
+          "legende": "Boîtes de révision : de 1 (à revoir) à 5 (acquis)"
         }
       }
     ]
@@ -2143,5 +2138,460 @@
     "consigne": "Relisez l'échange ou posez une autre question.",
     "fermer": "Fermer",
     "placeholder": "Posez une autre question…"
+  },
+  "traitement": {
+    "titreClasses": "Classes de médicaments",
+    "rechercher": "Chercher un médicament…",
+    "aucunResultat": "Aucun médicament trouvé. Vous pouvez l'écrire dans « Autre traitement ».",
+    "prescription": "Ma prescription",
+    "prescriptionVide": "Touchez un médicament pour le prescrire.",
+    "toutes": "Toutes",
+    "objectifsTitre": "Mes objectifs thérapeutiques",
+    "objectifsAide": "Cochez ce que vous visez : le simulateur vérifie ensuite que chaque objectif est couvert.",
+    "objectifCouvert": "Couvert",
+    "objectifSansTraitement": "Objectif choisi mais aucun médicament prescrit ne le couvre :",
+    "objectifOublie": "Objectif important non choisi :",
+    "faireLePoint": "Faire le point",
+    "tousObjectifsOk": "Vos objectifs sont tous couverts par la prescription.",
+    "autre": "Autre traitement",
+    "autrePlaceholder": "Un autre médicament ou une mesure…",
+    "dejaPrescrit": "Déjà prescrit :",
+    "effetTitre": "Réaction du patient",
+    "patient": {
+      "F": "La patiente",
+      "M": "Le patient"
+    },
+    "evaluationPartielle": "",
+    "classes": [
+      {
+        "id": "antipaludiques",
+        "nom": "Antipaludiques"
+      },
+      {
+        "id": "antibiotiques",
+        "nom": "Antibiotiques"
+      },
+      {
+        "id": "antalgiques",
+        "nom": "Antalgiques, antipyrétiques"
+      },
+      {
+        "id": "benzodiazepines",
+        "nom": "Benzodiazépines"
+      },
+      {
+        "id": "anticonvulsivants",
+        "nom": "Anticonvulsivants"
+      },
+      {
+        "id": "corticoides",
+        "nom": "Corticoïdes"
+      },
+      {
+        "id": "solutes",
+        "nom": "Solutés"
+      },
+      {
+        "id": "soutien",
+        "nom": "Soutien (O₂, glycémie)"
+      },
+      {
+        "id": "cardio",
+        "nom": "Cardio-vasculaire"
+      },
+      {
+        "id": "respiratoire",
+        "nom": "Respiratoire"
+      },
+      {
+        "id": "digestif",
+        "nom": "Digestif"
+      }
+    ],
+    "objectifs": [
+      {
+        "id": "cause",
+        "libelle": "Traiter la cause",
+        "aide": "Antipaludique, antibiotique…"
+      },
+      {
+        "id": "symptomes",
+        "libelle": "Soulager les symptômes",
+        "aide": "Fièvre, douleur, nausées…"
+      },
+      {
+        "id": "complications",
+        "libelle": "Prévenir les complications",
+        "aide": "Convulsions, hypoglycémie…"
+      },
+      {
+        "id": "hemodynamique",
+        "libelle": "Stabiliser l'hémodynamique",
+        "aide": "Tension, pouls, hydratation"
+      },
+      {
+        "id": "securite",
+        "libelle": "Assurer la sécurité",
+        "aide": "Oxygène, voies aériennes, surveillance"
+      }
+    ],
+    "medicaments": [
+      {
+        "id": "artesunate",
+        "nom": "Artésunate IV",
+        "classe": "antipaludiques",
+        "motsCles": ["artesunate", "artisunate"],
+        "objectifs": ["cause"],
+        "effets": [],
+        "reaction": "Traitement antipaludique débuté. L'effet se jugera sur la clinique et la parasitémie dans les 24 à 48 h."
+      },
+      {
+        "id": "quinine",
+        "nom": "Quinine IV",
+        "classe": "antipaludiques",
+        "motsCles": ["quinine"],
+        "objectifs": ["cause"],
+        "effets": [
+          { "constante": "glycemieCapillaire", "delta": -6, "min": 70 }
+        ],
+        "reaction": "Quinine débutée. Pensez à surveiller la glycémie, la quinine peut la faire baisser."
+      },
+      {
+        "id": "artemether",
+        "nom": "Artéméther-luméfantrine",
+        "classe": "antipaludiques",
+        "motsCles": ["artemether", "lumefantrine", "coartem"],
+        "objectifs": ["cause"],
+        "effets": [],
+        "reaction": "Antipaludique oral débuté. Il convient au paludisme simple, pas au paludisme grave."
+      },
+      {
+        "id": "ceftriaxone",
+        "nom": "Ceftriaxone IV",
+        "classe": "antibiotiques",
+        "motsCles": ["ceftriaxone", "rocephine"],
+        "objectifs": ["cause"],
+        "effets": [],
+        "reaction": "Antibiotique débuté. L'effet clinique se juge en 24 à 48 h."
+      },
+      {
+        "id": "cefotaxime",
+        "nom": "Céfotaxime IV",
+        "classe": "antibiotiques",
+        "motsCles": ["cefotaxime", "claforan"],
+        "objectifs": ["cause"],
+        "effets": [],
+        "reaction": "Antibiotique débuté. L'effet clinique se juge en 24 à 48 h."
+      },
+      {
+        "id": "amoxicilline",
+        "nom": "Amoxicilline",
+        "classe": "antibiotiques",
+        "motsCles": ["amoxicilline", "amoxicillin"],
+        "objectifs": ["cause"],
+        "effets": [],
+        "reaction": "Antibiotique débuté."
+      },
+      {
+        "id": "amoxclav",
+        "nom": "Amoxicilline-acide clavulanique",
+        "classe": "antibiotiques",
+        "motsCles": ["amoxicilline clavulanique", "augmentin"],
+        "objectifs": ["cause"],
+        "effets": [],
+        "reaction": "Antibiotique débuté."
+      },
+      {
+        "id": "gentamicine",
+        "nom": "Gentamicine",
+        "classe": "antibiotiques",
+        "motsCles": ["gentamicine"],
+        "objectifs": ["cause"],
+        "effets": [],
+        "reaction": "Aminoside débuté. Surveillez la fonction rénale."
+      },
+      {
+        "id": "metronidazole",
+        "nom": "Métronidazole",
+        "classe": "antibiotiques",
+        "motsCles": ["metronidazole", "flagyl"],
+        "objectifs": ["cause"],
+        "effets": [],
+        "reaction": "Métronidazole débuté."
+      },
+      {
+        "id": "ciprofloxacine",
+        "nom": "Ciprofloxacine",
+        "classe": "antibiotiques",
+        "motsCles": ["ciprofloxacine"],
+        "objectifs": ["cause"],
+        "effets": [],
+        "reaction": "Fluoroquinolone débutée."
+      },
+      {
+        "id": "azithromycine",
+        "nom": "Azithromycine",
+        "classe": "antibiotiques",
+        "motsCles": ["azithromycine"],
+        "objectifs": ["cause"],
+        "effets": [],
+        "reaction": "Macrolide débuté."
+      },
+      {
+        "id": "paracetamol",
+        "nom": "Paracétamol",
+        "classe": "antalgiques",
+        "motsCles": ["paracetamol", "acetaminophene", "doliprane", "perfalgan"],
+        "objectifs": ["symptomes"],
+        "effets": [
+          { "constante": "temperature", "delta": -1.4, "min": 37.2 }
+        ],
+        "reaction": "{Pat} transpire un peu et se sent soulagé(e). La température baisse progressivement sur le moniteur."
+      },
+      {
+        "id": "ibuprofene",
+        "nom": "Ibuprofène",
+        "classe": "antalgiques",
+        "motsCles": ["ibuprofene", "advil", "brufen"],
+        "objectifs": ["symptomes"],
+        "effets": [
+          { "constante": "temperature", "delta": -1.2, "min": 37.3 }
+        ],
+        "reaction": "La fièvre baisse. Attention : un anti-inflammatoire peut masquer l'évolution et n'est pas anodin (rein, estomac)."
+      },
+      {
+        "id": "tramadol",
+        "nom": "Tramadol",
+        "classe": "antalgiques",
+        "motsCles": ["tramadol"],
+        "objectifs": ["symptomes"],
+        "effets": [],
+        "reaction": "Antalgique donné. Surveillez la conscience."
+      },
+      {
+        "id": "morphine",
+        "nom": "Morphine",
+        "classe": "antalgiques",
+        "motsCles": ["morphine"],
+        "objectifs": ["symptomes"],
+        "effets": [
+          { "constante": "frequenceRespiratoire", "delta": -4, "min": 10 },
+          { "constante": "saturation", "delta": -2, "min": 92 }
+        ],
+        "reaction": "{Pat} est soulagé(e) mais respire plus lentement. Surveillez la fréquence respiratoire."
+      },
+      {
+        "id": "diazepam",
+        "nom": "Diazépam",
+        "classe": "benzodiazepines",
+        "motsCles": ["diazepam", "valium"],
+        "objectifs": ["complications"],
+        "effets": [
+          { "constante": "frequenceCardiaque", "delta": -6, "min": 60 },
+          { "constante": "frequenceRespiratoire", "delta": -5, "min": 8 },
+          { "constante": "saturation", "delta": -5, "min": 88 }
+        ],
+        "reaction": "{Pat} cesse de s'agiter puis somnole. La respiration ralentit et la saturation baisse sur le moniteur."
+      },
+      {
+        "id": "midazolam",
+        "nom": "Midazolam",
+        "classe": "benzodiazepines",
+        "motsCles": ["midazolam", "hypnovel"],
+        "objectifs": ["complications"],
+        "effets": [
+          { "constante": "frequenceCardiaque", "delta": -6, "min": 60 },
+          { "constante": "frequenceRespiratoire", "delta": -5, "min": 8 },
+          { "constante": "saturation", "delta": -5, "min": 88 }
+        ],
+        "reaction": "{Pat} cesse de s'agiter puis s'endort. La respiration ralentit et la saturation baisse sur le moniteur."
+      },
+      {
+        "id": "clonazepam",
+        "nom": "Clonazépam",
+        "classe": "benzodiazepines",
+        "motsCles": ["clonazepam", "rivotril"],
+        "objectifs": ["complications"],
+        "effets": [
+          { "constante": "frequenceCardiaque", "delta": -5, "min": 60 },
+          { "constante": "frequenceRespiratoire", "delta": -4, "min": 8 },
+          { "constante": "saturation", "delta": -4, "min": 88 }
+        ],
+        "reaction": "{Pat} se calme et devient somnolent(e). Surveillez la respiration."
+      },
+      {
+        "id": "phenobarbital",
+        "nom": "Phénobarbital",
+        "classe": "anticonvulsivants",
+        "motsCles": ["phenobarbital", "gardenal"],
+        "objectifs": ["complications"],
+        "effets": [
+          { "constante": "frequenceRespiratoire", "delta": -3, "min": 8 },
+          { "constante": "saturation", "delta": -3, "min": 90 }
+        ],
+        "reaction": "Les convulsions sont prévenues, mais la vigilance baisse. Surveillez la respiration."
+      },
+      {
+        "id": "phenytoine",
+        "nom": "Phénytoïne",
+        "classe": "anticonvulsivants",
+        "motsCles": ["phenytoine"],
+        "objectifs": ["complications"],
+        "effets": [],
+        "reaction": "Anticonvulsivant donné lentement sous surveillance du rythme cardiaque."
+      },
+      {
+        "id": "dexamethasone",
+        "nom": "Dexaméthasone",
+        "classe": "corticoides",
+        "motsCles": ["dexamethasone"],
+        "objectifs": ["cause", "complications"],
+        "effets": [],
+        "reaction": "Corticoïde donné. À discuter selon la cause (indiqué dans certaines méningites)."
+      },
+      {
+        "id": "hydrocortisone",
+        "nom": "Hydrocortisone",
+        "classe": "corticoides",
+        "motsCles": ["hydrocortisone"],
+        "objectifs": ["hemodynamique"],
+        "effets": [
+          { "constante": "tension", "delta": 6, "max": 130 }
+        ],
+        "reaction": "Corticoïde donné."
+      },
+      {
+        "id": "nacl",
+        "nom": "Sérum salé 0,9 %",
+        "classe": "solutes",
+        "motsCles": ["serum sale", "nacl", "salin", "remplissage"],
+        "objectifs": ["hemodynamique"],
+        "effets": [
+          { "constante": "tension", "delta": 8, "max": 125 },
+          { "constante": "frequenceCardiaque", "delta": -6, "min": 70 }
+        ],
+        "reaction": "Remplissage en cours : la tension remonte et le pouls se calme."
+      },
+      {
+        "id": "ringer",
+        "nom": "Ringer lactate",
+        "classe": "solutes",
+        "motsCles": ["ringer"],
+        "objectifs": ["hemodynamique"],
+        "effets": [
+          { "constante": "tension", "delta": 8, "max": 125 },
+          { "constante": "frequenceCardiaque", "delta": -6, "min": 70 }
+        ],
+        "reaction": "Remplissage en cours : la tension remonte et le pouls se calme."
+      },
+      {
+        "id": "glucose10",
+        "nom": "Glucosé 10 %",
+        "classe": "solutes",
+        "motsCles": ["glucose 10", "glucose", "g10"],
+        "objectifs": ["complications"],
+        "effets": [
+          { "constante": "glycemieCapillaire", "delta": 45, "max": 180 }
+        ],
+        "reaction": "La glycémie capillaire remonte."
+      },
+      {
+        "id": "oxygene",
+        "nom": "Oxygène",
+        "classe": "soutien",
+        "motsCles": ["oxygene", "o2"],
+        "objectifs": ["securite"],
+        "effets": [
+          { "constante": "saturation", "delta": 3, "max": 100 }
+        ],
+        "reaction": "{Pat} respire mieux : la saturation remonte sur le moniteur."
+      },
+      {
+        "id": "insuline",
+        "nom": "Insuline rapide",
+        "classe": "soutien",
+        "motsCles": ["insuline"],
+        "objectifs": ["complications"],
+        "effets": [
+          { "constante": "glycemieCapillaire", "delta": -60, "min": 90 }
+        ],
+        "reaction": "La glycémie baisse. Surveillez-la de près pour éviter l'hypoglycémie."
+      },
+      {
+        "id": "furosemide",
+        "nom": "Furosémide",
+        "classe": "cardio",
+        "motsCles": ["furosemide", "lasilix"],
+        "objectifs": ["hemodynamique"],
+        "effets": [
+          { "constante": "tension", "delta": -8, "min": 95 },
+          { "constante": "frequenceRespiratoire", "delta": -3, "min": 14 }
+        ],
+        "reaction": "Diurèse en cours : la tension baisse un peu et la respiration s'apaise."
+      },
+      {
+        "id": "nicardipine",
+        "nom": "Nicardipine",
+        "classe": "cardio",
+        "motsCles": ["nicardipine", "loxen"],
+        "objectifs": ["hemodynamique"],
+        "effets": [
+          { "constante": "tension", "delta": -20, "min": 100 }
+        ],
+        "reaction": "La tension baisse progressivement sur le moniteur."
+      },
+      {
+        "id": "labetalol",
+        "nom": "Labétalol",
+        "classe": "cardio",
+        "motsCles": ["labetalol", "trandate"],
+        "objectifs": ["hemodynamique"],
+        "effets": [
+          { "constante": "tension", "delta": -18, "min": 100 },
+          { "constante": "frequenceCardiaque", "delta": -8, "min": 55 }
+        ],
+        "reaction": "La tension et le pouls baissent progressivement."
+      },
+      {
+        "id": "salbutamol",
+        "nom": "Salbutamol",
+        "classe": "respiratoire",
+        "motsCles": ["salbutamol", "ventoline"],
+        "objectifs": ["symptomes"],
+        "effets": [
+          { "constante": "frequenceRespiratoire", "delta": -4, "min": 14 },
+          { "constante": "frequenceCardiaque", "delta": 8, "max": 130 },
+          { "constante": "saturation", "delta": 2, "max": 100 }
+        ],
+        "reaction": "La respiration s'apaise, le pouls accélère légèrement."
+      },
+      {
+        "id": "metoclopramide",
+        "nom": "Métoclopramide",
+        "classe": "digestif",
+        "motsCles": ["metoclopramide", "primperan"],
+        "objectifs": ["symptomes"],
+        "effets": [],
+        "reaction": "Les nausées diminuent."
+      },
+      {
+        "id": "ondansetron",
+        "nom": "Ondansétron",
+        "classe": "digestif",
+        "motsCles": ["ondansetron", "zophren"],
+        "objectifs": ["symptomes"],
+        "effets": [],
+        "reaction": "Les nausées diminuent."
+      },
+      {
+        "id": "omeprazole",
+        "nom": "Oméprazole",
+        "classe": "digestif",
+        "motsCles": ["omeprazole"],
+        "objectifs": ["symptomes"],
+        "effets": [],
+        "reaction": "Protection gastrique débutée."
+      }
+    ]
   }
 }

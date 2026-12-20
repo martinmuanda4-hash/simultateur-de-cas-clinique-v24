@@ -436,6 +436,7 @@
     },
     "etape5_traitement": {
       "titre": "Prise en Charge Thérapeutique",
+      "objectifsAttendus": ["cause", "symptomes"],
       "traitementsObligatoires": ["artisunate", "quinine", "ceftriaxone", "antibiotique"],
       "groupesTraitement": [
         {
@@ -448,7 +449,7 @@
         }
       ],
       "erreursFatales": {
-        "motsCles": ["midazolam", "diazepam", "sedation", "sedatif", "ignorer pl"],
+        "motsCles": ["midazolam", "diazepam", "clonazepam", "rivotril", "valium", "hypnovel", "sedation", "sedatif", "ignorer pl"],
         "punition": 30,
         "message": "Erreur fatale : Ré-administrer des sédatifs sans contrôle des voies aériennes ou ignorer la suspicion de méningite bactérienne aggrave immédiatement le patient."
       }

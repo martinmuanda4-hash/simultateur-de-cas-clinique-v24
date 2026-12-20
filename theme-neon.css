@@ -134,3 +134,18 @@
 :root[data-style="neon"] .quiz-question { font-family: "Sora", var(--font); }
 .quiz-self-btn.suggested { outline: 3px solid var(--blue); outline-offset: 2px; }
 :root[data-style="neon"] .quiz-self-btn.suggested { outline-color: var(--neon-cyan); box-shadow: 0 0 18px rgba(34,211,238,.45); }
+
+/* v43: sticky exam station, edge tabs, treatment, folding notes */
+:root[data-style="neon"] .exam-station, :root[data-style="neon"] .exam-dock { background: #0b0e1d; }
+:root[data-style="neon"] .exam-station { border-bottom: 1px solid var(--line); }
+:root[data-style="neon"] .side-tab { background: #0b0e1d; color: var(--neon-cyan); border: 1px solid var(--line); box-shadow: 0 0 14px rgba(34,211,238,.25); }
+:root[data-style="neon"] .tx-drug, :root[data-style="neon"] .tx-chip, :root[data-style="neon"] .tx-class, :root[data-style="neon"] .tx-goals { background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--ink); }
+:root[data-style="neon"] .tx-drug.done { background: rgba(34,211,238,.14); border-color: var(--neon-cyan); color: #a5f3fc; }
+:root[data-style="neon"] .tx-class.active { background: var(--neon-grad); color: #04040c; border-color: transparent; }
+:root[data-style="neon"] .tx-chip.on { background: rgba(139,92,246,.22); border-color: var(--neon-violet); }
+:root[data-style="neon"] .tx-pill { background: rgba(34,211,238,.16); color: #a5f3fc; }
+:root[data-style="neon"] .fold-note.open { background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+:root[data-style="neon"] .fold-i { background: var(--neon-violet); }
+:root[data-style="neon"] .exam-result { background: #101428; }
+:root[data-style="neon"] .onb-tile { background: rgba(34,211,238,.14); color: #a5f3fc; }
+:root[data-style="neon"] .onb-tile.alt { background: rgba(139,92,246,.2); color: #ddd6fe; }

@@ -23,6 +23,35 @@
   function bubble(kind, text) { return el("div", "onb-bubble onb-" + kind, text); }
 
   const VISUALS = {
+    accueil(v) {
+      const box = el("div", "onb-phone onb-home");
+      const logo = el("div", "onb-logo");
+      logo.innerHTML = '<svg viewBox="0 0 96 96" width="64" height="64" aria-hidden="true"><defs><linearGradient id="onbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="96" height="96" rx="24" fill="url(#onbg)"/><path d="M20 68V30L36 54L48 22L60 54L76 30V68" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const list = el("div", "onb-pillars");
+      v.piliers.forEach((pair) => {
+        const row = el("div", "onb-pillar");
+        row.append(el("b", "", pair[0]), el("span", "", pair[1]));
+        list.append(row);
+      });
+      box.append(logo, el("div", "onb-slogan", v.slogan), list);
+      return box;
+    },
+    carte(v) {
+      const box = el("div", "onb-phone");
+      const grid = el("div", "onb-map");
+      v.departements.forEach((name) => grid.append(el("span", "onb-tile", name)));
+      v.autres.forEach((name) => grid.append(el("span", "onb-tile alt", name)));
+      const boxes = el("div", "onb-boxes");
+      v.boites.forEach((n, index) => {
+        const col = el("div", "onb-box");
+        const bar = el("span", "onb-bar");
+        bar.style.height = (10 + n * 4) + "px";
+        col.append(bar, el("small", "", String(index + 1)));
+        boxes.append(col);
+      });
+      box.append(grid, boxes, el("div", "onb-legend", v.legende));
+      return box;
+    },
     cas(v) {
       const box = el("div", "onb-phone");
       const head = el("div", "onb-phone-head");

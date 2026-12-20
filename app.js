@@ -651,6 +651,40 @@ function refreshVitals() {
   renderMonitorValues();
 }
 
+/** Moves a monitor value gradually (a drug effect). Returns false when the vital is not on the monitor or would not move. */
+function shiftVital(effect) {
+  const vital = monitor.vitals[effect.constante];
+  if (!vital) return false;
+  const factor = [1, 0.7];
+  const targets = vital.base.map((value, index) => {
+    const delta = effect.delta * (factor[index] === undefined ? 1 : factor[index]);
+    let next = value + delta;
+    if (delta < 0 && effect.min !== undefined) next = Math.max(next, index === 0 ? effect.min : effect.min * 0.65);
+    if (delta > 0 && effect.max !== undefined) next = Math.min(next, index === 0 ? effect.max : effect.max * 0.65);
+    if (delta < 0) next = Math.min(next, value);
+    if (delta > 0) next = Math.max(next, value);
+    return effect.constante === "temperature" ? Math.round(next * 10) / 10 : Math.round(next);
+  });
+  if (targets.every((target, index) => target === vital.base[index])) return false;
+  const steps = 12;
+  let done = 0;
+  const from = vital.base.slice();
+  const timer = setInterval(() => {
+    done += 1;
+    const ratio = done / steps;
+    vital.base = from.map((value, index) => {
+      const v = value + (targets[index] - value) * ratio;
+      return effect.constante === "temperature" ? Math.round(v * 10) / 10 : Math.round(v);
+    });
+    vital.current = vital.base.slice();
+    renderMonitorValues();
+    const field = monitor.fields[effect.constante];
+    if (field) { field.classList.remove("effect"); void field.offsetWidth; field.classList.add("effect"); }
+    if (done >= steps) clearInterval(timer);
+  }, 500);
+  return true;
+}
+
 function resizeEcg() {
   const canvas = monitor.canvas;
   if (!canvas) return;
@@ -1098,6 +1132,13 @@ function refreshInterviewButton() {
   button.hidden = !(state.run && state.run.anamnesis && state.stepIndex > 0);
 }
 
+/** The two edge tabs (patient file on the left, interview on the right). */
+function refreshSideTabs() {
+  refreshInterviewButton();
+  const dossier = $("#dossierButton");
+  if (dossier) dossier.hidden = !(state.run && state.stepIndex >= 0);
+}
+
 function openInterview() {
   const session = state.run && state.run.anamnesis;
   if (!session || !state.caseData) return;
@@ -1163,6 +1204,58 @@ function openInterview() {
   input.focus({ preventScroll: true });
 }
 
+/** A short note that folds away: open the first time, then a one-line arrow (scrolling counts as "seen"). */
+const NOTES_SEEN_KEY = "medics:notes:seen";
+function notesSeen() {
+  try { return JSON.parse(localStorage.getItem(NOTES_SEEN_KEY) || "{}") || {}; } catch (error) { return {}; }
+}
+function markNoteSeen(key) {
+  try {
+    const seen = notesSeen();
+    seen[key] = 1;
+    localStorage.setItem(NOTES_SEEN_KEY, JSON.stringify(seen));
+  } catch (error) { /* storage unavailable: the note simply opens each time */ }
+}
+function foldNote(texts, key, className) {
+  const list = (Array.isArray(texts) ? texts : [texts]).filter(Boolean);
+  const box = el("div", "fold-note" + (className ? " " + className : ""));
+  if (list.length === 0) { box.hidden = true; return box; }
+  const label = (state.ui && state.ui.consigneLabel) || "Consigne";
+  const toggle = el("button", "fold-toggle");
+  toggle.type = "button";
+  const body = el("div", "fold-body");
+  list.forEach((text) => body.append(el("p", null, text)));
+  let open = !notesSeen()[key];
+  function paint() {
+    box.classList.toggle("open", open);
+    body.hidden = !open;
+    toggle.innerHTML = "";
+    toggle.append(el("span", "fold-i", "i"), el("span", "fold-label", label), el("span", "fold-arrow", open ? "▴" : "▾"));
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function fold() {
+    if (!open) return;
+    open = false;
+    markNoteSeen(key);
+    paint();
+  }
+  toggle.addEventListener("click", () => {
+    open = !open;
+    if (!open) markNoteSeen(key);
+    paint();
+  });
+  if (open) {
+    const onScroll = () => {
+      if (!document.body.contains(box)) { window.removeEventListener("scroll", onScroll); return; }
+      if (window.scrollY > 60) { window.removeEventListener("scroll", onScroll); fold(); }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  paint();
+  box.append(toggle, body);
+  return box;
+}
+
 function createShell(step, options) {
   const ui = state.ui;
   const stage = $("#stage");
@@ -1175,7 +1268,7 @@ function createShell(step, options) {
     el("h1", "step-title", step.titre)
   );
   card.append(head);
-  if (options.instruction) card.append(el("p", "instruction", options.instruction));
+  if (options.instruction) card.append(foldNote(options.instruction, "step:" + STEP_KEYS[state.stepIndex]));
   if (options.extra) card.append(options.extra);
 
   const chat = el("div", "chat");
@@ -1650,9 +1743,10 @@ function setupPhysicalExam(step, shell, host, onChange, onFind) {
   let activeTool = config.outils[0].id;
   let activeZone = null;
   const box = el("div", "exam-box");
-  box.append(el("p", "exam-hint", config.consigneCarte));
 
+  const mapWrap = el("div", "body-wrap");
   const map = el("div", "body-map");
+  mapWrap.append(map);
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", "0 0 200 300");
   svg.setAttribute("class", "body-svg");
@@ -1683,7 +1777,9 @@ function setupPhysicalExam(step, shell, host, onChange, onFind) {
     container.append(button);
   }
   config.zones.forEach((zone) => zone.boites.forEach((spot) => addZoneButton(zone, spot, map)));
-  box.append(map);
+  const station = el("div", "exam-station");
+  const mapCol = el("div", "station-map");
+  mapCol.append(mapWrap);
 
   let generalRow = null;
   const generalZone = config.zones.find((zone) => zone.boites.length === 0);
@@ -1694,7 +1790,7 @@ function setupPhysicalExam(step, shell, host, onChange, onFind) {
     wide.querySelector("button").className = "zone-btn zone-general";
     generalRow = wide;
   }
-  if (generalRow) box.append(generalRow);
+  if (generalRow) mapCol.append(generalRow);
 
   const result = el("div", "exam-result");
   result.setAttribute("aria-live", "polite");
@@ -1712,7 +1808,8 @@ function setupPhysicalExam(step, shell, host, onChange, onFind) {
     toolButtons.push({ id: tool.id, button });
     tools.append(button);
   });
-  box.append(result, tools);
+  station.append(mapCol, tools);
+  box.append(station, result);
   host.append(box);
 
   // Notebook of what has been found so far
@@ -2016,20 +2113,15 @@ function renderExamination(step) {
   const step3 = state.caseData.etapes.etape3_paraclinique;
   const labels = ui.examenPage;
   let activeTab = "clinique";
-  let sheetOpen = false;
 
   const wrapper = el("div", "exam-page");
   const shell = createShell(step, {
-    instruction: ui.consignes.etape2_examen_physique,
+    instruction: [ui.consignes.etape2_examen_physique, ui.examenPhysique.consigneCarte],
     placeholder: ui.placeholders.etape3_paraclinique,
     extra: wrapper,
     hint: () => (activeTab === "clinique" ? step.aide : step3.aide)
   });
 
-  // The patient file: one feed holding every finding and every result, in order.
-  const fileCard = el("button", "dossier-card");
-  fileCard.type = "button";
-  fileCard.addEventListener("click", openDossier);
   // Findings live in the patient file only. The chat area keeps notices (warnings, hints);
   // requests and results of the work-up stay inside the work-up panel where they are asked.
   const notices = shell.chat;
@@ -2046,70 +2138,33 @@ function renderExamination(step) {
     return bubble;
   };
 
-  // Bottom dock: one big button opens the sheet (clinical exam or work-up).
-  const dock = el("div", "exam-dock");
-  const sheet = el("div", "exam-sheet");
-  sheet.hidden = true;
+  // Tabs: the clinical exam (body map + tools stay in view) and the work-up.
   const tabs = el("div", "exam-tabs");
   const tabClinique = el("button", "exam-tab");
   const tabBilan = el("button", "exam-tab");
   [tabClinique, tabBilan].forEach((tab) => { tab.type = "button"; tabs.append(tab); });
   const panelClinique = el("div", "exam-panel");
   const panelBilan = el("div", "exam-panel");
-  sheet.append(tabs, panelClinique, panelBilan);
-  const openButton = el("button", "btn btn-blue exam-open");
-  openButton.type = "button";
-  dock.append(sheet, openButton, shell.actions);
-  wrapper.append(fileCard, notices, dock);
+  const dock = el("div", "exam-dock");
+  dock.append(shell.actions);
+  wrapper.append(tabs, panelClinique, panelBilan, notices, dock);
 
   const form = shell.card.querySelector(".form");
   let physical = null;
   let workup = null;
 
-  function renderFileCard() {
-    const card = ui.dossier.carte;
-    const data = collectDossier();
-    const count = (groups) => groups.reduce((n, group) => n + group.rows.length, 0);
-    fileCard.innerHTML = "";
-    const badge = el("span", "dos-badge");
-    badge.append(iconSvg(DOSSIER_ICON, 24));
-    const text = el("span", "dossier-card-text");
-    text.append(el("strong", null, card.titre));
-    const last = data.workup.length ? data.workup[data.workup.length - 1] : null;
-    const lastExam = data.exam.length ? data.exam[data.exam.length - 1] : null;
-    const lastLine = last ? last.label + " : " + last.text : lastExam ? lastExam.rows[lastExam.rows.length - 1].label : "";
-    text.append(el("span", "dossier-card-sub", lastLine ? card.derniere + " · " + lastLine : card.vide));
-    const chips = el("span", "dossier-chips");
-    [[card.anamnese, count(data.anamnesis)], [card.examen, count(data.exam)], [card.bilan, data.workup.length]].forEach(([name, n]) => {
-      const chip = el("span", "dossier-chip" + (n ? " on" : ""), name + " " + n);
-      chips.append(chip);
-    });
-    text.append(chips);
-    fileCard.append(badge, text, el("span", "dossier-card-open", card.ouvrir + " ›"));
-  }
-
-  function refresh(kind) {
-    const examCount = state.run.exam ? state.run.exam.items.filter((item) => item.done).length : 0;
-    const asked = workup ? workup.requestedCount() : 0;
-    [[tabClinique, labels.ongletClinique, examCount, "clinique"], [tabBilan, labels.ongletBilan, asked, "bilan"]].forEach(([tab, name, count, id]) => {
-      tab.innerHTML = "";
-      tab.append(document.createTextNode(name));
-      if (count > 0) tab.append(el("span", "exam-tab-count", String(count)));
+  function refresh() {
+    [[tabClinique, labels.ongletClinique, "clinique"], [tabBilan, labels.ongletBilan, "bilan"]].forEach(([tab, name, id]) => {
+      tab.textContent = name;
       tab.classList.toggle("active", activeTab === id);
       tab.setAttribute("aria-pressed", activeTab === id ? "true" : "false");
     });
     panelClinique.hidden = activeTab !== "clinique";
     panelBilan.hidden = activeTab !== "bilan";
-    sheet.hidden = !sheetOpen;
-    openButton.textContent = sheetOpen ? labels.boutonFermer : labels.boutonOuvrir;
-    openButton.classList.toggle("open", sheetOpen);
-    wrapper.classList.toggle("sheet-open", sheetOpen);
-    openButton.setAttribute("aria-expanded", sheetOpen ? "true" : "false");
-    renderFileCard();
+    refreshSideTabs();
   }
   tabClinique.addEventListener("click", () => { activeTab = "clinique"; refresh(); });
   tabBilan.addEventListener("click", () => { activeTab = "bilan"; refresh(); });
-  openButton.addEventListener("click", () => { sheetOpen = !sheetOpen; refresh(); });
 
   physical = setupPhysicalExam(step, shell, panelClinique, refresh, () => {});
   workup = setupWorkup(step3, shell, panelBilan, refresh);
@@ -2148,7 +2203,7 @@ function renderDiagnosis(step) {
   const labels = ui.diagnostic;
   const panel = el("div", "dx-panel");
   const shell = createShell(step, {
-    instruction: step.question,
+    instruction: [step.question, labels.consigne],
     withForm: false,
     extra: panel
   });
@@ -2158,7 +2213,6 @@ function renderDiagnosis(step) {
   let validations = 0;
   let answerRevealed = false;
 
-  panel.append(el("p", "dx-hint", labels.consigne));
   const list = el("div", "dx-list");
   panel.append(list);
   const inputs = [];
@@ -2257,20 +2311,125 @@ function renderDiagnosis(step) {
 
 function renderTreatment(step) {
   const ui = state.ui;
+  const cfg = ui.traitement;
+  const panel = el("div", "tx-panel");
   const shell = createShell(step, {
     instruction: ui.consignes.etape5_traitement,
-    placeholder: ui.placeholders.etape5_traitement
+    placeholder: cfg.autrePlaceholder,
+    extra: panel
   });
 
   const groups = step.groupesTraitement;
   const coveredGroups = new Set();
   const fatal = step.erreursFatales;
   const penalizedFatalInputs = new Set();
+  const expectedGoals = step.objectifsAttendus || ["cause"];
+  const prescribed = new Map();   // drug id -> drug
+  const chosenGoals = new Set();
+  let activeClass = "";
+  let query = "";
 
-  shell.onSubmit = (text) => {
-    state.run.treatments.push(text);
-    shell.addMessage("student", text);
+  const sex = patientSex() === "F" ? "F" : "M";
+  const reactionText = (text) => text
+    .replace("{Pat}", cfg.patient[sex])
+    .replace("(e)", sex === "F" ? "e" : "");
 
+  // --- Objectives
+  const goalsBox = el("details", "tx-goals");
+  goalsBox.append(el("summary", null, cfg.objectifsTitre));
+  goalsBox.append(el("p", "tx-help", cfg.objectifsAide));
+  const goalRow = el("div", "tx-chips");
+  const goalButtons = new Map();
+  cfg.objectifs.forEach((goal) => {
+    const button = el("button", "tx-chip tx-goal");
+    button.type = "button";
+    button.append(el("strong", null, goal.libelle), el("small", null, goal.aide));
+    button.addEventListener("click", () => {
+      if (chosenGoals.has(goal.id)) chosenGoals.delete(goal.id); else chosenGoals.add(goal.id);
+      paintGoals();
+    });
+    goalButtons.set(goal.id, button);
+    goalRow.append(button);
+  });
+  const checkGoals = el("button", "btn btn-ghost tx-check", cfg.faireLePoint);
+  checkGoals.type = "button";
+  goalsBox.append(goalRow, checkGoals);
+
+  const coveredGoals = () => {
+    const covered = new Set();
+    prescribed.forEach((drug) => drug.objectifs.forEach((id) => covered.add(id)));
+    return covered;
+  };
+  function paintGoals() {
+    const covered = coveredGoals();
+    goalButtons.forEach((button, id) => {
+      button.classList.toggle("on", chosenGoals.has(id));
+      button.classList.toggle("covered", covered.has(id));
+      button.setAttribute("aria-pressed", chosenGoals.has(id) ? "true" : "false");
+    });
+  }
+  checkGoals.addEventListener("click", () => {
+    const covered = coveredGoals();
+    const label = (id) => (cfg.objectifs.find((goal) => goal.id === id) || {}).libelle || id;
+    let problems = 0;
+    chosenGoals.forEach((id) => {
+      if (!covered.has(id)) { problems += 1; shell.addMessage("warn", cfg.objectifSansTraitement + " " + label(id)); }
+    });
+    expectedGoals.forEach((id) => {
+      if (!chosenGoals.has(id)) { problems += 1; shell.addMessage("hint", cfg.objectifOublie + " " + label(id)); }
+    });
+    if (problems === 0) shell.addMessage("good", cfg.tousObjectifsOk);
+  });
+
+  // --- Search + classes + list
+  const search = el("input", "input tx-search");
+  search.type = "search";
+  search.placeholder = cfg.rechercher;
+  search.setAttribute("aria-label", cfg.rechercher);
+  const classRow = el("div", "tx-classes");
+  const classButtons = [];
+  [{ id: "", nom: cfg.toutes }].concat(cfg.classes).forEach((cl) => {
+    const button = el("button", "tx-class", cl.nom);
+    button.type = "button";
+    button.addEventListener("click", () => { activeClass = cl.id; paintList(); });
+    classButtons.push({ id: cl.id, button });
+    classRow.append(button);
+  });
+  const list = el("div", "tx-list");
+  const rx = el("div", "tx-rx");
+
+  function paintList() {
+    classButtons.forEach((entry) => entry.button.classList.toggle("active", entry.id === activeClass));
+    list.innerHTML = "";
+    const needle = normalize(query);
+    const shown = cfg.medicaments.filter((drug) => {
+      if (activeClass && drug.classe !== activeClass) return false;
+      return !needle || normalize(drug.nom + " " + drug.motsCles.join(" ")).includes(needle);
+    });
+    if (shown.length === 0) list.append(el("p", "tx-help", cfg.aucunResultat));
+    shown.forEach((drug) => {
+      const button = el("button", "tx-drug" + (prescribed.has(drug.id) ? " done" : ""));
+      button.type = "button";
+      const cl = cfg.classes.find((entry) => entry.id === drug.classe);
+      button.append(el("strong", null, drug.nom), el("small", null, cl ? cl.nom : ""));
+      if (prescribed.has(drug.id)) button.append(el("span", "tx-tick", "✓"));
+      button.addEventListener("click", () => prescribe(drug));
+      list.append(button);
+    });
+  }
+  function paintRx() {
+    rx.innerHTML = "";
+    rx.append(el("h3", null, cfg.prescription));
+    if (prescribed.size === 0) { rx.append(el("p", "tx-help", cfg.prescriptionVide)); return; }
+    const row = el("div", "tx-chips");
+    prescribed.forEach((drug) => row.append(el("span", "tx-pill", drug.nom)));
+    rx.append(row);
+  }
+  search.addEventListener("input", () => { query = search.value; paintList(); });
+  panel.append(goalsBox, search, classRow, list, rx);
+
+  // --- Scoring (shared by drugs and free text)
+  function evaluate(text, fromCatalogue) {
     // Fatal error always takes priority over correct items in the same answer.
     if (containsFatalKeyword(text, fatal.motsCles)) {
       const normalized = normalize(text);
@@ -2282,7 +2441,6 @@ function renderTreatment(step) {
       shell.addMessage("danger", fatal.message, formatText(ui.messages.erreurFataleTitre, { points: fatal.punition }));
       return;
     }
-
     let matchedAny = false;
     groups.forEach((group) => {
       if (!hasKeyword(text, group.motsCles)) return;
@@ -2292,14 +2450,42 @@ function renderTreatment(step) {
         shell.addMessage("good", ui.messages.traitementTrouve + " " + group.libelle);
       }
     });
-
     if (coveredGroups.size === groups.length) {
       shell.addMessage("good", ui.messages.traitementComplet);
     } else if (matchedAny) {
       shell.addMessage("warn", ui.messages.traitementPartiel);
-    } else {
+    } else if (!fromCatalogue) {
       shell.addMessage("warn", ui.messages.traitementNonReconnu);
     }
+  }
+
+  function prescribe(drug) {
+    if (prescribed.has(drug.id)) {
+      shell.addMessage("warn", cfg.dejaPrescrit + " " + drug.nom);
+      return;
+    }
+    prescribed.set(drug.id, drug);
+    state.run.treatments.push(drug.nom);
+    shell.addMessage("student", "+ " + drug.nom);
+    // The patient reacts: a message in the dialogue and, when it applies, a visible change on the monitor.
+    if (drug.reaction) shell.addMessage("sim", reactionText(drug.reaction), cfg.effetTitre);
+    drug.effets.forEach(shiftVital);
+    evaluate(drug.nom + " " + drug.motsCles.join(" "), true);
+    paintList();
+    paintRx();
+    paintGoals();
+    shell.showNext();
+  }
+
+  paintList();
+  paintRx();
+  paintGoals();
+
+  // "Other treatment": free text for anything not in the catalogue.
+  shell.onSubmit = (text) => {
+    state.run.treatments.push(text);
+    shell.addMessage("student", text);
+    evaluate(text);
     // Never block the student: the debrief tells what was missing.
     shell.showNext();
   };
@@ -3126,7 +3312,7 @@ function goToStep(index) {
   const step = state.caseData.etapes[STEP_KEYS[state.stepIndex]];
   closeInterview();
   STEP_RENDERERS[state.stepIndex](step);
-  refreshInterviewButton();
+  refreshSideTabs();
 }
 
 function startCase() {
@@ -3143,7 +3329,10 @@ function renderIntro() {
   const ui = state.ui;
   const data = state.caseData;
   const intro = data.introduction;
-  const vitals = getVitals();
+  const tabDossier = $("#dossierButton");
+  if (tabDossier) tabDossier.hidden = true;
+  const tabInterview = $("#interviewButton");
+  if (tabInterview) tabInterview.hidden = true;
 
   // The top bar (progress, score, monitor) is visible from the very first screen.
   state.score = data.scoreInitial;
@@ -3173,7 +3362,7 @@ function renderIntro() {
   }
 
   const overview = el("div", "overview");
-  overview.append(el("h2", null, intro.titre), el("p", "overview-desc", intro.description));
+  overview.append(el("h2", null, intro.titre), foldNote(intro.description, "intro", "overview-fold"));
 
   const grid = el("div", "overview-grid");
   function addRow(label, valueNode) {
@@ -3185,11 +3374,6 @@ function renderIntro() {
   addRow(intro.libelles.contexte, document.createTextNode(intro.contexte));
   addRow(intro.libelles.motifConsultation, document.createTextNode(intro.motifConsultation));
 
-  const vitalsList = el("div", "overview-vitals");
-  Object.keys(vitals).forEach((key) => {
-    vitalsList.append(el("div", null, (ui.libellesConstantes[key] || key) + " : " + vitals[key]));
-  });
-  addRow(intro.libelles.constantes, vitalsList);
   overview.append(grid);
   card.append(overview);
 
@@ -3300,14 +3484,14 @@ async function init() {
   menuButton.addEventListener("click", leaveToMenu);
   const dossierButton = $("#dossierButton");
   if (dossierButton) {
-    dossierButton.append(iconSvg(DOSSIER_ICON, 20));
+    dossierButton.append(iconSvg(DOSSIER_ICON, 18), el("span", "side-label", state.ui.dossier.onglet || "Dossier"));
     dossierButton.setAttribute("aria-label", state.ui.dossier.bouton);
     dossierButton.title = state.ui.dossier.bouton;
     dossierButton.addEventListener("click", openDossier);
   }
   const interviewButton = $("#interviewButton");
   if (interviewButton) {
-    interviewButton.append(iconSvg(INTERVIEW_ICON, 20));
+    interviewButton.append(iconSvg(INTERVIEW_ICON, 18), el("span", "side-label", state.ui.entretien.onglet || "Entretien"));
     interviewButton.setAttribute("aria-label", state.ui.entretien.bouton);
     interviewButton.title = state.ui.entretien.bouton;
     interviewButton.addEventListener("click", openInterview);
@@ -3340,5 +3524,11 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   });
 }
+
+(function trackTopbarHeight() {
+  const bar = document.getElementById("topbar");
+  if (!bar || !window.ResizeObserver) return;
+  new ResizeObserver(() => document.documentElement.style.setProperty("--topbar-h", bar.offsetHeight + "px")).observe(bar);
+})();
 
 init();

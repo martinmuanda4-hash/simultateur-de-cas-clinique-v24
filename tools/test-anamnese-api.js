@@ -10,7 +10,7 @@ function mkRes() {
   r.json = (b) => { r.body = b; return r; };
   return r;
 }
-async function call(handler, req) { const res = mkRes(); await handler(Object.assign({ headers: { host: "site.test" }, method: "POST" }, req), res); return res; }
+async function call(handler, req) { const res = mkRes(); await handler(Object.assign({ headers: { host: "site.test", origin: "https://site.test" }, method: "POST" }, req), res); return res; }
 const OPTIONS = [{ id: "motif", q: "Motif" }, { id: "allergies", q: "Allergies" }, { id: "voyage", q: "Voyage" }];
 const BODY = (q) => ({ question: q || "Elle a mal d'où ?", options: OPTIONS, derniere: null });
 let calls = [];
@@ -74,7 +74,7 @@ const geminiOk = (id) => ({ json: { candidates: [{ content: { parts: [{ text: JS
   r = await call(handler, { headers: { host: "site.test", origin: "https://autre.site" }, body: BODY("question six") });
   check("autre origine -> 403", r.code === 403);
   let limited = 0;
-  for (let i = 0; i < 25; i += 1) { const x = await call(handler, { headers: { host: "site.test", "x-forwarded-for": "9.9.9.9" }, body: BODY("q" + i) }); if (x.code === 429) limited += 1; }
+  for (let i = 0; i < 25; i += 1) { const x = await call(handler, { headers: { host: "site.test", origin: "https://site.test", "x-forwarded-for": "9.9.9.9" }, body: BODY("q" + i) }); if (x.code === 429) limited += 1; }
   check("limite par minute -> 429", limited > 0);
 
   const failed = results.filter((x) => !x[1]);

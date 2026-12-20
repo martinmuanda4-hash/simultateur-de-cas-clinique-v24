@@ -5,7 +5,7 @@ const check = (name, ok) => { if (ok) passed++; else { failed++; console.log("É
 function call(req) {
   return new Promise((resolve) => {
     const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(code) { this.code = code; return this; }, json(body) { this.body = body; resolve(this); } };
-    handler(Object.assign({ method: "POST", headers: { host: "medics.test", "x-forwarded-for": "1.1.1." + Math.floor(Math.random() * 250) } }, req), res);
+    handler(Object.assign({ method: "POST", headers: { host: "medics.test", origin: "https://medics.test", "x-forwarded-for": "1.1.1." + Math.floor(Math.random() * 250) } }, req), res);
   });
 }
 (async () => {
@@ -14,6 +14,7 @@ function call(req) {
   check("POST without key: 503", (await call({ body: { mode: "quiz", payload: {} } })).code === 503);
   process.env.ANTHROPIC_API_KEY = "test-key";
   check("GET with key: enabled true", (await call({ method: "GET" })).body.enabled === true);
+  check("no origin (bare curl) refused", (await call({ headers: { host: "medics.test" }, body: { mode: "quiz", payload: { reponse: "x", reponse_modele: "y" } } })).code === 403);
   check("other site (origin) refused", (await call({ headers: { host: "medics.test", origin: "https://evil.example" }, body: { mode: "quiz", payload: { reponse: "x", reponse_modele: "y" } } })).code === 403);
   check("invalid body refused", (await call({ body: { mode: "quiz" } })).code === 400);
   check("unknown mode refused", (await call({ body: { mode: "x", payload: {} } })).code === 400);
@@ -35,7 +36,7 @@ function call(req) {
   global.fetch = async () => ({ ok: true, json: async () => ({ content: [{ type: "text", text: "pas de json" }] }) });
   check("unreadable AI answer becomes a clean 502", (await call({ body: { mode: "quiz", payload: { reponse: "x", reponse_modele: "y" } } })).code === 502);
   let last;
-  for (let i = 0; i < 14; i++) last = await call({ headers: { host: "medics.test", "x-forwarded-for": "9.9.9.9" }, body: { mode: "quiz", payload: { reponse: "x", reponse_modele: "y" } } });
+  for (let i = 0; i < 14; i++) last = await call({ headers: { host: "medics.test", origin: "https://medics.test", "x-forwarded-for": "9.9.9.9" }, body: { mode: "quiz", payload: { reponse: "x", reponse_modele: "y" } } });
   check("rate limit per address", last.code === 429);
   console.log(failed === 0 ? passed + "/" + passed + " vérifications OK" : passed + " OK, " + failed + " ÉCHEC(S)");
   process.exit(failed === 0 ? 0 : 1);

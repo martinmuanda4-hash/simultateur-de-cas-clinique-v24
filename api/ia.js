@@ -15,6 +15,8 @@
  */
 "use strict";
 
+const guard = require("./_guard");
+
 const API_URL = "https://api.anthropic.com/v1/messages";
 const MAX_BODY = 20000;
 const MAX_BODY_GENERATE = 3000000; // photo d'un résumé (réduite côté appli) + texte
@@ -101,14 +103,10 @@ module.exports = async function handler(req, res) {
   if (!key) { res.status(503).json({ error: "ia-non-configuree" }); return; }
 
   // Only the site itself may call this function (the key pays for every call).
-  const origin = req.headers.origin;
-  if (origin) {
-    let host = "";
-    try { host = new URL(origin).host; } catch (error) { host = ""; }
-    if (host !== req.headers.host) { res.status(403).json({ error: "origine" }); return; }
-  }
+  if (!guard.sameOrigin(req)) { res.status(403).json({ error: "origine" }); return; }
   const ip = String((req.headers["x-forwarded-for"] || "").split(",")[0] || "local");
   if (limited(ip)) { res.status(429).json({ error: "trop-de-demandes" }); return; }
+  if (guard.dailyCapReached("ia")) { res.status(429).json({ error: "plafond-du-jour" }); return; }
 
   const body = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch (e) { return null; } })() : req.body;
   const limit = body && body.mode === "generate" ? MAX_BODY_GENERATE : MAX_BODY;

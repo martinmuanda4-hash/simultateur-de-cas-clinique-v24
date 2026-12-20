@@ -16,6 +16,8 @@
  */
 "use strict";
 
+const guard = require("./_guard");
+
 const hits = new Map();
 const cache = new Map();
 
@@ -103,14 +105,10 @@ module.exports = async function handler(req, res) {
   if (req.method !== "POST") { res.status(405).json({ error: "method" }); return; }
   if (available.length === 0) { res.status(503).json({ error: "ia-non-configuree" }); return; }
 
-  const origin = req.headers.origin;
-  if (origin) {
-    let host = "";
-    try { host = new URL(origin).host; } catch (error) { host = ""; }
-    if (host !== req.headers.host) { res.status(403).json({ error: "origine" }); return; }
-  }
+  if (!guard.sameOrigin(req)) { res.status(403).json({ error: "origine" }); return; }
   const ip = String((req.headers["x-forwarded-for"] || "").split(",")[0] || "local");
   if (limited(ip)) { res.status(429).json({ error: "trop-de-demandes" }); return; }
+  if (guard.dailyCapReached("anamnese")) { res.status(429).json({ error: "plafond-du-jour" }); return; }
 
   const body = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch (e) { return null; } })() : req.body;
   if (!body || JSON.stringify(body).length > 12000 || !String(body.question || "").trim() || !Array.isArray(body.options) || body.options.length === 0) {

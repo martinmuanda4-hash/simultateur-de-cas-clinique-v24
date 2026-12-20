@@ -367,6 +367,7 @@ function buildExamItems(step, config) {
         libelle: own.libelle || base.libelle,
         technique: own.technique || base.technique,
         resultat: own.resultat || base.defaut,
+        media: own.media || base.media || null,
         fromDefault: !own.resultat,
         pertinence: own.pertinence || "systematique",
         pourquoi: own.pourquoi || "",
@@ -386,6 +387,7 @@ function buildExamItems(step, config) {
       libelle: entry.libelle,
       technique: entry.technique || "",
       resultat: entry.resultat,
+      media: entry.media || null,
       fromDefault: false,
       pertinence: entry.pertinence || "utile",
       pourquoi: entry.pourquoi || "",
@@ -799,17 +801,132 @@ function createDictationButton(input, labels) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Results with values (lab table) and media (images, sounds)          */
+/* ------------------------------------------------------------------ */
+
+function patientSex() {
+  const patient = (state.caseData && state.caseData.introduction && state.caseData.introduction.patient) || {};
+  return patient.sexe === "M" ? "M" : "F";
+}
+
+function pickBySex(value) {
+  if (value && typeof value === "object") return value[patientSex()] !== undefined ? value[patientSex()] : value.F;
+  return value;
+}
+
+/** "120–160", "< 5", "> 0,40" -> { min, max } (null when open or unreadable). */
+function parseReference(ref) {
+  const text = String(ref || "").replace(/,/g, ".");
+  let match = /^\s*<\s*(-?[\d.]+)/.exec(text);
+  if (match) return { min: null, max: parseFloat(match[1]) };
+  match = /^\s*>\s*(-?[\d.]+)/.exec(text);
+  if (match) return { min: parseFloat(match[1]), max: null };
+  match = /(-?[\d.]+)\s*[–-]\s*(-?[\d.]+)/.exec(text);
+  if (match) return { min: parseFloat(match[1]), max: parseFloat(match[2]) };
+  return { min: null, max: null };
+}
+
+/** ↑ / ↓ when a numeric value is outside its reference, "" otherwise. */
+function valueFlag(value, ref) {
+  const number = parseFloat(String(value).replace(/,/g, "."));
+  if (Number.isNaN(number)) return "";
+  const range = parseReference(ref);
+  if (range.max !== null && number > range.max) return "↑";
+  if (range.min !== null && number < range.min) return "↓";
+  return "";
+}
+
+/** A table: parameter | result | usual values. Values and references may depend on the patient's sex. */
+function labTable(values, labels) {
+  const wrapper = el("div", "lab-wrap");
+  const table = el("table", "lab-table");
+  const head = el("tr");
+  [labels.parametre, labels.resultat, labels.reference].forEach((name) => head.append(el("th", null, name)));
+  const thead = el("thead");
+  thead.append(head);
+  table.append(thead);
+  const body = el("tbody");
+  values.forEach((entry) => {
+    const value = pickBySex(entry.valeur);
+    const ref = pickBySex(entry.ref);
+    const flag = valueFlag(value, ref);
+    const row = el("tr", flag ? "lab-abnormal" : "");
+    const result = el("td", "lab-value", String(value) + (entry.unite ? " " + entry.unite : "") + (flag ? " " + flag : ""));
+    row.append(el("td", "lab-name", entry.nom), result, el("td", "lab-ref", ref ? String(ref) : "—"));
+    body.append(row);
+  });
+  table.append(body);
+  wrapper.append(table, el("p", "lab-source", labels.source));
+  return wrapper;
+}
+
+/** Images and sounds attached to a result: [{ type: "image"|"audio", src, legende, alt }]. */
+function mediaNode(media) {
+  const box = el("div", "media-box");
+  (media || []).forEach((item) => {
+    if (!item || !item.src) return;
+    const figure = el("figure", "media-item");
+    if (item.type === "audio") {
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "none";
+      audio.src = item.src;
+      figure.append(audio);
+    } else {
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.alt || item.legende || "";
+      img.loading = "lazy";
+      img.addEventListener("click", () => img.classList.toggle("zoom"));
+      figure.append(img);
+    }
+    if (item.legende) figure.append(el("figcaption", null, item.legende));
+    box.append(figure);
+  });
+  return box;
+}
+
+/* ------------------------------------------------------------------ */
 /* Patient file (dossier): everything found so far, on one clean page  */
 /* ------------------------------------------------------------------ */
 
 const DOSSIER_ICON = "M9 3h6l1 2h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3zM12 9v6M9 12h6";
+
+/**
+ * "Histoire de la maladie" written from what the student really asked: the short notes of the items
+ * revealed, in the order of a clinical observation (motif, history, antecedents, complements).
+ * Pure function, tested in tools/test-engine.js.
+ */
+function buildHistorySummary(items, config) {
+  const labels = (config.resume && config.resume.blocs) || {};
+  const blocks = [
+    ["motif", ["symptome_dominant"]],
+    ["hma", ["histoire_maladie"]],
+    ["atcd", ["antecedents"]],
+    ["complements", ["complements"]]
+  ];
+  const rubricOrder = (config.rubriques || []).map((rubric) => rubric.id);
+  const result = [];
+  blocks.forEach(([key, rubrics]) => {
+    const notes = items
+      .filter((item) => item.revealed && rubrics.includes(item.rubrique))
+      .map((item) => String(item.note || item.reponse || "").trim())
+      .filter(Boolean);
+    if (notes.length === 0) return;
+    const sentences = notes.map((note) => note.replace(/[.\s]+$/, ""))
+      .map((note) => note.charAt(0).toUpperCase() + note.slice(1));
+    result.push({ id: key, titre: labels[key] || key, texte: sentences.join(". ") + ".", count: notes.length });
+  });
+  void rubricOrder;
+  return result;
+}
 
 /** Collects what the student has found so far (pure data, no DOM). */
 function collectDossier() {
   const ui = state.ui;
   const intro = state.caseData.introduction || {};
   const run = state.run || {};
-  const data = { patient: intro.patient || {}, intro, anamnesis: [], symptoms: [], exam: [], workup: [] };
+  const data = { patient: intro.patient || {}, intro, anamnesis: [], history: [], symptoms: [], exam: [], workup: [] };
 
   const session = run.anamnesis;
   if (session) {
@@ -818,6 +935,7 @@ function collectDossier() {
       const rows = session.items.filter((item) => item.rubrique === rubric.id && item.revealed);
       if (rows.length) data.anamnesis.push({ titre: rubric.titre, rows: rows.map((item) => ({ label: item.libelle, text: item.reponse })) });
     });
+    data.history = buildHistorySummary(session.items, ui.anamnese);
     data.symptoms = session.items.filter((item) => item.revealed && item.pertinence === "cle").map((item) => item.note || item.reponse);
   }
   if (run.exam) {
@@ -828,9 +946,9 @@ function collectDossier() {
   }
   const workup = run.workup;
   if (workup) {
-    workup.priority.filter((entry) => entry.found).forEach((entry) => data.workup.push({ label: entry.libelle, text: entry.resultat, kind: "ok" }));
-    workup.acceptable.forEach((entry) => data.workup.push({ label: entry.nom, text: entry.resultat, kind: "ok" }));
-    workup.useless.forEach((entry) => data.workup.push({ label: entry.nom, text: entry.resultat || "", kind: "useless" }));
+    workup.priority.filter((entry) => entry.found).forEach((entry) => data.workup.push({ label: entry.libelle, text: entry.resultat, kind: "ok", valeurs: entry.valeurs, media: entry.media }));
+    workup.acceptable.forEach((entry) => data.workup.push({ label: entry.nom, text: entry.resultat, kind: "ok", valeurs: entry.valeurs, media: entry.media }));
+    workup.useless.forEach((entry) => data.workup.push({ label: entry.nom, text: entry.resultat || "", kind: "useless", valeurs: entry.valeurs }));
   }
   return data;
 }
@@ -903,13 +1021,16 @@ function openDossier() {
   if (data.symptoms.length === 0) symptoms.append(el("p", "dos-empty", labels.vide.symptomes));
   paper.append(symptoms);
 
-  // III. History
-  const anamnesis = dossierSection("III", labels.sections.anamnese, data.anamnesis.reduce((n, group) => n + group.rows.length, 0));
-  data.anamnesis.forEach((group) => {
-    anamnesis.append(el("h4", "dos-sub", group.titre));
-    group.rows.forEach((row) => anamnesis.append(dossierRow(row.label, row.text)));
-  });
-  if (data.anamnesis.length === 0) anamnesis.append(el("p", "dos-empty", labels.vide.anamnese));
+  // III. History of the illness, written from what the student asked (the dialogue itself is in the interview panel)
+  const anamnesis = dossierSection("III", labels.sections.anamnese, data.history.reduce((n, block) => n + block.count, 0));
+  data.history.forEach((block) => anamnesis.append(dossierRow(block.titre, block.texte)));
+  if (data.history.length === 0) anamnesis.append(el("p", "dos-empty", labels.vide.anamnese));
+  if (state.run && state.run.anamnesis) {
+    const again = el("button", "link-btn", ui.entretien.bouton);
+    again.type = "button";
+    again.addEventListener("click", () => { closeDossier(); openInterview(); });
+    anamnesis.append(again);
+  }
   paper.append(anamnesis);
 
   // IV. Physical exam (vitals + findings)
@@ -932,6 +1053,8 @@ function openDossier() {
   const workup = dossierSection("V", labels.sections.bilan, data.workup.length);
   data.workup.forEach((row) => {
     const line = dossierRow(row.label, row.text || labels.libelles.inutile, row.kind === "useless" ? "muted" : "");
+    if (row.valeurs && row.valeurs.length) line.append(labTable(row.valeurs, ui.bilan.tableau));
+    if (row.media && row.media.length) line.append(mediaNode(row.media));
     workup.append(line);
   });
   if (data.workup.length === 0) workup.append(el("p", "dos-empty", labels.vide.bilan));
@@ -945,6 +1068,99 @@ function openDossier() {
   document.body.append(overlay);
   document.body.classList.add("no-scroll");
   close.focus({ preventScroll: true });
+}
+
+/* ------------------------------------------------------------------ */
+/* Interview panel: reread the dialogue and ask another question       */
+/* ------------------------------------------------------------------ */
+
+const INTERVIEW_ICON = "M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 11h7M8.5 14h4";
+
+function makeBubble(kind, text, title) {
+  const bubble = el("div", "msg msg-" + kind);
+  if (title) bubble.append(el("span", "msg-title", title));
+  bubble.append(document.createTextNode(text));
+  return bubble;
+}
+
+function closeInterview() {
+  const open = document.querySelector(".interview-overlay");
+  if (open) {
+    if (open._interview) open._interview.detach();
+    open.remove();
+  }
+  if (document.body) document.body.classList.remove("no-scroll");
+}
+
+function refreshInterviewButton() {
+  const button = $("#interviewButton");
+  if (!button) return;
+  button.hidden = !(state.run && state.run.anamnesis && state.stepIndex > 0);
+}
+
+function openInterview() {
+  const session = state.run && state.run.anamnesis;
+  if (!session || !state.caseData) return;
+  closeInterview();
+  closeDossier();
+  const ui = state.ui;
+  const labels = ui.entretien;
+  const step = state.caseData.etapes.etape1_anamnese;
+
+  const overlay = el("div", "dossier-overlay interview-overlay");
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", labels.titre);
+  const paper = el("div", "dossier-paper interview-paper");
+  const head = el("header", "interview-head");
+  head.append(el("h2", "interview-title", labels.titre));
+  const close = el("button", "btn interview-close", labels.fermer);
+  close.type = "button";
+  close.addEventListener("click", closeInterview);
+  head.append(close);
+  paper.append(head, el("p", "interview-help", labels.consigne));
+
+  const chat = el("div", "chat interview-chat");
+  session.log.forEach((entry) => chat.append(makeBubble(entry.kind, entry.text, entry.title)));
+  paper.append(chat);
+
+  const form = el("form", "form interview-form");
+  form.setAttribute("autocomplete", "off");
+  const input = el("input", "input");
+  input.type = "text";
+  input.placeholder = labels.placeholder;
+  input.setAttribute("aria-label", labels.placeholder);
+  const send = el("button", "btn btn-blue", ui.boutonEnvoyer);
+  send.type = "submit";
+  const mic = createDictationButton(input, ui.dictee);
+  if (mic) form.append(input, mic, send); else form.append(input, send);
+  paper.append(form);
+
+  const shell = {
+    chat, input,
+    onSubmit: null,
+    addMessage(kind, text, title) {
+      const bubble = makeBubble(kind, text, title);
+      chat.append(bubble);
+      bubble.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      return bubble;
+    },
+    addBlock(node) { chat.append(node); return node; }
+  };
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const value = input.value.trim();
+    if (!value || !shell.onSubmit) return;
+    input.value = "";
+    shell.onSubmit(value);
+  });
+  overlay._interview = attachInterview(shell, session, step, { onChange: () => {} });
+  overlay.addEventListener("click", (event) => { if (event.target === overlay) closeInterview(); });
+  overlay.append(paper);
+  document.body.append(overlay);
+  document.body.classList.add("no-scroll");
+  chat.scrollTop = chat.scrollHeight;
+  input.focus({ preventScroll: true });
 }
 
 function createShell(step, options) {
@@ -992,6 +1208,14 @@ function createShell(step, options) {
   shell.addBlock = (node) => {
     chat.append(node);
     return node;
+  };
+
+  /** A result bubble: text, plus an optional table of values and optional images or sounds. */
+  shell.addResult = (title, text, values, media) => {
+    const bubble = shell.addMessage("sim", text, title);
+    if (values && values.length) bubble.append(labTable(values, state.ui.bilan.tableau));
+    if (media && media.length) bubble.append(mediaNode(media));
+    return bubble;
   };
 
   if (options.withForm !== false) {
@@ -1082,71 +1306,26 @@ async function askAnamnesisAI(text, items, context) {
   }
 }
 
-function renderAnamnesis(step) {
+/**
+ * The conversation with the family, shared by the history-taking step and by the "interview" panel
+ * that can be reopened later from the top bar. `shell` provides chat, input, addMessage, addBlock.
+ */
+function attachInterview(shell, session, step, hooks) {
   const ui = state.ui;
   const config = ui.anamnese;
-  const items = buildAnamnesisItems(step, config);
-  const byId = {};
-  items.forEach((item) => { byId[item.id] = item; });
-
-  const session = {
-    items,
-    questions: [],
-    communication: { salutation: false, presentation: false, empathie: false, synthese: false },
-    greeted: false,
-    variant: 0
-  };
-  state.run.anamnesis = session;
-  let active = true;
-  let confirmBlock = null;
-
+  const items = session.items;
+  const byId = session.byId;
+  const context = session.context;
+  let alive = true;
   const nextVariant = (list) => {
     const choice = list[session.variant % list.length];
     session.variant += 1;
     return choice;
   };
-
-  // Notebook: notes taken during the interview, grouped by rubric
-  const notebook = el("details", "notebook");
-  const notebookCount = el("span", "notebook-count");
-  const notebookSummary = el("summary", "notebook-summary");
-  notebookSummary.append(el("span", "notebook-title", config.carnet.titre), notebookCount);
-  const notebookBody = el("div", "notebook-body");
-  notebook.append(notebookSummary, notebookBody);
-
-  function renderNotebook() {
-    const taken = items.filter((item) => item.revealed);
-    notebookCount.textContent = formatText(config.carnet.compteur, { n: taken.length });
-    notebookBody.innerHTML = "";
-    if (taken.length === 0) {
-      notebookBody.append(el("p", "notebook-empty", config.carnet.vide));
-      return;
-    }
-    config.rubriques.forEach((rubrique) => {
-      const notes = taken.filter((item) => item.rubrique === rubrique.id);
-      const section = el("div", "notebook-section");
-      section.append(el("h4", null, rubrique.titre));
-      if (notes.length === 0) {
-        section.append(el("p", "notebook-empty", "—"));
-      } else {
-        const list = el("ul");
-        notes.forEach((item) => list.append(el("li", null, item.note)));
-        section.append(list);
-      }
-      notebookBody.append(section);
-    });
-  }
-  renderNotebook();
-
-  const shell = createShell(step, {
-    instruction: ui.consignes.etape1_anamnese,
-    placeholder: ui.placeholders.etape1_anamnese,
-    extra: notebook,
-    hint: () => buildAnamnesisHint(items, config, step)
-  });
-
-  shell.addMessage("scene", step.presentationInitiale);
-  if (step.accueil) shell.addMessage("sim", step.accueil, ui.libellesMessages.famille);
+  const say = (kind, text, title) => {
+    session.log.push({ kind, text, title: title || null });
+    return shell.addMessage(kind, text, title);
+  };
 
   /** The family "types" for a moment, then answers. */
   function respond(texts, extra) {
@@ -1160,10 +1339,10 @@ function renderAnamnesis(step) {
     const delay = prefersReducedMotion() ? 0 : Math.min(TYPING_MAX_MS, TYPING_BASE_MS + length * TYPING_MS_PER_CHAR);
     setTimeout(() => {
       typing.remove();
-      if (!active) return;
-      texts.forEach((text) => shell.addMessage("sim", text, ui.libellesMessages.famille));
+      if (!alive) return;
+      texts.forEach((text) => say("sim", text, ui.libellesMessages.famille));
       if (extra) { shell.addBlock(extra); extra.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
-      renderNotebook();
+      hooks.onChange();
       if (shell.input) {
         shell.input.disabled = false;
         shell.input.focus({ preventScroll: true });
@@ -1176,7 +1355,6 @@ function renderAnamnesis(step) {
     item.question = question;
   }
 
-  const context = { last: null };
 
   function waitingDots() {
     const typing = el("div", "msg msg-sim msg-typing");
@@ -1246,7 +1424,7 @@ function renderAnamnesis(step) {
     hint.append(document.createTextNode(config.reponses.nonComprisAide + " "));
     const more = el("button", "link-btn", config.idees.bouton);
     more.type = "button";
-    more.addEventListener("click", () => { ideas.open = true; ideas.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    more.addEventListener("click", () => { if (hooks.showIdeas) hooks.showIdeas(); });
     hint.append(more);
     respond(replies, hint);
   }
@@ -1274,7 +1452,7 @@ function renderAnamnesis(step) {
   }
 
   shell.onSubmit = async (text) => {
-    shell.addMessage("student", text);
+    say("student", text);
 
     const detected = detectCommunication(text, config);
     Object.keys(detected).forEach((name) => {
@@ -1324,6 +1502,78 @@ function renderAnamnesis(step) {
     }
   };
 
+  return { detach() { alive = false; } };
+}
+
+function renderAnamnesis(step) {
+  const ui = state.ui;
+  const config = ui.anamnese;
+  const items = buildAnamnesisItems(step, config);
+  const byId = {};
+  items.forEach((item) => { byId[item.id] = item; });
+
+  const session = {
+    items,
+    questions: [],
+    communication: { salutation: false, presentation: false, empathie: false, synthese: false },
+    greeted: false,
+    variant: 0,
+    byId,
+    context: { last: null },
+    log: []
+  };
+  state.run.anamnesis = session;
+  let active = true;
+  let confirmBlock = null;
+
+  // Notebook: notes taken during the interview, grouped by rubric
+  const notebook = el("details", "notebook");
+  const notebookCount = el("span", "notebook-count");
+  const notebookSummary = el("summary", "notebook-summary");
+  notebookSummary.append(el("span", "notebook-title", config.carnet.titre), notebookCount);
+  const notebookBody = el("div", "notebook-body");
+  notebook.append(notebookSummary, notebookBody);
+
+  function renderNotebook() {
+    const taken = items.filter((item) => item.revealed);
+    notebookCount.textContent = formatText(config.carnet.compteur, { n: taken.length });
+    notebookBody.innerHTML = "";
+    if (taken.length === 0) {
+      notebookBody.append(el("p", "notebook-empty", config.carnet.vide));
+      return;
+    }
+    config.rubriques.forEach((rubrique) => {
+      const notes = taken.filter((item) => item.rubrique === rubrique.id);
+      const section = el("div", "notebook-section");
+      section.append(el("h4", null, rubrique.titre));
+      if (notes.length === 0) {
+        section.append(el("p", "notebook-empty", "—"));
+      } else {
+        const list = el("ul");
+        notes.forEach((item) => list.append(el("li", null, item.note)));
+        section.append(list);
+      }
+      notebookBody.append(section);
+    });
+  }
+  renderNotebook();
+
+  const shell = createShell(step, {
+    instruction: ui.consignes.etape1_anamnese,
+    placeholder: ui.placeholders.etape1_anamnese,
+    extra: notebook,
+    hint: () => buildAnamnesisHint(items, config, step)
+  });
+
+  shell.addMessage("scene", step.presentationInitiale);
+  session.log.push({ kind: "scene", text: step.presentationInitiale, title: null });
+  if (step.accueil) {
+    shell.addMessage("sim", step.accueil, ui.libellesMessages.famille);
+    session.log.push({ kind: "sim", text: step.accueil, title: ui.libellesMessages.famille });
+  }
+
+  const interview = attachInterview(shell, session, step, { onChange: renderNotebook, showIdeas: () => { ideas.open = true; ideas.scrollIntoView({ block: "nearest", behavior: "smooth" }); } });
+
   // Ideas of questions (beginner help): standard questions not asked yet, as examples to adapt.
   const ideas = el("details", "ideas");
   ideas.append(el("summary", "ideas-summary", config.idees.bouton));
@@ -1366,6 +1616,7 @@ function renderAnamnesis(step) {
     yes.type = "button";
     yes.addEventListener("click", () => {
       active = false;
+      interview.detach();
       goToStep(state.stepIndex + 1);
     });
     const no = el("button", "btn btn-ghost", config.confirmation.non);
@@ -1518,6 +1769,7 @@ function setupPhysicalExam(step, shell, host, onChange, onFind) {
       const row = el("p", "exam-line");
       row.append(el("strong", null, item.libelle + " : "), document.createTextNode(item.resultat));
       resultBody.append(row);
+      if (item.media && item.media.length) resultBody.append(mediaNode(item.media));
       if (!item.done) { item.done = true; onFind(item); }
     });
     renderBook();
@@ -1628,8 +1880,11 @@ function setupWorkup(step, shell, host, onChange) {
         return;
       }
       foundKeys.add(exam.key);
-      record.priority.find((entry) => entry.key === exam.key).found = true;
-      shell.addMessage("sim", exam.resultat, exam.libelle || ui.libellesMessages.resultat);
+      const found = record.priority.find((entry) => entry.key === exam.key);
+      found.found = true;
+      found.valeurs = exam.valeurs || null;
+      found.media = exam.media || null;
+      shell.addResult(exam.libelle || ui.libellesMessages.resultat, exam.resultat, exam.valeurs, exam.media);
     });
 
     acceptableExams.forEach((exam) => {
@@ -1640,10 +1895,14 @@ function setupWorkup(step, shell, host, onChange) {
         return;
       }
       doneAcceptable.add(exam.nom);
-      const catalogEntry = entry || config.categories.flatMap((category) => category.examens).find((e) => e.nom === exam.nom);
-      const shownResult = exam.resultat || (catalogEntry && catalogEntry.normal) || ui.messages.examenNormal;
-      record.acceptable.push({ nom: exam.nom, resultat: shownResult, malus: exam.malus || 0 });
-      shell.addMessage("sim", shownResult, exam.nom);
+      const catalog = config.categories.flatMap((category) => category.examens);
+      const catalogEntry = entry || catalog.find((e) => e.nom === exam.nom);
+      // A group exam ("Bilan sanguin standard") shows the normal values of the catalogue exams it covers.
+      const covered = entry ? [entry] : (exam.catalogue || []).map((id) => catalog.find((e) => e.id === id)).filter(Boolean);
+      const shownValues = exam.valeurs || (!exam.resultat && covered.length ? [].concat(...covered.map((e) => e.valeurs || [])) : null);
+      const shownResult = exam.resultat || (covered.length ? covered.map((e) => e.normal).filter(Boolean).join(" ") : "") || (catalogEntry && catalogEntry.normal) || ui.messages.examenNormal;
+      record.acceptable.push({ nom: exam.nom, resultat: shownResult, valeurs: shownValues, media: exam.media || null, malus: exam.malus || 0 });
+      shell.addResult(exam.nom, shownResult, shownValues, exam.media);
       if (exam.malus > 0) changeScore(-exam.malus, ui.journal.examenInutile + " : " + exam.nom);
     });
 
@@ -1651,10 +1910,10 @@ function setupWorkup(step, shell, host, onChange) {
       const normalized = normalize(text);
       if (normalized.length >= 2 && !penalizedInputs.has(normalized)) {
         penalizedInputs.add(normalized);
-        record.useless.push({ nom: text, resultat: (entry && entry.normal) || "", malus: step.malusExamenInutile });
+        record.useless.push({ nom: text, resultat: (entry && entry.normal) || "", valeurs: (entry && entry.valeurs) || null, malus: step.malusExamenInutile });
         changeScore(-step.malusExamenInutile, ui.journal.examenInutile + " : " + text);
         // A catalogue exam that is not useful here still returns a normal result.
-        if (entry && entry.normal) shell.addMessage("sim", entry.normal, entry.nom);
+        if (entry && entry.normal) shell.addResult(entry.nom, entry.normal, entry.valeurs, entry.media);
         shell.addMessage("danger", formatText(ui.messages.examenInutile, { points: step.malusExamenInutile }));
       } else {
         shell.addMessage("warn", ui.messages.examenNonReconnu);
@@ -2135,6 +2394,12 @@ function renderAnamnesisDebrief(parent) {
     el("p", "qa-intro", labels.intro),
     el("div", "qa-summary-sub", formatText(labels.resumeTotal, { a: totalDone, b: items.length }))
   );
+  const modelSummary = state.caseData && state.caseData.etapes.etape1_anamnese.resumeHistoire;
+  if (modelSummary && labels.modele) {
+    const model = el("div", "qa-model");
+    model.append(el("strong", null, labels.modele), el("p", null, modelSummary));
+    card.append(model);
+  }
   if (session.questions.length === 0) card.append(el("div", "msg msg-warn", labels.aucuneQuestion));
 
   config.rubriques.forEach((rubrique) => {
@@ -2859,7 +3124,9 @@ function goToStep(index) {
   state.stepIndex = Math.min(index, STEP_KEYS.length - 1);
   renderTracker();
   const step = state.caseData.etapes[STEP_KEYS[state.stepIndex]];
+  closeInterview();
   STEP_RENDERERS[state.stepIndex](step);
+  refreshInterviewButton();
 }
 
 function startCase() {
@@ -3038,7 +3305,14 @@ async function init() {
     dossierButton.title = state.ui.dossier.bouton;
     dossierButton.addEventListener("click", openDossier);
   }
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeDossier(); });
+  const interviewButton = $("#interviewButton");
+  if (interviewButton) {
+    interviewButton.append(iconSvg(INTERVIEW_ICON, 20));
+    interviewButton.setAttribute("aria-label", state.ui.entretien.bouton);
+    interviewButton.title = state.ui.entretien.bouton;
+    interviewButton.addEventListener("click", openInterview);
+  }
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") { closeDossier(); closeInterview(); } });
 
   // A direct link (?cas=id) opens the case; otherwise show the home menu.
   const params = new URLSearchParams(window.location.search);

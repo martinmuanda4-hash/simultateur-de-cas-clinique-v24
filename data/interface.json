@@ -628,7 +628,8 @@
       "questionPosee": "Votre question",
       "questionAPoser": "Question à poser",
       "pourquoi": "Pourquoi c'est important",
-      "note": "Noté"
+      "note": "Noté",
+      "modele": "Résumé modèle du cas"
     },
     "synonymes": [
       ["d un coup", "brutalement"],
@@ -670,6 +671,14 @@
     "signalement": {
       "lien": "Cette réponse ne correspond pas à ma question",
       "merci": "Merci, c'est noté pour améliorer l'application."
+    },
+    "resume": {
+      "blocs": {
+        "motif": "Motif et symptôme dominant",
+        "hma": "Histoire de la maladie actuelle",
+        "atcd": "Antécédents",
+        "complements": "Compléments"
+      }
     }
   },
   "examenPhysique": {
@@ -698,7 +707,7 @@
             "id": "aspect_general",
             "libelle": "Aspect général et faciès",
             "technique": "Inspection",
-            "defaut": "Patient éveillé, bien orienté, état général conservé.",
+            "defaut": "Patient éveillé, bien orienté dans le temps et l'espace, état général conservé.",
             "zone": "general"
           },
           {
@@ -759,28 +768,28 @@
             "id": "thorax_inspection",
             "libelle": "Thorax : forme et mouvements respiratoires",
             "technique": "Inspection",
-            "defaut": "Thorax symétrique, pas de signe de lutte respiratoire.",
+            "defaut": "Thorax symétrique, mouvements respiratoires symétriques, pas de tirage ni de signe de lutte respiratoire.",
             "zone": "thorax"
           },
           {
             "id": "thorax_palpation",
             "libelle": "Thorax : vibrations vocales",
             "technique": "Palpation",
-            "defaut": "Vibrations vocales normales, pas de douleur.",
+            "defaut": "Vibrations vocales présentes et symétriques, pas de douleur provoquée.",
             "zone": "thorax"
           },
           {
             "id": "thorax_percussion",
             "libelle": "Thorax : sonorité",
             "technique": "Percussion",
-            "defaut": "Sonorité normale des deux champs pulmonaires.",
+            "defaut": "Sonorité normale aux deux champs pulmonaires, sans matité.",
             "zone": "thorax"
           },
           {
             "id": "ausc_pulmonaire",
             "libelle": "Auscultation pulmonaire",
             "technique": "Auscultation",
-            "defaut": "Murmure vésiculaire pur, sans bruit surajouté.",
+            "defaut": "Murmure vésiculaire présent et symétrique aux deux champs pulmonaires, sans bruit surajouté (ni crépitants, ni sibilants, ni frottement).",
             "zone": "thorax"
           }
         ]
@@ -791,23 +800,51 @@
         "manoeuvres": [
           {
             "id": "pouls",
-            "libelle": "Pouls et temps de recoloration",
+            "libelle": "Pouls radial et temps de recoloration",
             "technique": "Palpation",
-            "defaut": "Pouls régulier, bien frappé, temps de recoloration inférieur à 3 secondes.",
+            "defaut": "Pouls radial régulier, bien frappé et symétrique ; temps de recoloration inférieur à 3 secondes.",
             "zone": "membres"
+          },
+          {
+            "id": "pouls_periph",
+            "libelle": "Pouls périphériques (carotidiens, fémoraux, poplités, tibiaux postérieurs, pédieux)",
+            "technique": "Palpation",
+            "defaut": "Pouls périphériques perçus à tous les étages, symétriques et bien frappés.",
+            "zone": "membres"
+          },
+          {
+            "id": "choc_pointe",
+            "libelle": "Choc de pointe et frémissements",
+            "technique": "Palpation",
+            "defaut": "Choc de pointe palpable au 5e espace intercostal gauche, sur la ligne mamelonnaire, bien limité ; pas de frémissement.",
+            "zone": "thorax"
           },
           {
             "id": "ausc_cardiaque",
             "libelle": "Auscultation cardiaque",
             "technique": "Auscultation",
-            "defaut": "Bruits du cœur réguliers, sans souffle.",
+            "defaut": "B1 et B2 bien perçus et réguliers aux quatre foyers (aortique, pulmonaire, tricuspide, mitral), sans bruit surajouté ni souffle.",
             "zone": "thorax"
           },
           {
             "id": "jugulaires",
             "libelle": "Veines jugulaires",
             "technique": "Inspection",
-            "defaut": "Pas de turgescence jugulaire.",
+            "defaut": "Jugulaires non turgescentes à 45°.",
+            "zone": "tete"
+          },
+          {
+            "id": "rhj",
+            "libelle": "Reflux hépato-jugulaire",
+            "technique": "Palpation",
+            "defaut": "Pas de reflux hépato-jugulaire.",
+            "zone": "abdomen"
+          },
+          {
+            "id": "souffles_vasc",
+            "libelle": "Souffles vasculaires (carotides, fémorales, aorte abdominale)",
+            "technique": "Auscultation",
+            "defaut": "Pas de souffle sur les trajets artériels auscultés.",
             "zone": "tete"
           }
         ]
@@ -820,14 +857,14 @@
             "id": "abd_inspection",
             "libelle": "Abdomen : inspection",
             "technique": "Inspection",
-            "defaut": "Abdomen plat, sans cicatrice ni circulation collatérale.",
+            "defaut": "Abdomen symétrique, sans distension, sans cicatrice ni circulation collatérale.",
             "zone": "abdomen"
           },
           {
             "id": "abd_auscultation",
             "libelle": "Abdomen : bruits hydro-aériques",
             "technique": "Auscultation",
-            "defaut": "Bruits hydro-aériques présents et normaux.",
+            "defaut": "Bruits hydro-aériques présents et normaux ; pas de souffle abdominal.",
             "zone": "abdomen"
           },
           {
@@ -845,17 +882,24 @@
             "zone": "abdomen"
           },
           {
+            "id": "murphy",
+            "libelle": "Signe de Murphy",
+            "technique": "Palpation",
+            "defaut": "Signe de Murphy négatif : pas d'arrêt inspiratoire à la palpation de l'hypochondre droit.",
+            "zone": "abdomen"
+          },
+          {
             "id": "foie_rate",
             "libelle": "Foie et rate",
             "technique": "Palpation",
-            "defaut": "Foie et rate non palpables, sans organomégalie.",
+            "defaut": "Bord inférieur du foie non palpable sous le rebord costal ; rate non palpable.",
             "zone": "abdomen"
           },
           {
             "id": "lombes",
             "libelle": "Fosses lombaires",
             "technique": "Palpation",
-            "defaut": "Pas de douleur provoquée des fosses lombaires.",
+            "defaut": "Pas de douleur à la palpation ni à l'ébranlement des fosses lombaires.",
             "zone": "abdomen"
           }
         ]
@@ -868,7 +912,7 @@
             "id": "glasgow",
             "libelle": "Score de Glasgow",
             "technique": "Évaluation",
-            "defaut": "Score de Glasgow à 15/15.",
+            "defaut": "Score de Glasgow à 15/15 (Y4 V5 M6).",
             "zone": "tete"
           },
           {
@@ -918,6 +962,34 @@
             "libelle": "Réflexes tendineux et signe de Babinski",
             "technique": "Manœuvre",
             "defaut": "Réflexes tendineux symétriques, signe de Babinski absent.",
+            "zone": "membres"
+          },
+          {
+            "id": "langage",
+            "libelle": "Langage et orientation",
+            "technique": "Évaluation",
+            "defaut": "Langage normal, orientation dans le temps et l'espace conservée.",
+            "zone": "tete"
+          },
+          {
+            "id": "tonus",
+            "libelle": "Tonus musculaire",
+            "technique": "Évaluation",
+            "defaut": "Tonus normal, sans rigidité ni spasticité.",
+            "zone": "membres"
+          },
+          {
+            "id": "sensibilite",
+            "libelle": "Sensibilité",
+            "technique": "Évaluation",
+            "defaut": "Sensibilité superficielle et profonde conservée, sans niveau sensitif.",
+            "zone": "membres"
+          },
+          {
+            "id": "coordination",
+            "libelle": "Coordination, marche et équilibre",
+            "technique": "Évaluation",
+            "defaut": "Épreuves doigt-nez et talon-genou normales, marche et équilibre normaux, Romberg négatif.",
             "zone": "membres"
           }
         ]
@@ -1196,41 +1268,268 @@
           {
             "id": "nfs",
             "nom": "Numération formule sanguine (NFS)",
-            "normal": "Numération formule sanguine sans anomalie notable."
+            "normal": "Numération formule sanguine sans anomalie notable.",
+            "valeurs": [
+              {
+                "nom": "Hémoglobine",
+                "unite": "g/L",
+                "valeur": {
+                  "F": "135",
+                  "M": "150"
+                },
+                "ref": {
+                  "F": "120–160",
+                  "M": "130–170"
+                }
+              },
+              {
+                "nom": "Hématocrite",
+                "unite": "%",
+                "valeur": {
+                  "F": "42",
+                  "M": "47"
+                },
+                "ref": {
+                  "F": "37–47",
+                  "M": "42–54"
+                }
+              },
+              {
+                "nom": "VGM",
+                "unite": "fL",
+                "valeur": "90",
+                "ref": "80–100"
+              },
+              {
+                "nom": "Leucocytes",
+                "unite": "G/L",
+                "valeur": "7,0",
+                "ref": "4,0–10,0"
+              },
+              {
+                "nom": "Polynucléaires neutrophiles",
+                "unite": "G/L",
+                "valeur": "4,2",
+                "ref": "2,0–7,5"
+              },
+              {
+                "nom": "Lymphocytes",
+                "unite": "G/L",
+                "valeur": "2,2",
+                "ref": "1,0–4,0"
+              },
+              {
+                "nom": "Plaquettes",
+                "unite": "G/L",
+                "valeur": "260",
+                "ref": "150–450"
+              }
+            ]
           },
           {
             "id": "iono",
             "nom": "Ionogramme sanguin",
-            "normal": "Ionogramme sanguin sans anomalie notable."
+            "normal": "Ionogramme sanguin dans les valeurs usuelles.",
+            "valeurs": [
+              {
+                "nom": "Sodium",
+                "unite": "mmol/L",
+                "valeur": "140",
+                "ref": "135–145"
+              },
+              {
+                "nom": "Potassium",
+                "unite": "mmol/L",
+                "valeur": "4,0",
+                "ref": "3,5–4,5"
+              },
+              {
+                "nom": "Chlorure",
+                "unite": "mmol/L",
+                "valeur": "102",
+                "ref": "95–105"
+              },
+              {
+                "nom": "Bicarbonates",
+                "unite": "mmol/L",
+                "valeur": "25",
+                "ref": "23–27"
+              },
+              {
+                "nom": "Calcium",
+                "unite": "mmol/L",
+                "valeur": "2,40",
+                "ref": "2,20–2,60"
+              }
+            ]
           },
           {
             "id": "creat",
             "nom": "Urée et créatinine",
-            "normal": "Urée et créatinine normales."
+            "normal": "Fonction rénale normale.",
+            "valeurs": [
+              {
+                "nom": "Urée",
+                "unite": "mmol/L",
+                "valeur": "5,0",
+                "ref": "2,5–7,5"
+              },
+              {
+                "nom": "Créatinine",
+                "unite": "µmol/L",
+                "valeur": {
+                  "F": "70",
+                  "M": "90"
+                },
+                "ref": {
+                  "F": "45–105",
+                  "M": "60–115"
+                }
+              }
+            ]
           },
           {
             "id": "crp",
             "nom": "CRP et procalcitonine",
-            "normal": "CRP et procalcitonine dans les limites de la normale."
+            "normal": "Pas de syndrome inflammatoire.",
+            "valeurs": [
+              {
+                "nom": "CRP",
+                "unite": "mg/L",
+                "valeur": "2",
+                "ref": "< 5"
+              },
+              {
+                "nom": "Procalcitonine",
+                "unite": "ng/mL",
+                "valeur": "0,05",
+                "ref": "< 0,5"
+              }
+            ]
           },
           {
             "id": "glyc",
-            "nom": "Glycémie (capillaire ou veineuse)"
+            "nom": "Glycémie (capillaire ou veineuse)",
+            "normal": "Glycémie normale.",
+            "valeurs": [
+              {
+                "nom": "Glycémie",
+                "unite": "mg/dL",
+                "valeur": "90",
+                "ref": "70–100"
+              }
+            ]
           },
           {
             "id": "hepat",
             "nom": "Bilan hépatique",
-            "normal": "Transaminases et bilirubine normales."
+            "normal": "Bilan hépatique normal.",
+            "valeurs": [
+              {
+                "nom": "ASAT",
+                "unite": "UI/L",
+                "valeur": "24",
+                "ref": "< 35"
+              },
+              {
+                "nom": "ALAT",
+                "unite": "UI/L",
+                "valeur": {
+                  "F": "22",
+                  "M": "28"
+                },
+                "ref": {
+                  "F": "< 34",
+                  "M": "< 45"
+                }
+              },
+              {
+                "nom": "Gamma-GT",
+                "unite": "UI/L",
+                "valeur": {
+                  "F": "20",
+                  "M": "30"
+                },
+                "ref": {
+                  "F": "< 38",
+                  "M": "< 55"
+                }
+              },
+              {
+                "nom": "Bilirubine totale",
+                "unite": "µmol/L",
+                "valeur": "9",
+                "ref": "< 17"
+              }
+            ]
           },
           {
             "id": "gaz",
             "nom": "Gaz du sang et lactates",
-            "normal": "Gaz du sang et lactates normaux."
+            "normal": "Gaz du sang et lactate normaux.",
+            "valeurs": [
+              {
+                "nom": "pH",
+                "unite": "",
+                "valeur": "7,40",
+                "ref": "7,35–7,45"
+              },
+              {
+                "nom": "PaCO₂",
+                "unite": "mmHg",
+                "valeur": "40",
+                "ref": "35–45"
+              },
+              {
+                "nom": "PaO₂",
+                "unite": "mmHg",
+                "valeur": "95",
+                "ref": "80–100"
+              },
+              {
+                "nom": "Bicarbonates",
+                "unite": "mmol/L",
+                "valeur": "25",
+                "ref": "23–27"
+              },
+              {
+                "nom": "Lactate",
+                "unite": "mmol/L",
+                "valeur": "1,1",
+                "ref": "0,5–2,0"
+              }
+            ]
           },
           {
             "id": "coag",
             "nom": "Bilan de coagulation",
-            "normal": "Bilan de coagulation normal."
+            "normal": "Bilan de coagulation normal.",
+            "valeurs": [
+              {
+                "nom": "Taux de prothrombine (TP)",
+                "unite": "%",
+                "valeur": "100",
+                "ref": "70–130"
+              },
+              {
+                "nom": "INR",
+                "unite": "",
+                "valeur": "1,0",
+                "ref": "0,8–1,2"
+              },
+              {
+                "nom": "TCA (rapport malade/témoin)",
+                "unite": "",
+                "valeur": "1,0",
+                "ref": "0,8–1,2"
+              },
+              {
+                "nom": "Fibrinogène",
+                "unite": "g/L",
+                "valeur": "3,0",
+                "ref": "2,0–4,0"
+              }
+            ]
           },
           {
             "id": "hemoc",
@@ -1245,12 +1544,34 @@
           {
             "id": "trop",
             "nom": "Troponines et BNP / NT-proBNP",
-            "normal": "Troponines et BNP / NT-proBNP dans les limites de la normale."
+            "normal": "Troponine ultrasensible inférieure au seuil du laboratoire. Peptides natriurétiques normaux.",
+            "valeurs": [
+              {
+                "nom": "BNP",
+                "unite": "pg/mL",
+                "valeur": "30",
+                "ref": "< 100"
+              },
+              {
+                "nom": "NT-proBNP",
+                "unite": "pg/mL",
+                "valeur": "60",
+                "ref": "< 125"
+              }
+            ]
           },
           {
             "id": "hba1c",
             "nom": "Hémoglobine glyquée (HbA1c)",
-            "normal": "Hémoglobine glyquée dans les limites de la normale."
+            "normal": "Hémoglobine glyquée normale.",
+            "valeurs": [
+              {
+                "nom": "Hémoglobine glyquée (HbA1c)",
+                "unite": "%",
+                "valeur": "5",
+                "ref": "< 6"
+              }
+            ]
           },
           {
             "id": "groupage",
@@ -1260,7 +1581,36 @@
           {
             "id": "lipides",
             "nom": "Bilan lipidique (lipidogramme)",
-            "normal": "Bilan lipidique sans anomalie notable."
+            "normal": "Bilan lipidique normal (sans facteur de risque).",
+            "valeurs": [
+              {
+                "nom": "Cholestérol total",
+                "unite": "g/L",
+                "valeur": "1,80",
+                "ref": "1,60–2,00"
+              },
+              {
+                "nom": "LDL-cholestérol",
+                "unite": "g/L",
+                "valeur": "1,10",
+                "ref": "< 1,60"
+              },
+              {
+                "nom": "HDL-cholestérol",
+                "unite": "g/L",
+                "valeur": {
+                  "F": "0,60",
+                  "M": "0,50"
+                },
+                "ref": "> 0,40"
+              },
+              {
+                "nom": "Triglycérides",
+                "unite": "g/L",
+                "valeur": "0,90",
+                "ref": "0,35–1,50"
+              }
+            ]
           },
           {
             "id": "hepatites",
@@ -1374,6 +1724,12 @@
       "pourquoi": "Pourquoi c'est important",
       "aucun": "Aucun examen demandé.",
       "malus": "-{points} points"
+    },
+    "tableau": {
+      "parametre": "Paramètre",
+      "resultat": "Résultat",
+      "reference": "Valeurs usuelles",
+      "source": "Valeurs usuelles de l'adulte (table des constantes biologiques adultes du CNG, 2009) : à adapter aux normes de votre laboratoire."
     }
   },
   "examenPage": {
@@ -1404,7 +1760,7 @@
     "sections": {
       "identite": "Identité et contexte",
       "symptomes": "Symptômes dominants",
-      "anamnese": "Anamnèse",
+      "anamnese": "Histoire de la maladie",
       "examen": "Examen physique",
       "bilan": "Bilan complémentaire"
     },
@@ -1420,7 +1776,7 @@
     },
     "vide": {
       "symptomes": "Posez des questions à la famille : les symptômes importants s'inscriront ici.",
-      "anamnese": "Aucune information recueillie pour l'instant.",
+      "anamnese": "Posez des questions à la famille : l'histoire de la maladie s'écrira ici, résumée.",
       "examen": "Aucun examen réalisé pour l'instant.",
       "bilan": "Aucun examen demandé pour l'instant."
     },
@@ -1780,5 +2136,12 @@
         }
       }
     ]
+  },
+  "entretien": {
+    "bouton": "Entretien avec la famille",
+    "titre": "Entretien avec la famille",
+    "consigne": "Relisez l'échange ou posez une autre question.",
+    "fermer": "Fermer",
+    "placeholder": "Posez une autre question…"
   }
 }

@@ -297,7 +297,7 @@
         {
           "id": "glasgow",
           "pertinence": "cle",
-          "resultat": "Score de Glasgow à 12/15 : patiente agitée, ouverture des yeux à la voix, réponse verbale confuse.",
+          "resultat": "Score de Glasgow à 12/15 (Y3 V4 M5) : patiente agitée, ouverture des yeux à la voix, réponse verbale confuse, réponse motrice qui localise la douleur.",
           "pourquoi": "Le Glasgow chiffre le trouble de la conscience, sert de référence pour la surveillance et décide de l'urgence de l'imagerie avant la ponction lombaire.",
           "aValider": true
         },
@@ -376,6 +376,7 @@
       "examensAcceptables": [
         {
           "nom": "Bilan sanguin standard",
+          "catalogue": ["nfs", "iono", "creat", "crp"],
           "motsCles": ["nfs", "fns", "hemogramme", "numeration", "formule sanguine", "ionogramme", "creatinine", "uree", "crp", "bilan biologique"],
           "malus": 0
         },

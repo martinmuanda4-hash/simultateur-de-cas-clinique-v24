@@ -1071,3 +1071,31 @@ body.no-scroll { overflow: hidden; }
 .onb-streak{align-self:center;font-size:.78rem;font-weight:800;padding:6px 14px;border-radius:999px;background:rgba(251,191,36,.16);color:#FBBF24}
 .help-link{display:block;margin:6px auto 0;text-align:center}
 @media (prefers-reduced-motion:reduce){.onb-track,.onb{transition:none}}
+
+/* ---- Entretien (relecture du dialogue) ---- */
+.interview-paper{display:flex;flex-direction:column;max-height:92vh;padding:16px 18px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
+.interview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.interview-title{margin:0;font-size:1.1rem}
+.interview-close{min-height:40px}
+.interview-help{margin:0 0 8px;font-size:.84rem;opacity:.75}
+.interview-chat{flex:1;overflow-y:auto;min-height:180px;max-height:50vh;padding:4px 2px}
+.interview-form{margin-top:10px}
+.qa-model{margin:10px 0;padding:12px 14px;border-radius:14px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);font-size:.88rem}
+.qa-model p{margin:6px 0 0;line-height:1.45}
+
+/* ---- Tableaux de valeurs et médias ---- */
+.lab-wrap{margin-top:8px;overflow-x:auto}
+.lab-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.lab-table th{text-align:left;font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.2)}
+.lab-table td{padding:6px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+.lab-name{font-weight:600}
+.lab-value{font-weight:700;white-space:nowrap}
+.lab-ref{opacity:.75;white-space:nowrap}
+.lab-abnormal .lab-value{color:#FB7185}
+.lab-source{margin:6px 0 0;font-size:.68rem;opacity:.6}
+.media-box{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.media-item{margin:0}
+.media-item img{width:100%;border-radius:12px;cursor:zoom-in;display:block}
+.media-item img.zoom{position:fixed;inset:0;z-index:300;width:100vw;height:100vh;object-fit:contain;background:rgba(0,0,0,.94);border-radius:0;cursor:zoom-out}
+.media-item audio{width:100%}
+.media-item figcaption{font-size:.75rem;opacity:.7;margin-top:4px}

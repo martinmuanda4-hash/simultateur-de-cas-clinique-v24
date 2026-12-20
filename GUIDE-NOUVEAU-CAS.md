@@ -196,3 +196,29 @@ Chaque examen du catalogue `ui.bilan` a un champ `normal` : il est affiché quan
 - `introduction.patient.sexe: "M"` : l'application met automatiquement les textes de l'interface au masculin.
 - Un bloc `interface` dans un cas remplace les textes partagés (messages, examenPhysique.messageAucuneCle).
 - Les cas `cas-mi-*` sont générés depuis `sources-cas/medecine-interne-lot-1.json` par `python3 tools/convertir-cas-source.py` (brouillon, tout est `aValider`). Contrôle : `node tools/test-cas-mi.js`.
+
+---
+
+## Résultats chiffrés, images et sons (v42)
+
+**Valeurs d'un examen** (biologie, gaz du sang…) : dans `examensValides` ou `examensAcceptables`, ajoutez `valeurs`. L'application affiche un tableau « Paramètre / Résultat / Valeurs usuelles » et marque ↑ ou ↓ toute valeur hors fourchette.
+
+```json
+"valeurs": [
+  { "nom": "Hémoglobine", "unite": "g/L", "valeur": { "F": "82", "M": "90" }, "ref": { "F": "120–160", "M": "130–170" } },
+  { "nom": "CRP", "unite": "mg/L", "valeur": "148", "ref": "< 5" }
+]
+```
+`valeur` et `ref` peuvent être un texte unique ou un objet `{ "F": …, "M": … }` (selon `introduction.patient.sexe`). Les valeurs normales de tous les examens du catalogue (NFS, ionogramme, bilan hépatique…) sont déjà dans `data/interface.json` ; un examen normal non précisé par le cas les affiche tout seul. Un examen « groupe » peut en couvrir plusieurs : `"catalogue": ["nfs", "iono", "creat", "crp"]`.
+
+**Images et sons** : ajoutez `media` à un examen du bilan (radio, scanner…) ou à une manœuvre de l'examen physique (auscultation, par exemple).
+
+```json
+"media": [
+  { "type": "image", "src": "medias/rx-thorax-pneumonie.webp", "legende": "Radiographie du thorax de face", "alt": "Opacité alvéolaire du lobe inférieur droit" },
+  { "type": "audio", "src": "medias/crepitants.mp3", "legende": "Crépitants des bases" }
+]
+```
+Placez les fichiers dans un dossier `medias/` et ajoutez-les à la liste de `sw.js` pour le mode hors ligne. **Vérifiez la licence de chaque image ou son avant tout usage commercial** : beaucoup de banques (Radiopaedia, par exemple) sont en licence non commerciale.
+
+`node tools/test-anamnese-phrases.js` vérifie aussi que chaque valeur « normale » du catalogue est bien dans sa propre fourchette, pour les deux sexes.

@@ -108,6 +108,49 @@ items.forEach((item) => {
   if (ok) pass += 1; else { fail += 1; fails.push(`question type de « ${item.id} » non retrouvée : ${item.questionExemple} -> ${result.kind} ${result.items.map((i) => i.id).join(",")}`); }
 });
 
+// Histoire de la maladie écrite à partir des questions posées
+const hmaSrc = src.slice(src.indexOf("function buildHistorySummary"), src.indexOf("/** Collects what the student has found so far"));
+const buildHistorySummary = new Function(hmaSrc + ";return buildHistorySummary;")();
+const check = (name, ok) => { if (ok) pass += 1; else { fail += 1; fails.push("HMA : " + name); } };
+const empty = buildHistorySummary(items, ui.anamnese);
+check("aucune question -> aucun bloc", empty.length === 0);
+["Depuis quand ça dure ?", "Elle a de la fièvre ?", "Elle a pris des médicaments ?", "Elle est allergique ?"].forEach((q) => {
+  api.understandQuestion(items, q, ui.anamnese, null).items.forEach((item) => { item.revealed = true; });
+});
+const hma = buildHistorySummary(items, ui.anamnese);
+const hmaText = hma.map((b) => b.titre + " : " + b.texte).join("\n");
+check("bloc histoire de la maladie présent", hma.some((b) => b.id === "hma" && /Céphalées depuis 5 jours/.test(b.texte)));
+check("bloc antécédents présent (allergies)", hma.some((b) => b.id === "atcd" && /allergie/i.test(b.texte)));
+check("phrases terminées par un point", hma.every((b) => /\.$/.test(b.texte)));
+check("ordre : histoire avant antécédents", hma.findIndex((b) => b.id === "hma") < hma.findIndex((b) => b.id === "atcd"));
+if (process.env.SHOW_HMA) console.log(hmaText);
+// Valeurs normales du bilan : chaque valeur « normale » doit être dans sa propre fourchette (les deux sexes)
+const labSrc = src.slice(src.indexOf("/** \"120–160\""), src.indexOf("/** A table: parameter | result"));
+const lab = new Function(labSrc + ";return {parseReference, valueFlag};")();
+check("parseReference intervalle", JSON.stringify(lab.parseReference("120–160")) === JSON.stringify({ min: 120, max: 160 }));
+check("parseReference virgule", JSON.stringify(lab.parseReference("4,0–10,0")) === JSON.stringify({ min: 4, max: 10 }));
+check("parseReference < et >", lab.parseReference("< 5").max === 5 && lab.parseReference("> 0,40").min === 0.4);
+check("valueFlag haut/bas/normal", lab.valueFlag("170", "120–160") === "↑" && lab.valueFlag("100", "120–160") === "↓" && lab.valueFlag("140", "120–160") === "");
+let labCount = 0;
+ui.bilan.categories.forEach((cat) => cat.examens.forEach((exam) => (exam.valeurs || []).forEach((v) => {
+  ["F", "M"].forEach((sex) => {
+    const value = v.valeur && typeof v.valeur === "object" ? v.valeur[sex] : v.valeur;
+    const ref = v.ref && typeof v.ref === "object" ? v.ref[sex] : v.ref;
+    labCount += 1;
+    check(`valeur normale dans sa fourchette : ${exam.id} / ${v.nom} (${sex})`, ref && lab.parseReference(ref) && lab.valueFlag(value, ref) === "" && (lab.parseReference(ref).min !== null || lab.parseReference(ref).max !== null));
+  });
+})));
+check("des valeurs chiffrées existent pour le bilan", labCount >= 40);
+// Cohérence de l'examen clinique : ids uniques, technique connue, zone connue
+const examIds = new Set();
+const techniques = new Set(ui.examenPhysique.outils.flatMap((o) => o.techniques));
+const zones = new Set(ui.examenPhysique.zones.map((z) => z.id));
+ui.examenPhysique.regions.forEach((r) => r.manoeuvres.forEach((m) => {
+  check("manœuvre " + m.id + " : id unique", !examIds.has(m.id)); examIds.add(m.id);
+  check("manœuvre " + m.id + " : technique et zone connues, résultat non vide", techniques.has(m.technique) && zones.has(m.zone) && m.defaut && m.libelle);
+}));
+cas.etapes.etape2_examen_physique.manoeuvres.forEach((m) => check("cas : manœuvre « " + m.id + " » existe dans le catalogue", examIds.has(m.id) || (m.region && m.libelle)));
+if (process.env.SHOW_HMA) console.log(hmaText);
 console.log(fails.map((f) => " ✗ " + f).join("\n"));
 console.log(`\nAnamnèse : ${pass} réussis, ${fail} échecs`);
 process.exit(fail ? 1 : 0);

@@ -66,7 +66,7 @@ const PROVIDERS = {
           messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }]
         })
       });
-      if (!reply.ok) throw new Error("groq " + reply.status);
+      if (!reply.ok) throw new Error("groq " + reply.status + " " + (await reply.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 160));
       const data = await reply.json();
       return (((data.choices || [])[0] || {}).message || {}).content || "";
     }
@@ -84,7 +84,7 @@ const PROVIDERS = {
           generationConfig: { temperature: 0, maxOutputTokens: 40, responseMimeType: "application/json" }
         })
       });
-      if (!reply.ok) throw new Error("gemini " + reply.status);
+      if (!reply.ok) throw new Error("gemini " + reply.status + " " + (await reply.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 160));
       const data = await reply.json();
       const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
       return parts.map((p) => p.text || "").join("");
@@ -101,6 +101,23 @@ function order() {
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   const available = order();
+  if (req.method === "GET" && /(^|[?&])test=1/.test(req.url || "")) {
+    // Self-test: one tiny real call per configured provider, to read the exact error when the AI does not answer.
+    const ip0 = String((req.headers["x-forwarded-for"] || "").split(",")[0] || "local");
+    if (limited(ip0) || guard.dailyCapReached("anamnese")) { res.status(429).json({ error: "trop-de-demandes" }); return; }
+    const probe = buildUser({ question: "c'est apparu quand ?", options: [{ id: "debut", q: "Depuis quand ça dure ?" }, { id: "fievre", q: "Y a-t-il de la fièvre ?" }], derniere: null });
+    const report = [];
+    for (const name of available) {
+      try {
+        const text = await PROVIDERS[name].call(probe);
+        report.push({ provider: name, ok: true, reponse: String(text).slice(0, 120) });
+      } catch (error) {
+        report.push({ provider: name, ok: false, erreur: String(error && error.message || error).slice(0, 260) });
+      }
+    }
+    res.status(200).json({ configure: available, essais: report });
+    return;
+  }
   if (req.method === "GET") { res.status(200).json({ enabled: available.length > 0, provider: available[0] || null }); return; }
   if (req.method !== "POST") { res.status(405).json({ error: "method" }); return; }
   if (available.length === 0) { res.status(503).json({ error: "ia-non-configuree" }); return; }
@@ -131,7 +148,7 @@ module.exports = async function handler(req, res) {
       cache.set(cacheKey, id);
       res.status(200).json({ ok: true, id, provider: name });
       return;
-    } catch (error) { detail = String(error && error.message || error).slice(0, 80); /* essaie le fournisseur suivant */ }
+    } catch (error) { detail = String(error && error.message || error).slice(0, 260); /* essaie le fournisseur suivant */ }
   }
   res.status(502).json({ error: "ia-indisponible", detail });
 };

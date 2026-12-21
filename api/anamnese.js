@@ -9,7 +9,7 @@
  *
  * Variables d'environnement (Vercel → Settings → Environment Variables) :
  *   GROQ_API_KEY            clé gratuite de console.groq.com (fournisseur par défaut)
- *   GROQ_MODEL_ANAMNESE     facultatif (défaut llama-3.1-8b-instant, rapide et économe)
+ *   GROQ_MODEL_ANAMNESE     facultatif (défaut openai/gpt-oss-20b ; l'ancien llama-3.1-8b-instant est arrêté depuis août 2026)
  *   GEMINI_API_KEY          clé gratuite de aistudio.google.com (secours)
  *   GEMINI_MODEL_ANAMNESE   facultatif (défaut gemini-2.5-flash-lite : vérifier le nom actuel dans AI Studio)
  *   IA_PROVIDER             facultatif : "groq" ou "gemini" pour forcer l'ordre
@@ -61,8 +61,8 @@ const PROVIDERS = {
         method: "POST",
         headers: { "content-type": "application/json", authorization: "Bearer " + process.env.GROQ_API_KEY },
         body: JSON.stringify({
-          model: process.env.GROQ_MODEL_ANAMNESE || "llama-3.1-8b-instant",
-          temperature: 0, max_tokens: 40, response_format: { type: "json_object" },
+          model: process.env.GROQ_MODEL_ANAMNESE || "openai/gpt-oss-20b",
+          temperature: 0, max_tokens: 400, reasoning_effort: "low",
           messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }]
         })
       });
@@ -120,17 +120,18 @@ module.exports = async function handler(req, res) {
   if (cache.has(cacheKey)) { res.status(200).json({ ok: true, id: cache.get(cacheKey), cached: true }); return; }
 
   const user = buildUser(body);
+  let detail = "";
   for (const name of available) {
     try {
       const text = await PROVIDERS[name].call(user);
       const parsed = extractJson(text);
-      if (!parsed) continue;
+      if (!parsed) { detail = name + " reponse illisible"; continue; }
       const id = typeof parsed.id === "string" && ids.has(parsed.id) ? parsed.id : null;
       if (cache.size > 500) cache.clear();
       cache.set(cacheKey, id);
       res.status(200).json({ ok: true, id, provider: name });
       return;
-    } catch (error) { /* essaie le fournisseur suivant */ }
+    } catch (error) { detail = String(error && error.message || error).slice(0, 80); /* essaie le fournisseur suivant */ }
   }
-  res.status(502).json({ error: "ia-indisponible" });
+  res.status(502).json({ error: "ia-indisponible", detail });
 };

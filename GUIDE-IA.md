@@ -35,7 +35,7 @@ Le moteur local comprend déjà la plupart des questions. L'IA gratuite n'interv
 3. Redéployez une fois (Deployments → ⋯ → Redeploy).
 4. Test : ouvrez `https://votre-site/api/anamnese`. Vous devez voir `{"enabled":true,"provider":"groq"}`.
 
-Réglages facultatifs : `GROQ_MODEL_ANAMNESE` (défaut `llama-3.1-8b-instant`), `GEMINI_MODEL_ANAMNESE` (défaut `gemini-2.5-flash-lite`, à vérifier dans AI Studio car les noms changent), `IA_PROVIDER` (`groq` ou `gemini`).
+Réglages facultatifs : `GROQ_MODEL_ANAMNESE` (défaut `openai/gpt-oss-20b`; l’ancien `llama-3.1-8b-instant` est arrêté depuis août 2026), `GEMINI_MODEL_ANAMNESE` (défaut `gemini-2.5-flash-lite`, à vérifier dans AI Studio car les noms changent), `IA_PROVIDER` (`groq` ou `gemini`).
 
 Limites : les quotas gratuits sont partagés entre tous vos utilisateurs et peuvent changer ; une même question n'est jamais envoyée deux fois (mémoire du serveur). Si le quota est atteint, l'application continue avec le moteur local. Ne mettez jamais de données réelles de patients dans un cas : les textes des cas partent vers le fournisseur.
 

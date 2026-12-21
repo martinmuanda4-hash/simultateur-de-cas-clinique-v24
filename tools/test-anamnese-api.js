@@ -42,7 +42,7 @@ const geminiOk = (id) => ({ json: { candidates: [{ content: { parts: [{ text: JS
   check("Groq : renvoie l'id reconnu", r.code === 200 && r.body.id === "voyage");
   const sent = JSON.parse(calls[0].init.body);
   check("Groq : clé dans l'en-tête, pas dans l'URL", calls[0].init.headers.authorization === "Bearer gsk_test" && !calls[0].url.includes("gsk_test"));
-  check("Groq : température 0 et JSON demandé", sent.temperature === 0 && sent.response_format.type === "json_object");
+  check("Groq : température 0 et modèle actuel, assez de jetons", sent.temperature === 0 && sent.model === "openai/gpt-oss-20b" && sent.max_tokens >= 200);
   check("Groq : la question est dans une balise de données", sent.messages[1].content.includes("<question>Elle revient d'où ?</question>"));
 
   calls = [];

@@ -1590,6 +1590,8 @@ function attachInterview(shell, session, step, hooks) {
       const picked = await askAnamnesisAI(text, items, context);
       stopWaiting();
       if (picked) { result = { kind: "answer", items: [picked], candidates: [] }; source = "IA (a reconnu la question)"; }
+      else if (window.MedicsIA.lastError) source += " ; l'IA a échoué : " + window.MedicsIA.lastError;
+      else source += " ; l'IA n'a pas su choisir";
     }
     if (diagnosticOn()) shell.addMessage("hint", "Réponse trouvée par : " + source, "Diagnostic");
 

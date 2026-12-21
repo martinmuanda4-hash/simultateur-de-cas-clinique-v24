@@ -27,10 +27,12 @@
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify(payload), signal: controller.signal
       });
-      if (!r.ok) return null;
-      const d = await r.json();
+      const d = await r.json().catch(() => null);
+      if (!r.ok) { root.MedicsIA.lastError = (d && (d.detail || d.error)) || ("http " + r.status); return null; }
+      root.MedicsIA.lastError = "";
       return d && d.ok ? { id: d.id || null } : null;
     } catch (error) {
+      root.MedicsIA.lastError = "réseau ou délai dépassé";
       return null;
     } finally {
       clearTimeout(timer);

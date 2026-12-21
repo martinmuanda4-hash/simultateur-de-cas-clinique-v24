@@ -1386,6 +1386,11 @@ function prefersReducedMotion() {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/** Diagnostic mode: add ?diag=1 to the address (or set localStorage medics:diag=1) to see who answered, algorithm or AI. */
+function diagnosticOn() {
+  try { return /[?&]diag=1/.test(location.search) || localStorage.getItem("medics:diag") === "1"; } catch (error) { return false; }
+}
+
 /** Asks the AI (free provider, server side) which known question the student meant. Null when unavailable. */
 async function askAnamnesisAI(text, items, context) {
   try {
@@ -1579,12 +1584,14 @@ function attachInterview(shell, session, step, hooks) {
     }
 
     // Nothing certain: the AI (when plugged in) may recognise the question; otherwise we ask or explain.
+    let source = result.kind === "answer" ? "algorithme" : result.kind === "clarify" ? "algorithme (hésitation)" : "algorithme (rien trouvé)";
     if (result.kind !== "answer" && window.MedicsIA) {
       const stopWaiting = waitingDots();
       const picked = await askAnamnesisAI(text, items, context);
       stopWaiting();
-      if (picked) result = { kind: "answer", items: [picked], candidates: [] };
+      if (picked) { result = { kind: "answer", items: [picked], candidates: [] }; source = "IA (a reconnu la question)"; }
     }
+    if (diagnosticOn()) shell.addMessage("hint", "Réponse trouvée par : " + source, "Diagnostic");
 
     if (result.kind === "answer") {
       answerWith(result.items, text, replies, reportLink(text, result.items.map((item) => item.id)));

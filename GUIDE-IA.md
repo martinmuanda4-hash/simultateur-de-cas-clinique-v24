@@ -42,3 +42,8 @@ Limites : les quotas gratuits sont partagés entre tous vos utilisateurs et peuv
 Tests sans réseau : `node tools/test-anamnese-api.js` (serveur) et `node tools/test-anamnese-phrases.js` (compréhension des phrases ; ajoutez-y chaque phrase mal comprise rencontrée en vrai).
 
 Les étudiants peuvent signaler une réponse qui ne correspond pas à leur question : les phrases sont enregistrées sur leur appareil (`medics:anamnese:signalements`) en attendant un export.
+
+## Savoir qui répond : l'algorithme ou l'IA
+- L'algorithme du code répond **toujours en premier**. L'IA n'est appelée que lorsqu'il n'est pas sûr (aucune réponse claire, ou hésitation), puis elle choisit **une question connue de la liste**. Elle n'écrit jamais de réponse médicale.
+- Mode diagnostic : ouvrez l'application avec `?diag=1` à la fin de l'adresse (ex. `https://votre-site.vercel.app/?diag=1`). Après chaque question de l'anamnèse, une bulle « Diagnostic » indique : *algorithme*, *algorithme (hésitation)*, *algorithme (rien trouvé)* ou *IA (a reconnu la question)*.
+- Pour l'activer durablement dans un navigateur : `localStorage.setItem("medics:diag","1")`.

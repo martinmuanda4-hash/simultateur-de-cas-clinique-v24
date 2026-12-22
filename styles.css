@@ -1259,3 +1259,12 @@ body.no-scroll { overflow: hidden; }
 .quiz-soon > .quiz-subject-summary { font-weight: 700; color: var(--muted); }
 .resume-card { padding: 10px 12px; gap: 4px; }
 .resume-actions .btn { min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+.quiz-matieres { border: 2px solid var(--line); border-radius: 14px; background: var(--surface); padding: 0 12px; margin: 10px 0; }
+.quiz-matieres[open] { padding-bottom: 12px; }
+.quiz-matieres-summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 52px; cursor: pointer; position: relative; padding-right: 22px; color: var(--ink); }
+.quiz-matieres-summary::-webkit-details-marker { display: none; }
+.quiz-matieres-summary::after { content: "›"; position: absolute; right: 2px; font-size: 22px; color: var(--muted); transition: transform .2s; }
+.quiz-matieres[open] > .quiz-matieres-summary::after { transform: rotate(90deg); }
+.quiz-matieres-label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+.quiz-matieres-current { flex: 1; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quiz-matieres-body { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }

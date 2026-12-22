@@ -255,13 +255,20 @@ window.QuizUI = (function () {
     const totalWritten = subjects.reduce((n, d) => n + d.total, 0);
     const totalTarget = subjects.reduce((n, d) => n + d.objectif, 0);
 
-    root.append(el("h2", "home-section", text.matieres + " · " + totalWritten + "/" + totalTarget));
-    const select = (domaine, theme) => { quiz.domaine = domaine; quiz.theme = theme; quiz.deptOpen = domaine; showQuizHome(); };
+    const current = quiz.domaine ? quiz.domaine + (quiz.theme ? " › " + quiz.theme : "") : text.toutesMatieres;
+    const outer = el("details", "quiz-matieres");
+    outer.open = quiz.matieresOpen === true;
+    outer.addEventListener("toggle", () => { quiz.matieresOpen = outer.open; });
+    const outerSummary = el("summary", "quiz-matieres-summary");
+    outerSummary.append(el("span", "quiz-matieres-label", text.matieres), el("strong", "quiz-matieres-current", current));
+    const matBody = el("div", "quiz-matieres-body");
+    outer.append(outerSummary, matBody);
+    const select = (domaine, theme) => { quiz.domaine = domaine; quiz.theme = theme; quiz.deptOpen = domaine; quiz.matieresOpen = false; showQuizHome(); };
     const all = el("button", "quiz-chip quiz-all" + (!quiz.domaine ? " on" : ""), text.toutesMatieres);
     all.type = "button";
     all.setAttribute("aria-pressed", !quiz.domaine ? "true" : "false");
     all.addEventListener("click", () => select(null, null));
-    root.append(all);
+    matBody.append(all);
 
     const list = el("div", "quiz-subjects");
     const emptyList = el("div", "quiz-subjects");
@@ -301,13 +308,14 @@ window.QuizUI = (function () {
       fold.append(body);
       (d.total === 0 && quiz.domaine !== d.domaine ? emptyList : list).append(fold);
     });
-    root.append(list);
+    matBody.append(list);
     if (emptyList.children.length) {
       const soon = el("details", "quiz-subject quiz-soon");
       soon.append(el("summary", "quiz-subject-summary", text.matieresVides.replace("{n}", String(emptyList.children.length))), emptyList);
-      root.append(soon);
+      matBody.append(soon);
     }
-    root.append(el("p", "quiz-note", text.deptNote));
+    matBody.append(el("p", "quiz-note", text.deptNote));
+    root.append(outer);
   }
 
   /** Back to the main menu of the app (showHome of app.js). */

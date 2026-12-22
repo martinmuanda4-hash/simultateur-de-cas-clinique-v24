@@ -1,0 +1,465 @@
+{
+ "titre": "MEDIC'S : base des cas cliniques",
+ "version": "Version 1.1, 22 décembre 2026. Cas anonymisés, tirés de comptes rendus de garde. Statut « À corriger » : ne pas publier avant validation par un praticien.",
+ "registre": {
+  "t": "table",
+  "header": [
+   "Code",
+   "Titre",
+   "Discipline",
+   "Statut",
+   "Dans l'application"
+  ],
+  "rows": [
+   [
+    "CC-001",
+    "Détresse respiratoire, insuffisance rénale et hyperkaliémie (H, 63 ans)",
+    "Médecine interne",
+    "À corriger",
+    "cas-cc001-detresse-respiratoire (jouable, brouillon)"
+   ],
+   [
+    "CC-002",
+    "Hémiplégie droite et dysarthrie (F, 83 ans)",
+    "Neurologie",
+    "À corriger",
+    "cas-cc002-hemiplegie-dysarthrie (jouable, brouillon)"
+   ]
+  ]
+ },
+ "regles": [
+  {
+   "t": "ul",
+   "items": [
+    "Un cas garde son code.",
+    "Chaque modification est notée dans l'historique du cas avec sa date et sa source.",
+    "Trame : motif, antécédents, histoire, complément, examen, résumé, bilan, diagnostics, traitement, points à corriger.",
+    "Aucun nom de patient ni de soignant, aucune date exacte de garde.",
+    "Le fichier de référence est sources-cas/base-cas-cliniques.json ; ce document Word en est l'export (node tools/exporter-base-word.js). Pour modifier un cas : corrigez ce Word ou dites-le à Claude, puis le JSON, les cas jouables et le Word sont régénérés ensemble.",
+    "Les cas jouables sont construits par tools/construire-cas-garde.py et contrôlés par node tools/validate-case.js."
+   ]
+  }
+ ],
+ "cas": [
+  {
+   "code": "CC-001",
+   "titre": "Détresse respiratoire, insuffisance rénale et hyperkaliémie (H, 63 ans)",
+   "discipline": "Médecine interne",
+   "statut": "À corriger",
+   "sections": [
+    {
+     "titre": "Motif",
+     "blocs": [
+      {
+       "t": "p",
+       "text": "Patient transféré pour la prise en charge d'une dyspnée d'installation progressive."
+      }
+     ]
+    },
+    {
+     "titre": "Antécédents",
+     "blocs": [
+      {
+       "t": "ul",
+       "items": [
+        "Pas connu diabétique ni hypertendu.",
+        "Contage tuberculeux au 1er degré.",
+        "Tabagisme depuis plus de 40 ans, 10 cigarettes par jour, soit 20 paquets-années.",
+        "Prise d'alcool de tout type.",
+        "Pas d'AINS ni de plantes médicinales. Pas d'allergie médicamenteuse connue."
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Histoire de la maladie",
+     "blocs": [
+      {
+       "t": "p",
+       "text": "Début il y a environ deux mois par une toux sèche, automédiquée par terpine codéine sans succès. Installation insidieuse d'une dyspnée non traitée à domicile. L'aggravation motive le transfert à l'hôpital universitaire."
+      }
+     ]
+    },
+    {
+     "titre": "Complément d'anamnèse",
+     "blocs": [
+      {
+       "t": "ul",
+       "items": [
+        "Dyspnée de repos avec orthopnée.",
+        "Toux grasse avec expectorations blanchâtres.",
+        "Crachats hémoptoïques.",
+        "Fièvre vespérale."
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Examen physique",
+     "blocs": [
+      {
+       "t": "ul",
+       "items": [
+        "PA 151/81 mmHg, FC 99/min, FR 44/min, SaO2 66 % à l'air libre.",
+        "Lucide et cohérent, conjonctives palpébrales moyennement colorées, bulbaires anictériques, pas de turgescence jugulaire.",
+        "Thorax symétrique, tirage intercostal.",
+        "Cœur : B1 et B2 audibles et réguliers.",
+        "Poumons : crépitants dans les deux champs.",
+        "Abdomen souple, non ballonné, sans organomégalie. Pas d'œdème des membres inférieurs."
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Résumé",
+     "blocs": [
+      {
+       "t": "p",
+       "text": "Homme de 63 ans, contage tuberculeux au 1er degré, tabagisme actif à 20 paquets-années, amené par sa famille pour une dyspnée progressive évoluant depuis deux semaines, avec dyspnée de repos, toux grasse, crachats hémoptoïques, fièvre vespérale et amaigrissement d'environ 20 %. Objectivement : PA 151/89 mmHg, SaO2 66 % à l'air libre avec tirage, crépitants bilatéraux."
+      }
+     ]
+    },
+    {
+     "titre": "Bilan (valeurs telles que notées)",
+     "blocs": [
+      {
+       "t": "table",
+       "header": [
+        "Examen",
+        "Résultat"
+       ],
+       "rows": [
+        [
+         "D-dimères",
+         "1892,18 ng/mL"
+        ],
+        [
+         "Hémogramme",
+         "Hb 12 mg/dL ; GB 14 850/mm³, neutrophiles 89 %"
+        ],
+        [
+         "Créatinine / urée",
+         "8,27 mg/dL / 132 mg/dL"
+        ],
+        [
+         "Ionogramme",
+         "K+ 6,71 mol/L ; Na+ 140 mmol/L ; Ca2+ 4 mEq/L"
+        ],
+        [
+         "CRP / PCT",
+         "10 mg/L / 0,46 mg/dL"
+        ],
+        [
+         "Bandelette urinaire",
+         "Leucocytes +, nitrites +, protéines 4+"
+        ],
+        [
+         "Radio du thorax",
+         "Opacités alvéolo-interstitielles bilatérales"
+        ],
+        [
+         "ECG",
+         "Ondes T amples, pointues, symétriques"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Diagnostics retenus",
+     "blocs": [
+      {
+       "t": "ul",
+       "items": [
+        "Détresse respiratoire aiguë sur sepsis à porte d'entrée pulmonaire (pneumonie bactérienne spécifique et/ou non spécifique) et/ou urinaire (pyélonéphrite aiguë probable). Cancer broncho-pulmonaire à exclure.",
+        "Atteinte rénale aiguë sur sepsis, compliquée d'hyperkaliémie."
+       ]
+      },
+      {
+       "t": "p",
+       "text": "Bilan à compléter : gazométrie, GeneXpert TB, ECBC, scanner thoracique, échographie réno-vésico-prostatique."
+      }
+     ]
+    },
+    {
+     "titre": "Traitement",
+     "blocs": [
+      {
+       "t": "p",
+       "text": "Objectifs : lever la détresse respiratoire, juguler l'infection, corriger l'hyperkaliémie, traiter les symptômes."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Oxygène 10 L/min au masque à haute concentration.",
+        "Ceftriaxone 1 g x 2/j IVD.",
+        "Azithromycine 500 mg/j PO, 5 jours.",
+        "Gluconate de calcium 1 g IVD.",
+        "Insuline ordinaire 10 UI dans du SG 50 %, en 30 min.",
+        "Salbutamol 20 mg en nébulisation.",
+        "Kayexalate calcique 15 g x 3/j PO.",
+        "Paracétamol 1 g si fièvre, maximum 3 g par 24 h."
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Points à corriger",
+     "blocs": [
+      {
+       "t": "table",
+       "header": [
+        "Priorité",
+        "Point à vérifier ou corriger"
+       ],
+       "rows": [
+        [
+         "Urgent",
+         "Hyperkaliémie avec signes ECG et créatinine très élevée : avis néphrologique et indication de dialyse absents. Recontrôler K+ et ECG sous scope."
+        ],
+        [
+         "Urgent",
+         "SaO2 66 % : préciser la cible de saturation, la réévaluation sous 10 L/min et l'avis réanimation (VNI ou intubation)."
+        ],
+        [
+         "Urgent",
+         "Surcharge ou OAP non évoqué (orthopnée, atteinte rénale, opacités bilatérales) : diurèse, échographie cardiaque, BNP."
+        ],
+        [
+         "Urgent",
+         "Contage et signes évocateurs de tuberculose : isolement respiratoire non mentionné (voir protocole national)."
+        ],
+        [
+         "Urgent",
+         "Embolie pulmonaire absente du raisonnement malgré D-dimères élevés et hypoxémie. Choisir l'imagerie et l'anticoagulation en tenant compte du rein."
+        ],
+        [
+         "Traitement",
+         "Calcium : l'UK Kidney Association préconise 30 mL de gluconate à 10 % (MSD : 10 à 20 mL), en IV sur 5 à 10 min ; 1 g n'en fait que 10 mL."
+        ],
+        [
+         "Traitement",
+         "Insuline : préciser la quantité de glucose (10 UI avec 25 g, soit 50 mL de SG 50 %) et surveiller la glycémie pendant au moins 6 h."
+        ],
+        [
+         "Traitement",
+         "Kayexalate : action lente, ne pas le compter comme traitement d'urgence. Surveiller le QT (azithromycine)."
+        ],
+        [
+         "Bilan",
+         "Manquent : hémocultures, ECBU, lactates, sérologie VIH, glycémie, température, diurèse."
+        ],
+        [
+         "Unités",
+         "Probablement Hb en g/dL, K+ en mmol/L, PCT en ng/mL. Vérifier Ca2+ (type et unité) et CRP (10 mg/L paraît faible ici)."
+        ],
+        [
+         "Cohérence",
+         "PA 151/81 ou 151/89 ; histoire de la maladie sur deux mois contre dyspnée « depuis deux semaines » au résumé ; amaigrissement absent de l'anamnèse ; rein aigu ou chronique non tranché."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Historique",
+     "blocs": [
+      {
+       "t": "p",
+       "text": "21/12/2026 : transcription et première relecture. Contenu clinique non modifié."
+      },
+      {
+       "t": "p",
+       "text": "22/12/2026 : intégré à l'application comme cas jouable (brouillon, tout est à valider). Résultats non renseignés dans la source (gazométrie, GeneXpert, ECBC, scanner thoracique, échographie) affichés comme « non renseigné ». Unités gardées telles que notées (Hb et créatinine en mg/dL). Ajouts au catalogue : D-dimères, scanner thoracique, GeneXpert, ECBC, gluconate de calcium, résine échangeuse."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CC-002",
+   "titre": "Hémiplégie droite et dysarthrie (F, 83 ans)",
+   "discipline": "Neurologie",
+   "statut": "À corriger",
+   "sections": [
+    {
+     "titre": "Motif",
+     "blocs": [
+      {
+       "t": "p",
+       "text": "Amenée par sa famille pour impotence fonctionnelle de l'hémicorps droit et dysarthrie."
+      }
+     ]
+    },
+    {
+     "titre": "Antécédents",
+     "blocs": [
+      {
+       "t": "ul",
+       "items": [
+        "Hypertendue depuis 30 ans, suivi irrégulier, sous Vasocar-T 10/40 mg pris irrégulièrement.",
+        "Pas connue diabétique. Pas d'alcool ni de tabac. Pas d'allergie médicamenteuse connue."
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Histoire de la maladie",
+     "blocs": [
+      {
+       "t": "p",
+       "text": "Début une semaine avant la consultation par les plaintes ci-dessus, traitées à domicile comme un AVC : Cervoline buvable, rosuvastatine 10 mg, aspirine 100 mg, paracétamol 1 000 mg. La persistance des signes motive la consultation à l'hôpital universitaire."
+      }
+     ]
+    },
+    {
+     "titre": "Complément d'anamnèse",
+     "blocs": [
+      {
+       "t": "ul",
+       "items": [
+        "Pas de fièvre, de céphalées, de vomissements ni de troubles mictionnels."
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Examen physique",
+     "blocs": [
+      {
+       "t": "ul",
+       "items": [
+        "PA 195/87 mmHg, FC 110/min, FR 20/min, T° 36,4 °C, SaO2 99 % à l'air libre, glycémie capillaire 100 mg/dL.",
+        "Lucide, cohérente, dysarthrique, afébrile.",
+        "Conjonctives palpébrales moyennement colorées, bulbaires anictériques, muqueuses peu humides, pli cutané pâteux, nuque souple.",
+        "Thorax symétrique, bonne ampliation. Bruits cardiaques réguliers, tachycardie à 110/min. Murmure vésiculaire pur.",
+        "Abdomen souple, indolore, sans organomégalie. Membres inférieurs eutrophiques, sans œdème.",
+        "Glasgow 15/15, pupilles isocores et réactives, hémiplégie flasque droite avec paralysie faciale inférieure homolatérale, pas de signe méningé."
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Résumé",
+     "blocs": [
+      {
+       "t": "p",
+       "text": "Femme de 83 ans, hypertendue depuis plus de 30 ans, irrégulièrement suivie, avec déficit de l'hémicorps droit et dysarthrie depuis une semaine. PA 195/87 mmHg, FC 110/min, Glasgow 15/15, latéralisation droite, sans signe méningé, déshydratation mixte modérée."
+      }
+     ]
+    },
+    {
+     "titre": "Bilan",
+     "blocs": [
+      {
+       "t": "ul",
+       "items": [
+        "Scanner cérébral : résultat non renseigné.",
+        "Glycémie capillaire : 100 mg/dL."
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Diagnostics retenus",
+     "blocs": [
+      {
+       "t": "ul",
+       "items": [
+        "Suspicion d'AVC ischémique, probablement sur thrombose athéroscléreuse, hémorragique non exclu, avec la déshydratation comme ACSOS.",
+        "HTA a priori essentielle."
+       ]
+      },
+      {
+       "t": "p",
+       "text": "Programme : échographie des troncs supra-aortiques, ECG, Holter, lipidogramme, NFS, ionogramme ; urée, créatinine, acide urique, bandelette urinaire, échographie cardiaque, fond d'œil."
+      }
+     ]
+    },
+    {
+     "titre": "Traitement",
+     "blocs": [
+      {
+       "t": "p",
+       "text": "Objectifs : garder la PAM dans les limites de l'autorégulation cérébrale, prévention secondaire, traiter les ACSOS."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Expectative armée pour la PA.",
+        "Aspirine 100 mg, 1 comprimé par jour.",
+        "Rosuvastatine 10 mg, 1 comprimé par jour.",
+        "Sérum physiologique 1 L toutes les 8 h en IV lente."
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Points à corriger",
+     "blocs": [
+      {
+       "t": "table",
+       "header": [
+        "Priorité",
+        "Point à vérifier ou corriger"
+       ],
+       "rows": [
+        [
+         "Urgent",
+         "Aspirine prescrite alors que l'hémorragie n'est pas exclue : obtenir et noter le scanner avant tout antiagrégant."
+        ],
+        [
+         "Urgent",
+         "Test de déglutition absent (dysarthrie) : à faire avant toute prise orale."
+        ],
+        [
+         "Traitement",
+         "Si AVC ischémique confirmé : aspirine 160 à 300 mg/j (HAS)."
+        ],
+        [
+         "Traitement",
+         "PA : respecter jusqu'à 220/120 mmHg si ischémique sans thrombolyse (HAS) ; conduite différente si hémorragie."
+        ],
+        [
+         "Traitement",
+         "3 L/j de sérum à 83 ans : risque de surcharge. Calculer selon le poids (non noté) et réévaluer."
+        ],
+        [
+         "Traitement",
+         "Prévention thromboembolique (HBPM à faible dose après imagerie, sinon contention), kinésithérapie, orthophonie à ajouter."
+        ],
+        [
+         "Bilan",
+         "Score NIHSS et poids absents. Tachycardie : rechercher une fibrillation atriale en urgence par ECG."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "titre": "Historique",
+     "blocs": [
+      {
+       "t": "p",
+       "text": "21/12/2026 : transcription et première relecture. Contenu clinique non modifié."
+      },
+      {
+       "t": "p",
+       "text": "22/12/2026 : intégré à l'application comme cas jouable (brouillon, tout est à valider). Le résultat du scanner cérébral n'est pas dans la source : il est présenté comme « non renseigné, hémorragie non exclue ». Début exact des signes non connu (réponse prudente de la famille). Ajouts au catalogue : écho-Doppler des TSA, Holter, acide urique, aspirine, statines."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "t": "ul",
+   "items": [
+    "HAS, AVC aspects médicaux (2002, mise à jour 2006, ancienne) : https://www.has-sante.fr/jcms/c_272249/",
+    "UK Kidney Association 2023, résumée par GPnotebook : https://gpnotebook.com/fr/pages/hematologie/prise-en-charge-de-lhyperkaliemie/prise-en-charge-de-lhyperkaliemie-severe",
+    "MSD Manuals, hyperkaliémie : https://www.msdmanuals.com/fr/professional/néphrologie/troubles-électrolytiques/hyperkaliémie"
+   ]
+  }
+ ]
+}

@@ -1616,6 +1616,38 @@
             "id": "hepatites",
             "nom": "Sérologies hépatites B et C",
             "normal": "Antigène HBs et anticorps anti-VHC négatifs."
+          },
+          {
+            "id": "ddimeres",
+            "nom": "D-dimères",
+            "normal": "D-dimères dans les valeurs usuelles.",
+            "valeurs": [
+              {
+                "nom": "D-dimères",
+                "unite": "ng/mL",
+                "valeur": "300",
+                "ref": "< 500"
+              }
+            ]
+          },
+          {
+            "id": "acideurique",
+            "nom": "Acide urique",
+            "normal": "Uricémie dans les valeurs usuelles.",
+            "valeurs": [
+              {
+                "nom": "Acide urique",
+                "unite": "mg/dL",
+                "valeur": {
+                  "F": "4,0",
+                  "M": "5,0"
+                },
+                "ref": {
+                  "F": "2,4–6,0",
+                  "M": "3,4–7,0"
+                }
+              }
+            ]
           }
         ]
       },
@@ -1664,6 +1696,16 @@
             "id": "echorein",
             "nom": "Échographie rénale",
             "normal": "Échographie rénale sans anomalie notable."
+          },
+          {
+            "id": "tdmthorax",
+            "nom": "Scanner thoracique",
+            "normal": "Scanner thoracique sans anomalie notable."
+          },
+          {
+            "id": "dopplertsa",
+            "nom": "Écho-Doppler des troncs supra-aortiques",
+            "normal": "Troncs supra-aortiques sans sténose significative."
           }
         ]
       },
@@ -1708,6 +1750,27 @@
             "id": "endoscopie",
             "nom": "Fibroscopie digestive haute (FOGD)",
             "normal": "Endoscopie digestive haute sans anomalie notable."
+          },
+          {
+            "id": "holter",
+            "nom": "Holter ECG (24 h)",
+            "normal": "Holter ECG sans trouble du rythme."
+          }
+        ]
+      },
+      {
+        "id": "microbio",
+        "nom": "Microbiologie",
+        "examens": [
+          {
+            "id": "genexpert",
+            "nom": "GeneXpert TB (crachats)",
+            "normal": "GeneXpert TB : Mycobacterium tuberculosis non détecté."
+          },
+          {
+            "id": "ecbc",
+            "nom": "ECBC (examen cytobactériologique des crachats)",
+            "normal": "ECBC : flore commensale, pas de germe pathogène."
           }
         ]
       }
@@ -2103,7 +2166,11 @@
         "texte": "Ton entraînement aux oraux, dans ta poche. Tu soignes des patients simulés, tu révises par petites séances, tu retiens l'essentiel. Du symptôme au diagnostic.",
         "donnees": {
           "slogan": "Du symptôme au diagnostic.",
-          "piliers": [["Cas cliniques", "Un patient, six étapes"], ["Quiz de révision", "Les questions reviennent au bon moment"], ["Fiches pharmaco", "Les médicaments en un coup d'œil"]]
+          "piliers": [
+            ["Cas cliniques", "Un patient, six étapes"],
+            ["Quiz de révision", "Les questions reviennent au bon moment"],
+            ["Fiches pharmaco", "Les médicaments en un coup d'œil"]
+          ]
         }
       },
       {
@@ -2156,7 +2223,7 @@
     "autre": "Autre traitement",
     "autrePlaceholder": "Un autre médicament ou une mesure…",
     "dejaPrescrit": "Déjà prescrit :",
-    "effetTitre": "Réaction du patient",
+    "effetTitre": "Effet du traitement",
     "patient": {
       "F": "La patiente",
       "M": "Le patient"
@@ -2206,6 +2273,18 @@
       {
         "id": "digestif",
         "nom": "Digestif"
+      },
+      {
+        "id": "electrolytes",
+        "nom": "Hyperkaliémie et électrolytes"
+      },
+      {
+        "id": "antithrombo",
+        "nom": "Antiagrégants, anticoagulants"
+      },
+      {
+        "id": "lipides",
+        "nom": "Hypolipémiants"
       }
     ],
     "objectifs": [
@@ -2233,6 +2312,11 @@
         "id": "securite",
         "libelle": "Assurer la sécurité",
         "aide": "Oxygène, voies aériennes, surveillance"
+      },
+      {
+        "id": "prevention",
+        "libelle": "Prévention secondaire",
+        "aide": "Antiagrégant, statine…"
       }
     ],
     "medicaments": [
@@ -2252,7 +2336,11 @@
         "motsCles": ["quinine"],
         "objectifs": ["cause"],
         "effets": [
-          { "constante": "glycemieCapillaire", "delta": -6, "min": 70 }
+          {
+            "constante": "glycemieCapillaire",
+            "delta": -6,
+            "min": 70
+          }
         ],
         "reaction": "Quinine débutée. Pensez à surveiller la glycémie, la quinine peut la faire baisser."
       },
@@ -2344,7 +2432,11 @@
         "motsCles": ["paracetamol", "acetaminophene", "doliprane", "perfalgan"],
         "objectifs": ["symptomes"],
         "effets": [
-          { "constante": "temperature", "delta": -1.4, "min": 37.2 }
+          {
+            "constante": "temperature",
+            "delta": -1.4,
+            "min": 37.2
+          }
         ],
         "reaction": "{Pat} transpire un peu et se sent soulagé(e). La température baisse progressivement sur le moniteur."
       },
@@ -2355,7 +2447,11 @@
         "motsCles": ["ibuprofene", "advil", "brufen"],
         "objectifs": ["symptomes"],
         "effets": [
-          { "constante": "temperature", "delta": -1.2, "min": 37.3 }
+          {
+            "constante": "temperature",
+            "delta": -1.2,
+            "min": 37.3
+          }
         ],
         "reaction": "La fièvre baisse. Attention : un anti-inflammatoire peut masquer l'évolution et n'est pas anodin (rein, estomac)."
       },
@@ -2375,8 +2471,16 @@
         "motsCles": ["morphine"],
         "objectifs": ["symptomes"],
         "effets": [
-          { "constante": "frequenceRespiratoire", "delta": -4, "min": 10 },
-          { "constante": "saturation", "delta": -2, "min": 92 }
+          {
+            "constante": "frequenceRespiratoire",
+            "delta": -4,
+            "min": 10
+          },
+          {
+            "constante": "saturation",
+            "delta": -2,
+            "min": 92
+          }
         ],
         "reaction": "{Pat} est soulagé(e) mais respire plus lentement. Surveillez la fréquence respiratoire."
       },
@@ -2387,9 +2491,21 @@
         "motsCles": ["diazepam", "valium"],
         "objectifs": ["complications"],
         "effets": [
-          { "constante": "frequenceCardiaque", "delta": -6, "min": 60 },
-          { "constante": "frequenceRespiratoire", "delta": -5, "min": 8 },
-          { "constante": "saturation", "delta": -5, "min": 88 }
+          {
+            "constante": "frequenceCardiaque",
+            "delta": -6,
+            "min": 60
+          },
+          {
+            "constante": "frequenceRespiratoire",
+            "delta": -5,
+            "min": 8
+          },
+          {
+            "constante": "saturation",
+            "delta": -5,
+            "min": 88
+          }
         ],
         "reaction": "{Pat} cesse de s'agiter puis somnole. La respiration ralentit et la saturation baisse sur le moniteur."
       },
@@ -2400,9 +2516,21 @@
         "motsCles": ["midazolam", "hypnovel"],
         "objectifs": ["complications"],
         "effets": [
-          { "constante": "frequenceCardiaque", "delta": -6, "min": 60 },
-          { "constante": "frequenceRespiratoire", "delta": -5, "min": 8 },
-          { "constante": "saturation", "delta": -5, "min": 88 }
+          {
+            "constante": "frequenceCardiaque",
+            "delta": -6,
+            "min": 60
+          },
+          {
+            "constante": "frequenceRespiratoire",
+            "delta": -5,
+            "min": 8
+          },
+          {
+            "constante": "saturation",
+            "delta": -5,
+            "min": 88
+          }
         ],
         "reaction": "{Pat} cesse de s'agiter puis s'endort. La respiration ralentit et la saturation baisse sur le moniteur."
       },
@@ -2413,9 +2541,21 @@
         "motsCles": ["clonazepam", "rivotril"],
         "objectifs": ["complications"],
         "effets": [
-          { "constante": "frequenceCardiaque", "delta": -5, "min": 60 },
-          { "constante": "frequenceRespiratoire", "delta": -4, "min": 8 },
-          { "constante": "saturation", "delta": -4, "min": 88 }
+          {
+            "constante": "frequenceCardiaque",
+            "delta": -5,
+            "min": 60
+          },
+          {
+            "constante": "frequenceRespiratoire",
+            "delta": -4,
+            "min": 8
+          },
+          {
+            "constante": "saturation",
+            "delta": -4,
+            "min": 88
+          }
         ],
         "reaction": "{Pat} se calme et devient somnolent(e). Surveillez la respiration."
       },
@@ -2426,8 +2566,16 @@
         "motsCles": ["phenobarbital", "gardenal"],
         "objectifs": ["complications"],
         "effets": [
-          { "constante": "frequenceRespiratoire", "delta": -3, "min": 8 },
-          { "constante": "saturation", "delta": -3, "min": 90 }
+          {
+            "constante": "frequenceRespiratoire",
+            "delta": -3,
+            "min": 8
+          },
+          {
+            "constante": "saturation",
+            "delta": -3,
+            "min": 90
+          }
         ],
         "reaction": "Les convulsions sont prévenues, mais la vigilance baisse. Surveillez la respiration."
       },
@@ -2456,7 +2604,11 @@
         "motsCles": ["hydrocortisone"],
         "objectifs": ["hemodynamique"],
         "effets": [
-          { "constante": "tension", "delta": 6, "max": 130 }
+          {
+            "constante": "tension",
+            "delta": 6,
+            "max": 130
+          }
         ],
         "reaction": "Corticoïde donné."
       },
@@ -2467,8 +2619,16 @@
         "motsCles": ["serum sale", "nacl", "salin", "remplissage"],
         "objectifs": ["hemodynamique"],
         "effets": [
-          { "constante": "tension", "delta": 8, "max": 125 },
-          { "constante": "frequenceCardiaque", "delta": -6, "min": 70 }
+          {
+            "constante": "tension",
+            "delta": 8,
+            "max": 125
+          },
+          {
+            "constante": "frequenceCardiaque",
+            "delta": -6,
+            "min": 70
+          }
         ],
         "reaction": "Remplissage en cours : la tension remonte et le pouls se calme."
       },
@@ -2479,8 +2639,16 @@
         "motsCles": ["ringer"],
         "objectifs": ["hemodynamique"],
         "effets": [
-          { "constante": "tension", "delta": 8, "max": 125 },
-          { "constante": "frequenceCardiaque", "delta": -6, "min": 70 }
+          {
+            "constante": "tension",
+            "delta": 8,
+            "max": 125
+          },
+          {
+            "constante": "frequenceCardiaque",
+            "delta": -6,
+            "min": 70
+          }
         ],
         "reaction": "Remplissage en cours : la tension remonte et le pouls se calme."
       },
@@ -2491,7 +2659,11 @@
         "motsCles": ["glucose 10", "glucose", "g10"],
         "objectifs": ["complications"],
         "effets": [
-          { "constante": "glycemieCapillaire", "delta": 45, "max": 180 }
+          {
+            "constante": "glycemieCapillaire",
+            "delta": 45,
+            "max": 180
+          }
         ],
         "reaction": "La glycémie capillaire remonte."
       },
@@ -2502,7 +2674,11 @@
         "motsCles": ["oxygene", "o2"],
         "objectifs": ["securite"],
         "effets": [
-          { "constante": "saturation", "delta": 3, "max": 100 }
+          {
+            "constante": "saturation",
+            "delta": 3,
+            "max": 100
+          }
         ],
         "reaction": "{Pat} respire mieux : la saturation remonte sur le moniteur."
       },
@@ -2513,7 +2689,11 @@
         "motsCles": ["insuline"],
         "objectifs": ["complications"],
         "effets": [
-          { "constante": "glycemieCapillaire", "delta": -60, "min": 90 }
+          {
+            "constante": "glycemieCapillaire",
+            "delta": -60,
+            "min": 90
+          }
         ],
         "reaction": "La glycémie baisse. Surveillez-la de près pour éviter l'hypoglycémie."
       },
@@ -2524,8 +2704,16 @@
         "motsCles": ["furosemide", "lasilix"],
         "objectifs": ["hemodynamique"],
         "effets": [
-          { "constante": "tension", "delta": -8, "min": 95 },
-          { "constante": "frequenceRespiratoire", "delta": -3, "min": 14 }
+          {
+            "constante": "tension",
+            "delta": -8,
+            "min": 95
+          },
+          {
+            "constante": "frequenceRespiratoire",
+            "delta": -3,
+            "min": 14
+          }
         ],
         "reaction": "Diurèse en cours : la tension baisse un peu et la respiration s'apaise."
       },
@@ -2536,7 +2724,11 @@
         "motsCles": ["nicardipine", "loxen"],
         "objectifs": ["hemodynamique"],
         "effets": [
-          { "constante": "tension", "delta": -20, "min": 100 }
+          {
+            "constante": "tension",
+            "delta": -20,
+            "min": 100
+          }
         ],
         "reaction": "La tension baisse progressivement sur le moniteur."
       },
@@ -2547,8 +2739,16 @@
         "motsCles": ["labetalol", "trandate"],
         "objectifs": ["hemodynamique"],
         "effets": [
-          { "constante": "tension", "delta": -18, "min": 100 },
-          { "constante": "frequenceCardiaque", "delta": -8, "min": 55 }
+          {
+            "constante": "tension",
+            "delta": -18,
+            "min": 100
+          },
+          {
+            "constante": "frequenceCardiaque",
+            "delta": -8,
+            "min": 55
+          }
         ],
         "reaction": "La tension et le pouls baissent progressivement."
       },
@@ -2559,9 +2759,21 @@
         "motsCles": ["salbutamol", "ventoline"],
         "objectifs": ["symptomes"],
         "effets": [
-          { "constante": "frequenceRespiratoire", "delta": -4, "min": 14 },
-          { "constante": "frequenceCardiaque", "delta": 8, "max": 130 },
-          { "constante": "saturation", "delta": 2, "max": 100 }
+          {
+            "constante": "frequenceRespiratoire",
+            "delta": -4,
+            "min": 14
+          },
+          {
+            "constante": "frequenceCardiaque",
+            "delta": 8,
+            "max": 130
+          },
+          {
+            "constante": "saturation",
+            "delta": 2,
+            "max": 100
+          }
         ],
         "reaction": "La respiration s'apaise, le pouls accélère légèrement."
       },
@@ -2591,6 +2803,69 @@
         "objectifs": ["symptomes"],
         "effets": [],
         "reaction": "Protection gastrique débutée."
+      },
+      {
+        "id": "gluconate_ca",
+        "nom": "Gluconate de calcium IV",
+        "classe": "electrolytes",
+        "motsCles": ["gluconate de calcium", "gluconate", "calcium"],
+        "objectifs": ["complications"],
+        "effets": [],
+        "reaction": "Le calcium protège le cœur de l'hyperkaliémie. Surveillez l'ECG : il ne baisse pas le potassium."
+      },
+      {
+        "id": "kayexalate",
+        "nom": "Kayexalate calcique (résine échangeuse)",
+        "classe": "electrolytes",
+        "motsCles": ["kayexalate", "resine", "sorbisterit"],
+        "objectifs": ["complications"],
+        "effets": [],
+        "reaction": "Traitement lent : il n'agit pas en urgence. À associer aux mesures rapides."
+      },
+      {
+        "id": "aspirine",
+        "nom": "Aspirine 100 mg",
+        "classe": "antithrombo",
+        "motsCles": ["aspirine", "kardegic", "acide acetylsalicylique"],
+        "objectifs": ["prevention"],
+        "effets": [],
+        "reaction": "Antiagrégant débuté. À prescrire seulement après avoir exclu une hémorragie par l'imagerie."
+      },
+      {
+        "id": "clopidogrel",
+        "nom": "Clopidogrel",
+        "classe": "antithrombo",
+        "motsCles": ["clopidogrel", "plavix"],
+        "objectifs": ["prevention"],
+        "effets": [],
+        "reaction": "Antiagrégant débuté."
+      },
+      {
+        "id": "enoxaparine",
+        "nom": "Énoxaparine (HBPM)",
+        "classe": "antithrombo",
+        "motsCles": ["enoxaparine", "lovenox", "hbpm", "heparine de bas poids"],
+        "objectifs": ["prevention"],
+        "effets": [],
+        "reaction": "Anticoagulation débutée : vérifiez la fonction rénale et l'absence d'hémorragie."
+      },
+      {
+        "id": "rosuvastatine",
+        "nom": "Rosuvastatine",
+        "classe": "lipides",
+        "motsCles": ["rosuvastatine", "crestor"],
+        "objectifs": ["prevention"],
+        "effets": [],
+        "reaction": "Statine débutée."
+      },
+      {
+        "id": "atorvastatine",
+        "nom": "Atorvastatine",
+        "classe": "lipides",
+        "motsCles": ["atorvastatine", "tahor"],
+        "objectifs": ["prevention"],
+        "effets": [],
+        "reaction": "Statine débutée."
       }
     ]
   }

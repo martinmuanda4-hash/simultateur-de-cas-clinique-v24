@@ -163,7 +163,7 @@ const expected = {
   "TDR (test rapide)": "acceptable:TDR du paludisme", "Scanner cérébral (TDM)": "priority:imagerie_cerebrale",
   "IRM cérébrale": "priority:imagerie_cerebrale", "Ponction lombaire (PL)": "priority:ponction_lombaire", "Fond d'œil": "priority:fond_oeil"
 };
-check("catalogue has the four categories and every exam is unique", bilan.categories.length === 4 && new Set(catalogue.map((x) => x.nom)).size === catalogue.length);
+check("catalogue has the five categories and every exam is unique", bilan.categories.length === 5 && new Set(catalogue.map((x) => x.nom)).size === catalogue.length);
 catalogue.forEach((x) => {
   const want = expected[x.nom] || "useless";
   check("catalogue « " + x.nom + " » is classified as " + want, classify(x.nom) === want);

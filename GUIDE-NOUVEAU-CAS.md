@@ -222,3 +222,18 @@ Chaque examen du catalogue `ui.bilan` a un champ `normal` : il est affiché quan
 Placez les fichiers dans un dossier `medias/` et ajoutez-les à la liste de `sw.js` pour le mode hors ligne. **Vérifiez la licence de chaque image ou son avant tout usage commercial** : beaucoup de banques (Radiopaedia, par exemple) sont en licence non commerciale.
 
 `node tools/test-anamnese-phrases.js` vérifie aussi que chaque valeur « normale » du catalogue est bien dans sa propre fourchette, pour les deux sexes.
+
+## Cas issus des comptes rendus de garde (v49)
+
+Flux de travail :
+1. Le contenu anonymisé (jamais de nom de patient/soignant, ni de date exacte de garde) est saisi dans `sources-cas/base-cas-cliniques.json` (référence unique).
+2. Le cas jouable est construit par `tools/construire-cas-garde.py` (helpers `std/cust/man/exam/val`), qui écrit `data/cas-<nom>.json` et met à jour `data/cas-index.json`.
+3. Contrôle : `node tools/validate-case.js`.
+4. Export Word : `NODE_PATH=$(npm root -g) node tools/exporter-base-word.js sources-cas/MEDICS_base_cas_cliniques.docx`. Le Word est un export : pour corriger, modifier le JSON (ou demander à Claude), puis régénérer.
+
+Options de moteur utiles :
+- `exclusions` sur un examen (bilan) : mots qui annulent la correspondance (ex. `"exclusions": ["thorac"]` pour que « scanner thoracique » ne valide pas le scanner cérébral).
+- `etapes.etape5_traitement.effetsMedicaments[idMedicament] = {effets:[{constante,delta,min,max}], reaction, objectifs}` : effets propres au cas (le catalogue n'est jamais modifié).
+- `objectifsAttendus` : objectifs thérapeutiques attendus ; `erreursFatales` est facultatif.
+- `interface.messages` (`traitementPartiel`, `traitementComplet`) : messages propres au cas.
+- Résultat absent des sources : mettre « non renseigné » plutôt qu'inventer une valeur. Tout contenu reste `aValider` jusqu'à relecture par un praticien.

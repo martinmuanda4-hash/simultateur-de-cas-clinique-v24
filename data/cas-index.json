@@ -9,6 +9,28 @@
       "duree": "10 minutes",
       "aLaUne": true,
       "resume": "Femme de 29 ans amenée aux urgences par sa famille : son état de conscience fléchit."
+    },
+    {
+      "id": "cas-cc001-detresse-respiratoire",
+      "fichier": "data/cas-cc001-detresse-respiratoire.json",
+      "service": "medecine-interne",
+      "titre": "Dyspnée d'installation progressive",
+      "difficulte": "Difficile",
+      "duree": "15 minutes",
+      "code": "CC-001",
+      "statut": "À corriger",
+      "resume": "Homme de 63 ans transféré pour une dyspnée d'installation progressive."
+    },
+    {
+      "id": "cas-cc002-hemiplegie-dysarthrie",
+      "fichier": "data/cas-cc002-hemiplegie-dysarthrie.json",
+      "service": "urgences",
+      "titre": "Impotence de l'hémicorps droit et dysarthrie",
+      "difficulte": "Intermédiaire",
+      "duree": "12 minutes",
+      "code": "CC-002",
+      "statut": "À corriger",
+      "resume": "Femme de 83 ans amenée par sa famille pour une impotence de l'hémicorps droit et une dysarthrie."
     }
   ]
 }

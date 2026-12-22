@@ -1,0 +1,811 @@
+{
+  "id": "cas-cc001-detresse-respiratoire",
+  "titre": "Dyspnée d'installation progressive",
+  "specialite": "Médecine Interne",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Difficile",
+    "dureeEstimee": "15 minutes",
+    "statut": "À corriger"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation et motif de consultation.",
+    "lieu": "Service des Urgences d'un hôpital universitaire",
+    "contexte": "Patient de 63 ans, transféré pour la prise en charge d'une dyspnée d'installation progressive. Amené par sa famille.",
+    "motifConsultation": "Dyspnée d'installation progressive",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Homme, 63 ans",
+      "sexe": "M",
+      "provenance": "Transféré aux urgences, accompagné de sa famille",
+      "antecedents": "À rechercher à l'anamnèse"
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patient de 63 ans, transféré pour la prise en charge d'une dyspnée d'installation progressive.",
+      "accueil": "Docteur, il n'arrive presque plus à respirer, aidez-le s'il vous plaît !",
+      "resumeHistoire": "L'histoire remonte à environ deux mois par une toux sèche, automédiquée avec de la terpine codéine sans succès. L'évolution est marquée par l'installation insidieuse d'une dyspnée, devenue dyspnée de repos avec orthopnée, une toux grasse avec expectoration blanchâtre, des crachats hémoptoïques, une fièvre vespérale et un amaigrissement d'environ 20 % du poids. Rien n'a été pris à domicile pour la dyspnée. L'aggravation motive le transfert.",
+      "recitSpontane": [
+        "duree",
+        "dyspnee",
+        "toux",
+        "fievre"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Il est très essoufflé, même au repos. Il tousse depuis longtemps et on l'a transféré ici parce qu'il allait de plus en plus mal.",
+          "note": "Dyspnée progressive, toux ancienne, aggravation motivant le transfert",
+          "aValider": true
+        },
+        {
+          "id": "dyspnee",
+          "rubrique": "symptome_dominant",
+          "sousRubrique": null,
+          "pertinence": "cle",
+          "libelle": "Dyspnée (installation, repos, position)",
+          "questionExemple": "Depuis quand est-il essoufflé ? Est-ce que ça arrive au repos ? Peut-il se coucher à plat ?",
+          "motsCles": [
+            "dyspn",
+            "essouffl",
+            "respir",
+            "souffle",
+            "orthopn",
+            "couch",
+            "a plat",
+            "oppress",
+            "etouff",
+            "haletant",
+            "manque d air"
+          ],
+          "reponse": "L'essoufflement est venu doucement, après la toux. Maintenant il est essoufflé même assis, et il ne peut plus se coucher à plat : il doit rester à moitié assis.",
+          "note": "Dyspnée progressive, de repos, avec orthopnée",
+          "aValider": true,
+          "pourquoi": "Une dyspnée de repos avec orthopnée signe la gravité. Elle fait chercher une cause pulmonaire, cardiaque ou rénale (surcharge)."
+        },
+        {
+          "id": "duree",
+          "pertinence": "cle",
+          "reponse": "La toux dure depuis environ deux mois. L'essoufflement s'est installé petit à petit, et il s'est nettement aggravé ces deux dernières semaines.",
+          "note": "Toux depuis environ 2 mois, dyspnée aggravée depuis environ 2 semaines",
+          "aValider": true,
+          "pourquoi": "Dater la toux et l'essoufflement oriente : un tableau de deux mois évoque une cause chronique (tuberculose, cancer), une aggravation récente une complication."
+        },
+        {
+          "id": "apparition",
+          "pertinence": "utile",
+          "reponse": "Tout a commencé par une toux sèche, sans raison particulière. Puis l'essoufflement est arrivé insidieusement, sans événement précis.",
+          "note": "Début par une toux sèche, essoufflement insidieux",
+          "aValider": true
+        },
+        {
+          "id": "toux",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "caracterisation",
+          "pertinence": "cle",
+          "libelle": "Toux et expectoration",
+          "questionExemple": "Comment est sa toux ? Sèche ou grasse ? Est-ce qu'il crache ? De quelle couleur ?",
+          "motsCles": [
+            "toux",
+            "tousse",
+            "crachat",
+            "expector",
+            "glaire",
+            "secretion",
+            "catarrhe"
+          ],
+          "reponse": "Au début la toux était sèche. Maintenant elle est grasse, il crache des glaires blanchâtres.",
+          "note": "Toux d'abord sèche, maintenant grasse avec expectoration blanchâtre",
+          "aValider": true,
+          "pourquoi": "Le caractère de la toux et des crachats distingue une infection, une tuberculose ou une tumeur."
+        },
+        {
+          "id": "hemoptysie",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "cle",
+          "libelle": "Crachats de sang (hémoptysie)",
+          "questionExemple": "A-t-il craché du sang ?",
+          "motsCles": [
+            "sang",
+            "hemopt",
+            "hemoptoi",
+            "rouge",
+            "sanglant",
+            "crachat de sang"
+          ],
+          "reponse": "Oui, il a craché un peu de sang à plusieurs reprises.",
+          "note": "Crachats hémoptoïques",
+          "aValider": true,
+          "pourquoi": "L'hémoptysie avec toux chronique, fièvre et amaigrissement fait évoquer en premier une tuberculose ou un cancer broncho-pulmonaire."
+        },
+        {
+          "id": "fievre",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "cle",
+          "libelle": "Fièvre (présence, horaire)",
+          "questionExemple": "Avait-il de la fièvre ? À quel moment de la journée ?",
+          "motsCles": [
+            "fievre",
+            "temperature",
+            "chaud",
+            "frissons",
+            "vesper",
+            "soir",
+            "sueurs"
+          ],
+          "reponse": "Oui, il fait de la fièvre, surtout le soir.",
+          "note": "Fièvre d'allure vespérale",
+          "aValider": true,
+          "pourquoi": "Une fièvre vespérale prolongée est évocatrice de tuberculose."
+        },
+        {
+          "id": "amaigrissement",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "cle",
+          "libelle": "Amaigrissement",
+          "questionExemple": "A-t-il maigri ? De combien ?",
+          "motsCles": [
+            "maigr",
+            "amaigr",
+            "poids",
+            "perdu du poids",
+            "fondu",
+            "anorexie",
+            "appetit"
+          ],
+          "reponse": "Oui, il a beaucoup maigri, environ un cinquième de son poids.",
+          "note": "Amaigrissement d'environ 20 % du poids",
+          "aValider": true,
+          "pourquoi": "Un amaigrissement important oriente vers une maladie chronique grave (tuberculose, cancer)."
+        },
+        {
+          "id": "automedication",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "prise_en_charge",
+          "pertinence": "cle",
+          "libelle": "Automédication et traitements reçus",
+          "questionExemple": "A-t-il pris des médicaments pour la toux ou l'essoufflement ?",
+          "motsCles": [
+            "medicament",
+            "traitement",
+            "sirop",
+            "terpine",
+            "codeine",
+            "automedic",
+            "pris quelque chose",
+            "soigne",
+            "pharmacie",
+            "pilule"
+          ],
+          "reponse": "Pour la toux, il prenait un sirop à la terpine codéinée, sans effet. Pour l'essoufflement, il n'a rien pris à la maison.",
+          "note": "Terpine codéine sans succès ; rien pour la dyspnée",
+          "aValider": true,
+          "pourquoi": "Les traitements reçus avant la consultation et leur échec guident la prise en charge."
+        },
+        {
+          "id": "contage",
+          "pertinence": "cle",
+          "reponse": "Oui, quelqu'un de très proche, dans la famille, a eu la tuberculose.",
+          "note": "Contage tuberculeux au 1er degré",
+          "aValider": true,
+          "pourquoi": "Un contact proche avec un tuberculeux est un facteur de risque majeur : il impose de chercher une tuberculose et d'isoler le patient."
+        },
+        {
+          "id": "mode_vie",
+          "pertinence": "cle",
+          "reponse": "Il fume depuis plus de quarante ans, environ dix cigarettes par jour. Il boit aussi de l'alcool, de tout type.",
+          "note": "Tabagisme > 40 ans, 10 cigarettes/j (20 paquets-années) ; alcool",
+          "aValider": true,
+          "pourquoi": "Le tabagisme (paquets-années) oriente vers un cancer broncho-pulmonaire ou une BPCO."
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Non, on ne lui connaît ni diabète ni hypertension.",
+          "note": "Pas de diabète ni d'HTA connus",
+          "aValider": true,
+          "motsCles": [
+            "hypertend",
+            "hypertension",
+            "=hta",
+            "tension",
+            "diabet",
+            "sucre",
+            "maladie connue"
+          ]
+        },
+        {
+          "id": "ains_plantes",
+          "rubrique": "antecedents",
+          "sousRubrique": "medicaments",
+          "pertinence": "utile",
+          "libelle": "AINS et plantes médicinales",
+          "questionExemple": "Prend-il des anti-inflammatoires ou des plantes médicinales ?",
+          "motsCles": [
+            "=ains",
+            "anti inflammatoire",
+            "plante",
+            "tisane",
+            "decoction",
+            "tradi",
+            "ibuprofene",
+            "diclofenac"
+          ],
+          "reponse": "Non, pas d'anti-inflammatoires ni de plantes médicinales.",
+          "note": "Pas d'AINS ni de plantes médicinales",
+          "aValider": true,
+          "pourquoi": "Les AINS et certaines plantes sont néphrotoxiques : à chercher devant une atteinte rénale."
+        },
+        {
+          "id": "allergies",
+          "pertinence": "cle",
+          "reponse": "Non, aucune allergie aux médicaments qu'on connaisse.",
+          "note": "Pas d'allergie médicamenteuse connue",
+          "aValider": true,
+          "pourquoi": "Avant d'ordonner un antibiotique, il faut exclure une allergie."
+        }
+      ],
+      "aide": "Demandez à la famille depuis quand il tousse, comment l'essoufflement a débuté, ce qu'il crache et s'il a eu un contact avec un tuberculeux."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "151/81 mmhg",
+        "frequenceCardiaque": "99 bpm",
+        "frequenceRespiratoire": "44 cpm",
+        "saturation": "66% en air ambiant"
+      },
+      "aide": "Regardez d'abord le patient et ses constantes : la saturation est très basse. Ausculter les poumons est indispensable.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "aspect_general",
+          "pertinence": "utile",
+          "resultat": "Patient lucide et cohérent, polypnéique, en détresse respiratoire, assis.",
+          "pourquoi": "L'inspection générale mesure la gravité d'emblée : détresse respiratoire, conscience conservée.",
+          "aValider": true
+        },
+        {
+          "id": "conjonctives",
+          "pertinence": "utile",
+          "resultat": "Conjonctives palpébrales moyennement colorées, conjonctives bulbaires anictériques.",
+          "pourquoi": "Une pâleur modérée oriente vers une anémie chronique ou une insuffisance rénale.",
+          "aValider": true
+        },
+        {
+          "id": "jugulaires",
+          "pertinence": "utile",
+          "pourquoi": "L'absence de turgescence jugulaire oriente contre une insuffisance cardiaque droite.",
+          "aValider": true
+        },
+        {
+          "id": "thorax_inspection",
+          "pertinence": "cle",
+          "resultat": "Thorax symétrique, avec tirage intercostal.",
+          "pourquoi": "Le tirage intercostal confirme la détresse respiratoire et son intensité.",
+          "aValider": true
+        },
+        {
+          "id": "ausc_pulmonaire",
+          "pertinence": "cle",
+          "resultat": "Râles crépitants dans les deux champs pulmonaires.",
+          "pourquoi": "Des crépitants bilatéraux orientent vers une atteinte alvéolaire diffuse : infection, œdème pulmonaire (surcharge), atteinte interstitielle.",
+          "aValider": true
+        },
+        {
+          "id": "ausc_cardiaque",
+          "pertinence": "systematique",
+          "resultat": "B1 et B2 bien audibles et réguliers, sans bruit surajouté.",
+          "aValider": true
+        },
+        {
+          "id": "abd_palpation",
+          "pertinence": "systematique",
+          "resultat": "Abdomen non ballonné, souple et dépressible, sans organomégalie.",
+          "aValider": true
+        },
+        {
+          "id": "oedemes",
+          "pertinence": "systematique",
+          "resultat": "Pas d'œdème des membres inférieurs.",
+          "aValider": true
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous en urgence ?",
+      "examensValides": {
+        "nfs": {
+          "libelle": "NFS",
+          "motsCles": [
+            "nfs",
+            "fns",
+            "hemogramme",
+            "numeration",
+            "formule sanguine",
+            "gb",
+            "leucocyte"
+          ],
+          "resultat": "Hémogramme : hémoglobine à 12 g/dL, hyperleucocytose à 14850/mm³ à prédominance neutrophile (89 %).",
+          "valeurs": [
+            {
+              "nom": "Hémoglobine",
+              "unite": "g/dL",
+              "valeur": "12",
+              "ref": "13–17"
+            },
+            {
+              "nom": "Leucocytes",
+              "unite": "/mm³",
+              "valeur": "14850",
+              "ref": "4000–10000"
+            },
+            {
+              "nom": "Polynucléaires neutrophiles",
+              "unite": "%",
+              "valeur": "89",
+              "ref": "40–75"
+            }
+          ],
+          "pourquoi": "Une hyperleucocytose à polynucléaires neutrophiles oriente vers une infection bactérienne.",
+          "aValider": true
+        },
+        "iono": {
+          "libelle": "Ionogramme sanguin",
+          "motsCles": [
+            "iono",
+            "ionogramme",
+            "potassium",
+            "kaliemie",
+            "natremie",
+            "electrolyte",
+            "calcium"
+          ],
+          "resultat": "Ionogramme : potassium à 6,71 mmol/L, sodium à 140 mmol/L, calcium à 4 mEq/L.",
+          "valeurs": [
+            {
+              "nom": "Potassium",
+              "unite": "mmol/L",
+              "valeur": "6,71",
+              "ref": "3,5–5,0"
+            },
+            {
+              "nom": "Sodium",
+              "unite": "mmol/L",
+              "valeur": "140",
+              "ref": "135–145"
+            },
+            {
+              "nom": "Calcium",
+              "unite": "mEq/L",
+              "valeur": "4",
+              "ref": "4,5–5,5"
+            }
+          ],
+          "pourquoi": "La kaliémie est capitale ici : une hyperkaliémie menace le cœur et se traite en urgence.",
+          "aValider": true
+        },
+        "creat": {
+          "libelle": "Urée et créatinine",
+          "motsCles": [
+            "uree",
+            "creatinine",
+            "creat",
+            "fonction renale",
+            "bilan renal"
+          ],
+          "resultat": "Créatinine à 8,27 mg/dL et urée à 132 mg/dL.",
+          "valeurs": [
+            {
+              "nom": "Créatinine",
+              "unite": "mg/dL",
+              "valeur": "8,27",
+              "ref": "0,7–1,3"
+            },
+            {
+              "nom": "Urée",
+              "unite": "mg/dL",
+              "valeur": "132",
+              "ref": "15–45"
+            }
+          ],
+          "pourquoi": "Une créatinine très élevée traduit une atteinte rénale sévère, qui explique l'hyperkaliémie et change les doses de médicaments.",
+          "aValider": true
+        },
+        "crp": {
+          "libelle": "CRP et procalcitonine",
+          "motsCles": [
+            "crp",
+            "procalcitonine",
+            "pct",
+            "inflammation",
+            "proteine c reactive"
+          ],
+          "resultat": "CRP à 10 mg/L, procalcitonine à 0,46 ng/mL (notée mg/dL dans la source).",
+          "valeurs": [
+            {
+              "nom": "CRP",
+              "unite": "mg/L",
+              "valeur": "10",
+              "ref": "< 5"
+            },
+            {
+              "nom": "Procalcitonine",
+              "unite": "ng/mL",
+              "valeur": "0,46",
+              "ref": "< 0,5"
+            }
+          ],
+          "pourquoi": "Ces marqueurs appuient l'hypothèse d'une infection bactérienne.",
+          "aValider": true
+        },
+        "bandelette": {
+          "libelle": "ECBU et bandelette urinaire",
+          "motsCles": [
+            "bandelette",
+            "ecbu",
+            "=bu",
+            "urines",
+            "urinaire",
+            "examen d urine"
+          ],
+          "resultat": "Bandelette urinaire : leucocytes +, nitrites +, protéines 4+.",
+          "pourquoi": "Leucocytes et nitrites orientent vers une infection urinaire (pyélonéphrite), une autre porte d'entrée possible du sepsis.",
+          "aValider": true
+        },
+        "ddimeres": {
+          "libelle": "D-dimères",
+          "motsCles": [
+            "d dimere",
+            "ddimere",
+            "dimere",
+            "embolie",
+            "phlebite"
+          ],
+          "resultat": "D-dimères à 1892,18 ng/mL.",
+          "valeurs": [
+            {
+              "nom": "D-dimères",
+              "unite": "ng/mL",
+              "valeur": "1892,18",
+              "ref": "< 500"
+            }
+          ],
+          "pourquoi": "Des D-dimères élevés sont peu spécifiques (infection, cancer, âge) : ils n'excluent pas une embolie pulmonaire mais ne la prouvent pas.",
+          "aValider": true
+        },
+        "rx_thorax": {
+          "libelle": "Radiographie du thorax",
+          "motsCles": [
+            "radio thorax",
+            "rx thorax",
+            "radiographie du thorax",
+            "radiographie thorax",
+            "telethorax",
+            "radio pulmonaire",
+            "radio des poumons",
+            "radio"
+          ],
+          "resultat": "Radiographie du thorax de face : opacités alvéolo-interstitielles bilatérales.",
+          "pourquoi": "L'atteinte bilatérale explique l'hypoxémie et oriente vers une infection diffuse, une surcharge ou une atteinte tumorale.",
+          "aValider": true
+        },
+        "ecg": {
+          "libelle": "ECG",
+          "motsCles": [
+            "ecg",
+            "electrocardiogramme",
+            "trace cardiaque",
+            "tracé cardiaque"
+          ],
+          "resultat": "ECG : onde T ample, pointue et symétrique.",
+          "pourquoi": "Des ondes T amples et pointues sont le signe ECG précoce de l'hyperkaliémie : il faut agir vite.",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [
+        {
+          "nom": "Gaz du sang (gazométrie artérielle)",
+          "motsCles": [
+            "gaz du sang",
+            "gazometrie",
+            "gds",
+            "lactate"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "malus": 0,
+          "aValider": true
+        },
+        {
+          "nom": "GeneXpert TB et ECBC",
+          "motsCles": [
+            "genexpert",
+            "gene xpert",
+            "ecbc",
+            "crachat",
+            "bk",
+            "bacille",
+            "tuberculose"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "malus": 0,
+          "aValider": true
+        },
+        {
+          "nom": "Scanner thoracique",
+          "motsCles": [
+            "scanner thoracique",
+            "tdm thoracique",
+            "scanner du thorax",
+            "scanner thorax"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "malus": 0,
+          "aValider": true
+        },
+        {
+          "nom": "Échographie rénale et vésico-prostatique",
+          "motsCles": [
+            "echographie renale",
+            "echo renale",
+            "reno vesico",
+            "echo reno",
+            "echographie reno",
+            "prostat"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "malus": 0,
+          "aValider": true
+        },
+        {
+          "nom": "Glycémie",
+          "motsCles": [
+            "glycemie",
+            "dextro",
+            "hgt"
+          ],
+          "catalogue": [
+            "glyc"
+          ],
+          "malus": 0
+        },
+        {
+          "nom": "Hémocultures",
+          "motsCles": [
+            "hemoculture",
+            "hemoc"
+          ],
+          "malus": 0
+        }
+      ],
+      "malusExamenInutile": 8,
+      "aide": "Face à une détresse respiratoire avec hypoxémie, pensez au poumon, au cœur et au rein : bilan infectieux, ionogramme avec fonction rénale, radio du thorax et ECG."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "Détresse respiratoire aiguë",
+          "points": 10,
+          "motsCles": [
+            "detresse respiratoire",
+            "insuffisance respiratoire",
+            "hypoxemie",
+            "hypoxie",
+            "drpa",
+            "sdra"
+          ]
+        },
+        {
+          "nom": "Sepsis à porte d'entrée pulmonaire (pneumonie bactérienne spécifique ou non) et/ou urinaire (pyélonéphrite)",
+          "points": 10,
+          "motsCles": [
+            "sepsis",
+            "septicemie",
+            "pneumonie",
+            "bronchopneumonie",
+            "pyelonephrite",
+            "infection pulmonaire",
+            "infection urinaire",
+            "pneumopathie",
+            "tuberculose"
+          ]
+        },
+        {
+          "nom": "Atteinte rénale aiguë compliquée d'hyperkaliémie",
+          "points": 10,
+          "motsCles": [
+            "insuffisance renale",
+            "atteinte renale",
+            "ira",
+            "hyperkaliemie",
+            "insuffisance renale aigue",
+            "ira"
+          ]
+        }
+      ],
+      "aide": "Trois problèmes : la respiration, une infection probable (poumon ou urines), et le rein avec son retentissement sur le potassium.",
+      "diagnosticsEvoques": [
+        {
+          "nom": "Cancer broncho-pulmonaire",
+          "motsCles": [
+            "cancer",
+            "tumeur",
+            "neoplasie",
+            "carcinome",
+            "broncho pulmonaire"
+          ],
+          "commentaire": "À évoquer et à exclure (tabagisme, hémoptysie, amaigrissement) : le scanner thoracique et la biopsie le trancheront, mais il n'explique pas à lui seul la détresse aiguë.",
+          "aValider": true
+        },
+        {
+          "nom": "Tuberculose pulmonaire",
+          "motsCles": [
+            "tuberculose",
+            "bk",
+            "koch"
+          ],
+          "commentaire": "Très plausible (contage, fièvre vespérale, hémoptysie, amaigrissement) : GeneXpert et isolement respiratoire.",
+          "aValider": true
+        },
+        {
+          "nom": "Embolie pulmonaire",
+          "motsCles": [
+            "embolie",
+            "ep",
+            "thrombo embolique"
+          ],
+          "commentaire": "Les D-dimères sont élevés mais peu spécifiques ici ; l'imagerie est à choisir en tenant compte du rein.",
+          "aValider": true
+        },
+        {
+          "nom": "Œdème pulmonaire (surcharge)",
+          "motsCles": [
+            "oap",
+            "oedeme pulmonaire",
+            "surcharge",
+            "insuffisance cardiaque"
+          ],
+          "commentaire": "Orthopnée, atteinte rénale et opacités bilatérales le rendent possible : échographie cardiaque et bilan de volémie.",
+          "aValider": true
+        }
+      ]
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "objectifsAttendus": [
+        "securite",
+        "cause",
+        "complications",
+        "symptomes"
+      ],
+      "traitementsObligatoires": [
+        "oxygene",
+        "antibiotique",
+        "hyperkaliemie"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Oxygénothérapie",
+          "motsCles": [
+            "oxygene",
+            "o2",
+            "masque",
+            "mhc",
+            "haute concentration",
+            "oxygenotherapie"
+          ]
+        },
+        {
+          "libelle": "Antibiothérapie",
+          "motsCles": [
+            "ceftriaxone",
+            "azithromycine",
+            "antibiotique",
+            "antibio",
+            "cefotaxime",
+            "amoxicilline",
+            "rocephine"
+          ]
+        },
+        {
+          "libelle": "Correction de l'hyperkaliémie",
+          "motsCles": [
+            "gluconate",
+            "calcium",
+            "insuline",
+            "kayexalate",
+            "resine",
+            "salbutamol",
+            "hyperkaliemie",
+            "dialyse"
+          ]
+        }
+      ],
+      "effetsMedicaments": {
+        "oxygene": {
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": 20,
+              "max": 90
+            },
+            {
+              "constante": "frequenceRespiratoire",
+              "delta": -10,
+              "min": 30
+            }
+          ],
+          "reaction": "{Pat} respire un peu mieux sous masque à haute concentration : la saturation remonte mais reste basse. Il faut réévaluer et prévoir un renfort ventilatoire."
+        },
+        "salbutamol": {
+          "objectifs": [
+            "complications"
+          ],
+          "effets": [
+            {
+              "constante": "frequenceCardiaque",
+              "delta": 8,
+              "max": 120
+            }
+          ],
+          "reaction": "Le salbutamol pousse le potassium dans les cellules ; le pouls s'accélère un peu."
+        },
+        "insuline": {
+          "objectifs": [
+            "complications"
+          ],
+          "effets": [],
+          "reaction": "L'insuline avec du glucose fait baisser le potassium. Surveillez la glycémie pendant plusieurs heures."
+        }
+      },
+      "erreursFatales": {
+        "motsCles": [
+          "chlorure de potassium",
+          "kcl",
+          "spironolactone",
+          "=ains",
+          "ibuprofene",
+          "diclofenac",
+          "aldactone"
+        ],
+        "punition": 20,
+        "message": "Erreur grave : apporter du potassium, un diurétique épargneur de potassium ou un anti-inflammatoire chez un patient en insuffisance rénale avec hyperkaliémie peut déclencher un arrêt cardiaque."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Hyperkaliémie : Ondes T amples et pointues avec un potassium à 6,71 mmol/L : protéger le cœur (calcium), faire entrer le potassium dans les cellules (insuline + glucose, salbutamol), l'éliminer (résine, diurèse, dialyse).",
+        "Détresse respiratoire : Une saturation à 66 % impose l'oxygène à haut débit, la réévaluation rapide et l'avis de réanimation.",
+        "Tuberculose : Contage, fièvre vespérale, hémoptysie et amaigrissement : rechercher le BK et isoler le patient en attendant.",
+        "Cause multiple : Pneumonie, infection urinaire, atteinte rénale et embolie sont possibles ensemble : raisonner par problèmes.",
+        "Prudence médicamenteuse : En insuffisance rénale, adapter les doses et éviter AINS et apport de potassium."
+      ]
+    }
+  },
+  "interface": {
+    "messages": {
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez qu'elle couvre la détresse respiratoire, l'infection et l'hyperkaliémie.",
+      "traitementComplet": "Prise en charge validée : oxygène, antibiothérapie et correction de l'hyperkaliémie."
+    }
+  }
+}

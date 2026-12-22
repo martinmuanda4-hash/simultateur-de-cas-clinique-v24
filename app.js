@@ -411,10 +411,10 @@ function examItemsFor(items, zoneId, toolId, config) {
 
 /** Which work-up exams of the case a free text (or a catalogue name) refers to. */
 function matchWorkup(step, text) {
-  const priority = Object.keys(step.examensValides).filter((key) =>
-    hasKeyword(text, step.examensValides[key].motsCles));
-  const acceptable = (step.examensAcceptables || []).filter((exam) =>
-    hasKeyword(text, exam.motsCles)).map((exam) => exam.nom);
+  // An exam may list "exclusions": words that cancel the match (e.g. "thorac" for a brain scan).
+  const matches = (exam) => hasKeyword(text, exam.motsCles) && !(exam.exclusions && hasKeyword(text, exam.exclusions));
+  const priority = Object.keys(step.examensValides).filter((key) => matches(step.examensValides[key]));
+  const acceptable = (step.examensAcceptables || []).filter(matches).map((exam) => exam.nom);
   return { priority, acceptable };
 }
 
@@ -2330,7 +2330,7 @@ function renderTreatment(step) {
 
   const groups = step.groupesTraitement;
   const coveredGroups = new Set();
-  const fatal = step.erreursFatales;
+  const fatal = step.erreursFatales || { motsCles: [], punition: 0, message: "" };
   const penalizedFatalInputs = new Set();
   const expectedGoals = step.objectifsAttendus || ["cause"];
   const prescribed = new Map();   // drug id -> drug
@@ -2473,12 +2473,15 @@ function renderTreatment(step) {
       shell.addMessage("warn", cfg.dejaPrescrit + " " + drug.nom);
       return;
     }
-    prescribed.set(drug.id, drug);
+    const override = (step.effetsMedicaments || {})[drug.id] || {};
+    prescribed.set(drug.id, override.objectifs ? Object.assign({}, drug, { objectifs: override.objectifs }) : drug);
     state.run.treatments.push(drug.nom);
     shell.addMessage("student", "+ " + drug.nom);
     // The patient reacts: a message in the dialogue and, when it applies, a visible change on the monitor.
-    if (drug.reaction) shell.addMessage("sim", reactionText(drug.reaction), cfg.effetTitre);
-    drug.effets.forEach(shiftVital);
+    const reaction = override.reaction !== undefined ? override.reaction : drug.reaction;
+    const effets = override.effets !== undefined ? override.effets : drug.effets;
+    if (reaction) shell.addMessage("sim", reactionText(reaction), cfg.effetTitre);
+    effets.forEach(shiftVital);
     evaluate(drug.nom + " " + drug.motsCles.join(" "), true);
     paintList();
     paintRx();

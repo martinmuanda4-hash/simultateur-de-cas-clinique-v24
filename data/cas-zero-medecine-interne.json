@@ -340,6 +340,7 @@
           "libelle": "Imagerie cérébrale",
           "groupeAlternatif": "exclusion_engagement",
           "motsCles": ["scanner", "tdm", "irm", "imagerie", "tomodensitometrie", "scan"],
+          "exclusions": ["thorac"],
           "resultat": "Pas d'effet de masse, pas de signe d'engagement cérébral.",
           "pourquoi": "Elle recherche un effet de masse ou un signe d'engagement avant la ponction lombaire, et d'éventuelles complications de la méningite.",
           "aValider": true

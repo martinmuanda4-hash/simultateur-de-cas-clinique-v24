@@ -1,0 +1,668 @@
+{
+  "id": "cas-cc002-hemiplegie-dysarthrie",
+  "titre": "Impotence de l'hémicorps droit et dysarthrie",
+  "specialite": "Neurologie",
+  "scoreInitial": 100,
+  "metadonnees": {
+    "difficulte": "Intermédiaire",
+    "dureeEstimee": "12 minutes",
+    "statut": "À corriger"
+  },
+  "regles": {
+    "penaliteAide": 2,
+    "tentativesDiagnosticAvantReponse": 3
+  },
+  "introduction": {
+    "titre": "Aperçu",
+    "description": "Les informations initiales du dossier sont disponibles : lieu de prise en charge, contexte de la consultation et motif de consultation.",
+    "lieu": "Service des Urgences d'un hôpital universitaire",
+    "contexte": "Patiente de 83 ans, amenée par sa famille pour une impotence fonctionnelle de l'hémicorps droit et une dysarthrie.",
+    "motifConsultation": "Impotence fonctionnelle de l'hémicorps droit et dysarthrie",
+    "libelles": {
+      "lieu": "Lieu de prise en charge",
+      "contexte": "Contexte de la consultation",
+      "motifConsultation": "Motif de consultation",
+      "constantes": "Constantes"
+    },
+    "patient": {
+      "identite": "Femme, 83 ans",
+      "sexe": "F",
+      "provenance": "Amenée aux urgences par sa famille",
+      "antecedents": "À rechercher à l'anamnèse"
+    }
+  },
+  "etapes": {
+    "etape1_anamnese": {
+      "titre": "Anamnèse et Histoire",
+      "presentationInitiale": "Patiente de 83 ans, amenée par sa famille pour impotence fonctionnelle de l'hémicorps droit et dysarthrie.",
+      "accueil": "Docteur, elle ne bouge plus tout le côté droit et elle parle bizarrement. Aidez-la !",
+      "resumeHistoire": "L'histoire remonte à une semaine par une impotence fonctionnelle de l'hémicorps droit et une dysarthrie. Elle a été traitée à domicile comme un AVC, avec Cervoline buvable, rosuvastatine 10 mg, aspirine 100 mg et paracétamol 1000 mg. La persistance des signes motive la consultation à l'hôpital. Pas de fièvre, de céphalées, de vomissements ni de troubles mictionnels.",
+      "recitSpontane": [
+        "duree",
+        "deficit",
+        "automedication"
+      ],
+      "elements": [
+        {
+          "id": "motif",
+          "pertinence": "cle",
+          "reponse": "Elle ne peut plus bouger le côté droit, le bras et la jambe, et sa parole est pâteuse. On l'amène parce que ça ne passe pas.",
+          "note": "Impotence de l'hémicorps droit et parole pâteuse",
+          "aValider": true
+        },
+        {
+          "id": "deficit",
+          "rubrique": "symptome_dominant",
+          "sousRubrique": null,
+          "pertinence": "cle",
+          "libelle": "Déficit moteur et trouble de la parole",
+          "questionExemple": "Que se passe-t-il exactement ? Quel côté ne bouge plus ? Comment parle-t-elle ?",
+          "motsCles": [
+            "bouge",
+            "bras",
+            "jambe",
+            "cote droit",
+            "paralys",
+            "faible",
+            "force",
+            "dysarthr",
+            "parle",
+            "parole",
+            "langage",
+            "comprend",
+            "bouche",
+            "visage",
+            "face",
+            "deficit"
+          ],
+          "reponse": "Tout le côté droit est mou : elle ne lève plus le bras ni la jambe. Elle parle de façon pâteuse, on la comprend mal.",
+          "note": "Hémicorps droit déficitaire, dysarthrie",
+          "aValider": true,
+          "pourquoi": "Un déficit moteur d'un côté associé à un trouble de la parole d'apparition récente évoque d'abord un AVC."
+        },
+        {
+          "id": "duree",
+          "pertinence": "cle",
+          "reponse": "Ça fait une semaine.",
+          "note": "Évolution depuis une semaine",
+          "aValider": true,
+          "pourquoi": "La date de début décide des traitements possibles : au-delà de quelques heures, la thrombolyse n'est plus indiquée."
+        },
+        {
+          "id": "apparition",
+          "pertinence": "cle",
+          "reponse": "On l'a trouvée comme ça. On ne sait pas exactement à quelle heure ça a commencé, ni si c'était d'un coup.",
+          "note": "Début exact non connu",
+          "aValider": true,
+          "pourquoi": "L'heure de début et le mode d'installation (brutal ou progressif) orientent vers un AVC et conditionnent le traitement."
+        },
+        {
+          "id": "atcd_medicaux",
+          "pertinence": "cle",
+          "reponse": "Oui, elle est hypertendue depuis plus de trente ans, mais elle est suivie de façon irrégulière. Elle n'est pas connue diabétique.",
+          "note": "HTA connue depuis 30 ans, suivi irrégulier ; pas de diabète",
+          "aValider": true,
+          "motsCles": [
+            "hypertend",
+            "hypertension",
+            "=hta",
+            "tension",
+            "diabet",
+            "sucre",
+            "maladie connue"
+          ],
+          "pourquoi": "L'HTA mal contrôlée est le premier facteur de risque d'AVC."
+        },
+        {
+          "id": "medicaments_habituels",
+          "pertinence": "cle",
+          "reponse": "Elle prend du Vasocar-T, 10/40 mg, mais pas régulièrement.",
+          "note": "Vasocar-T 10/40 mg, prise irrégulière",
+          "aValider": true,
+          "pourquoi": "Une prise irrégulière du traitement antihypertenseur explique un mauvais contrôle tensionnel."
+        },
+        {
+          "id": "automedication",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "prise_en_charge",
+          "pertinence": "cle",
+          "libelle": "Traitements reçus avant la consultation",
+          "questionExemple": "A-t-elle déjà reçu un traitement ? Lesquels ?",
+          "motsCles": [
+            "medicament",
+            "traitement",
+            "cervoline",
+            "aspirine",
+            "statine",
+            "rosuvastatine",
+            "paracetamol",
+            "doliprane",
+            "domicile",
+            "soigne",
+            "pris"
+          ],
+          "reponse": "À la maison on l'a soignée comme un AVC : Cervoline buvable, rosuvastatine 10 mg, aspirine 100 mg et paracétamol 1000 mg.",
+          "note": "Traitée à domicile comme un AVC : Cervoline, rosuvastatine, aspirine 100 mg, paracétamol",
+          "aValider": true,
+          "pourquoi": "Une aspirine prise sans imagerie est risquée si l'AVC est hémorragique : il faut connaître ce qui a été donné."
+        },
+        {
+          "id": "mode_vie",
+          "pertinence": "utile",
+          "reponse": "Elle ne boit pas d'alcool et n'a jamais fumé.",
+          "note": "Pas d'alcool, pas de tabac",
+          "aValider": true
+        },
+        {
+          "id": "allergies",
+          "pertinence": "cle",
+          "reponse": "Non, on ne lui connaît aucune allergie.",
+          "note": "Pas d'allergie médicamenteuse connue",
+          "aValider": true
+        },
+        {
+          "id": "fievre",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Fièvre",
+          "questionExemple": "A-t-elle de la fièvre ?",
+          "motsCles": [
+            "fievre",
+            "temperature",
+            "chaud",
+            "frissons"
+          ],
+          "reponse": "Non, pas de fièvre.",
+          "note": "Pas de fièvre",
+          "aValider": true
+        },
+        {
+          "id": "cephalees",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Maux de tête",
+          "questionExemple": "Se plaint-elle de maux de tête ?",
+          "motsCles": [
+            "cephal",
+            "tete",
+            "migraine",
+            "mal a la tete"
+          ],
+          "reponse": "Non, elle n'a pas de maux de tête.",
+          "note": "Pas de céphalées",
+          "aValider": true,
+          "pourquoi": "Des céphalées brutales feraient craindre une hémorragie."
+        },
+        {
+          "id": "vomissements",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Vomissements",
+          "questionExemple": "A-t-elle vomi ?",
+          "motsCles": [
+            "vomi",
+            "nausee",
+            "vomissement"
+          ],
+          "reponse": "Non, pas de vomissements.",
+          "note": "Pas de vomissements",
+          "aValider": true
+        },
+        {
+          "id": "mictionnels",
+          "rubrique": "histoire_maladie",
+          "sousRubrique": "associes",
+          "pertinence": "utile",
+          "libelle": "Troubles urinaires",
+          "questionExemple": "Des difficultés ou des douleurs pour uriner ?",
+          "motsCles": [
+            "urine",
+            "uriner",
+            "miction",
+            "pipi",
+            "vessie",
+            "brule"
+          ],
+          "reponse": "Non, pas de problème pour uriner.",
+          "note": "Pas de troubles mictionnels",
+          "aValider": true
+        }
+      ],
+      "aide": "Demandez depuis quand, quel côté est touché, les antécédents (tension) et ce qui a déjà été donné à la maison."
+    },
+    "etape2_examen_physique": {
+      "titre": "Examen clinique et bilan",
+      "constantes": {
+        "tension": "195/87 mmhg",
+        "frequenceCardiaque": "110 bpm",
+        "frequenceRespiratoire": "20 cpm",
+        "saturation": "99% en air ambiant",
+        "temperature": "36,4 °C",
+        "glycemieCapillaire": "100 mg/dl"
+      },
+      "aide": "Tension très élevée et tachycardie. Pensez à l'état d'hydratation et à un examen neurologique complet : Glasgow, nuque, force, nerfs crâniens, langage.",
+      "malusSiOubli": 10,
+      "manoeuvres": [
+        {
+          "id": "aspect_general",
+          "pertinence": "utile",
+          "resultat": "Patiente lucide et cohérente, dysarthrique, afébrile.",
+          "pourquoi": "L'inspection générale apprécie la conscience et la gravité d'emblée.",
+          "aValider": true
+        },
+        {
+          "id": "hydratation",
+          "pertinence": "cle",
+          "resultat": "Langue et muqueuse buccale peu humides, plis cutanés pâteux : déshydratation.",
+          "pourquoi": "La déshydratation est un facteur aggravant (ACSOS) à corriger dans un AVC.",
+          "aValider": true
+        },
+        {
+          "id": "conjonctives",
+          "pertinence": "systematique",
+          "resultat": "Conjonctives palpébrales moyennement colorées, bulbaires anictériques.",
+          "aValider": true
+        },
+        {
+          "id": "pouls",
+          "pertinence": "utile",
+          "resultat": "Pouls rapide à 110 par minute.",
+          "pourquoi": "Une tachycardie impose de chercher une fibrillation atriale, cause fréquente d'AVC embolique.",
+          "aValider": true
+        },
+        {
+          "id": "ausc_cardiaque",
+          "pertinence": "utile",
+          "resultat": "Bruits cardiaques audibles et réguliers, tachycardie à 110 par minute.",
+          "pourquoi": "L'auscultation cardiaque cherche un souffle ou une arythmie source d'embolie.",
+          "aValider": true
+        },
+        {
+          "id": "ausc_pulmonaire",
+          "pertinence": "systematique",
+          "resultat": "Murmure vésiculaire pur, patiente eupnéique à 20 cycles par minute.",
+          "aValider": true
+        },
+        {
+          "id": "thorax_inspection",
+          "pertinence": "systematique",
+          "resultat": "Thorax symétrique, de bonne ampliation.",
+          "aValider": true
+        },
+        {
+          "id": "abd_palpation",
+          "pertinence": "systematique",
+          "resultat": "Abdomen souple, indolore, sans organomégalie.",
+          "aValider": true
+        },
+        {
+          "id": "oedemes",
+          "pertinence": "systematique",
+          "resultat": "Membres inférieurs eutrophiques, sans œdème.",
+          "aValider": true
+        },
+        {
+          "id": "glasgow",
+          "pertinence": "cle",
+          "resultat": "Score de Glasgow à 15/15 : yeux ouverts spontanément, réponse verbale adaptée, ordres simples exécutés.",
+          "pourquoi": "Le Glasgow chiffre la conscience et sert de référence pour la surveillance.",
+          "aValider": true
+        },
+        {
+          "id": "pupilles",
+          "pertinence": "utile",
+          "resultat": "Pupilles isocores et réactives à la lumière.",
+          "pourquoi": "L'asymétrie pupillaire signerait une atteinte du tronc ou un engagement.",
+          "aValider": true
+        },
+        {
+          "id": "raideur_nuque",
+          "pertinence": "cle",
+          "resultat": "Nuque souple, pas de raideur méningée.",
+          "pourquoi": "L'absence de raideur de nuque écarte un syndrome méningé (méningite, hémorragie méningée).",
+          "aValider": true
+        },
+        {
+          "id": "kernig",
+          "pertinence": "utile",
+          "pourquoi": "Absent : pas de signe méningé.",
+          "aValider": true
+        },
+        {
+          "id": "motricite",
+          "pertinence": "cle",
+          "resultat": "Hémiplégie flasque droite : mouvement impossible au bras et à la jambe droits, côté gauche normal.",
+          "pourquoi": "Le déficit moteur unilatéral localise la lésion dans l'hémisphère gauche.",
+          "aValider": true
+        },
+        {
+          "id": "nerfs_craniens",
+          "pertinence": "cle",
+          "resultat": "Paralysie faciale inférieure droite, du même côté que l'hémiplégie (de type central).",
+          "pourquoi": "Une paralysie faciale inférieure homolatérale à l'hémiplégie est de type central : elle confirme une lésion cérébrale.",
+          "aValider": true
+        },
+        {
+          "id": "langage",
+          "pertinence": "cle",
+          "resultat": "Dysarthrie : la parole est pâteuse et peu articulée.",
+          "pourquoi": "La dysarthrie accompagne l'atteinte du territoire cérébral concerné.",
+          "aValider": true
+        },
+        {
+          "id": "tonus",
+          "pertinence": "utile",
+          "resultat": "Hypotonie du côté droit (hémiplégie flasque).",
+          "pourquoi": "Le tonus est flasque au début d'une atteinte cérébrale aiguë, puis devient spastique.",
+          "aValider": true
+        }
+      ]
+    },
+    "etape3_paraclinique": {
+      "titre": "Bilan Paraclinique",
+      "question": "Quels examens complémentaires demandez-vous en urgence ?",
+      "examensValides": {
+        "imagerie_cerebrale": {
+          "libelle": "Imagerie cérébrale (scanner)",
+          "motsCles": [
+            "scanner",
+            "tdm",
+            "irm",
+            "imagerie cerebrale",
+            "tomodensitometrie",
+            "scanner cerebral"
+          ],
+          "resultat": "Scanner cérébral réalisé : le résultat n'est pas renseigné dans le compte rendu source. À ce stade l'hémorragie n'est pas exclue.",
+          "pourquoi": "L'imagerie cérébrale est l'examen clé : elle distingue AVC ischémique et hémorragique avant tout antiagrégant ou anticoagulant.",
+          "aValider": true
+        },
+        "ecg": {
+          "libelle": "ECG",
+          "motsCles": [
+            "ecg",
+            "electrocardiogramme",
+            "trace cardiaque",
+            "tracé cardiaque"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "pourquoi": "Devant une tachycardie et un AVC, l'ECG cherche une fibrillation atriale.",
+          "aValider": true
+        }
+      },
+      "examensAcceptables": [
+        {
+          "nom": "Glycémie capillaire",
+          "motsCles": [
+            "glycemie",
+            "dextro",
+            "hgt"
+          ],
+          "resultat": "Glycémie capillaire déjà réalisée : 100 mg/dL.",
+          "malus": 0
+        },
+        {
+          "nom": "NFS et ionogramme",
+          "motsCles": [
+            "nfs",
+            "fns",
+            "hemogramme",
+            "iono",
+            "ionogramme",
+            "creatinine",
+            "uree",
+            "fonction renale"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "malus": 0,
+          "aValider": true
+        },
+        {
+          "nom": "Bilan lipidique",
+          "motsCles": [
+            "lipidogramme",
+            "lipide",
+            "cholesterol",
+            "bilan lipidique"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "malus": 0,
+          "aValider": true
+        },
+        {
+          "nom": "Écho-Doppler des troncs supra-aortiques",
+          "motsCles": [
+            "doppler",
+            "tsa",
+            "troncs supra",
+            "echo doppler",
+            "carotide"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "malus": 0,
+          "aValider": true
+        },
+        {
+          "nom": "Holter ECG",
+          "motsCles": [
+            "holter"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "malus": 0,
+          "aValider": true
+        },
+        {
+          "nom": "Échographie cardiaque",
+          "motsCles": [
+            "echographie cardiaque",
+            "echo coeur",
+            "echocardio",
+            "echo cardiaque"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "malus": 0,
+          "aValider": true
+        },
+        {
+          "nom": "Bandelette urinaire",
+          "motsCles": [
+            "bandelette",
+            "ecbu",
+            "=bu",
+            "urines"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "malus": 0,
+          "aValider": true
+        },
+        {
+          "nom": "Fond d'œil",
+          "motsCles": [
+            "fond d oeil",
+            "fond oeil",
+            "fo"
+          ],
+          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "malus": 0,
+          "aValider": true
+        }
+      ],
+      "malusExamenInutile": 8,
+      "aide": "Avant de choisir un traitement antithrombotique, quelle image faut-il avoir vue ? Pensez aussi au cœur (rythme) à cause de la tachycardie."
+    },
+    "etape4_diagnostic": {
+      "titre": "Poser le Diagnostic",
+      "question": "Quels sont vos diagnostics ? Un diagnostic par ligne.",
+      "diagnosticsAttendus": [
+        {
+          "nom": "AVC ischémique probable (thrombose athéroscléreuse), hémorragie non exclue",
+          "points": 10,
+          "motsCles": [
+            "avc",
+            "accident vasculaire",
+            "ischemique",
+            "ischemie",
+            "infarctus cerebral",
+            "hemiplegie vasculaire",
+            "thrombose"
+          ]
+        },
+        {
+          "nom": "Hypertension artérielle, a priori essentielle",
+          "points": 5,
+          "motsCles": [
+            "hta",
+            "hypertension",
+            "hypertendue"
+          ]
+        },
+        {
+          "nom": "Déshydratation mixte modérée (facteur aggravant)",
+          "points": 5,
+          "motsCles": [
+            "deshydratation",
+            "deshydrate",
+            "acsos",
+            "hypovolemie"
+          ]
+        }
+      ],
+      "aide": "Un déficit focal brutal chez une hypertendue : quel est le diagnostic principal, et quel terrain et quel facteur aggravant faut-il aussi nommer ?",
+      "diagnosticsEvoques": [
+        {
+          "nom": "AVC hémorragique",
+          "motsCles": [
+            "hemorragique",
+            "hematome",
+            "hemorragie cerebrale"
+          ],
+          "commentaire": "Non exclu tant que le scanner n'est pas interprété : c'est pourquoi on retarde l'antiagrégant.",
+          "aValider": true
+        },
+        {
+          "nom": "Hypoglycémie",
+          "motsCles": [
+            "hypoglycemie"
+          ],
+          "commentaire": "Écartée : la glycémie capillaire est à 100 mg/dL.",
+          "aValider": true
+        },
+        {
+          "nom": "Méningite ou encéphalite",
+          "motsCles": [
+            "meningite",
+            "encephalite",
+            "meningo"
+          ],
+          "commentaire": "Peu probable : pas de fièvre, nuque souple, pas de signe méningé.",
+          "aValider": true
+        },
+        {
+          "nom": "Tumeur cérébrale",
+          "motsCles": [
+            "tumeur",
+            "cancer",
+            "metastase"
+          ],
+          "commentaire": "Possible en principe, mais l'âge, l'HTA ancienne et le tableau focal vasculaire orientent d'abord vers un AVC.",
+          "aValider": true
+        }
+      ]
+    },
+    "etape5_traitement": {
+      "titre": "Prise en Charge Thérapeutique",
+      "objectifsAttendus": [
+        "hemodynamique",
+        "prevention"
+      ],
+      "traitementsObligatoires": [
+        "antiagregant",
+        "statine",
+        "hydratation"
+      ],
+      "groupesTraitement": [
+        {
+          "libelle": "Antiagrégant plaquettaire (après exclusion d'une hémorragie)",
+          "motsCles": [
+            "aspirine",
+            "kardegic",
+            "clopidogrel",
+            "antiagregant",
+            "acide acetylsalicylique"
+          ]
+        },
+        {
+          "libelle": "Statine (prévention secondaire)",
+          "motsCles": [
+            "rosuvastatine",
+            "atorvastatine",
+            "statine",
+            "crestor",
+            "tahor"
+          ]
+        },
+        {
+          "libelle": "Correction de la déshydratation",
+          "motsCles": [
+            "serum",
+            "physiologique",
+            "nacl",
+            "perfusion",
+            "hydratation",
+            "remplissage",
+            "ringer",
+            "rehydratation"
+          ]
+        }
+      ],
+      "effetsMedicaments": {
+        "nacl": {
+          "objectifs": [
+            "hemodynamique"
+          ],
+          "effets": [
+            {
+              "constante": "frequenceCardiaque",
+              "delta": -15,
+              "min": 85
+            }
+          ],
+          "reaction": "{Pat} est mieux hydratée : la tachycardie diminue. Surveillez la tension et la respiration chez une patiente de 83 ans."
+        }
+      },
+      "erreursFatales": {
+        "motsCles": [
+          "nicardipine",
+          "loxen",
+          "labetalol",
+          "trandate",
+          "nifedipine",
+          "captopril",
+          "urapidil",
+          "alteplase",
+          "thrombolyse"
+        ],
+        "punition": 15,
+        "message": "Erreur grave : faire baisser la tension activement ou thrombolyser une semaine après le début, sans scanner, expose à l'extension de l'infarctus ou à une hémorragie. Ici la tension est respectée (expectative armée)."
+      }
+    },
+    "etape6_debriefing": {
+      "titre": "Débriefing Pédagogique",
+      "pointsCles": [
+        "Imagerie d'abord : Le scanner cérébral précède tout antiagrégant ou anticoagulant, car une hémorragie n'est pas exclue.",
+        "Tension : Dans l'AVC ischémique, on respecte la tension (expectative armée) : une baisse brutale diminue la perfusion cérébrale.",
+        "ACSOS : Corriger la déshydratation, la fièvre, l'hypoglycémie et l'hypoxie : ils aggravent la souffrance cérébrale.",
+        "Prévention secondaire : Antiagrégant (après imagerie), statine, contrôle de l'HTA, recherche d'une fibrillation atriale.",
+        "Sécurité : Test de déglutition avant toute prise orale devant une dysarthrie."
+      ]
+    }
+  },
+  "interface": {
+    "messages": {
+      "traitementPartiel": "Prise en charge incomplète. Vérifiez qu'elle couvre la prévention secondaire et la correction de la déshydratation.",
+      "traitementComplet": "Prise en charge validée : antiagrégant, statine et correction de la déshydratation."
+    }
+  }
+}

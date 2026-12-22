@@ -264,6 +264,7 @@ window.QuizUI = (function () {
     root.append(all);
 
     const list = el("div", "quiz-subjects");
+    const emptyList = el("div", "quiz-subjects");
     subjects.forEach((d) => {
       const fold = el("details", "quiz-subject" + (quiz.domaine === d.domaine ? " on" : ""));
       fold.open = quiz.deptOpen === d.domaine || quiz.domaine === d.domaine;
@@ -274,11 +275,12 @@ window.QuizUI = (function () {
       const fill = el("span", "quiz-bar-fill tone-b3");
       fill.style.width = Math.min(100, Math.round((100 * d.total) / d.objectif)) + "%";
       track.append(fill);
-      summary.append(head, track, el("span", "quiz-dept-sub", d.total === 0 ? text.matiereVide : text.deptDetail.replace("{vues}", d.seen).replace("{maitrisees}", d.mastered).replace("{dues}", d.due)));
+      summary.append(head);
       fold.append(summary);
       fold.addEventListener("toggle", () => { if (fold.open) quiz.deptOpen = d.domaine; else if (quiz.deptOpen === d.domaine) quiz.deptOpen = null; });
 
       const body = el("div", "quiz-subject-body");
+      body.append(track, el("span", "quiz-dept-sub", d.total === 0 ? text.matiereVide : text.deptDetail.replace("{vues}", d.seen).replace("{maitrisees}", d.mastered).replace("{dues}", d.due)));
       const counts = new Map();
       quiz.bank.questions.filter((q) => Engine.domainOf(q) === d.domaine).forEach((q) => counts.set(q.theme, (counts.get(q.theme) || 0) + 1));
       const chips = el("div", "quiz-chips");
@@ -297,9 +299,15 @@ window.QuizUI = (function () {
       });
       body.append(chips);
       fold.append(body);
-      list.append(fold);
+      (d.total === 0 && quiz.domaine !== d.domaine ? emptyList : list).append(fold);
     });
-    root.append(list, el("p", "quiz-note", text.deptNote));
+    root.append(list);
+    if (emptyList.children.length) {
+      const soon = el("details", "quiz-subject quiz-soon");
+      soon.append(el("summary", "quiz-subject-summary", text.matieresVides.replace("{n}", String(emptyList.children.length))), emptyList);
+      root.append(soon);
+    }
+    root.append(el("p", "quiz-note", text.deptNote));
   }
 
   /** Back to the main menu of the app (showHome of app.js). */

@@ -59,6 +59,7 @@ const state = {
 
 const SAVE_KEY = "medics:case-save:v1";
 const LEARN_KEY = "medics:learn";
+const SAVE_MAX_AGE_MS = 2 * 60 * 60 * 1000;
 
 function storeGet(key) {
   try { return localStorage.getItem(key); } catch (error) { return null; }
@@ -149,6 +150,8 @@ function readSave() {
     const save = JSON.parse(raw);
     if (!save || save.v !== 1 || !save.run || typeof save.stepIndex !== "number") return null;
     if (!state.index || !state.index.cas.some((entry) => entry.id === save.id)) return null;
+    // A case left for more than 2 hours is no longer offered (it would only crowd the screen).
+    if (!save.savedAt || Date.now() - save.savedAt > SAVE_MAX_AGE_MS) { clearSave(); return null; }
     return save;
   } catch (error) { return null; }
 }

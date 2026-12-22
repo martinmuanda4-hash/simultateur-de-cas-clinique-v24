@@ -2016,6 +2016,7 @@
     "matieres": "Matières",
     "toutesMatieres": "Toutes les matières",
     "toutLaMatiere": "Toute la matière",
+    "matieresVides": "{n} matières sans question pour l'instant",
     "matiereVide": "Aucune question pour l'instant",
     "deptDetail": "{vues} vues · {maitrisees} maîtrisées · {dues} à revoir",
     "deptNote": "Questions écrites sur l'objectif. « Maîtrisées » = boîte 4, 5 ou acquise. Touchez une matière pour la déplier, puis choisissez un thème (ou toute la matière) pour réviser seulement cela.",

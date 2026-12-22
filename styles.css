@@ -1253,3 +1253,9 @@ body.no-scroll { overflow: hidden; }
 .onb-switch{width:42px;height:24px;border-radius:999px;background:#22D3EE;position:relative}
 .onb-switch::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#0A0D2C}
 .voice-btn.voice-on { border-color: var(--emerald); color: var(--emerald); }
+.quiz-subject-summary { padding: 10px 24px 10px 0; min-height: 44px; justify-content: center; }
+.quiz-subject-body { display: flex; flex-direction: column; gap: 6px; }
+.quiz-soon .quiz-subjects { padding-top: 6px; }
+.quiz-soon > .quiz-subject-summary { font-weight: 700; color: var(--muted); }
+.resume-card { padding: 10px 12px; gap: 4px; }
+.resume-actions .btn { min-height: 40px; padding-top: 6px; padding-bottom: 6px; }

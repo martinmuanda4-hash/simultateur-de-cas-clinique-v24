@@ -575,7 +575,9 @@
   /* Choosing the next question                                          */
   /* ------------------------------------------------------------------ */
 
-  const domainOf = (question) => question.domaine || "Autre";
+  // Questions imported without a department: some themes obviously belong to a big subject.
+  const THEME_DOMAIN = { "Squelette": "Anatomie", "Épaule": "Anatomie", "Articulations": "Anatomie", "Membre inférieur": "Anatomie", "Membre supérieur": "Anatomie" };
+  const domainOf = (question) => question.domaine || THEME_DOMAIN[question.theme] || "Autre";
 
   function inScope(question, theme, domaine) {
     return (!theme || question.theme === theme) && (!domaine || domainOf(question) === domaine);
@@ -684,15 +686,16 @@
   /* ------------------------------------------------------------------ */
 
   const PERSO_FIRST_ID = 100000;
+  const EXTRA_SUBJECTS = ["Anatomie", "Physiologie"]; // shown in the subject list even when empty
   const JURY_DEPARTMENTS = ["Neuropsychiatrie", "Pédiatrie", "Gynéco-obstétrique", "Chirurgie", "Médecine interne", "Sémiologie", "Pharmacologie"];
-  const DEFAULT_OBJECTIFS = { "Pharmacologie": 100 }; // branche d'appoint : cible plus modeste que les jurys
+  const DEFAULT_OBJECTIFS = { "Pharmacologie": 100, "Anatomie": 100, "Physiologie": 100 }; // branche d'appoint : cible plus modeste que les jurys
 
   /** Per department: questions written, seen at least once, mastered (box 4-5 or acquired), due today. */
   function domainStats(bank, now, settings) {
     const config = normalizeSettings(settings);
     const today = toDateString(now);
     const map = new Map();
-    JURY_DEPARTMENTS.forEach((name) => map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifs[name] || DEFAULT_OBJECTIFS[name] || config.objectifParDomaine }));
+    JURY_DEPARTMENTS.concat(EXTRA_SUBJECTS).forEach((name) => map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifs[name] || DEFAULT_OBJECTIFS[name] || config.objectifParDomaine }));
     bank.questions.forEach((q) => {
       const name = domainOf(q);
       if (!map.has(name)) map.set(name, { domaine: name, total: 0, seen: 0, mastered: 0, due: 0, objectif: config.objectifs[name] || DEFAULT_OBJECTIFS[name] || config.objectifParDomaine });
@@ -1051,7 +1054,7 @@
     normalizeSettings, validateQuizFile, resolveView, variantView, buildEdit, applyEdits, suggestSelfAssessment, MIX, gradeFill, gradeAssociation, VARIANT_ORDER,
     newProgress, applyAnswer, isNew, isDue,
     mergeQuiz, removeQuestions, buildBackup, parseBackup,
-    answeredToday, agenda, scheduleDate, domainStats, errorsToday, juryPick, makePersoQuestion, exportPerso, migratePerso, PERSO_FIRST_ID, JURY_DEPARTMENTS, domainOf, dueQuestions, newQuestions, pickNext,
+    answeredToday, agenda, scheduleDate, domainStats, errorsToday, juryPick, makePersoQuestion, exportPerso, migratePerso, PERSO_FIRST_ID, JURY_DEPARTMENTS, EXTRA_SUBJECTS, domainOf, dueQuestions, newQuestions, pickNext,
     themesOf, computeStats, detectKeyPoints, keywordMatches, normalizeText, shouldNotify, buildReminderItems, summarizeReminderItems
   };
 });

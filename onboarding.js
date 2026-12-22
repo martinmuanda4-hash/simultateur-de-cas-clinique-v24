@@ -81,6 +81,15 @@
       box.append(chat, choices, idea, bar);
       return box;
     },
+    apprentissage(v) {
+      const box = el("div", "onb-phone");
+      const row = el("div", "onb-toggle");
+      row.append(el("b", "", v.reglage), el("span", "onb-switch"));
+      const hint = bubble("sim", v.indice);
+      const fix = el("div", "onb-idea", v.correction);
+      box.append(row, hint, fix, el("div", "onb-legend", v.legende));
+      return box;
+    },
     revision(v) {
       const box = el("div", "onb-phone");
       const card = el("div", "onb-qcard");

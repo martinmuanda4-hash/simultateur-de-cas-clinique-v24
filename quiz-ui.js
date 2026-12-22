@@ -246,51 +246,60 @@ window.QuizUI = (function () {
       root.append(strip, el("p", "quiz-note", text.calendrierNote));
     }
 
-    // Departments (folded): questions written (target), seen, mastered
+    // Subjects: big subjects, each unfolding into its themes
     const deptStats = Engine.domainStats({ questions: quiz.bank.questions, progress: quiz.bank.progress }, now(), quiz.bank.settings);
-    const fold = el("details", "quiz-fold");
-    fold.open = quiz.deptOpen === true;
-    fold.addEventListener("toggle", () => { quiz.deptOpen = fold.open; });
-    const totalWritten = deptStats.reduce((n, d) => n + d.total, 0);
-    const totalTarget = deptStats.filter((d) => d.total > 0 || Engine.JURY_DEPARTMENTS.includes(d.domaine)).reduce((n, d) => n + d.objectif, 0);
-    fold.append(el("summary", "quiz-fold-summary", quiz.domaine
-      ? text.departementActif.replace("{nom}", quiz.domaine)
-      : text.departements + " · " + totalWritten + "/" + totalTarget));
-    const deptList = el("div", "quiz-depts");
-    deptStats.forEach((d) => {
-      if (d.total === 0 && !Engine.JURY_DEPARTMENTS.includes(d.domaine)) return;
-      const card = el("button", "quiz-dept" + (quiz.domaine === d.domaine ? " on" : ""));
-      card.type = "button";
-      card.setAttribute("aria-pressed", quiz.domaine === d.domaine ? "true" : "false");
+    const shown = (d) => d.total > 0 || Engine.JURY_DEPARTMENTS.includes(d.domaine) || Engine.EXTRA_SUBJECTS.includes(d.domaine);
+    const order = Engine.JURY_DEPARTMENTS.concat(Engine.EXTRA_SUBJECTS);
+    const rank = (name) => { const k = order.indexOf(name); return k < 0 ? (name === "Autre" ? 999 : 500) : k; };
+    const subjects = deptStats.filter(shown).sort((a, b) => rank(a.domaine) - rank(b.domaine));
+    const totalWritten = subjects.reduce((n, d) => n + d.total, 0);
+    const totalTarget = subjects.reduce((n, d) => n + d.objectif, 0);
+
+    root.append(el("h2", "home-section", text.matieres + " · " + totalWritten + "/" + totalTarget));
+    const select = (domaine, theme) => { quiz.domaine = domaine; quiz.theme = theme; quiz.deptOpen = domaine; showQuizHome(); };
+    const all = el("button", "quiz-chip quiz-all" + (!quiz.domaine ? " on" : ""), text.toutesMatieres);
+    all.type = "button";
+    all.setAttribute("aria-pressed", !quiz.domaine ? "true" : "false");
+    all.addEventListener("click", () => select(null, null));
+    root.append(all);
+
+    const list = el("div", "quiz-subjects");
+    subjects.forEach((d) => {
+      const fold = el("details", "quiz-subject" + (quiz.domaine === d.domaine ? " on" : ""));
+      fold.open = quiz.deptOpen === d.domaine || quiz.domaine === d.domaine;
+      const summary = el("summary", "quiz-subject-summary");
       const head = el("span", "quiz-dept-head");
       head.append(el("strong", null, d.domaine), el("span", "quiz-dept-count", d.total + "/" + d.objectif));
       const track = el("span", "quiz-bar-track");
       const fill = el("span", "quiz-bar-fill tone-b3");
       fill.style.width = Math.min(100, Math.round((100 * d.total) / d.objectif)) + "%";
       track.append(fill);
-      const sub = el("span", "quiz-dept-sub", text.deptDetail.replace("{vues}", d.seen).replace("{maitrisees}", d.mastered).replace("{dues}", d.due));
-      card.append(head, track, sub);
-      card.addEventListener("click", () => { quiz.domaine = quiz.domaine === d.domaine ? null : d.domaine; quiz.theme = null; showQuizHome(); });
-      deptList.append(card);
-    });
-    fold.append(deptList, el("p", "quiz-note", text.deptNote));
-    root.append(fold);
+      summary.append(head, track, el("span", "quiz-dept-sub", d.total === 0 ? text.matiereVide : text.deptDetail.replace("{vues}", d.seen).replace("{maitrisees}", d.mastered).replace("{dues}", d.due)));
+      fold.append(summary);
+      fold.addEventListener("toggle", () => { if (fold.open) quiz.deptOpen = d.domaine; else if (quiz.deptOpen === d.domaine) quiz.deptOpen = null; });
 
-    // Optional theme filter
-    const themes = Engine.themesOf(quiz.bank, quiz.domaine);
-    if (themes.length > 1) {
-      root.append(el("h2", "home-section", text.filtreTheme));
+      const body = el("div", "quiz-subject-body");
+      const counts = new Map();
+      quiz.bank.questions.filter((q) => Engine.domainOf(q) === d.domaine).forEach((q) => counts.set(q.theme, (counts.get(q.theme) || 0) + 1));
       const chips = el("div", "quiz-chips");
-      [[null, text.tousThemes]].concat(themes.map((t) => [t, t])).forEach(([value, label]) => {
-        const chip = el("button", "quiz-chip" + (quiz.theme === value ? " on" : ""), label);
+      const whole = el("button", "quiz-chip" + (quiz.domaine === d.domaine && !quiz.theme ? " on" : ""), text.toutLaMatiere);
+      whole.type = "button";
+      whole.setAttribute("aria-pressed", quiz.domaine === d.domaine && !quiz.theme ? "true" : "false");
+      whole.addEventListener("click", () => select(d.domaine, null));
+      chips.append(whole);
+      Array.from(counts.keys()).sort((a, b) => String(a).localeCompare(String(b), "fr")).forEach((theme) => {
+        const on = quiz.domaine === d.domaine && quiz.theme === theme;
+        const chip = el("button", "quiz-chip" + (on ? " on" : ""), theme + " (" + counts.get(theme) + ")");
         chip.type = "button";
-        chip.setAttribute("aria-pressed", quiz.theme === value ? "true" : "false");
-        chip.addEventListener("click", () => { quiz.theme = value; showQuizHome(); });
+        chip.setAttribute("aria-pressed", on ? "true" : "false");
+        chip.addEventListener("click", () => select(d.domaine, theme));
         chips.append(chip);
       });
-      root.append(chips);
-    }
-
+      body.append(chips);
+      fold.append(body);
+      list.append(fold);
+    });
+    root.append(list, el("p", "quiz-note", text.deptNote));
   }
 
   /** Back to the main menu of the app (showHome of app.js). */

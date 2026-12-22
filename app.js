@@ -924,7 +924,45 @@ function flashMonitorAlarm() {
 /* ------------------------------------------------------------------ */
 
 /** Voice dictation (Web Speech API): absent on browsers without it, so no button there. */
-function createDictationButton(input, labels) {
+/* Voice mode (free, built into the browser): the family answers aloud, and a dictated question is sent by itself. */
+const VOICE_KEY = "medics:voice";
+function voiceOn() { return storeGet(VOICE_KEY) === "1"; }
+function speakText(text) {
+  if (!voiceOn() || !window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return;
+  try {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "fr-FR";
+    const voice = (window.speechSynthesis.getVoices() || []).find((v) => /^fr/i.test(v.lang));
+    if (voice) utterance.voice = voice;
+    window.speechSynthesis.speak(utterance);
+  } catch (error) { /* voice unavailable */ }
+}
+function stopSpeaking() {
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (error) { /* ignore */ }
+}
+function createVoiceButton() {
+  const labels = state.ui.voix;
+  if (!labels || !window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return null;
+  const button = el("button", "mic-btn voice-btn");
+  button.type = "button";
+  button.append(iconSvg("M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14", 20));
+  const refresh = () => {
+    const on = voiceOn();
+    button.classList.toggle("voice-on", on);
+    button.setAttribute("aria-pressed", String(on));
+    button.setAttribute("aria-label", on ? labels.couper : labels.activer);
+    button.title = on ? labels.couper : labels.activer;
+  };
+  button.addEventListener("click", () => {
+    storeSet(VOICE_KEY, voiceOn() ? "0" : "1");
+    if (!voiceOn()) stopSpeaking();
+    refresh();
+  });
+  refresh();
+  return button;
+}
+
+function createDictationButton(input, labels, onFinal) {
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Recognition || !labels) return null;
   const button = el("button", "mic-btn");
@@ -951,7 +989,11 @@ function createDictationButton(input, labels) {
       for (let n = 0; n < event.results.length; n++) text += event.results[n][0].transcript;
       input.value = before + text;
     };
-    recognition.onend = stop;
+    recognition.onend = () => {
+      const heard = input.value.trim() !== before.trim();
+      stop();
+      if (heard && onFinal) onFinal();
+    };
     recognition.onerror = stop;
     button.classList.add("listening");
     button.setAttribute("aria-label", labels.arreter);
@@ -1299,8 +1341,13 @@ function openInterview() {
   input.setAttribute("aria-label", labels.placeholder);
   const send = el("button", "btn btn-blue", ui.boutonEnvoyer);
   send.type = "submit";
-  const mic = createDictationButton(input, ui.dictee);
-  if (mic) form.append(input, mic, send); else form.append(input, send);
+  const sendNow = () => { if (voiceOn() && input.value.trim()) form.dispatchEvent(new Event("submit", { cancelable: true })); };
+  const mic = createDictationButton(input, ui.dictee, sendNow);
+  const voice = createVoiceButton();
+  form.append(input);
+  if (mic) form.append(mic);
+  if (voice) form.append(voice);
+  form.append(send);
   paper.append(form);
 
   const shell = {
@@ -1308,6 +1355,7 @@ function openInterview() {
     onSubmit: null,
     addMessage(kind, text, title) {
       const bubble = makeBubble(kind, text, title);
+      if (kind === "sim") speakText(text);
       chat.append(bubble);
       bubble.scrollIntoView({ block: "nearest", behavior: "smooth" });
       return bubble;
@@ -1419,6 +1467,7 @@ function createShell(step, options) {
     bubble.append(document.createTextNode(text));
     chat.append(bubble);
     bubble.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (kind === "sim" && state.stepIndex === 0) speakText(text);
     if (kind === "danger") {
       card.classList.remove("shake");
       void card.offsetWidth;
@@ -1454,9 +1503,13 @@ function createShell(step, options) {
     input.setAttribute("aria-label", options.placeholder || "");
     const send = el("button", "btn btn-blue", ui.boutonEnvoyer);
     send.type = "submit";
-    const mic = createDictationButton(input, ui.dictee);
-    if (mic) form.append(input, mic, send);
-    else form.append(input, send);
+    const sendNow = () => { if (voiceOn() && input.value.trim()) form.dispatchEvent(new Event("submit", { cancelable: true })); };
+    const mic = createDictationButton(input, ui.dictee, state.stepIndex === 0 ? sendNow : null);
+    const voice = state.stepIndex === 0 ? createVoiceButton() : null;
+    form.append(input);
+    if (mic) form.append(mic);
+    if (voice) form.append(voice);
+    form.append(send);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const value = input.value.trim();
@@ -1560,6 +1613,7 @@ function attachInterview(shell, session, step, hooks) {
     return choice;
   };
   const say = (kind, text, title) => {
+    if (kind === "student") stopSpeaking();
     session.log.push({ kind, text, title: title || null });
     return shell.addMessage(kind, text, title);
   };
@@ -3562,6 +3616,7 @@ function goToStep(index) {
     return;
   }
   state.shell = null;
+  stopSpeaking();
   state.stepIndex = Math.min(index, STEP_KEYS.length - 1);
   if (state.stepIndex >= STEP_KEYS.length - 1) clearSave();
   else saveProgress();

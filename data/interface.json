@@ -2013,8 +2013,12 @@
     "dateExamen": "Date de l'examen ou du jury",
     "noteDateExamen": "Avec une date, les révisions ne sont jamais repoussées au-delà des derniers jours avant l'examen : chaque question est revue juste avant.",
     "departements": "Mes départements",
+    "matieres": "Matières",
+    "toutesMatieres": "Toutes les matières",
+    "toutLaMatiere": "Toute la matière",
+    "matiereVide": "Aucune question pour l'instant",
     "deptDetail": "{vues} vues · {maitrisees} maîtrisées · {dues} à revoir",
-    "deptNote": "Questions écrites sur l'objectif. « Maîtrisées » = boîte 4, 5 ou acquise. Touchez un département pour réviser seulement celui-ci.",
+    "deptNote": "Questions écrites sur l'objectif. « Maîtrisées » = boîte 4, 5 ou acquise. Touchez une matière pour la déplier, puis choisissez un thème (ou toute la matière) pour réviser seulement cela.",
     "modeJury": "Mode jury",
     "juryExplication": "Comme à l'oral : une série de questions tirées au hasard, sans correction avant la fin. À la fin : votre score, les bonnes réponses, et vos erreurs reprogrammées.",
     "juryDepartement": "Département",
@@ -2116,6 +2120,7 @@
     "rappelSauvegarde": "Dernière sauvegarde il y a {n} jours : pense à exporter ta progression.",
     "rappelSauvegardeBouton": "Sauvegarder"
   },
+  "voix": {"activer": "Activer la voix : la famille répond à voix haute et vos questions dictées s'envoient seules", "couper": "Couper la voix"},
   "reglages": {
     "titre": "Réglages",
     "bouton": "Réglages",
@@ -2197,7 +2202,7 @@
       {
         "visuel": "cas",
         "titre": "Soigne des patients simulés",
-        "texte": "Interroge avec tes mots (écrits ou dictés), examine sur le mannequin, demande les bons examens, pose ton diagnostic puis choisis le traitement : le moniteur et le patient réagissent. Le dossier et l'entretien restent à portée de main sur les bords de l'écran.",
+        "texte": "Interroge avec tes mots (écrits ou dictés), examine sur le mannequin, demande les bons examens, pose ton diagnostic puis choisis le traitement : le moniteur et le patient réagissent. Active la voix (haut-parleur) pour que la famille réponde à voix haute. Le dossier et l'entretien restent à portée de main sur les bords de l'écran.",
         "donnees": {
           "patient": "Femme, 29 ans",
           "service": "Urgences",
@@ -2208,9 +2213,20 @@
         }
       },
       {
+        "visuel": "apprentissage",
+        "titre": "Apprends sans pression",
+        "texte": "Active le mode apprentissage dans les Réglages : les indices sont gratuits et, à la fin de chaque étape, la correction s'affiche. Quand tu te sens prêt, désactive-le pour t'évaluer comme à l'examen.",
+        "donnees": {
+          "reglage": "Mode apprentissage",
+          "indice": "Indice gratuit : pense à la durée et au mode d'installation.",
+          "correction": "Correction : examens attendus, diagnostics, traitements.",
+          "legende": "Réglages → Mode apprentissage"
+        }
+      },
+      {
         "visuel": "carte",
         "titre": "Révise avec la carte de l'appli",
-        "texte": "Cinq départements de quiz, des fiches de pharmacologie et tes cas cliniques : tout est sur l'écran d'accueil. Les questions ratées reviennent bientôt, celles que tu maîtrises s'espacent. Exporte ta progression chaque semaine.",
+        "texte": "Des matières de quiz (gynéco-obstétrique, médecine interne, chirurgie, anatomie…), des fiches de pharmacologie et tes cas cliniques : tout est sur l'écran d'accueil. Les questions ratées reviennent bientôt, celles que tu maîtrises s'espacent. Exporte ta progression chaque semaine.",
         "donnees": {
           "departements": ["Neuropsychiatrie", "Pédiatrie", "Gynéco-obstétrique", "Chirurgie", "Médecine interne"],
           "autres": ["Pharmacologie", "Cas cliniques"],

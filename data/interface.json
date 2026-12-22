@@ -51,7 +51,8 @@
   },
   "libellesMeta": {
     "difficulte": "Difficulté",
-    "dureeEstimee": "Durée estimée"
+    "dureeEstimee": "Durée estimée",
+    "brouillon": "Brouillon à valider"
   },
   "libellesMessages": {
     "famille": "Famille",
@@ -1215,7 +1216,7 @@
         "icone": "M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"
       }
     ],
-    "quitterConfirmation": "Quitter ce cas et revenir au menu ? Votre progression sera perdue.",
+    "quitterConfirmation": "Quitter ce cas et revenir au menu ? Vous pourrez le reprendre depuis l'accueil, au début de l'étape en cours.",
     "quizTuile": {
       "titre": "Quiz de révision",
       "bouton": "Réviser maintenant",
@@ -1251,7 +1252,14 @@
       "specialites": "Spécialités",
       "casDuJourMeta": "Cas du jour"
     },
-    "aide": "Comment ça marche ?"
+    "aide": "Comment ça marche ?",
+    "reprise": {
+      "titre": "Reprendre le cas en cours",
+      "sous": "{titre} — étape {etape}/5. Vous reprendrez au début de cette étape.",
+      "bouton": "Reprendre",
+      "oublier": "Abandonner ce cas",
+      "confirmOublier": "Abandonner ce cas en cours ? Cette sauvegarde sera effacée."
+    }
   },
   "slogan": "Du symptôme au diagnostic.",
   "bilan": {
@@ -1867,7 +1875,9 @@
     "reste": "Il manque encore {n} diagnostic(s) important(s). Relisez le dossier, complétez vos lignes puis validez de nouveau.",
     "resteFin": "Vous pouvez aussi continuer : la réponse sera alors donnée et comptée au score.",
     "tous": "Tous les diagnostics importants sont retenus.",
-    "dossierRappel": "Astuce : l’onglet « Dossier », sur le bord de l’écran, rassemble tout ce que vous avez trouvé."
+    "dossierRappel": "Astuce : l’onglet « Dossier », sur le bord de l’écran, rassemble tout ce que vous avez trouvé.",
+    "correctionTitre": "Diagnostics attendus",
+    "correctionEcartes": "À discuter et écarter"
   },
   "quiz": {
     "titre": "Quiz de révision",
@@ -2125,6 +2135,17 @@
         "nom": "Bleu nuit & menthe",
         "sous": "Sombre, bleu profond, vert menthe"
       }
+    },
+    "apprentissage": {
+      "titre": "Mode d'entraînement",
+      "nom": "Mode apprentissage",
+      "sous": "Indices gratuits et correction affichée à la fin de chaque étape. Idéal pour apprendre ; désactivez-le pour vous tester comme à l'examen.",
+      "actif": "Activé",
+      "inactif": "Désactivé"
+    },
+    "legal": {
+      "titre": "Informations",
+      "lien": "Mentions légales et confidentialité"
     }
   },
   "ia": {
@@ -2867,6 +2888,12 @@
         "effets": [],
         "reaction": "Statine débutée."
       }
-    ]
-  }
+    ],
+    "correctionTitre": "Traitement attendu"
+  },
+  "apprentissage": {
+    "titre": "Mode apprentissage : correction immédiate",
+    "note": "Voici ce qui était attendu à cette étape. Les indices sont gratuits dans ce mode et ne comptent pas dans la pénalité."
+  },
+  "reviewLabel": "Revoir : "
 }

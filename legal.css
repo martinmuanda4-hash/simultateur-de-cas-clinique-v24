@@ -1,0 +1,8 @@
+.legal-body { margin: 0; background: var(--bg, #f5f7fb); color: var(--ink, #1f2937); font-family: Inter, system-ui, sans-serif; line-height: 1.6; }
+.legal { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+.legal h1 { font-family: Sora, Inter, sans-serif; font-size: 1.5rem; margin: 8px 0 4px; }
+.legal h2 { font-size: 1.05rem; margin: 22px 0 6px; }
+.legal p { margin: 6px 0; }
+.legal-date, .legal-note { color: var(--muted, #6b7280); font-size: .9rem; }
+.legal-back { color: var(--emerald-dark, #047857); font-weight: 600; text-decoration: none; }
+.legal a:focus-visible { outline: 3px solid var(--blue, #2563eb); outline-offset: 2px; }

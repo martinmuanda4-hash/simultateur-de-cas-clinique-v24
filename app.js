@@ -43,6 +43,7 @@ function createRun() {
 
 const state = {
   index: null,    // list of available cases
+  entry: null,    // index entry of the open case
   caseData: null, // clinical case JSON
   ui: null,       // interface JSON used now (adapted to the open case)
   uiBase: null,   // shared interface JSON as loaded
@@ -51,6 +52,108 @@ const state = {
   bestScore: 0,
   run: createRun()
 };
+
+/* ------------------------------------------------------------------ */
+/* Progress saving (resume a case) and learning mode                   */
+/* ------------------------------------------------------------------ */
+
+const SAVE_KEY = "medics:case-save:v1";
+const LEARN_KEY = "medics:learn";
+
+function storeGet(key) {
+  try { return localStorage.getItem(key); } catch (error) { return null; }
+}
+function storeSet(key, value) {
+  try { localStorage.setItem(key, value); } catch (error) { /* private mode */ }
+}
+function storeRemove(key) {
+  try { localStorage.removeItem(key); } catch (error) { /* private mode */ }
+}
+
+function learningOn() { return storeGet(LEARN_KEY) === "1"; }
+function setLearning(on) { storeSet(LEARN_KEY, on ? "1" : "0"); }
+
+/** The parts of a run that can be stored (plain data only). */
+function serializeRun() {
+  const run = state.run;
+  const copy = {
+    events: run.events,
+    missedDiagnoses: run.missedDiagnoses,
+    diagnoses: run.diagnoses,
+    treatments: run.treatments,
+    anamnesis: null,
+    exam: run.exam,
+    workup: run.workup
+  };
+  if (run.anamnesis) {
+    const a = run.anamnesis;
+    copy.anamnesis = {
+      items: a.items,
+      questions: a.questions,
+      communication: a.communication,
+      greeted: a.greeted,
+      variant: a.variant,
+      log: a.log,
+      lastId: a.context && a.context.last ? a.context.last.id : null
+    };
+  }
+  return JSON.parse(JSON.stringify(copy));
+}
+
+function restoreRun(data) {
+  const run = createRun();
+  run.events = data.events || [];
+  run.missedDiagnoses = data.missedDiagnoses || [];
+  run.diagnoses = data.diagnoses || [];
+  run.treatments = data.treatments || [];
+  run.exam = data.exam || null;
+  run.workup = data.workup || null;
+  if (data.anamnesis) {
+    const a = data.anamnesis;
+    const byId = {};
+    a.items.forEach((item) => { byId[item.id] = item; });
+    run.anamnesis = {
+      items: a.items,
+      questions: a.questions || [],
+      communication: a.communication,
+      greeted: a.greeted,
+      variant: a.variant || 0,
+      byId,
+      context: { last: a.lastId ? byId[a.lastId] || null : null },
+      log: a.log || []
+    };
+  }
+  return run;
+}
+
+/** Saves the case at the start of a step, so it can be resumed from there. */
+function saveProgress() {
+  if (!state.caseData || !state.entry || state.stepIndex < 1 || state.stepIndex >= STEP_KEYS.length - 1) return;
+  try {
+    storeSet(SAVE_KEY, JSON.stringify({
+      v: 1,
+      id: state.entry.id,
+      titre: state.entry.titre,
+      stepIndex: state.stepIndex,
+      score: state.score,
+      savedAt: Date.now(),
+      run: serializeRun()
+    }));
+  } catch (error) { /* too large or blocked: skip */ }
+}
+
+function readSave() {
+  const raw = storeGet(SAVE_KEY);
+  if (!raw) return null;
+  try {
+    const save = JSON.parse(raw);
+    if (!save || save.v !== 1 || !save.run || typeof save.stepIndex !== "number") return null;
+    if (!state.index || !state.index.cas.some((entry) => entry.id === save.id)) return null;
+    return save;
+  } catch (error) { return null; }
+}
+
+function clearSave() { storeRemove(SAVE_KEY); }
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                            */
@@ -488,16 +591,39 @@ function buildTracker() {
   state.ui.etapesCourtes.forEach((name, index) => {
     const item = el("li");
     item.append(el("span", "dot", String(index + 1)), el("span", "name", name));
+    item.addEventListener("click", () => reviewStep(index));
+    item.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); reviewStep(index); }
+    });
     tracker.append(item);
   });
   $("#scoreLabel").textContent = state.ui.labelScore;
 }
 
+/** A finished step in the progress bar can be looked at again (without replaying it). */
+function reviewStep(index) {
+  if (index >= state.stepIndex) return;
+  if (index === 0) openInterview();
+  else openDossier();
+}
+
 function renderTracker() {
   const items = $("#tracker").children;
   Array.from(items).forEach((item, index) => {
-    item.classList.toggle("done", index < state.stepIndex);
+    const done = index < state.stepIndex;
+    item.classList.toggle("done", done);
     item.classList.toggle("current", index === state.stepIndex);
+    item.classList.toggle("clickable", done);
+    if (done) {
+      item.setAttribute("role", "button");
+      item.setAttribute("tabindex", "0");
+      item.setAttribute("aria-label", (state.ui.reviewLabel || "Revoir : ") + (state.ui.etapesCourtes[index] || ""));
+    } else {
+      item.removeAttribute("role");
+      item.removeAttribute("tabindex");
+      item.removeAttribute("aria-label");
+    }
+    if (index === state.stepIndex) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
   });
   const progress = Math.max(0, state.stepIndex) / (STEP_KEYS.length - 1);
   $("#progressFill").style.width = Math.round(progress * 100) + "%";
@@ -1272,11 +1398,14 @@ function createShell(step, options) {
   if (options.extra) card.append(options.extra);
 
   const chat = el("div", "chat");
+  chat.setAttribute("role", "log");
+  chat.setAttribute("aria-live", "polite");
   card.append(chat);
 
   const shell = {
     card,
     chat,
+    correction: null,
     onSubmit: null,
     onNext: null,
     helpUsed: false,
@@ -1302,6 +1431,11 @@ function createShell(step, options) {
     chat.append(node);
     return node;
   };
+
+  // Learning mode: what was expected, shown when the student leaves the step.
+  if (state.stepIndex === 0) shell.correction = (box) => renderAnamnesisDebrief(box);
+  else if (state.stepIndex === 1) shell.correction = (box) => { renderExamDebrief(box); renderWorkupDebrief(box); };
+  state.shell = shell;
 
   /** A result bubble: text, plus an optional table of values and optional images or sounds. */
   shell.addResult = (title, text, values, media) => {
@@ -1338,11 +1472,16 @@ function createShell(step, options) {
   shell.actions = actions;
 
   if (step.aide) {
-    const penalty = getRule("penaliteAide", DEFAULT_HINT_PENALTY);
+    const learning = learningOn();
+    const penalty = learning ? 0 : getRule("penaliteAide", DEFAULT_HINT_PENALTY);
     const help = el("button", "btn btn-ghost", ui.boutonAide);
     help.type = "button";
-    help.append(el("span", "penalty", "-" + penalty));
+    help.append(el("span", "penalty", learning ? "0" : "-" + penalty));
     help.addEventListener("click", () => {
+      if (learning) {
+        shell.addMessage("hint", options.hint ? options.hint() : step.aide, ui.libellesMessages.indice);
+        return;
+      }
       if (shell.helpUsed) return;
       shell.helpUsed = true;
       changeScore(-penalty, ui.journal.aide);
@@ -2222,6 +2361,23 @@ function renderDiagnosis(step) {
   let validations = 0;
   let answerRevealed = false;
 
+  shell.correction = (box) => {
+    box.append(el("h3", "learn-sub", labels.correctionTitre || "Diagnostics attendus"));
+    const ul = el("ul", "points");
+    expected.forEach((diagnosis) => {
+      const found = foundDiagnoses.has(diagnosis.nom);
+      ul.append(el("li", "point", (found ? "✓ " : "✗ ") + diagnosis.nom));
+    });
+    box.append(ul);
+    const evoked = step.diagnosticsEvoques || [];
+    if (evoked.length) {
+      box.append(el("h3", "learn-sub", labels.correctionEcartes || "À discuter et écarter"));
+      const ul2 = el("ul", "points");
+      evoked.forEach((d) => ul2.append(el("li", "point", d.nom + (d.commentaire ? " : " + d.commentaire : ""))));
+      box.append(ul2);
+    }
+  };
+
   const list = el("div", "dx-list");
   panel.append(list);
   const inputs = [];
@@ -2333,6 +2489,12 @@ function renderTreatment(step) {
   const fatal = step.erreursFatales || { motsCles: [], punition: 0, message: "" };
   const penalizedFatalInputs = new Set();
   const expectedGoals = step.objectifsAttendus || ["cause"];
+  shell.correction = (box) => {
+    box.append(el("h3", "learn-sub", cfg.correctionTitre || "Traitement attendu"));
+    const ul = el("ul", "points");
+    groups.forEach((group) => ul.append(el("li", "point", (coveredGroups.has(group.libelle) ? "✓ " : "✗ ") + group.libelle)));
+    box.append(ul);
+  };
   const prescribed = new Map();   // drug id -> drug
   const chosenGoals = new Set();
   let activeClass = "";
@@ -3041,6 +3203,26 @@ function showSettings() {
     grid.append(button);
   });
   page.append(grid, el("p", "settings-note", text.note));
+
+  const learnText = text.apprentissage;
+  page.append(el("h2", "home-section", learnText.titre));
+  const learn = el("button", "toggle-row");
+  learn.type = "button";
+  learn.setAttribute("role", "switch");
+  const learnState = el("span", "toggle-state");
+  learn.append(el("span", "toggle-text", learnText.nom), learnState);
+  const refreshLearn = () => {
+    const on = learningOn();
+    learn.setAttribute("aria-checked", String(on));
+    learnState.textContent = on ? learnText.actif : learnText.inactif;
+    learn.classList.toggle("on", on);
+  };
+  learn.addEventListener("click", () => { setLearning(!learningOn()); refreshLearn(); });
+  refreshLearn();
+  page.append(learn, el("p", "settings-note", learnText.sous));
+  const legalLink = el("a", "link-btn legal-link", text.legal.lien);
+  legalLink.href = "mentions.html";
+  page.append(legalLink);
   stage.append(page);
   window.scrollTo({ top: 0 });
 }
@@ -3067,9 +3249,36 @@ function serviceCountLabel(serviceId) {
   return count === 1 ? text.unCas : formatText(text.nCas, { n: count });
 }
 
+/** A card to resume the saved case (null when there is none). */
+function buildResumeCard(onChange) {
+  const save = readSave();
+  if (!save) return null;
+  const text = state.ui.accueil.reprise;
+  const card = el("div", "resume-card");
+  card.append(
+    el("span", "resume-title", text.titre),
+    el("span", "resume-sub", formatText(text.sous, { titre: save.titre, etape: save.stepIndex + 1 }))
+  );
+  const row = el("div", "resume-actions");
+  const go = el("button", "btn btn-primary", text.bouton);
+  go.type = "button";
+  go.addEventListener("click", () => resumeCase(save));
+  const drop = el("button", "btn btn-ghost", text.oublier);
+  drop.type = "button";
+  drop.addEventListener("click", () => {
+    if (typeof window.confirm === "function" && !window.confirm(text.confirmOublier)) return;
+    clearSave();
+    onChange();
+  });
+  row.append(go, drop);
+  card.append(row);
+  return card;
+}
+
 function showHome() {
   stopMonitor();
   state.stepIndex = -1;
+  state.shell = null;
   state.caseData = null;
   state.ui = state.uiBase || state.ui;
   $("#topbar").hidden = true;
@@ -3112,6 +3321,9 @@ function showHome() {
   const featured = state.index.cas.find((entry) => entry.aLaUne) || state.index.cas[0];
   const info = window.QuizUI ? QuizUI.summary() : { empty: true, due: 0, fresh: 0 };
 
+  const resume = buildResumeCard(showHome);
+  if (resume) page.append(resume);
+
   // Two paths: clinical cases / revision
   const pair = el("div", "home-duo");
   const casCard = el("button", "duo-card duo-cas");
@@ -3148,7 +3360,9 @@ function showHome() {
 
   const browse = el("button", "browse-row");
   browse.type = "button";
-  browse.append(el("span", "", text.parcourir), el("span", "browse-arrow", "›"));
+  const arrow = el("span", "browse-arrow", "›");
+  arrow.setAttribute("aria-hidden", "true");
+  browse.append(el("span", "", text.parcourir), arrow);
   browse.addEventListener("click", showCases);
   page.append(browse);
   if (window.Onboarding && text.aide) {
@@ -3157,6 +3371,9 @@ function showHome() {
     help.addEventListener("click", () => window.Onboarding.show(state.ui, { force: true }));
     page.append(help);
   }
+  const legal = el("a", "link-btn legal-link", state.ui.reglages.legal.lien);
+  legal.href = "mentions.html";
+  page.append(legal);
   appendBottomNav(page, "accueil");
 
   stage.append(page);
@@ -3205,6 +3422,8 @@ function showCases() {
   back.type = "button";
   back.addEventListener("click", showHome);
   page.append(back, el("h1", "home-title", text.pageCas.titre));
+  const resumeCases = buildResumeCard(showCases);
+  if (resumeCases) page.append(resumeCases);
 
   const featured = state.index.cas.find((entry) => entry.aLaUne) || state.index.cas[0];
   if (featured) {
@@ -3273,6 +3492,7 @@ function showService(serviceId) {
     const chips = el("div", "meta-chips");
     if (entry.difficulte) chips.append(el("span", "meta-chip", state.ui.libellesMeta.difficulte + " : " + entry.difficulte));
     if (entry.duree) chips.append(el("span", "meta-chip", state.ui.libellesMeta.dureeEstimee + " : " + entry.duree));
+    if (entry.statut) chips.append(el("span", "meta-chip meta-draft", state.ui.libellesMeta.brouillon));
     card.append(chips);
     const play = el("button", "btn btn-primary btn-block", text.jouerCas);
     play.type = "button";
@@ -3285,9 +3505,10 @@ function showService(serviceId) {
 }
 
 /** Loads one case and shows its overview. */
-async function openCase(entry) {
+async function openCase(entry, options) {
   try {
     state.caseData = await loadJson(entry.fichier);
+    state.entry = entry;
     state.ui = interfaceForCase(state.uiBase || state.ui, state.caseData);
   } catch (error) {
     showToastMessage(state.ui.erreurChargement || LOAD_ERROR_FALLBACK);
@@ -3297,7 +3518,7 @@ async function openCase(entry) {
   loadBestScore();
   buildTracker();
   buildMonitor();
-  renderIntro();
+  if (!(options && options.skipIntro)) renderIntro();
 }
 
 function leaveToMenu() {
@@ -3318,8 +3539,32 @@ const STEP_RENDERERS = [
   renderDebrief
 ];
 
+/** Learning mode: before leaving a step, show what was expected (once). */
+function showLearningCorrection(shell) {
+  shell.card.querySelectorAll(".confirm-block").forEach((node) => node.remove());
+  const box = el("div", "msg msg-hint learn-block");
+  box.append(el("span", "msg-title", state.ui.apprentissage.titre));
+  box.append(el("p", "learn-note", state.ui.apprentissage.note));
+  shell.correction(box);
+  shell.addBlock(box);
+  shell.onNext = null;
+  shell.showNext();
+  shell.nextButton.textContent = state.ui.boutonContinuer;
+  box.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
 function goToStep(index) {
+  const current = state.shell;
+  if (learningOn() && current && current.correction && state.stepIndex >= 0 && state.stepIndex < STEP_KEYS.length - 1
+      && index > state.stepIndex && state.learnShown !== state.stepIndex) {
+    state.learnShown = state.stepIndex;
+    showLearningCorrection(current);
+    return;
+  }
+  state.shell = null;
   state.stepIndex = Math.min(index, STEP_KEYS.length - 1);
+  if (state.stepIndex >= STEP_KEYS.length - 1) clearSave();
+  else saveProgress();
   renderTracker();
   const step = state.caseData.etapes[STEP_KEYS[state.stepIndex]];
   closeInterview();
@@ -3332,9 +3577,28 @@ function startCase() {
   if (dossierButton) dossierButton.hidden = false;
   state.score = state.caseData.scoreInitial;
   state.run = createRun();
+  state.learnShown = -1;
   $("#topbar").hidden = false;
   renderScore();
   goToStep(0);
+}
+
+/** Resumes a saved case at the start of the step where it was left. */
+async function resumeCase(save) {
+  const entry = state.index.cas.find((item) => item.id === save.id);
+  if (!entry) return;
+  await openCase(entry, { skipIntro: true });
+  if (!state.caseData) return;
+  const dossierButton = $("#dossierButton");
+  if (dossierButton) dossierButton.hidden = false;
+  state.stepIndex = -1;
+  state.shell = null;
+  state.score = save.score;
+  state.run = restoreRun(save.run);
+  state.learnShown = -1;
+  $("#topbar").hidden = false;
+  renderScore();
+  goToStep(save.stepIndex);
 }
 
 function renderIntro() {

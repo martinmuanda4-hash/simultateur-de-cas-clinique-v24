@@ -237,3 +237,10 @@ Options de moteur utiles :
 - `objectifsAttendus` : objectifs thérapeutiques attendus ; `erreursFatales` est facultatif.
 - `interface.messages` (`traitementPartiel`, `traitementComplet`) : messages propres au cas.
 - Résultat absent des sources : mettre « non renseigné » plutôt qu'inventer une valeur. Tout contenu reste `aValider` jusqu'à relecture par un praticien.
+
+## Sauvegarde, apprentissage (v50)
+- La progression d'un cas est sauvegardée au début de chaque étape (clé `medics:case-save:v1`, un seul cas à la fois) ; « Reprendre » apparaît sur l'accueil et dans la liste des cas. On reprend au début de l'étape en cours.
+- Une entrée de `data/cas-index.json` avec un champ `statut` affiche l'étiquette « Brouillon à valider » ; supprimez `statut` une fois le cas validé par un praticien.
+- Mode apprentissage (Réglages) : indices gratuits et correction affichée en quittant chaque étape.
+- Les étapes terminées dans la barre du haut sont cliquables : elles rouvrent l'entretien (étape 1) ou le dossier (étapes suivantes).
+- Mentions légales : `mentions.html` (à compléter avec l'identité complète et le contact avant toute vente).

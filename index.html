@@ -36,6 +36,7 @@
   <script src="theme-init.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#stage">Aller au contenu</a>
   <div id="splash" aria-hidden="true">
     <div class="splash-inner">
       <svg class="splash-logo" viewBox="0 0 96 96" width="132" height="132">
@@ -57,7 +58,7 @@
   </div>
   <header class="topbar" id="topbar" hidden>
     <div class="topbar-inner">
-      <ol class="tracker" id="tracker"></ol>
+      <ol class="tracker" id="tracker" aria-label="Progression du cas"></ol>
       <div class="topbar-tools">
         <button type="button" class="theme-toggle" id="themeToggle"></button>
         <button type="button" class="theme-toggle menu-btn" id="menuButton"></button>
@@ -77,8 +78,8 @@
     <button type="button" class="side-tab side-right" id="interviewButton" hidden></button>
   </div>
 
-  <main id="stage" class="stage"></main>
-  <div id="toastLayer" class="toast-layer" aria-hidden="true"></div>
+  <main id="stage" class="stage" tabindex="-1"></main>
+  <div id="toastLayer" class="toast-layer" role="status" aria-live="polite"></div>
 
   <script src="ia-client.js"></script>
   <script src="onboarding.js"></script>

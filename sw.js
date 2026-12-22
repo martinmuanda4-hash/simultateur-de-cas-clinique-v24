@@ -1,12 +1,12 @@
 /* MEDIC'S service worker: offline cache (network first) + quiz reminders. */
 importScripts("quiz-engine.js", "quiz-notifications.js");
 
-const CACHE_NAME = "medics-v49";
+const CACHE_NAME = "medics-v50";
 const PRECACHE = [
   "./", "index.html", "styles.css", "theme-neon.css", "theme-menthe.css", "app.js",
   "ia-client.js", "onboarding.js", "quiz-engine.js", "quiz-store.js", "quiz-notifications.js", "quiz-ui.js", "fiches-ui.js", "data/fiches.json",
   "data/interface.json", "data/cas-index.json", "data/cas-zero-medecine-interne.json", "data/cas-cc001-detresse-respiratoire.json", "data/cas-cc002-hemiplegie-dysarthrie.json", "data/quiz.json",
-  "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "theme-init.js", "icons/apple-touch-icon.png", "icons/icon-512.png",
+  "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "theme-init.js", "mentions.html", "legal.css", "icons/apple-touch-icon.png", "icons/icon-512.png",
   "fiches/pharmacologie/antihypertenseurs/fiche-1.webp", "fiches/pharmacologie/antihypertenseurs/fiche-2.webp", "fiches/pharmacologie/antihypertenseurs/fiche-3.webp", "fiches/pharmacologie/antihypertenseurs/fiche-4.webp", "fiches/pharmacologie/antihypertenseurs/fiche-5.webp", "fiches/pharmacologie/antihypertenseurs/fiche-6.webp", "fiches/pharmacologie/antihypertenseurs/fiche-7.webp"
 ];
 

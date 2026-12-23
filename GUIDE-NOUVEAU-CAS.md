@@ -244,3 +244,15 @@ Options de moteur utiles :
 - Mode apprentissage (Réglages) : indices gratuits et correction affichée en quittant chaque étape.
 - Les étapes terminées dans la barre du haut sont cliquables : elles rouvrent l'entretien (étape 1) ou le dossier (étapes suivantes).
 - Mentions légales : `mentions.html` (à compléter avec l'identité complète et le contact avant toute vente).
+
+## Trousse d'urgence (v54)
+- Fichiers : `urgences.js` (moteur), `data/urgences.json` (9 urgences, 27 gestes, textes), `tools/test-urgences.js`.
+- Un bouton « Urgence » apparaît sur le bord droit pendant les étapes 1 à 4. Il s'allume quand une urgence est détectée à partir du moniteur (SpO₂ < 92, T ≥ 38,5, TA systolique < 90, glycémie < 60) ou déclarée par le cas.
+- Si rien n'est fait, le patient s'aggrave peu à peu (après 45 s, puis toutes les 15 à 30 s selon l'urgence). Un geste indiqué suspend l'aggravation 90 s. Réglage « Le patient s'aggrave si on ne fait rien » ; automatiquement désactivé en mode apprentissage (où les indications sont aussi expliquées sans pénalité).
+- Notation : premier geste rapide +2, tardif −3, geste sans indication −2, geste dangereux −10, danger vital non traité −5, urgence stabilisée +2. Tout est dans le journal du débriefing, avec une section « Gestes d'urgence ».
+- Dans un cas (JSON, clé facultative `urgences` au premier niveau) :
+  - déclarer une urgence qui n'a pas de constante : `"urgences": {"douleur": {"eva": 8}, "convulsion": true, "hemorragie": true, "anaphylaxie": true, "bronchospasme": true}` ;
+  - supprimer une urgence détectée : `"ignorer": ["fievre"]` ;
+  - interdire un geste dans ce cas : `"gestes": {"remplissage": {"interdit": "OAP : le remplissage aggrave la surcharge."}}` ;
+  - limiter l'effet d'un geste : `"gestes": {"o2_mhc": {"plafond": {"saturation": 90}, "note": "BPCO : viser 88 à 92 %."}}`.
+- Le contenu clinique des gestes est à valider par un praticien (statut indiqué dans `data/urgences.json`).

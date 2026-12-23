@@ -1268,3 +1268,41 @@ body.no-scroll { overflow: hidden; }
 .quiz-matieres-label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
 .quiz-matieres-current { flex: 1; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .quiz-matieres-body { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+
+/* ---- v54 : trousse d'urgence ---- */
+.side-urgence { top: calc(52% + 40px); border-color: #ef4444; color: #b91c1c; background: #fff5f5; }
+.side-urgence .side-badge { min-width: 18px; height: 18px; border-radius: 9px; background: #ef4444; color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
+.side-urgence .side-badge[hidden] { display: none; }
+.side-urgence.alert { animation: urgPulse 1.1s ease-in-out infinite; }
+@keyframes urgPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,.55); } 50% { box-shadow: 0 0 16px 6px rgba(239,68,68,.75); } }
+:root[data-style="neon"] .side-urgence, :root[data-style="menthe"] .side-urgence { background: #1a0b12; color: #fda4af; border-color: #fb7185; box-shadow: 0 0 14px rgba(251,113,133,.35); }
+.urgence-paper { overflow-y: auto; }
+.urgence-live { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.urgence-vital { display: flex; flex-direction: column; min-width: 56px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); }
+.urgence-vital small { font-size: 10px; letter-spacing: .08em; color: var(--muted); }
+.urgence-vital b { color: var(--vital-color); font-size: 16px; font-variant-numeric: tabular-nums; }
+.urgence-reaction:empty { display: none; }
+.urgence-reaction { border-radius: 14px; padding: 10px 12px; margin: 6px 0 10px; border: 2px solid var(--emerald); }
+.urgence-reaction.warn { border-color: var(--amber, #f59e0b); }
+.urgence-reaction.danger { border-color: #ef4444; }
+.urgence-reaction p { margin: 4px 0 0; }
+.urgence-why { font-size: .88rem; color: var(--muted); }
+.urgence-sub { font-size: 1rem; margin: 6px 0; }
+.urgence-none { color: var(--muted); }
+.urgence-card { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; margin: 8px 0; }
+.urgence-card.active { border-color: #ef4444; }
+.urgence-card-head { display: flex; align-items: center; gap: 8px; }
+.urgence-card-head strong { flex: 1; }
+.urgence-icon { font-size: 11px; font-weight: 900; padding: 3px 6px; border-radius: 8px; background: rgba(239,68,68,.15); color: #ef4444; }
+.urgence-chip { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(148,163,184,.25); }
+.urgence-chip.on { background: #ef4444; color: #fff; font-weight: 800; }
+.urgence-state { margin: 6px 0 0; font-weight: 800; color: #ef4444; }
+.urgence-gestes { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.urgence-geste { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.urgence-geste small { color: var(--muted); }
+.urgence-geste.done { border-color: var(--emerald); }
+.urgence-geste.bad { border-color: #ef4444; }
+.urgence-rest-summary { cursor: pointer; font-weight: 800; padding: 10px 0; min-height: 44px; }
+.urgence-debrief-item { margin: 8px 0; }
+.urgence-debrief-foot, .urgence-debrief-note { font-size: .88rem; color: var(--muted); margin: 4px 0; }
+.interview-paper, .urgence-paper { background-image: none; }

@@ -37,6 +37,7 @@ function createRun() {
     missedDiagnoses: [],   // diagnoses revealed instead of found
     diagnoses: [],         // lines written by the student: "text (status)"
     treatments: [],        // treatment answers written by the student
+    urgences: null,        // emergency kit: timer, problems seen, gestures, journal
     iaDebrief: null        // cached AI analysis
   };
 }
@@ -84,7 +85,8 @@ function serializeRun() {
     treatments: run.treatments,
     anamnesis: null,
     exam: run.exam,
-    workup: run.workup
+    workup: run.workup,
+    urgences: run.urgences
   };
   if (run.anamnesis) {
     const a = run.anamnesis;
@@ -109,6 +111,7 @@ function restoreRun(data) {
   run.treatments = data.treatments || [];
   run.exam = data.exam || null;
   run.workup = data.workup || null;
+  run.urgences = data.urgences || null;
   if (data.anamnesis) {
     const a = data.anamnesis;
     const byId = {};
@@ -127,6 +130,18 @@ function restoreRun(data) {
   return run;
 }
 
+/** Monitor values (what treatments and worsening did), so a resumed case keeps the patient's state. */
+function serializeVitals() {
+  const out = {};
+  Object.keys(monitor.vitals || {}).forEach((key) => { out[key] = monitor.vitals[key].base.slice(); });
+  return out;
+}
+
+/** Calls a method of the emergency kit module when it is loaded. */
+function urgencesCall(method) {
+  if (typeof Urgences !== "undefined" && Urgences && typeof Urgences[method] === "function") Urgences[method]();
+}
+
 /** Saves the case at the start of a step, so it can be resumed from there. */
 function saveProgress() {
   if (!state.caseData || !state.entry || state.stepIndex < 1 || state.stepIndex >= STEP_KEYS.length - 1) return;
@@ -138,6 +153,7 @@ function saveProgress() {
       stepIndex: state.stepIndex,
       score: state.score,
       savedAt: Date.now(),
+      vitals: serializeVitals(),
       run: serializeRun()
     }));
   } catch (error) { /* too large or blocked: skip */ }
@@ -3132,6 +3148,7 @@ function renderDebrief(step) {
   renderAnamnesisDebrief(card);
   renderExamDebrief(card);
   renderWorkupDebrief(card);
+  if (typeof Urgences !== "undefined" && Urgences) Urgences.renderDebrief(card);
 
   card.append(el("h2", "section-title", ui.libellesDebrief.pointsCles));
   const list = el("ul", "points");
@@ -3276,7 +3293,28 @@ function showSettings() {
   };
   learn.addEventListener("click", () => { setLearning(!learningOn()); refreshLearn(); });
   refreshLearn();
-  page.append(learn, el("p", "settings-note", learnText.sous));
+  const learnNote = el("p", "settings-note", learnText.sous);
+  page.append(learn, learnNote);
+  if (typeof Urgences !== "undefined" && Urgences) {
+    Urgences.load().then((data) => {
+      if (!data || !page.isConnected) return;
+      const aggrav = data.textes.reglage;
+      const row = el("button", "toggle-row");
+      row.type = "button";
+      row.setAttribute("role", "switch");
+      const stateLabel = el("span", "toggle-state");
+      row.append(el("span", "toggle-text", aggrav.nom), stateLabel);
+      const refresh = () => {
+        const on = Urgences.aggravationOn();
+        row.setAttribute("aria-checked", String(on));
+        stateLabel.textContent = on ? learnText.actif : learnText.inactif;
+        row.classList.toggle("on", on);
+      };
+      row.addEventListener("click", () => { Urgences.setAggravation(storeGet("medics:aggrav") === "0"); refresh(); });
+      refresh();
+      learnNote.after(el("h2", "home-section", aggrav.titre), row, el("p", "settings-note", aggrav.sous));
+    });
+  }
   const legalLink = el("a", "link-btn legal-link", text.legal.lien);
   legalLink.href = "mentions.html";
   page.append(legalLink);
@@ -3334,6 +3372,7 @@ function buildResumeCard(onChange) {
 
 function showHome() {
   stopMonitor();
+  urgencesCall("stop");
   state.stepIndex = -1;
   state.shell = null;
   state.caseData = null;
@@ -3628,6 +3667,7 @@ function goToStep(index) {
   closeInterview();
   STEP_RENDERERS[state.stepIndex](step);
   refreshSideTabs();
+  urgencesCall(state.stepIndex >= STEP_KEYS.length - 1 ? "stop" : "refreshButton");
 }
 
 function startCase() {
@@ -3653,10 +3693,17 @@ async function resumeCase(save) {
   state.shell = null;
   state.score = save.score;
   state.run = restoreRun(save.run);
+  Object.keys(save.vitals || {}).forEach((key) => {
+    if (!monitor.vitals[key]) return;
+    monitor.vitals[key].base = save.vitals[key].slice();
+    monitor.vitals[key].current = save.vitals[key].slice();
+  });
+  startMonitor();
   state.learnShown = -1;
   $("#topbar").hidden = false;
   renderScore();
   goToStep(save.stepIndex);
+  urgencesCall("start");
 }
 
 function renderIntro() {
@@ -3675,6 +3722,7 @@ function renderIntro() {
   renderTracker();
   renderScore();
   startMonitor();
+  urgencesCall("start");
 
   const stage = $("#stage");
   stage.innerHTML = "";

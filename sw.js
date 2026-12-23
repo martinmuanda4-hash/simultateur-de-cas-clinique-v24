@@ -1,7 +1,7 @@
 /* MEDIC'S service worker: offline cache (network first) + quiz reminders. */
 importScripts("quiz-engine.js", "quiz-notifications.js");
 
-const CACHE_NAME = "medics-v54";
+const CACHE_NAME = "medics-v55";
 const PRECACHE = [
   "./", "index.html", "styles.css", "theme-neon.css", "theme-menthe.css", "app.js", "urgences.js", "data/urgences.json",
   "ia-client.js", "onboarding.js", "quiz-engine.js", "quiz-store.js", "quiz-notifications.js", "quiz-ui.js", "fiches-ui.js", "data/fiches.json",

@@ -143,6 +143,7 @@ const Urgences = (() => {
           addJournal(r, problem, null, "stabilise");
           bonus(+2, fmt(T().journal.stabilise, { titre: problem.titre }));
           toast(fmt(T().stabilise, { titre: problem.titre }));
+          calmSignal();
         }
       }
       if (ps.actif && Core.shouldWorsen(problem, ps, r.t, aggravationOn())) worsen(problem, ps, r);
@@ -167,6 +168,19 @@ const Urgences = (() => {
       toast(fmt(T().danger, { titre: problem.titre }));
       flashMonitorAlarm();
     }
+  }
+
+  /** Soft green signal when an urgency is under control: the tab and the monitor glow for a few seconds. */
+  function calmSignal() {
+    U.calmUntil = Date.now() + 4000;
+    const monitorBox = document.getElementById("monitor");
+    if (monitorBox) {
+      monitorBox.classList.remove("calm");
+      void monitorBox.offsetWidth;
+      monitorBox.classList.add("calm");
+      setTimeout(() => monitorBox.classList.remove("calm"), 3200);
+    }
+    setTimeout(refreshButton, 4100);
   }
 
   function alertFor(problem) {
@@ -226,7 +240,7 @@ const Urgences = (() => {
     Core.rememberGesture(geste, ps);
     ps.gestes[geste.id] = "indique";
     ps.protegeJusqua = r.t + Core.PROTECTION;
-    if ((problem.resoluPar || []).includes(geste.id)) { ps.resolu = true; ps.actif = false; ps.finiA = r.t; }
+    if ((problem.resoluPar || []).includes(geste.id)) { ps.resolu = true; ps.finiA = r.t; }
     addJournal(r, problem, geste, "geste");
     if (!ps.indique) {
       ps.indique = true;
@@ -274,7 +288,13 @@ const Urgences = (() => {
     button.hidden = !show;
     const count = show ? activeProblems().length : 0;
     const badge = document.getElementById("urgenceBadge");
-    if (badge) { badge.textContent = count ? String(count) : ""; badge.hidden = !count; }
+    const calm = show && count === 0 && Date.now() < (U.calmUntil || 0);
+    if (badge) {
+      badge.textContent = count ? String(count) : (calm ? "✓" : "");
+      badge.hidden = !(count || calm);
+      badge.classList.toggle("ok", calm);
+    }
+    button.classList.toggle("calm", calm);
     button.classList.toggle("alert", count > 0 && !document.querySelector(".urgence-overlay"));
   }
 

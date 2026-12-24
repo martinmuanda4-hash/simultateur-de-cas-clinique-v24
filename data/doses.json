@@ -33,35 +33,43 @@
     "note": "Au-delà de 4 g/jour : risque d'hépatite toxique (antidote : N-acétylcystéine)."
    },
    "enfant": {
-    "attendu": "15 mg/kg toutes les 6 h (maximum 60 mg/kg/jour)",
+    "attendu": "15 à 20 mg/kg par prise, 4 prises maximum par jour",
     "options": [
      {
-      "kg": 5,
+      "kg": 7,
       "u": "mg",
-      "s": "toutes les 6 h",
+      "s": "par prise",
       "v": "faible"
      },
      {
       "kg": 15,
       "u": "mg",
-      "s": "toutes les 6 h",
+      "s": "par prise",
       "v": "bon"
      },
      {
-      "kg": 25,
+      "kg": 20,
       "u": "mg",
-      "s": "toutes les 6 h",
+      "s": "par prise",
+      "v": "bon"
+     },
+     {
+      "kg": 30,
+      "u": "mg",
+      "s": "par prise",
       "v": "excessif"
      },
      {
-      "kg": 40,
+      "kg": 50,
       "u": "mg",
-      "s": "toutes les 6 h",
+      "s": "par prise",
       "v": "dangereux"
      }
     ],
-    "note": "Chez l'enfant la dose se calcule au poids : l'erreur de dose est la première cause d'intoxication."
-   }
+    "note": "Au-delà de 4 prises par jour, risque d'hépatite toxique.",
+    "source": "clinique"
+   },
+   "usage": "fièvre et douleur"
   },
   "ibuprofene": {
    "nom": "Ibuprofène",
@@ -88,34 +96,42 @@
     "note": "Dose maximale 2,4 g/jour ; éviter si insuffisance rénale, ulcère, déshydratation."
    },
    "enfant": {
-    "attendu": "10 mg/kg toutes les 8 h (maximum 30 mg/kg/jour)",
+    "attendu": "5 à 10 mg/kg par prise, 3 prises maximum par jour",
     "options": [
+     {
+      "kg": 2.5,
+      "u": "mg",
+      "s": "par prise",
+      "v": "faible"
+     },
      {
       "kg": 5,
       "u": "mg",
-      "s": "toutes les 8 h",
-      "v": "faible"
+      "s": "par prise",
+      "v": "bon"
      },
      {
       "kg": 10,
       "u": "mg",
-      "s": "toutes les 8 h",
+      "s": "par prise",
       "v": "bon"
      },
      {
       "kg": 20,
       "u": "mg",
-      "s": "toutes les 8 h",
+      "s": "par prise",
       "v": "excessif"
      },
      {
       "kg": 30,
       "u": "mg",
-      "s": "toutes les 8 h",
+      "s": "par prise",
       "v": "dangereux"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "fièvre, douleur et inflammation"
   },
   "tramadol": {
    "nom": "Tramadol",
@@ -169,7 +185,8 @@
       "v": "dangereux"
      }
     ]
-   }
+   },
+   "usage": "douleur modérée"
   },
   "morphine": {
    "nom": "Morphine",
@@ -196,7 +213,7 @@
     "note": "On titre toujours la morphine IV : dépression respiratoire en cas de bolus fort."
    },
    "enfant": {
-    "attendu": "0,05 à 0,1 mg/kg IV, titrée",
+    "attendu": "0,1 à 0,2 mg/kg IV en bolus toutes les 2 à 4 h (continu : 0,01 à 0,04 mg/kg/h)",
     "options": [
      {
       "kg": 0.02,
@@ -205,25 +222,28 @@
       "v": "faible"
      },
      {
-      "kg": 0.07,
+      "kg": 0.1,
       "u": "mg",
-      "s": "IV titrée",
+      "s": "IV toutes les 2 à 4 h",
       "v": "bon"
      },
      {
       "kg": 0.2,
       "u": "mg",
-      "s": "IV",
-      "v": "excessif"
+      "s": "IV toutes les 2 à 4 h",
+      "v": "bon"
      },
      {
-      "kg": 0.4,
+      "kg": 0.5,
       "u": "mg",
       "s": "IV",
       "v": "dangereux"
      }
-    ]
-   }
+    ],
+    "note": "Dose du document de la clinique ; surveiller la respiration.",
+    "source": "clinique"
+   },
+   "usage": "douleur sévère"
   },
   "diazepam": {
    "nom": "Diazépam",
@@ -250,7 +270,7 @@
     "note": "Surveiller la respiration : risque d'apnée après injection rapide ou répétée."
    },
    "enfant": {
-    "attendu": "0,3 à 0,5 mg/kg IV lent (0,5 mg/kg par voie rectale)",
+    "attendu": "0,3 mg/kg IV dilué, ou 0,5 mg/kg par voie rectale",
     "options": [
      {
       "kg": 0.1,
@@ -261,13 +281,13 @@
      {
       "kg": 0.3,
       "u": "mg",
-      "s": "IV lent",
+      "s": "IV dilué",
       "v": "bon"
      },
      {
       "kg": 0.5,
       "u": "mg",
-      "s": "rectal",
+      "s": "par voie rectale",
       "v": "bon"
      },
      {
@@ -276,8 +296,10 @@
       "s": "IV",
       "v": "dangereux"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "convulsions en cours"
   },
   "midazolam": {
    "nom": "Midazolam",
@@ -304,34 +326,42 @@
     "note": "Dépresseur respiratoire : matériel d'oxygénation à portée de main."
    },
    "enfant": {
-    "attendu": "0,2 mg/kg IM (maximum 10 mg)",
+    "attendu": "0,05 à 0,2 mg/kg IV direct lent",
     "options": [
      {
-      "kg": 0.05,
+      "kg": 0.01,
       "u": "mg",
-      "s": "IM",
+      "s": "IV",
       "v": "faible"
+     },
+     {
+      "kg": 0.1,
+      "u": "mg",
+      "s": "IV direct lent",
+      "v": "bon"
      },
      {
       "kg": 0.2,
       "u": "mg",
-      "s": "IM",
+      "s": "IV direct lent",
       "v": "bon"
      },
      {
       "kg": 0.5,
       "u": "mg",
-      "s": "IM",
+      "s": "IV",
       "v": "excessif"
      },
      {
       "kg": 1,
       "u": "mg",
-      "s": "IM",
+      "s": "IV",
       "v": "dangereux"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "convulsions en cours"
   },
   "clonazepam": {
    "nom": "Clonazépam",
@@ -384,7 +414,8 @@
       "v": "dangereux"
      }
     ]
-   }
+   },
+   "usage": "convulsions"
   },
   "phenobarbital": {
    "nom": "Phénobarbital",
@@ -419,34 +450,42 @@
     "note": "Longue demi-vie : surveiller la respiration et l'état de conscience."
    },
    "enfant": {
-    "attendu": "Dose de charge 15 à 20 mg/kg IV lent",
+    "attendu": "Dose d'attaque 10 à 15 mg/kg ; entretien 3 à 5 mg/kg/jour",
     "options": [
      {
-      "kg": 5,
+      "kg": 3,
       "u": "mg",
-      "s": "IV",
+      "s": "en dose d'attaque",
       "v": "faible"
      },
      {
-      "kg": 20,
+      "kg": 10,
       "u": "mg",
-      "s": "IV lent",
+      "s": "en dose d'attaque",
       "v": "bon"
      },
      {
-      "kg": 35,
+      "kg": 15,
       "u": "mg",
-      "s": "IV",
+      "s": "en dose d'attaque",
+      "v": "bon"
+     },
+     {
+      "kg": 30,
+      "u": "mg",
+      "s": "en dose d'attaque",
       "v": "excessif"
      },
      {
       "kg": 50,
       "u": "mg",
-      "s": "IV",
+      "s": "en dose d'attaque",
       "v": "dangereux"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "convulsions, surtout chez le nouveau-né"
   },
   "phenytoine": {
    "nom": "Phénytoïne",
@@ -508,7 +547,8 @@
       "v": "dangereux"
      }
     ]
-   }
+   },
+   "usage": "état de mal épileptique"
   },
   "dexamethasone": {
    "nom": "Dexaméthasone",
@@ -534,7 +574,7 @@
     ]
    },
    "enfant": {
-    "attendu": "0,15 mg/kg toutes les 6 h (méningite) ou 0,6 mg/kg une fois (laryngite)",
+    "attendu": "Méningite : 0,15 mg/kg toutes les 6 h ; autres indications : 0,25 à 0,5 mg/kg toutes les 12 h",
     "options": [
      {
       "kg": 0.05,
@@ -545,13 +585,13 @@
      {
       "kg": 0.15,
       "u": "mg",
-      "s": "toutes les 6 h",
+      "s": "toutes les 6 h (méningite)",
       "v": "bon"
      },
      {
-      "kg": 0.6,
+      "kg": 0.4,
       "u": "mg",
-      "s": "dose unique",
+      "s": "toutes les 12 h (autres indications)",
       "v": "bon"
      },
      {
@@ -560,8 +600,10 @@
       "s": "",
       "v": "excessif"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "méningite bactérienne, laryngite, œdème"
   },
   "hydrocortisone": {
    "nom": "Hydrocortisone",
@@ -587,34 +629,36 @@
     ]
    },
    "enfant": {
-    "attendu": "4 mg/kg IV (maximum 100 mg)",
+    "attendu": "5 mg/kg par prise, 3 prises maximum par jour",
     "options": [
      {
       "kg": 1,
       "u": "mg",
-      "s": "IV",
+      "s": "par prise",
       "v": "faible"
      },
      {
-      "kg": 4,
+      "kg": 5,
       "u": "mg",
-      "s": "IV",
+      "s": "par prise",
       "v": "bon"
      },
      {
       "kg": 10,
       "u": "mg",
-      "s": "IV",
+      "s": "par prise",
       "v": "excessif"
      },
      {
       "kg": 20,
       "u": "mg",
-      "s": "IV",
+      "s": "par prise",
       "v": "dangereux"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "choc, anaphylaxie, insuffisance surrénale"
   },
   "nacl": {
    "nom": "Sérum salé 0,9 % (remplissage)",
@@ -669,7 +713,8 @@
      }
     ],
     "note": "Surveiller la tension et le rythme à chaque remplissage ; réévaluer avant de répéter."
-   }
+   },
+   "usage": "choc et déshydratation (remplissage)"
   },
   "ringer": {
    "nom": "Ringer lactate (remplissage)",
@@ -724,7 +769,8 @@
      }
     ],
     "note": "Surveiller la tension et le rythme à chaque remplissage ; réévaluer avant de répéter."
-   }
+   },
+   "usage": "choc et déshydratation (remplissage)"
   },
   "glucose10": {
    "nom": "Glucosé 10 %",
@@ -767,7 +813,8 @@
       "v": "excessif"
      }
     ]
-   }
+   },
+   "usage": "hypoglycémie du nouveau-né et de l'enfant"
   },
   "furosemide": {
    "nom": "Furosémide",
@@ -794,7 +841,7 @@
     "note": "Éviter si hypovolémie : risque de choc et de troubles ioniques."
    },
    "enfant": {
-    "attendu": "1 mg/kg IV",
+    "attendu": "1 mg/kg",
     "options": [
      {
       "kg": 0.2,
@@ -820,8 +867,10 @@
       "s": "IV",
       "v": "dangereux"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "surcharge (œdème aigu du poumon, insuffisance cardiaque)"
   },
   "nicardipine": {
    "nom": "Nicardipine",
@@ -846,7 +895,8 @@
      }
     ],
     "note": "Une chute brutale de la pression artérielle expose à l'ischémie cérébrale et cardiaque."
-   }
+   },
+   "usage": "urgence hypertensive"
   },
   "labetalol": {
    "nom": "Labétalol",
@@ -871,7 +921,8 @@
      }
     ],
     "note": "Contre-indiqué en cas d'asthme ou de bradycardie."
-   }
+   },
+   "usage": "urgence hypertensive"
   },
   "salbutamol": {
    "nom": "Salbutamol",
@@ -898,38 +949,36 @@
     "note": "Surveiller la fréquence cardiaque et la kaliémie en cas de doses répétées."
    },
    "enfant": {
-    "attendu": "2,5 mg (moins de 5 ans) à 5 mg (plus de 5 ans) en nébulisation",
+    "attendu": "0,01 à 0,03 mL/kg de solution à 0,5 % par aérosol, à répéter toutes les 20 min",
     "options": [
      {
-      "l": "1 mg en nébulisation",
-      "v": "faible",
-      "p": [
-       0,
-       100
-      ]
+      "kg": 0.003,
+      "u": "mL",
+      "s": "de solution à 0,5 %",
+      "v": "faible"
      },
      {
-      "l": "2,5 mg en nébulisation",
-      "v": "bon",
-      "p": [
-       0,
-       20
-      ]
+      "kg": 0.02,
+      "u": "mL",
+      "s": "de solution à 0,5 % par aérosol",
+      "v": "bon"
      },
      {
-      "l": "5 mg en nébulisation",
-      "v": "bon",
-      "p": [
-       18,
-       100
-      ]
+      "kg": 0.1,
+      "u": "mL",
+      "s": "de solution à 0,5 %",
+      "v": "excessif"
      },
      {
-      "l": "15 mg en nébulisation",
+      "kg": 0.3,
+      "u": "mL",
+      "s": "de solution à 0,5 %",
       "v": "dangereux"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "crise d'asthme et bronchospasme"
   },
   "metoclopramide": {
    "nom": "Métoclopramide",
@@ -973,7 +1022,8 @@
       "v": "excessif"
      }
     ]
-   }
+   },
+   "usage": "nausées et vomissements"
   },
   "ondansetron": {
    "nom": "Ondansétron",
@@ -1000,28 +1050,36 @@
     "note": "Allongement du QT à forte dose."
    },
    "enfant": {
-    "attendu": "0,1 à 0,15 mg/kg IV (maximum 4 mg)",
+    "attendu": "0,2 mg/kg par prise",
     "options": [
      {
-      "kg": 0.02,
+      "kg": 0.05,
       "u": "mg",
-      "s": "IV",
+      "s": "par prise",
       "v": "faible"
      },
      {
-      "kg": 0.1,
+      "kg": 0.2,
       "u": "mg",
-      "s": "IV",
+      "s": "par prise",
       "v": "bon"
      },
      {
-      "kg": 0.5,
+      "kg": 0.6,
       "u": "mg",
-      "s": "IV",
+      "s": "par prise",
       "v": "excessif"
+     },
+     {
+      "kg": 1,
+      "u": "mg",
+      "s": "par prise",
+      "v": "dangereux"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "vomissements"
   },
   "omeprazole": {
    "nom": "Oméprazole",
@@ -1047,10 +1105,10 @@
     ]
    },
    "enfant": {
-    "attendu": "1 mg/kg/jour",
+    "attendu": "1 à 2 mg/kg/jour, sans dépasser 20 à 40 mg/jour",
     "options": [
      {
-      "kg": 0.1,
+      "kg": 0.2,
       "u": "mg",
       "s": "par jour",
       "v": "faible"
@@ -1062,13 +1120,21 @@
       "v": "bon"
      },
      {
+      "kg": 2,
+      "u": "mg",
+      "s": "par jour",
+      "v": "bon"
+     },
+     {
       "kg": 5,
       "u": "mg",
       "s": "par jour",
       "v": "excessif"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "reflux, ulcère, protection gastrique"
   },
   "gluconate_ca": {
    "nom": "Gluconate de calcium IV",
@@ -1093,7 +1159,8 @@
      }
     ],
     "note": "Une injection rapide expose à la bradycardie et à l'arrêt cardiaque."
-   }
+   },
+   "usage": "hyperkaliémie, hypocalcémie"
   },
   "kayexalate": {
    "nom": "Kayexalate calcique",
@@ -1113,7 +1180,8 @@
       "v": "excessif"
      }
     ]
-   }
+   },
+   "usage": "hyperkaliémie"
   },
   "aspirine": {
    "nom": "Aspirine",
@@ -1138,7 +1206,8 @@
      }
     ],
     "note": "À doses antalgiques (≥ 500 mg), l'effet antiagrégant n'est pas meilleur et le risque hémorragique augmente."
-   }
+   },
+   "usage": "antiagrégant (infarctus, AVC ischémique)"
   },
   "clopidogrel": {
    "nom": "Clopidogrel",
@@ -1162,7 +1231,8 @@
       "v": "dangereux"
      }
     ]
-   }
+   },
+   "usage": "antiagrégant (syndrome coronarien)"
   },
   "enoxaparine": {
    "nom": "Énoxaparine (HBPM)",
@@ -1191,7 +1261,8 @@
      }
     ],
     "note": "Adapter à la fonction rénale : accumulation si clairance < 30 mL/min."
-   }
+   },
+   "usage": "prévention et traitement de la thrombose"
   },
   "rosuvastatine": {
    "nom": "Rosuvastatine",
@@ -1211,7 +1282,8 @@
       "v": "excessif"
      }
     ]
-   }
+   },
+   "usage": "baisse du cholestérol"
   },
   "atorvastatine": {
    "nom": "Atorvastatine",
@@ -1235,7 +1307,8 @@
       "v": "excessif"
      }
     ]
-   }
+   },
+   "usage": "baisse du cholestérol"
   },
   "artesunate": {
    "nom": "Artésunate IV",
@@ -1304,8 +1377,10 @@
       "s": "IV",
       "v": "excessif"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "paludisme grave"
   },
   "quinine": {
    "nom": "Quinine IV",
@@ -1366,8 +1441,11 @@
       "s": "en IV direct rapide",
       "v": "dangereux"
      }
-    ]
-   }
+    ],
+    "source": "clinique",
+    "note": "Quinine sel : 30 mg/kg/jour en 3 prises, dans 5 mL/kg de glucosé 5 % pendant 4 h, avec une pause de 8 h."
+   },
+   "usage": "paludisme grave (alternative à l'artésunate)"
   },
   "artemether": {
    "nom": "Artéméther-luméfantrine",
@@ -1389,7 +1467,7 @@
     ]
    },
    "enfant": {
-    "attendu": "Selon le poids, 2 prises par jour pendant 3 jours : 1 cp (5-14 kg), 2 cp (15-24 kg), 3 cp (25-34 kg), 4 cp (35 kg et plus)",
+    "attendu": "4 mg/kg/jour d'artéméther en 2 prises, soit selon le poids : 1 cp (5-14 kg), 2 cp (15-24 kg), 3 cp (25-34 kg), 4 cp (35 kg et plus) par prise",
     "options": [
      {
       "l": "1 comprimé par prise",
@@ -1423,8 +1501,10 @@
        200
       ]
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "paludisme simple"
   },
   "amoxicilline": {
    "nom": "Amoxicilline",
@@ -1446,28 +1526,36 @@
     ]
    },
    "enfant": {
-    "attendu": "25 à 30 mg/kg toutes les 8 h (80 à 100 mg/kg/jour)",
+    "attendu": "Voie orale : 30 à 50 mg/kg/jour en 2-3 prises ; IV : 100 à 200 mg/kg/jour en 3 prises",
     "options": [
      {
       "kg": 10,
       "u": "mg",
-      "s": "toutes les 8 h",
+      "s": "par jour",
       "v": "faible"
      },
      {
-      "kg": 30,
+      "kg": 40,
       "u": "mg",
-      "s": "toutes les 8 h",
+      "s": "par jour en 2-3 prises (voie orale)",
       "v": "bon"
      },
      {
-      "kg": 100,
+      "kg": 150,
       "u": "mg",
-      "s": "toutes les 8 h",
-      "v": "dangereux"
+      "s": "par jour en 3 prises (IV)",
+      "v": "bon"
+     },
+     {
+      "kg": 300,
+      "u": "mg",
+      "s": "par jour",
+      "v": "excessif"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "infections respiratoires et ORL à germes sensibles"
   },
   "amoxclav": {
    "nom": "Amoxicilline-acide clavulanique",
@@ -1489,28 +1577,36 @@
     ]
    },
    "enfant": {
-    "attendu": "25 à 30 mg/kg d'amoxicilline toutes les 8 h",
+    "attendu": "Voie orale : 25 à 50 mg/kg/jour en 3 prises (selon l'amoxicilline) ; IV : 100 mg/kg/jour en 3 prises",
     "options": [
      {
       "kg": 10,
       "u": "mg",
-      "s": "toutes les 8 h",
+      "s": "par jour",
       "v": "faible"
      },
      {
-      "kg": 30,
+      "kg": 40,
       "u": "mg",
-      "s": "toutes les 8 h",
+      "s": "par jour en 3 prises (voie orale)",
       "v": "bon"
      },
      {
-      "kg": 80,
+      "kg": 100,
       "u": "mg",
-      "s": "toutes les 8 h",
+      "s": "par jour en 3 prises (IV)",
+      "v": "bon"
+     },
+     {
+      "kg": 200,
+      "u": "mg",
+      "s": "par jour",
       "v": "excessif"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "infections ORL, respiratoires, urinaires résistantes"
   },
   "ceftriaxone": {
    "nom": "Ceftriaxone IV",
@@ -1536,7 +1632,7 @@
     ]
    },
    "enfant": {
-    "attendu": "50 mg/kg par jour (100 mg/kg/jour en cas de méningite)",
+    "attendu": "50 à 100 mg/kg/jour en 1 à 2 prises",
     "options": [
      {
       "kg": 10,
@@ -1553,7 +1649,7 @@
      {
       "kg": 100,
       "u": "mg",
-      "s": "par jour (méningite)",
+      "s": "par jour",
       "v": "bon"
      },
      {
@@ -1562,8 +1658,10 @@
       "s": "par jour",
       "v": "excessif"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "méningite, septicémie, infections graves"
   },
   "cefotaxime": {
    "nom": "Céfotaxime IV",
@@ -1589,28 +1687,36 @@
     ]
    },
    "enfant": {
-    "attendu": "50 mg/kg toutes les 6 à 8 h",
+    "attendu": "100 à 200 mg/kg/jour IV en 3 à 4 prises",
     "options": [
      {
-      "kg": 10,
+      "kg": 30,
       "u": "mg",
-      "s": "toutes les 8 h",
+      "s": "par jour",
       "v": "faible"
      },
      {
-      "kg": 50,
+      "kg": 100,
       "u": "mg",
-      "s": "toutes les 6 à 8 h",
+      "s": "par jour",
       "v": "bon"
      },
      {
-      "kg": 150,
+      "kg": 200,
       "u": "mg",
-      "s": "toutes les 6 h",
+      "s": "par jour",
+      "v": "bon"
+     },
+     {
+      "kg": 400,
+      "u": "mg",
+      "s": "par jour",
       "v": "excessif"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "méningite, septicémie du nouveau-né"
   },
   "gentamicine": {
    "nom": "Gentamicine",
@@ -1645,7 +1751,7 @@
     "note": "Néphrotoxique et ototoxique : une seule injection par jour."
    },
    "enfant": {
-    "attendu": "5 à 7,5 mg/kg en une injection par jour",
+    "attendu": "3 à 5 mg/kg/jour en une seule prise",
     "options": [
      {
       "kg": 1,
@@ -1654,9 +1760,15 @@
       "v": "faible"
      },
      {
-      "kg": 6,
+      "kg": 3,
       "u": "mg",
-      "s": "en une injection par jour",
+      "s": "par jour, une prise",
+      "v": "bon"
+     },
+     {
+      "kg": 5,
+      "u": "mg",
+      "s": "par jour, une prise",
       "v": "bon"
      },
      {
@@ -1665,8 +1777,11 @@
       "s": "par jour",
       "v": "excessif"
      }
-    ]
-   }
+    ],
+    "note": "Néphrotoxique et ototoxique : une seule injection par jour.",
+    "source": "clinique"
+   },
+   "usage": "septicémie (en association)"
   },
   "metronidazole": {
    "nom": "Métronidazole",
@@ -1688,7 +1803,7 @@
     ]
    },
    "enfant": {
-    "attendu": "7,5 mg/kg toutes les 8 h",
+    "attendu": "30 mg/kg/jour en 3 prises (10 mg/kg toutes les 8 h)",
     "options": [
      {
       "kg": 2,
@@ -1697,7 +1812,7 @@
       "v": "faible"
      },
      {
-      "kg": 7.5,
+      "kg": 10,
       "u": "mg",
       "s": "toutes les 8 h",
       "v": "bon"
@@ -1708,8 +1823,10 @@
       "s": "toutes les 8 h",
       "v": "excessif"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "amibiase, infections à anaérobies"
   },
   "ciprofloxacine": {
    "nom": "Ciprofloxacine",
@@ -1730,7 +1847,32 @@
      }
     ],
     "note": "Déconseillée chez l'enfant et la femme enceinte."
-   }
+   },
+   "enfant": {
+    "attendu": "20 mg/kg/jour en 2 prises (usage limité chez l'enfant)",
+    "options": [
+     {
+      "kg": 5,
+      "u": "mg",
+      "s": "par jour",
+      "v": "faible"
+     },
+     {
+      "kg": 20,
+      "u": "mg",
+      "s": "par jour en 2 prises",
+      "v": "bon"
+     },
+     {
+      "kg": 60,
+      "u": "mg",
+      "s": "par jour",
+      "v": "excessif"
+     }
+    ],
+    "source": "clinique"
+   },
+   "usage": "infections urinaires et digestives résistantes"
   },
   "azithromycine": {
    "nom": "Azithromycine",
@@ -1752,28 +1894,36 @@
     ]
    },
    "enfant": {
-    "attendu": "10 mg/kg par jour pendant 3 jours",
+    "attendu": "15 à 20 mg/kg/jour en une prise",
     "options": [
      {
-      "kg": 2,
+      "kg": 3,
       "u": "mg",
       "s": "par jour",
       "v": "faible"
      },
      {
-      "kg": 10,
+      "kg": 15,
       "u": "mg",
-      "s": "par jour, 3 jours",
+      "s": "par jour",
       "v": "bon"
      },
      {
-      "kg": 30,
+      "kg": 20,
+      "u": "mg",
+      "s": "par jour",
+      "v": "bon"
+     },
+     {
+      "kg": 40,
       "u": "mg",
       "s": "par jour",
       "v": "excessif"
      }
-    ]
-   }
+    ],
+    "source": "clinique"
+   },
+   "usage": "infections respiratoires atypiques, typhoïde, choléra"
   },
   "adrenaline": {
    "nom": "Adrénaline (anaphylaxie)",
@@ -1827,7 +1977,8 @@
       "v": "dangereux"
      }
     ]
-   }
+   },
+   "usage": "anaphylaxie et arrêt cardiaque"
   },
   "tranexamique": {
    "nom": "Acide tranexamique",
@@ -1874,7 +2025,8 @@
       "v": "excessif"
      }
     ]
-   }
+   },
+   "usage": "hémorragie"
   },
   "glucose30": {
    "nom": "Glucose 30 % IV",
@@ -1917,7 +2069,8 @@
       "v": "excessif"
      }
     ]
-   }
+   },
+   "usage": "hypoglycémie sévère"
   },
   "sucre_oral": {
    "nom": "Resucrage par voie orale",
@@ -1960,7 +2113,8 @@
       "v": "excessif"
      }
     ]
-   }
+   },
+   "usage": "hypoglycémie chez le patient conscient"
   }
  }
 }

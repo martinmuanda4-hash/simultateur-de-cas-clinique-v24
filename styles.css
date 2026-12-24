@@ -1364,3 +1364,8 @@ body.no-scroll { overflow: hidden; }
 .dose-line.v-excessif, .dose-line.v-dangereux { border-left-color: #ef4444; background: rgba(239,68,68,.1); }
 .dose-line.v-dangereux strong::after { content: "  DANGER"; color: #ef4444; font-size: 12px; font-weight: 800; }
 .dose-summary { font-weight: 700; }
+
+.dose-debrief .dose-line { margin: 4px 0; padding: 4px 10px; }
+.dose-remember { margin-top: 10px; }
+.dose-card-short { margin: 6px 0; padding: 8px 10px; border-left: 4px solid #6366f1; background: rgba(99,102,241,.08); border-radius: 0 10px 10px 0; }
+.dose-card-short.alarm { border-left-color: #ef4444; background: rgba(239,68,68,.1); }

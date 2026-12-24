@@ -139,5 +139,51 @@ add("glucose30","Glucose 30 % IV",
 add("sucre_oral","Resucrage par voie orale",
  R("15 g de sucre (3 morceaux ou une demi-canette de boisson sucrée), à répéter après 15 min",[L("1 morceau (5 g)","f"),L("3 morceaux (15 g)","b"),L("10 morceaux (50 g) d'un coup","e")]),
  R("0,3 g/kg de sucre (soit environ 1 morceau pour 15 kg)",[K(0.1,"f","de sucre",u="g"),K(0.3,"b","de sucre",u="g"),K(1,"e","de sucre",u="g")]))
+
+# ---- Alignement sur « Quelques doses pédiatriques usuelles pour stagiaire en médecine » (Cliniques universitaires de Kinshasa) ----
+SRC="clinique"
+def ped(id,attendu,options,note=""):
+    r=R(attendu,options,note); r["source"]=SRC; M[id]["enfant"]=r
+ped("paracetamol","15 à 20 mg/kg par prise, 4 prises maximum par jour",[K(7,"f","par prise"),K(15,"b","par prise"),K(20,"b","par prise"),K(30,"e","par prise"),K(50,"d","par prise")],"Au-delà de 4 prises par jour, risque d'hépatite toxique.")
+ped("ibuprofene","5 à 10 mg/kg par prise, 3 prises maximum par jour",[K(2.5,"f","par prise"),K(5,"b","par prise"),K(10,"b","par prise"),K(20,"e","par prise"),K(30,"d","par prise")])
+ped("morphine","0,1 à 0,2 mg/kg IV en bolus toutes les 2 à 4 h (continu : 0,01 à 0,04 mg/kg/h)",[K(0.02,"f","IV"),K(0.1,"b","IV toutes les 2 à 4 h"),K(0.2,"b","IV toutes les 2 à 4 h"),K(0.5,"d","IV")],"Dose du document de la clinique ; surveiller la respiration.")
+ped("diazepam","0,3 mg/kg IV dilué, ou 0,5 mg/kg par voie rectale",[K(0.1,"f","IV"),K(0.3,"b","IV dilué"),K(0.5,"b","par voie rectale"),K(1,"d","IV")])
+ped("midazolam","0,05 à 0,2 mg/kg IV direct lent",[K(0.01,"f","IV"),K(0.1,"b","IV direct lent"),K(0.2,"b","IV direct lent"),K(0.5,"e","IV"),K(1,"d","IV")])
+ped("phenobarbital","Dose d'attaque 10 à 15 mg/kg ; entretien 3 à 5 mg/kg/jour",[K(3,"f","en dose d'attaque"),K(10,"b","en dose d'attaque"),K(15,"b","en dose d'attaque"),K(30,"e","en dose d'attaque"),K(50,"d","en dose d'attaque")])
+ped("dexamethasone","Méningite : 0,15 mg/kg toutes les 6 h ; autres indications : 0,25 à 0,5 mg/kg toutes les 12 h",[K(0.05,"f","toutes les 6 h"),K(0.15,"b","toutes les 6 h (méningite)"),K(0.4,"b","toutes les 12 h (autres indications)"),K(2,"e","")])
+ped("hydrocortisone","5 mg/kg par prise, 3 prises maximum par jour",[K(1,"f","par prise"),K(5,"b","par prise"),K(10,"e","par prise"),K(20,"d","par prise")])
+ped("salbutamol","0,01 à 0,03 mL/kg de solution à 0,5 % par aérosol, à répéter toutes les 20 min",[K(0.003,"f","de solution à 0,5 %",u="mL"),K(0.02,"b","de solution à 0,5 % par aérosol",u="mL"),K(0.1,"e","de solution à 0,5 %",u="mL"),K(0.3,"d","de solution à 0,5 %",u="mL")])
+ped("ondansetron","0,2 mg/kg par prise",[K(0.05,"f","par prise"),K(0.2,"b","par prise"),K(0.6,"e","par prise"),K(1,"d","par prise")])
+ped("omeprazole","1 à 2 mg/kg/jour, sans dépasser 20 à 40 mg/jour",[K(0.2,"f","par jour"),K(1,"b","par jour"),K(2,"b","par jour"),K(5,"e","par jour")])
+ped("furosemide","1 mg/kg",[K(0.2,"f","IV"),K(1,"b","IV"),K(4,"e","IV"),K(10,"d","IV")])
+ped("amoxicilline","Voie orale : 30 à 50 mg/kg/jour en 2-3 prises ; IV : 100 à 200 mg/kg/jour en 3 prises",[K(10,"f","par jour"),K(40,"b","par jour en 2-3 prises (voie orale)"),K(150,"b","par jour en 3 prises (IV)"),K(300,"e","par jour")])
+ped("amoxclav","Voie orale : 25 à 50 mg/kg/jour en 3 prises (selon l'amoxicilline) ; IV : 100 mg/kg/jour en 3 prises",[K(10,"f","par jour"),K(40,"b","par jour en 3 prises (voie orale)"),K(100,"b","par jour en 3 prises (IV)"),K(200,"e","par jour")])
+ped("ceftriaxone","50 à 100 mg/kg/jour en 1 à 2 prises",[K(10,"f","par jour"),K(50,"b","par jour"),K(100,"b","par jour"),K(250,"e","par jour")])
+ped("cefotaxime","100 à 200 mg/kg/jour IV en 3 à 4 prises",[K(30,"f","par jour"),K(100,"b","par jour"),K(200,"b","par jour"),K(400,"e","par jour")])
+ped("gentamicine","3 à 5 mg/kg/jour en une seule prise",[K(1,"f","par jour"),K(3,"b","par jour, une prise"),K(5,"b","par jour, une prise"),K(15,"e","par jour")],"Néphrotoxique et ototoxique : une seule injection par jour.")
+ped("metronidazole","30 mg/kg/jour en 3 prises (10 mg/kg toutes les 8 h)",[K(2,"f","toutes les 8 h"),K(10,"b","toutes les 8 h"),K(30,"e","toutes les 8 h")])
+ped("azithromycine","15 à 20 mg/kg/jour en une prise",[K(3,"f","par jour"),K(15,"b","par jour"),K(20,"b","par jour"),K(40,"e","par jour")])
+ped("ciprofloxacine","20 mg/kg/jour en 2 prises (usage limité chez l'enfant)",[K(5,"f","par jour"),K(20,"b","par jour en 2 prises"),K(60,"e","par jour")])
+M["artemether"]["enfant"]["attendu"]="4 mg/kg/jour d'artéméther en 2 prises, soit selon le poids : 1 cp (5-14 kg), 2 cp (15-24 kg), 3 cp (25-34 kg), 4 cp (35 kg et plus) par prise"
+M["artemether"]["enfant"]["source"]=SRC
+M["artesunate"]["enfant"]["source"]=SRC
+M["quinine"]["enfant"]["source"]=SRC
+M["quinine"]["enfant"]["note"]="Quinine sel : 30 mg/kg/jour en 3 prises, dans 5 mL/kg de glucosé 5 % pendant 4 h, avec une pause de 8 h."
+
+USAGE={
+"paracetamol":"fièvre et douleur","ibuprofene":"fièvre, douleur et inflammation","tramadol":"douleur modérée","morphine":"douleur sévère",
+"diazepam":"convulsions en cours","midazolam":"convulsions en cours","clonazepam":"convulsions","phenobarbital":"convulsions, surtout chez le nouveau-né",
+"phenytoine":"état de mal épileptique","dexamethasone":"méningite bactérienne, laryngite, œdème","hydrocortisone":"choc, anaphylaxie, insuffisance surrénale",
+"nacl":"choc et déshydratation (remplissage)","ringer":"choc et déshydratation (remplissage)","glucose10":"hypoglycémie du nouveau-né et de l'enfant",
+"furosemide":"surcharge (œdème aigu du poumon, insuffisance cardiaque)","nicardipine":"urgence hypertensive","labetalol":"urgence hypertensive",
+"salbutamol":"crise d'asthme et bronchospasme","metoclopramide":"nausées et vomissements","ondansetron":"vomissements",
+"omeprazole":"reflux, ulcère, protection gastrique","gluconate_ca":"hyperkaliémie, hypocalcémie","kayexalate":"hyperkaliémie",
+"aspirine":"antiagrégant (infarctus, AVC ischémique)","clopidogrel":"antiagrégant (syndrome coronarien)","enoxaparine":"prévention et traitement de la thrombose",
+"rosuvastatine":"baisse du cholestérol","atorvastatine":"baisse du cholestérol","artesunate":"paludisme grave","quinine":"paludisme grave (alternative à l'artésunate)",
+"artemether":"paludisme simple","amoxicilline":"infections respiratoires et ORL à germes sensibles","amoxclav":"infections ORL, respiratoires, urinaires résistantes",
+"ceftriaxone":"méningite, septicémie, infections graves","cefotaxime":"méningite, septicémie du nouveau-né","gentamicine":"septicémie (en association)",
+"metronidazole":"amibiase, infections à anaérobies","ciprofloxacine":"infections urinaires et digestives résistantes","azithromycine":"infections respiratoires atypiques, typhoïde, choléra",
+"adrenaline":"anaphylaxie et arrêt cardiaque","tranexamique":"hémorragie","glucose30":"hypoglycémie sévère","sucre_oral":"hypoglycémie chez le patient conscient"}
+for k,v in USAGE.items(): M[k]["usage"]=v
 json.dump({"version":1,"statut":"A valider par un praticien avant usage pedagogique","points":{"bon":2,"faible":0,"excessif":-2,"dangereux":-5},"medicaments":M},open("data/doses.json","w"),ensure_ascii=False,indent=1)
 print(len(M),"rules")

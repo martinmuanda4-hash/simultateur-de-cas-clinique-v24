@@ -41,7 +41,7 @@ const DosesCore = (function () {
     const entry = data && data.medicaments && data.medicaments[id];
     if (!entry || prof.age < 1 / 12) return null;
     const rule = entry[prof.cat];
-    return rule ? Object.assign({ nom: entry.nom, id }, rule) : null;
+    return rule ? Object.assign({ nom: entry.nom, id, usage: entry.usage || "" }, rule) : null;
   }
   /** Options ready to display; weight-banded options turn into under/over doses outside their band. */
   function buildOptions(rule, prof) {
@@ -129,7 +129,7 @@ const Doses = (function () {
       log().push({
         key, ctx: options.ctx, id: options.id, nom: options.nom,
         choix: chosen ? chosen.label : null, verdict,
-        attendu: DosesCore.expectedText(rule, prof), note: rule.note || "", points: pts
+        attendu: DosesCore.expectedText(rule, prof), note: rule.note || "", usage: rule.usage || "", source: rule.source || "", cat: prof.cat, points: pts
       });
       if (chosen && pts !== 0 && !learning) changeScore(pts, (pts > 0 ? "Bonne dose" : LABELS[verdict]) + " (" + options.nom + ")");
       card.innerHTML = "";
@@ -137,7 +137,7 @@ const Doses = (function () {
       card.append(el("h4", "dose-title", options.nom + (chosen ? " : " + chosen.label : " : " + LABELS.nonPrecise.toLowerCase())));
       if (learning && chosen) {
         card.append(el("p", "dose-verdict", LABELS[verdict] + (verdict === "bon" ? "." : ". Attendu : " + DosesCore.expectedText(rule, prof) + ".")));
-        if (rule.note && verdict !== "bon") card.append(el("p", "dose-note", rule.note));
+        if (rule.usage) card.append(el("p", "dose-note", rule.nom + " : " + rule.usage + "."));
       } else {
         card.append(el("p", "dose-verdict", "Dose notée. Le débrief la commentera."));
       }
@@ -157,7 +157,9 @@ const Doses = (function () {
     return card;
   }
 
-  /** Debrief section: an alarm bell for every dose that was wrong or missing. */
+  const SEVERITY = { dangereux: 0, excessif: 1, faible: 2, none: 3 };
+
+  /** Debrief section: one short line per dose, then at most 3 "to remember" messages (worst errors first). */
   function renderDebrief(parent) {
     const entries = state.run && state.run.doses;
     if (!entries || !entries.length) return;
@@ -168,16 +170,25 @@ const Doses = (function () {
     entries.forEach((e) => {
       const verdict = e.verdict || "none";
       const item = el("div", "dose-line v-" + verdict);
-      const alarm = verdict === "excessif" || verdict === "dangereux";
-      const head = (verdict === "bon" ? "✓ " : alarm ? "🔔 " : verdict === "faible" ? "⚠ " : "• ") + e.nom + " — " + (e.choix || LABELS.nonPrecise);
-      item.append(el("strong", null, head));
-      if (verdict !== "bon") {
-        const status = verdict === "none" ? LABELS.nonPrecise : LABELS[verdict];
-        item.append(el("p", "dose-status", (alarm ? "Sonnette d'alarme : " : "") + status + ". Dose de référence : " + e.attendu + "."));
-        if (e.note) item.append(el("p", "dose-note", e.note));
-      }
+      const icon = verdict === "bon" ? "✓ " : (verdict === "excessif" || verdict === "dangereux") ? "🔔 " : verdict === "faible" ? "⚠ " : "• ";
+      item.append(el("strong", null, icon + e.nom + " — " + (e.choix || LABELS.nonPrecise)));
       box.append(item);
     });
+    const wrong = entries.filter((e) => e.verdict !== "bon").sort((x, y) => SEVERITY[x.verdict || "none"] - SEVERITY[y.verdict || "none"]);
+    if (wrong.length) {
+      const remember = el("div", "dose-remember");
+      remember.append(el("h3", "urgence-sub", "Doses à retenir"));
+      wrong.slice(0, 3).forEach((e) => {
+        const alarm = e.verdict === "excessif" || e.verdict === "dangereux";
+        const who = e.cat === "enfant" ? "Chez l'enfant" : "Chez l'adulte";
+        const card = el("p", "dose-card-short" + (alarm ? " alarm" : ""));
+        card.append(el("strong", null, (alarm ? "🔔 " : "💊 ") + e.nom), document.createTextNode(" : " + (e.usage ? e.usage + ". " : "") + who + ", " + e.attendu + "."));
+        remember.append(card);
+      });
+      if (wrong.length > 3) remember.append(el("p", "dose-note", "+ " + (wrong.length - 3) + " autre(s) dose(s) à revoir dans la liste ci-dessus."));
+      if (wrong.some((e) => e.source === "clinique")) remember.append(el("p", "dose-note", "Référence enfant : document de pédiatrie des Cliniques universitaires de Kinshasa."));
+      box.append(remember);
+    }
     box.append(el("p", "urgence-debrief-note", "Doses de référence à valider par un praticien avant usage pédagogique."));
     parent.append(box);
   }

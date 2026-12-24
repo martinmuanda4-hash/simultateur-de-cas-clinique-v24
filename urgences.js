@@ -72,6 +72,7 @@ const Urgences = (() => {
   if (typeof document === "undefined") return null;
   const Core = UrgencesCore;
   const AGGRAV_KEY = "medics:aggrav";
+  const EXPERT_KEY = "medics:urgexpert";
   const U = { data: null, timer: null, loading: null, lastRender: 0 };
 
   function aggravationOn() {
@@ -79,6 +80,9 @@ const Urgences = (() => {
     return storeGet(AGGRAV_KEY) !== "0";
   }
   function setAggravation(on) { storeSet(AGGRAV_KEY, on ? "1" : "0"); }
+  /** Expert mode: mixed list with traps and unrelated drugs, no hints. Always off in learning mode. */
+  function expertOn() { return !learningOn() && storeGet(EXPERT_KEY) !== "0"; }
+  function setExpert(on) { storeSet(EXPERT_KEY, on ? "1" : "0"); }
 
   function load() {
     if (U.data) return Promise.resolve(U.data);
@@ -144,6 +148,7 @@ const Urgences = (() => {
           bonus(+2, fmt(T().journal.stabilise, { titre: problem.titre }));
           toast(fmt(T().stabilise, { titre: problem.titre }));
           calmSignal();
+          setTimeout(() => familySays(problem, "stable"), 900);
         }
       }
       if (ps.actif && Core.shouldWorsen(problem, ps, r.t, aggravationOn())) worsen(problem, ps, r);
@@ -154,6 +159,7 @@ const Urgences = (() => {
 
   function worsen(problem, ps, r) {
     ps.dernier = r.t;
+    if (!ps.pireDit) { ps.pireDit = true; familySays(problem, "pire"); }
     let atFloor = false;
     problem.aggravation.effets.forEach((effet) => {
       const vital = monitor.vitals[effet.constante];
@@ -172,6 +178,7 @@ const Urgences = (() => {
 
   /** Soft green signal when an urgency is under control: the tab and the monitor glow for a few seconds. */
   function calmSignal() {
+    halo(1);
     U.calmUntil = Date.now() + 4000;
     const monitorBox = document.getElementById("monitor");
     if (monitorBox) {
@@ -181,6 +188,37 @@ const Urgences = (() => {
       setTimeout(() => monitorBox.classList.remove("calm"), 3200);
     }
     setTimeout(refreshButton, 4100);
+  }
+
+  /** Soft fluorescent-green frame around the whole screen (level 1 = stabilised, 0.5 = improving). */
+  function halo(level) {
+    if (learningOn() && level < 1) return;
+    document.querySelectorAll(".calm-halo").forEach((n) => n.remove());
+    const node = document.createElement("div");
+    node.className = "calm-halo" + (level < 1 ? " soft" : "");
+    node.setAttribute("aria-hidden", "true");
+    document.body.append(node);
+    setTimeout(() => node.remove(), level < 1 ? 2200 : 3000);
+  }
+
+  /** The family says how the patient is doing: a floating bubble, also kept in the interview history. */
+  function familySays(problem, kind) {
+    const lines = problem && problem.famille && problem.famille[kind];
+    if (!lines || !lines.length) return;
+    const ps = pstate(problem.id);
+    ps.fam = ps.fam || {};
+    const text = lines[(ps.fam[kind] = (ps.fam[kind] || 0) + 1) % lines.length];
+    const title = (state.ui && state.ui.libellesMessages && state.ui.libellesMessages.famille) || "Famille";
+    if (state.run && state.run.anamnesis && Array.isArray(state.run.anamnesis.log)) {
+      state.run.anamnesis.log.push({ kind: "sim", text, title });
+    }
+    let layer = document.getElementById("familyLayer");
+    if (!layer) { layer = el("div", "family-layer"); layer.id = "familyLayer"; layer.setAttribute("role", "status"); layer.setAttribute("aria-live", "polite"); document.body.append(layer); }
+    const bubble = el("div", "family-bubble" + (kind === "pire" ? " bad" : ""));
+    bubble.append(el("span", "msg-title", title), document.createTextNode(text));
+    layer.append(bubble);
+    setTimeout(() => bubble.remove(), 5200);
+    if (typeof speakText === "function") { try { speakText(text); } catch (error) { /* voice is optional */ } }
   }
 
   function alertFor(problem) {
@@ -211,6 +249,16 @@ const Urgences = (() => {
     let message = "";
     let tone = "ok";
 
+    if (geste.piege || geste.etranger) {
+      const key = geste.piege ? "piege" : "etranger";
+      if (!ps.gestes[geste.id]) {
+        ps.gestes[geste.id] = key;
+        addJournal(r, problem, geste, key);
+        bonus(geste.piege ? -3 : -2, fmt(texts.journal[key], { geste: geste.nom }));
+        if (geste.piege) (geste.effets || []).forEach((effet) => { if (ps.actif || effet.constante) shiftVital(Object.assign({}, effet)); });
+      } else return { tone: "warn", message: texts.dejaFait, pourquoi: null };
+      return { tone: geste.piege ? "danger" : "warn", message: (geste.piege ? texts.piege + " " + geste.reaction : texts.etranger), pourquoi: learning || geste.piege ? geste.pourquoi : null };
+    }
     if (over.interdit) {
       if (!ps.gestes[geste.id]) {
         ps.gestes[geste.id] = "dangereux";
@@ -249,6 +297,7 @@ const Urgences = (() => {
       if (points > 0) { addJournal(r, problem, null, "rapide"); bonus(points, fmt(texts.journal.rapide, { titre: problem.titre })); }
       if (points < 0) { addJournal(r, problem, null, "tardive"); bonus(points, fmt(texts.journal.tardive, { titre: problem.titre })); }
     }
+    if (!(problem.resoluPar || []).includes(geste.id)) { halo(0.5); setTimeout(() => familySays(problem, "mieux"), 1800); }
     message = geste.reaction;
     if (over.note) message += " " + over.note;
     return { tone, message, pourquoi: geste.pourquoi };
@@ -384,6 +433,32 @@ const Urgences = (() => {
     refreshButton();
   }
 
+  /** Items offered for a problem. Guided: its own gestures. Expert: mixed with traps and unrelated drugs, no hints. */
+  function itemsFor(problem) {
+    if (!expertOn()) return problem.gestes;
+    const ps = pstate(problem.id);
+    if (!ps.pool) {
+      const own = problem.gestes.concat(problem.pieges || []);
+      const names = new Set(own.map((g) => g.nom));
+      const drugGroups = ["antipyretique", "analgesique", "benzodiazepine", "glucose", "antifibrinolytique", "adrenaline", "bronchodilatateur", "remplissage"];
+      const foreign = [];
+      problems().forEach((p) => {
+        if (p.id === problem.id) return;
+        p.gestes.forEach((g) => { if (drugGroups.includes(g.groupe) && !names.has(g.nom)) foreign.push(Object.assign({}, g, { etranger: true, groupe: "etr_" + g.id, effets: [] })); });
+      });
+      foreign.sort(() => Math.random() - 0.5);
+      const seen = new Set();
+      const picked = foreign.filter((g) => (seen.has(g.nom) ? false : seen.add(g.nom))).slice(0, 3);
+      ps.pool = own.concat(picked).sort(() => Math.random() - 0.5).map((g) => (g.etranger ? { etr: true, pid: g.id.split("|")[0], gid: g.id } : { id: g.id }));
+      ps.poolObjects = null;
+    }
+    const byId = {};
+    problem.gestes.concat(problem.pieges || []).forEach((g) => { byId[g.id] = g; });
+    const foreignById = {};
+    problems().forEach((p) => { if (p.id !== problem.id) p.gestes.forEach((g) => { foreignById[g.id] = Object.assign({}, g, { etranger: true, groupe: "etr_" + g.id, effets: [] }); }); });
+    return ps.pool.map((item) => (item.etr ? foreignById[item.gid] : byId[item.id])).filter(Boolean);
+  }
+
   function problemCard(problem, active, reaction, rerender) {
     const texts = T();
     const ps = pstate(problem.id);
@@ -395,11 +470,13 @@ const Urgences = (() => {
     card.append(head);
     if (active) card.append(el("p", "urgence-state", stateLine(problem)));
     const list = el("div", "urgence-gestes");
-    problem.gestes.forEach((geste) => {
+    const expert = expertOn();
+    itemsFor(problem).forEach((geste) => {
       const used = ps.gestes[geste.id];
-      const button = el("button", "urgence-geste" + (used === "indique" ? " done" : "") + (used === "sans" || used === "dangereux" ? " bad" : ""));
+      const button = el("button", "urgence-geste" + (used === "indique" ? " done" : "") + (used && used !== "indique" ? " bad" : ""));
       button.type = "button";
-      button.append(el("strong", null, geste.nom), el("small", null, geste.detail));
+      button.append(el("strong", null, geste.nom));
+      if (!expert) button.append(el("small", null, geste.detail));
       button.addEventListener("click", () => {
         const result = applyGesture(problem, geste);
         reaction.className = "urgence-reaction " + result.tone;
@@ -431,15 +508,26 @@ const Urgences = (() => {
       const item = el("div", "urgence-debrief-item");
       item.append(el("strong", null, p.titre));
       const ids = Object.keys(ps.gestes);
+      const all = {};
+      problems().forEach((q) => q.gestes.concat(q.pieges || []).forEach((g) => { all[g.id] = g; }));
       const lines = el("ul", "points");
       if (!ids.length) lines.append(el("li", "point", texts.aucunGeste));
       ids.forEach((id) => {
-        const geste = p.gestes.find((g) => g.id === id);
+        const geste = all[id];
         const kind = ps.gestes[id];
-        const tag = kind === "indique" ? texts.indique : (kind === "sans" ? texts.horsIndication : texts.dangereux);
+        const tag = kind === "indique" ? texts.indique : (kind === "sans" ? texts.horsIndication : (kind === "piege" ? texts.piege : (kind === "etranger" ? texts.etranger : texts.dangereux)));
         lines.append(el("li", "point", (kind === "indique" ? "✓ " : "✗ ") + (geste ? geste.nom : id) + " (" + tag + ")"));
+        if (kind === "piege" && geste) lines.append(el("li", "point urgence-why", texts.piegeTitre + " " + geste.pourquoi));
       });
       item.append(lines);
+      if (p.protocole && p.protocole.length) {
+        const todo = el("div", "urgence-protocole");
+        todo.append(el("h4", "urgence-sub", texts.protocole));
+        const steps = el("ol", "points");
+        p.protocole.forEach((line) => steps.append(el("li", "point", line)));
+        todo.append(steps);
+        item.append(todo);
+      }
       const foot = [];
       if (ps.delai !== undefined) foot.push(fmt(texts.delai, { s: ps.delai }));
       foot.push(ps.actif ? texts.nonResolu : (ps.resolu ? texts.stabilisee : ""));
@@ -476,5 +564,5 @@ const Urgences = (() => {
     if (button) button.hidden = true;
   }
 
-  return { start, stop, refreshButton, renderDebrief, aggravationOn, setAggravation, openDrawer, tick, load, _core: Core };
+  return { start, stop, refreshButton, renderDebrief, aggravationOn, setAggravation, expertOn, setExpert, halo, openDrawer, tick, load, _core: Core };
 })();

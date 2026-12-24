@@ -1,769 +1,1310 @@
 {
- "version": 1,
- "statut": "à valider par un praticien",
- "textes": {
-  "bouton": "Urgence",
-  "titre": "Trousse d'urgence",
-  "fermer": "Fermer",
-  "etat": "État du patient en direct",
-  "aucune": "Aucune urgence détectée pour l'instant. Surveillez le moniteur : les constantes peuvent se dégrader.",
-  "actives": "Urgences en cours",
-  "autres": "Autres urgences",
-  "actif": "En cours",
-  "resolu": "Stabilisée",
-  "surveille": "Surveillée",
-  "dejaFait": "Déjà en place ou moins efficace que ce qui a été fait : aucun effet de plus.",
-  "sansIndication": "Pas d'indication ici : le patient n'a pas ce problème pour l'instant.",
-  "contreIndication": "Geste dangereux dans ce cas.",
-  "pourquoi": "Pourquoi : ",
-  "alerte": "Urgence : {titre}. Ouvrez la trousse d'urgence.",
-  "danger": "Danger vital : {titre} non pris en charge.",
-  "stabilise": "Urgence stabilisée : {titre}.",
-  "journal": {
-   "rapide": "Réaction rapide ({titre})",
-   "tardive": "Prise en charge tardive ({titre})",
-   "sansIndication": "Geste sans indication ({geste})",
-   "contre": "Geste dangereux ({geste})",
-   "danger": "Danger vital non traité ({titre})",
-   "stabilise": "Urgence stabilisée ({titre})"
+  "version": 1,
+  "statut": "à valider par un praticien",
+  "textes": {
+    "bouton": "Urgence",
+    "titre": "Trousse d'urgence",
+    "fermer": "Fermer",
+    "etat": "État du patient en direct",
+    "aucune": "Aucune urgence détectée pour l'instant. Surveillez le moniteur : les constantes peuvent se dégrader.",
+    "actives": "Urgences en cours",
+    "autres": "Autres urgences",
+    "actif": "En cours",
+    "resolu": "Stabilisée",
+    "surveille": "Surveillée",
+    "dejaFait": "Déjà en place ou moins efficace que ce qui a été fait : aucun effet de plus.",
+    "sansIndication": "Pas d'indication ici : le patient n'a pas ce problème pour l'instant.",
+    "contreIndication": "Geste dangereux dans ce cas.",
+    "pourquoi": "Pourquoi : ",
+    "alerte": "Urgence : {titre}. Ouvrez la trousse d'urgence.",
+    "danger": "Danger vital : {titre} non pris en charge.",
+    "stabilise": "Urgence stabilisée : {titre}.",
+    "journal": {
+      "rapide": "Réaction rapide ({titre})",
+      "tardive": "Prise en charge tardive ({titre})",
+      "sansIndication": "Geste sans indication ({geste})",
+      "contre": "Geste dangereux ({geste})",
+      "danger": "Danger vital non traité ({titre})",
+      "stabilise": "Urgence stabilisée ({titre})",
+      "piege": "Geste inadapté ({geste})",
+      "etranger": "Médicament sans rapport ({geste})"
+    },
+    "debrief": {
+      "titre": "Gestes d'urgence",
+      "delai": "Délai avant le premier geste : {s} s",
+      "aucunGeste": "Aucun geste réalisé",
+      "nonResolu": "Non stabilisée à la fin du cas",
+      "stabilisee": "Stabilisée",
+      "indique": "indiqué",
+      "horsIndication": "sans indication",
+      "dangereux": "dangereux",
+      "note": "Gestes et effets à valider par un praticien avant utilisation pédagogique.",
+      "protocole": "Ce qu'il fallait faire",
+      "piege": "piège",
+      "etranger": "sans rapport",
+      "manque": "✗ Manqué : ",
+      "fait": "✓ Fait : ",
+      "piegeTitre": "Pourquoi c'était un piège :"
+    },
+    "reglage": {
+      "titre": "Aggravation du patient",
+      "nom": "Le patient s'aggrave si on ne fait rien",
+      "sous": "Les constantes se dégradent peu à peu tant qu'une urgence n'est pas traitée. Désactivé automatiquement en mode apprentissage."
+    },
+    "eva": "Douleur (EVA)",
+    "famille": {
+      "mieux": "Amélioration",
+      "titre": "Famille"
+    },
+    "piege": "Mauvais choix : ce geste ne convient pas ici.",
+    "etranger": "Sans rapport avec le problème en cours.",
+    "niveau": {
+      "titre": "Niveau de la trousse d'urgence",
+      "nom": "Mode expert",
+      "sous": "En mode expert, la liste mélange bons gestes, pièges et médicaments sans rapport, sans indice. Désactivé automatiquement en mode apprentissage."
+    },
+    "choisir": "Choisir un traitement"
   },
-  "debrief": {
-   "titre": "Gestes d'urgence",
-   "delai": "Délai avant le premier geste : {s} s",
-   "aucunGeste": "Aucun geste réalisé",
-   "nonResolu": "Non stabilisée à la fin du cas",
-   "stabilisee": "Stabilisée",
-   "indique": "indiqué",
-   "horsIndication": "sans indication",
-   "dangereux": "dangereux",
-   "note": "Gestes et effets à valider par un praticien avant utilisation pédagogique."
-  },
-  "reglage": {
-   "titre": "Aggravation du patient",
-   "nom": "Le patient s'aggrave si on ne fait rien",
-   "sous": "Les constantes se dégradent peu à peu tant qu'une urgence n'est pas traitée. Désactivé automatiquement en mode apprentissage."
-  },
-  "eva": "Douleur (EVA)"
- },
- "problemes": [
-  {
-   "id": "desaturation",
-   "titre": "Désaturation",
-   "icone": "O₂",
-   "type": "vital",
-   "declencheur": {
-    "constante": "saturation",
-    "operateur": "<",
-    "seuil": 92
-   },
-   "libelleEtat": "SpO₂ {v} %",
-   "delaiBon": 60,
-   "delaiTardif": 180,
-   "aggravation": {
-    "periode": 20,
-    "effets": [
-     {
-      "constante": "saturation",
-      "delta": -1,
-      "min": 60
-     },
-     {
-      "constante": "frequenceCardiaque",
-      "delta": 2,
-      "max": 150
-     },
-     {
-      "constante": "frequenceRespiratoire",
-      "delta": 1,
-      "max": 45
-     }
-    ]
-   },
-   "gestes": [
+  "problemes": [
     {
-     "id": "position_assise",
-     "nom": "Position demi-assise",
-     "detail": "Facilite la ventilation",
-     "groupe": "position",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "saturation",
-       "delta": 2,
-       "max": 95
-      }
-     ],
-     "pourquoi": "La position demi-assise améliore l'ampleur ventilatoire et soulage la dyspnée.",
-     "reaction": "Le patient respire un peu mieux."
+      "id": "desaturation",
+      "titre": "Désaturation",
+      "icone": "O₂",
+      "type": "vital",
+      "declencheur": {
+        "constante": "saturation",
+        "operateur": "<",
+        "seuil": 92
+      },
+      "libelleEtat": "SpO₂ {v} %",
+      "delaiBon": 60,
+      "delaiTardif": 180,
+      "aggravation": {
+        "periode": 20,
+        "effets": [
+          {
+            "constante": "saturation",
+            "delta": -1,
+            "min": 60
+          },
+          {
+            "constante": "frequenceCardiaque",
+            "delta": 2,
+            "max": 150
+          },
+          {
+            "constante": "frequenceRespiratoire",
+            "delta": 1,
+            "max": 45
+          }
+        ]
+      },
+      "gestes": [
+        {
+          "id": "position_assise",
+          "nom": "Position demi-assise",
+          "detail": "Facilite la ventilation",
+          "groupe": "position",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": 2,
+              "max": 95
+            }
+          ],
+          "pourquoi": "La position demi-assise améliore l'ampleur ventilatoire et soulage la dyspnée.",
+          "reaction": "Le patient respire un peu mieux."
+        },
+        {
+          "id": "o2_lunettes",
+          "nom": "Oxygène aux lunettes (1 à 4 L/min)",
+          "detail": "Hypoxémie modérée",
+          "groupe": "oxygene",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": 6,
+              "max": 94
+            },
+            {
+              "constante": "frequenceRespiratoire",
+              "delta": -2,
+              "min": 16
+            }
+          ],
+          "pourquoi": "Premier palier d'oxygénothérapie pour corriger une hypoxémie modérée.",
+          "reaction": "La saturation remonte légèrement."
+        },
+        {
+          "id": "o2_masque",
+          "nom": "Masque à oxygène simple (5 à 10 L/min)",
+          "detail": "Hypoxémie plus marquée",
+          "groupe": "oxygene",
+          "niveau": 2,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": 11,
+              "max": 95
+            },
+            {
+              "constante": "frequenceRespiratoire",
+              "delta": -4,
+              "min": 16
+            }
+          ],
+          "pourquoi": "Le masque apporte une fraction d'oxygène plus élevée que les lunettes.",
+          "reaction": "La saturation progresse nettement."
+        },
+        {
+          "id": "o2_mhc",
+          "nom": "Masque à haute concentration (10 à 15 L/min)",
+          "detail": "Détresse respiratoire sévère",
+          "groupe": "oxygene",
+          "niveau": 3,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": 18,
+              "max": 97
+            },
+            {
+              "constante": "frequenceRespiratoire",
+              "delta": -6,
+              "min": 16
+            }
+          ],
+          "pourquoi": "En détresse respiratoire sévère, on vise la fraction d'oxygène la plus élevée en attendant le diagnostic.",
+          "reaction": "La saturation remonte franchement et la respiration se calme."
+        }
+      ],
+      "famille": {
+        "mieux": [
+          "Il respire un peu mieux, il parle plus facilement.",
+          "Ses lèvres sont moins bleues, je crois."
+        ],
+        "stable": [
+          "Il respire calmement maintenant, il ne s'essouffle plus.",
+          "Il est beaucoup plus à l'aise."
+        ],
+        "pire": [
+          "Il s'essouffle de plus en plus, il n'arrive plus à parler !"
+        ]
+      },
+      "protocole": [
+        "Installer en position assise ou demi-assise.",
+        "Donner de l'oxygène, en augmentant le débit puis le dispositif (lunettes, masque, masque à haute concentration) selon la saturation.",
+        "Chercher la cause (pneumopathie, embolie, OAP, crise d'asthme…) et la traiter."
+      ],
+      "pieges": [
+        {
+          "id": "sedatif_dyspnee",
+          "nom": "Benzodiazépine pour le calmer",
+          "detail": "Sédation",
+          "groupe": "piege_sedatif_dyspnee",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": -3,
+              "min": 60
+            },
+            {
+              "constante": "frequenceRespiratoire",
+              "delta": -4,
+              "min": 10
+            }
+          ],
+          "pourquoi": "Un sédatif déprime la respiration : il aggrave une détresse respiratoire.",
+          "reaction": "Il devient somnolent et respire moins bien."
+        },
+        {
+          "id": "allonger_plat",
+          "nom": "Allonger à plat",
+          "detail": "Position",
+          "groupe": "piege_allonger_plat",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": -2,
+              "min": 60
+            },
+            {
+              "constante": "frequenceRespiratoire",
+              "delta": 2,
+              "max": 45
+            }
+          ],
+          "pourquoi": "À plat, le diaphragme et la congestion pulmonaire gênent la respiration : on assoit le patient dyspnéique.",
+          "reaction": "Il se plaint d'étouffer encore plus."
+        }
+      ]
     },
     {
-     "id": "o2_lunettes",
-     "nom": "Oxygène aux lunettes (1 à 4 L/min)",
-     "detail": "Hypoxémie modérée",
-     "groupe": "oxygene",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "saturation",
-       "delta": 6,
-       "max": 94
+      "id": "fievre",
+      "titre": "Fièvre",
+      "icone": "T°",
+      "type": "vital",
+      "declencheur": {
+        "constante": "temperature",
+        "operateur": ">=",
+        "seuil": 38.5
       },
-      {
-       "constante": "frequenceRespiratoire",
-       "delta": -2,
-       "min": 16
-      }
-     ],
-     "pourquoi": "Premier palier d'oxygénothérapie pour corriger une hypoxémie modérée.",
-     "reaction": "La saturation remonte légèrement."
+      "libelleEtat": "Température {v} °C",
+      "delaiBon": 120,
+      "delaiTardif": 300,
+      "aggravation": {
+        "periode": 30,
+        "effets": [
+          {
+            "constante": "temperature",
+            "delta": 0.1,
+            "max": 41
+          },
+          {
+            "constante": "frequenceCardiaque",
+            "delta": 1,
+            "max": 140
+          }
+        ]
+      },
+      "gestes": [
+        {
+          "id": "decouvrir",
+          "nom": "Découvrir le patient, pièce aérée",
+          "detail": "Mesure physique",
+          "groupe": "physique",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "temperature",
+              "delta": -0.4,
+              "min": 37.5
+            }
+          ],
+          "pourquoi": "Éviter de surcouvrir favorise la perte de chaleur.",
+          "reaction": "Il dit se sentir un peu moins brûlant."
+        },
+        {
+          "id": "paracetamol",
+          "nom": "Paracétamol",
+          "detail": "Antipyrétique de première intention",
+          "groupe": "antipyretique",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "temperature",
+              "delta": -1.3,
+              "min": 37.2
+            },
+            {
+              "constante": "frequenceCardiaque",
+              "delta": -6,
+              "min": 85
+            }
+          ],
+          "pourquoi": "Le paracétamol est l'antipyrétique et l'antalgique de première intention.",
+          "reaction": "La température commence à baisser, il est plus confortable."
+        },
+        {
+          "id": "hydratation",
+          "nom": "Hydratation (orale ou perfusion)",
+          "detail": "Compenser les pertes",
+          "groupe": "hydratation",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "frequenceCardiaque",
+              "delta": -4,
+              "min": 85
+            }
+          ],
+          "pourquoi": "La fièvre augmente les pertes hydriques ; l'hydratation soutient la circulation.",
+          "reaction": "Il boit et se sent moins fatigué."
+        }
+      ],
+      "famille": {
+        "mieux": [
+          "Il est moins brûlant, il transpire un peu.",
+          "Il se plaint moins de la tête."
+        ],
+        "stable": [
+          "La fièvre est tombée, il est plus calme et ne s'agite plus.",
+          "Il dort tranquillement maintenant."
+        ],
+        "pire": [
+          "Il brûle de plus en plus, il délire un peu !"
+        ]
+      },
+      "protocole": [
+        "Découvrir le patient, aérer la pièce (mesures physiques).",
+        "Antipyrétique de première intention : paracétamol (dose adaptée au poids).",
+        "Hydrater (orale ou perfusion).",
+        "Chercher et traiter la cause (paludisme, infection urinaire, pneumopathie…)."
+      ],
+      "pieges": [
+        {
+          "id": "bain_glace",
+          "nom": "Bain d'eau glacée",
+          "detail": "Refroidissement brutal",
+          "groupe": "piege_bain_glace",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "frequenceCardiaque",
+              "delta": 8,
+              "max": 150
+            },
+            {
+              "constante": "temperature",
+              "delta": 0.2,
+              "max": 41
+            }
+          ],
+          "pourquoi": "Le refroidissement brutal provoque frissons et vasoconstriction : la température centrale remonte.",
+          "reaction": "Il tremble de froid, ses frissons s'aggravent."
+        },
+        {
+          "id": "aspirine_fievre",
+          "nom": "Aspirine",
+          "detail": "Antipyrétique ?",
+          "groupe": "piege_aspirine_fievre",
+          "niveau": 1,
+          "piege": true,
+          "effets": [],
+          "pourquoi": "L'aspirine n'est pas recommandée en première intention (risque hémorragique, syndrome de Reye chez l'enfant).",
+          "reaction": "Aucun bénéfice et un risque inutile."
+        },
+        {
+          "id": "couvrir",
+          "nom": "Le couvrir davantage",
+          "detail": "Couverture",
+          "groupe": "piege_couvrir",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "temperature",
+              "delta": 0.3,
+              "max": 41
+            }
+          ],
+          "pourquoi": "Surcouvrir empêche la perte de chaleur.",
+          "reaction": "Il a encore plus chaud."
+        }
+      ]
     },
     {
-     "id": "o2_masque",
-     "nom": "Masque à oxygène simple (5 à 10 L/min)",
-     "detail": "Hypoxémie plus marquée",
-     "groupe": "oxygene",
-     "niveau": 2,
-     "effets": [
-      {
-       "constante": "saturation",
-       "delta": 11,
-       "max": 95
+      "id": "douleur",
+      "titre": "Douleur intense",
+      "icone": "EVA",
+      "type": "declare",
+      "cle": "douleur",
+      "valeurInitiale": 7,
+      "resoluSi": "eva<=3",
+      "delaiBon": 120,
+      "delaiTardif": 360,
+      "libelleEtat": "EVA {v}/10",
+      "aggravation": null,
+      "gestes": [
+        {
+          "id": "immobiliser",
+          "nom": "Immobiliser, glace, position antalgique",
+          "detail": "Traumatisme",
+          "groupe": "physique",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "eva",
+              "delta": -1
+            }
+          ],
+          "pourquoi": "Immobiliser et refroidir limite la douleur d'un traumatisme.",
+          "reaction": "Il souffre un peu moins quand il ne bouge pas."
+        },
+        {
+          "id": "paracetamol_douleur",
+          "nom": "Paracétamol (palier 1)",
+          "detail": "Douleur légère à modérée",
+          "groupe": "analgesique",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "eva",
+              "delta": -2
+            }
+          ],
+          "pourquoi": "Palier 1 de l'OMS : on commence par un antalgique simple.",
+          "reaction": "La douleur diminue un peu."
+        },
+        {
+          "id": "tramadol",
+          "nom": "Tramadol (palier 2)",
+          "detail": "Douleur modérée à forte",
+          "groupe": "analgesique",
+          "niveau": 2,
+          "effets": [
+            {
+              "constante": "eva",
+              "delta": -4
+            }
+          ],
+          "pourquoi": "Palier 2 de l'OMS : opioïde faible quand le palier 1 ne suffit pas.",
+          "reaction": "La douleur est plus supportable."
+        },
+        {
+          "id": "morphine",
+          "nom": "Morphine titrée (palier 3)",
+          "detail": "Douleur sévère, surveiller la respiration",
+          "groupe": "analgesique",
+          "niveau": 3,
+          "effets": [
+            {
+              "constante": "eva",
+              "delta": -6
+            },
+            {
+              "constante": "frequenceRespiratoire",
+              "delta": -2,
+              "min": 14
+            }
+          ],
+          "pourquoi": "Palier 3 : douleur sévère ; la morphine se titre en surveillant la fréquence respiratoire et la conscience.",
+          "reaction": "La douleur cède, le patient se détend."
+        }
+      ],
+      "famille": {
+        "mieux": [
+          "Il grimace moins, il se plaint moins.",
+          "Il arrive à bouger un peu."
+        ],
+        "stable": [
+          "Il n'a presque plus mal, il est apaisé.",
+          "Il arrive enfin à se reposer."
+        ],
+        "pire": [
+          "Il hurle de douleur, il ne tient plus !"
+        ]
       },
-      {
-       "constante": "frequenceRespiratoire",
-       "delta": -4,
-       "min": 16
-      }
-     ],
-     "pourquoi": "Le masque apporte une fraction d'oxygène plus élevée que les lunettes.",
-     "reaction": "La saturation progresse nettement."
+      "protocole": [
+        "Évaluer la douleur (EVA) et la réévaluer régulièrement.",
+        "Antalgique adapté au palier : paracétamol (palier 1), tramadol (palier 2), morphine (palier 3).",
+        "Mesures non médicamenteuses : immobiliser, position antalgique.",
+        "Traiter la cause."
+      ],
+      "pieges": [
+        {
+          "id": "diazepam_douleur",
+          "nom": "Benzodiazépine pour calmer",
+          "detail": "Anxiolytique",
+          "groupe": "piege_diazepam_douleur",
+          "niveau": 1,
+          "piege": true,
+          "effets": [],
+          "pourquoi": "Une benzodiazépine n'est pas un antalgique : elle sédate sans soulager et masque la réévaluation.",
+          "reaction": "Il est somnolent mais il a toujours aussi mal."
+        },
+        {
+          "id": "ains_sans_bilan",
+          "nom": "AINS IV sans bilan",
+          "detail": "Anti-inflammatoire",
+          "groupe": "piege_ains_sans_bilan",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "tension",
+              "delta": -4,
+              "min": 60
+            }
+          ],
+          "pourquoi": "Les AINS sont à éviter sans bilan (rénal, hémorragie, ulcère, déshydratation).",
+          "reaction": "Aucun soulagement net, et un risque rénal et digestif ajouté."
+        }
+      ]
     },
     {
-     "id": "o2_mhc",
-     "nom": "Masque à haute concentration (10 à 15 L/min)",
-     "detail": "Détresse respiratoire sévère",
-     "groupe": "oxygene",
-     "niveau": 3,
-     "effets": [
-      {
-       "constante": "saturation",
-       "delta": 18,
-       "max": 97
+      "id": "hypotension",
+      "titre": "Hypotension",
+      "icone": "TA",
+      "type": "vital",
+      "declencheur": {
+        "constante": "tension",
+        "operateur": "<",
+        "seuil": 90
       },
-      {
-       "constante": "frequenceRespiratoire",
-       "delta": -6,
-       "min": 16
-      }
-     ],
-     "pourquoi": "En détresse respiratoire sévère, on vise la fraction d'oxygène la plus élevée en attendant le diagnostic.",
-     "reaction": "La saturation remonte franchement et la respiration se calme."
+      "libelleEtat": "TA {v} mmHg",
+      "delaiBon": 60,
+      "delaiTardif": 180,
+      "aggravation": {
+        "periode": 20,
+        "effets": [
+          {
+            "constante": "tension",
+            "delta": -3,
+            "min": 55
+          },
+          {
+            "constante": "frequenceCardiaque",
+            "delta": 3,
+            "max": 150
+          }
+        ]
+      },
+      "gestes": [
+        {
+          "id": "jambes",
+          "nom": "Allonger, jambes surélevées",
+          "detail": "Retour veineux",
+          "groupe": "position",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "tension",
+              "delta": 6,
+              "max": 100
+            }
+          ],
+          "pourquoi": "Surélever les jambes augmente transitoirement le retour veineux.",
+          "reaction": "Il se sent moins étourdi."
+        },
+        {
+          "id": "remplissage",
+          "nom": "Remplissage NaCl 0,9 % (500 mL)",
+          "detail": "Hypovolémie",
+          "groupe": "remplissage",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "tension",
+              "delta": 16,
+              "max": 105
+            },
+            {
+              "constante": "frequenceCardiaque",
+              "delta": -8,
+              "min": 95
+            }
+          ],
+          "pourquoi": "Le remplissage vasculaire est le premier traitement d'une hypotension liée à une hypovolémie.",
+          "reaction": "La tension remonte et le pouls ralentit."
+        },
+        {
+          "id": "remplissage2",
+          "nom": "Deuxième remplissage (500 mL)",
+          "detail": "Si réponse insuffisante",
+          "groupe": "remplissage",
+          "niveau": 2,
+          "effets": [
+            {
+              "constante": "tension",
+              "delta": 28,
+              "max": 115
+            },
+            {
+              "constante": "frequenceCardiaque",
+              "delta": -14,
+              "min": 90
+            }
+          ],
+          "pourquoi": "On réévalue après chaque 500 mL ; en cas de réponse partielle, on peut renouveler.",
+          "reaction": "La tension continue de remonter."
+        }
+      ],
+      "famille": {
+        "mieux": [
+          "Il a repris des couleurs, il est moins pâle.",
+          "Il tient mieux sa tête."
+        ],
+        "stable": [
+          "Il est bien réveillé, il n'est plus pâle ni moite.",
+          "Il parle normalement."
+        ],
+        "pire": [
+          "Il est tout pâle, couvert de sueur, il s'affaiblit !"
+        ]
+      },
+      "protocole": [
+        "Allonger, jambes surélevées.",
+        "Voie veineuse et remplissage vasculaire (cristalloïdes), à répéter selon la réponse.",
+        "Chercher la cause (hémorragie, déshydratation, sepsis, choc cardiogénique) et la traiter."
+      ],
+      "pieges": [
+        {
+          "id": "furosemide_hypo",
+          "nom": "Furosémide",
+          "detail": "Diurétique",
+          "groupe": "piege_furosemide_hypo",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "tension",
+              "delta": -8,
+              "min": 50
+            }
+          ],
+          "pourquoi": "Un diurétique aggrave l'hypovolémie.",
+          "reaction": "Sa tension baisse encore."
+        },
+        {
+          "id": "assis_debout",
+          "nom": "Le faire asseoir puis se lever",
+          "detail": "Position",
+          "groupe": "piege_assis_debout",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "tension",
+              "delta": -6,
+              "min": 50
+            },
+            {
+              "constante": "frequenceCardiaque",
+              "delta": 5,
+              "max": 150
+            }
+          ],
+          "pourquoi": "Le redressement diminue le retour veineux : on allonge.",
+          "reaction": "Il a un malaise en se levant."
+        }
+      ]
+    },
+    {
+      "id": "convulsion",
+      "titre": "Convulsion",
+      "icone": "CONV",
+      "type": "declare",
+      "cle": "convulsion",
+      "resoluPar": [
+        "diazepam"
+      ],
+      "delaiBon": 30,
+      "delaiTardif": 120,
+      "libelleEtat": "Convulsions en cours",
+      "aggravation": {
+        "periode": 20,
+        "effets": [
+          {
+            "constante": "saturation",
+            "delta": -1,
+            "min": 80
+          }
+        ]
+      },
+      "gestes": [
+        {
+          "id": "securiser",
+          "nom": "Sécuriser : décubitus latéral, protéger la tête",
+          "detail": "Éviter les blessures",
+          "groupe": "position",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": 1,
+              "max": 96
+            }
+          ],
+          "pourquoi": "On protège le patient et on libère les voies aériennes ; on ne met rien dans la bouche.",
+          "reaction": "Le patient est protégé."
+        },
+        {
+          "id": "diazepam",
+          "nom": "Diazépam IV",
+          "detail": "Arrêter la crise",
+          "groupe": "benzodiazepine",
+          "niveau": 1,
+          "effets": [],
+          "pourquoi": "Une benzodiazépine arrête une crise qui se prolonge.",
+          "reaction": "La crise s'arrête progressivement."
+        },
+        {
+          "id": "o2_convulsion",
+          "nom": "Oxygène",
+          "detail": "Hypoxie pendant la crise",
+          "groupe": "oxygene",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": 5,
+              "max": 98
+            }
+          ],
+          "pourquoi": "Une crise prolongée entraîne une hypoxie : on apporte de l'oxygène.",
+          "reaction": "La saturation remonte."
+        }
+      ],
+      "famille": {
+        "mieux": [
+          "Les secousses diminuent, il se détend.",
+          "Il respire plus calmement."
+        ],
+        "stable": [
+          "Il ne convulse plus, il respire doucement.",
+          "Il dort, il est calme."
+        ],
+        "pire": [
+          "Les secousses ne s'arrêtent pas, il devient tout bleu !"
+        ]
+      },
+      "protocole": [
+        "Sécuriser (écarter les objets, position latérale de sécurité, ne rien mettre dans la bouche).",
+        "Oxygène.",
+        "Benzodiazépine (diazépam) si la crise dure plus de 5 minutes.",
+        "Mesurer la glycémie et chercher la cause (fièvre, paludisme, hypoglycémie, épilepsie…)."
+      ],
+      "pieges": [
+        {
+          "id": "objet_bouche",
+          "nom": "Mettre un objet dans la bouche",
+          "detail": "Éviter de se mordre la langue",
+          "groupe": "piege_objet_bouche",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": -3,
+              "min": 70
+            }
+          ],
+          "pourquoi": "Risque de fracture dentaire, d'étouffement et de morsure : on ne met rien dans la bouche.",
+          "reaction": "Il s'étouffe, ses lèvres bleuissent."
+        },
+        {
+          "id": "immobiliser_force",
+          "nom": "Le maintenir de force",
+          "detail": "Contention",
+          "groupe": "piege_immobiliser_force",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "frequenceCardiaque",
+              "delta": 6,
+              "max": 150
+            }
+          ],
+          "pourquoi": "La contention forcée provoque des lésions (fractures, luxations) et n'arrête pas la crise.",
+          "reaction": "Il se blesse et la crise continue."
+        }
+      ]
+    },
+    {
+      "id": "hypoglycemie",
+      "titre": "Hypoglycémie",
+      "icone": "GLY",
+      "type": "vital",
+      "declencheur": {
+        "constante": "glycemieCapillaire",
+        "operateur": "<",
+        "seuil": 60
+      },
+      "libelleEtat": "Glycémie {v} mg/dL",
+      "delaiBon": 60,
+      "delaiTardif": 180,
+      "aggravation": {
+        "periode": 30,
+        "effets": [
+          {
+            "constante": "glycemieCapillaire",
+            "delta": -3,
+            "min": 30
+          }
+        ]
+      },
+      "gestes": [
+        {
+          "id": "resucrage",
+          "nom": "Resucrage oral (15 g de sucre)",
+          "detail": "Patient conscient",
+          "groupe": "glucose",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "glycemieCapillaire",
+              "delta": 40,
+              "max": 90
+            }
+          ],
+          "pourquoi": "Si le patient est conscient, le resucrage oral est le premier geste.",
+          "reaction": "La glycémie remonte, il reprend des couleurs."
+        },
+        {
+          "id": "glucose30",
+          "nom": "Glucose 30 % IV",
+          "detail": "Patient inconscient ou échec oral",
+          "groupe": "glucose",
+          "niveau": 2,
+          "effets": [
+            {
+              "constante": "glycemieCapillaire",
+              "delta": 90,
+              "max": 130
+            }
+          ],
+          "pourquoi": "En cas de trouble de conscience, le glucose se donne par voie intraveineuse.",
+          "reaction": "La glycémie remonte rapidement."
+        }
+      ],
+      "famille": {
+        "mieux": [
+          "Il est moins tremblant, il transpire moins.",
+          "Il commence à répondre normalement."
+        ],
+        "stable": [
+          "Il est bien réveillé, il parle normalement.",
+          "Il n'a plus de sueurs ni de tremblements."
+        ],
+        "pire": [
+          "Il ne répond presque plus, il est trempé de sueur !"
+        ]
+      },
+      "protocole": [
+        "Confirmer par la glycémie capillaire.",
+        "Patient conscient : resucrage oral (15 g de sucre).",
+        "Patient inconscient ou qui ne peut pas avaler : glucose IV (G30 %).",
+        "Recontrôler la glycémie puis donner une collation, chercher la cause."
+      ],
+      "pieges": [
+        {
+          "id": "insuline_hypo",
+          "nom": "Insuline",
+          "detail": "Antidiabétique",
+          "groupe": "piege_insuline_hypo",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "glycemieCapillaire",
+              "delta": -25,
+              "min": 15
+            }
+          ],
+          "pourquoi": "L'insuline fait baisser la glycémie : catastrophique dans une hypoglycémie.",
+          "reaction": "Il sombre davantage, la glycémie s'effondre."
+        },
+        {
+          "id": "boire_inconscient",
+          "nom": "Faire boire un patient somnolent",
+          "detail": "Resucrage oral",
+          "groupe": "piege_boire_inconscient",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": -2,
+              "min": 75
+            }
+          ],
+          "pourquoi": "Chez un patient somnolent, l'eau sucrée risque la fausse route : on passe par voie IV.",
+          "reaction": "Il tousse et s'étouffe."
+        }
+      ]
+    },
+    {
+      "id": "hemorragie",
+      "titre": "Hémorragie",
+      "icone": "HÉMO",
+      "type": "declare",
+      "cle": "hemorragie",
+      "resoluPar": [
+        "compression"
+      ],
+      "delaiBon": 30,
+      "delaiTardif": 120,
+      "libelleEtat": "Saignement actif",
+      "aggravation": {
+        "periode": 20,
+        "effets": [
+          {
+            "constante": "tension",
+            "delta": -3,
+            "min": 60
+          },
+          {
+            "constante": "frequenceCardiaque",
+            "delta": 4,
+            "max": 150
+          }
+        ]
+      },
+      "gestes": [
+        {
+          "id": "compression",
+          "nom": "Compression directe de la plaie",
+          "detail": "Arrêter le saignement",
+          "groupe": "hemostase",
+          "niveau": 1,
+          "effets": [],
+          "pourquoi": "La compression directe est le premier geste d'hémostase.",
+          "reaction": "Le saignement est contrôlé."
+        },
+        {
+          "id": "remplissage_hemo",
+          "nom": "Voies veineuses et remplissage",
+          "detail": "Compenser les pertes",
+          "groupe": "remplissage",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "tension",
+              "delta": 10,
+              "max": 100
+            },
+            {
+              "constante": "frequenceCardiaque",
+              "delta": -6,
+              "min": 95
+            }
+          ],
+          "pourquoi": "On compense les pertes volémiques pendant que l'hémostase est assurée.",
+          "reaction": "La tension se stabilise."
+        },
+        {
+          "id": "tranexamique",
+          "nom": "Acide tranexamique IV",
+          "detail": "Antifibrinolytique",
+          "groupe": "antifibrinolytique",
+          "niveau": 1,
+          "effets": [],
+          "pourquoi": "Utile dans les hémorragies traumatiques précoces.",
+          "reaction": "Le saignement diminue davantage."
+        }
+      ],
+      "famille": {
+        "mieux": [
+          "Ça saigne moins, le pansement tient.",
+          "Il est moins pâle."
+        ],
+        "stable": [
+          "Le saignement s'est arrêté, il a repris des couleurs.",
+          "Il est calme et réveillé."
+        ],
+        "pire": [
+          "Il saigne encore, le pansement est trempé, il est tout pâle !"
+        ]
+      },
+      "protocole": [
+        "Compression directe de la plaie (ou garrot en cas d'hémorragie de membre non contrôlable).",
+        "Remplissage vasculaire, sang si besoin.",
+        "Acide tranexamique selon le contexte.",
+        "Chercher et traiter la cause, ne pas retirer le pansement saturé : en ajouter par-dessus."
+      ],
+      "pieges": [
+        {
+          "id": "retirer_pansement",
+          "nom": "Retirer le pansement saturé",
+          "detail": "Vérifier la plaie",
+          "groupe": "piege_retirer_pansement",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "tension",
+              "delta": -6,
+              "min": 50
+            },
+            {
+              "constante": "frequenceCardiaque",
+              "delta": 6,
+              "max": 150
+            }
+          ],
+          "pourquoi": "Retirer le pansement arrache le caillot : on superpose les compresses.",
+          "reaction": "Le saignement reprend de plus belle."
+        },
+        {
+          "id": "heparine_hemo",
+          "nom": "Héparine",
+          "detail": "Anticoagulant",
+          "groupe": "piege_heparine_hemo",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "tension",
+              "delta": -8,
+              "min": 50
+            },
+            {
+              "constante": "frequenceCardiaque",
+              "delta": 8,
+              "max": 150
+            }
+          ],
+          "pourquoi": "Un anticoagulant aggrave le saignement.",
+          "reaction": "Le saignement s'accentue."
+        }
+      ]
+    },
+    {
+      "id": "anaphylaxie",
+      "titre": "Anaphylaxie",
+      "icone": "ANA",
+      "type": "declare",
+      "cle": "anaphylaxie",
+      "resoluPar": [
+        "adrenaline"
+      ],
+      "delaiBon": 30,
+      "delaiTardif": 90,
+      "libelleEtat": "Réaction allergique sévère",
+      "aggravation": {
+        "periode": 15,
+        "effets": [
+          {
+            "constante": "tension",
+            "delta": -4,
+            "min": 55
+          },
+          {
+            "constante": "saturation",
+            "delta": -1,
+            "min": 70
+          }
+        ]
+      },
+      "gestes": [
+        {
+          "id": "adrenaline",
+          "nom": "Adrénaline intramusculaire",
+          "detail": "Traitement de première ligne",
+          "groupe": "adrenaline",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "tension",
+              "delta": 22,
+              "max": 120
+            },
+            {
+              "constante": "saturation",
+              "delta": 6,
+              "max": 96
+            },
+            {
+              "constante": "frequenceRespiratoire",
+              "delta": -4,
+              "min": 18
+            }
+          ],
+          "pourquoi": "L'adrénaline IM est le traitement de première ligne de l'anaphylaxie, à ne pas retarder.",
+          "reaction": "Le souffle se libère, la tension remonte."
+        },
+        {
+          "id": "o2_ana",
+          "nom": "Oxygène à haut débit",
+          "detail": "Hypoxie",
+          "groupe": "oxygene",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": 6,
+              "max": 97
+            }
+          ],
+          "pourquoi": "L'oxygène complète le traitement en cas de détresse respiratoire.",
+          "reaction": "La saturation remonte."
+        },
+        {
+          "id": "remplissage_ana",
+          "nom": "Remplissage NaCl 0,9 %",
+          "detail": "Vasodilatation",
+          "groupe": "remplissage",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "tension",
+              "delta": 12,
+              "max": 110
+            }
+          ],
+          "pourquoi": "Le remplissage compense la vasodilatation.",
+          "reaction": "La tension remonte un peu."
+        }
+      ],
+      "famille": {
+        "mieux": [
+          "Il gratte moins, son visage dégonfle un peu.",
+          "Il respire plus facilement."
+        ],
+        "stable": [
+          "Son visage a dégonflé, il respire normalement.",
+          "Il est calme, plus de plaques sur la peau."
+        ],
+        "pire": [
+          "Son visage gonfle, il n'arrive plus à respirer !"
+        ]
+      },
+      "protocole": [
+        "Adrénaline IM en urgence (face antéro-externe de la cuisse), à répéter si besoin.",
+        "Oxygène à haut débit, allonger jambes surélevées.",
+        "Remplissage vasculaire.",
+        "Antihistaminiques et corticoïdes en complément seulement, surveillance prolongée."
+      ],
+      "pieges": [
+        {
+          "id": "antihistaminique_seul",
+          "nom": "Antihistaminique seul",
+          "detail": "Anti-allergique",
+          "groupe": "piege_antihistaminique_seul",
+          "niveau": 1,
+          "piege": true,
+          "effets": [],
+          "pourquoi": "Les antihistaminiques n'agissent ni assez vite ni sur le choc : l'adrénaline est le seul traitement vital.",
+          "reaction": "Le temps passe, l'état ne s'améliore pas."
+        },
+        {
+          "id": "corticoide_seul",
+          "nom": "Corticoïde seul",
+          "detail": "Anti-inflammatoire",
+          "groupe": "piege_corticoide_seul",
+          "niveau": 1,
+          "piege": true,
+          "effets": [],
+          "pourquoi": "Les corticoïdes agissent après plusieurs heures : jamais en première intention dans l'anaphylaxie.",
+          "reaction": "Aucun effet immédiat sur la détresse."
+        }
+      ]
+    },
+    {
+      "id": "bronchospasme",
+      "titre": "Crise d'asthme",
+      "icone": "BRON",
+      "type": "declare",
+      "cle": "bronchospasme",
+      "resoluPar": [
+        "salbutamol"
+      ],
+      "delaiBon": 60,
+      "delaiTardif": 180,
+      "libelleEtat": "Bronchospasme",
+      "aggravation": {
+        "periode": 20,
+        "effets": [
+          {
+            "constante": "saturation",
+            "delta": -1,
+            "min": 75
+          },
+          {
+            "constante": "frequenceRespiratoire",
+            "delta": 1,
+            "max": 40
+          }
+        ]
+      },
+      "gestes": [
+        {
+          "id": "salbutamol",
+          "nom": "Salbutamol en nébulisation",
+          "detail": "Bronchodilatateur",
+          "groupe": "bronchodilatateur",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": 8,
+              "max": 96
+            },
+            {
+              "constante": "frequenceRespiratoire",
+              "delta": -8,
+              "min": 20
+            }
+          ],
+          "pourquoi": "Le bêta-2 mimétique inhalé est le traitement de première ligne de la crise.",
+          "reaction": "Les sifflements diminuent."
+        },
+        {
+          "id": "o2_asthme",
+          "nom": "Oxygène",
+          "detail": "Hypoxémie",
+          "groupe": "oxygene",
+          "niveau": 1,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": 4,
+              "max": 96
+            }
+          ],
+          "pourquoi": "On apporte de l'oxygène en cas d'hypoxémie.",
+          "reaction": "La saturation remonte."
+        }
+      ],
+      "famille": {
+        "mieux": [
+          "Il siffle moins, il respire plus facilement.",
+          "Il arrive à parler en entier."
+        ],
+        "stable": [
+          "Il ne siffle presque plus, il respire calmement.",
+          "Il est rassuré et plus du tout essoufflé."
+        ],
+        "pire": [
+          "Il siffle de plus en plus, il n'arrive plus à finir ses phrases !"
+        ]
+      },
+      "protocole": [
+        "Bêta-2 mimétique en nébulisation (salbutamol), à répéter.",
+        "Oxygène pour maintenir la saturation.",
+        "Corticoïde systémique si la crise est modérée ou sévère.",
+        "Rechercher les signes de gravité."
+      ],
+      "pieges": [
+        {
+          "id": "betabloquant",
+          "nom": "Bêta-bloquant",
+          "detail": "Antihypertenseur",
+          "groupe": "piege_betabloquant",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": -4,
+              "min": 65
+            },
+            {
+              "constante": "frequenceRespiratoire",
+              "delta": 3,
+              "max": 45
+            }
+          ],
+          "pourquoi": "Les bêta-bloquants sont contre-indiqués dans l'asthme : ils déclenchent un bronchospasme.",
+          "reaction": "Les sifflements s'aggravent nettement."
+        },
+        {
+          "id": "sedatif_asthme",
+          "nom": "Sédatif pour le calmer",
+          "detail": "Anxiolytique",
+          "groupe": "piege_sedatif_asthme",
+          "niveau": 1,
+          "piege": true,
+          "effets": [
+            {
+              "constante": "saturation",
+              "delta": -2,
+              "min": 65
+            }
+          ],
+          "pourquoi": "Un sédatif déprime la respiration et masque la gravité de la crise.",
+          "reaction": "Il est somnolent et respire moins bien."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "fievre",
-   "titre": "Fièvre",
-   "icone": "T°",
-   "type": "vital",
-   "declencheur": {
-    "constante": "temperature",
-    "operateur": ">=",
-    "seuil": 38.5
-   },
-   "libelleEtat": "Température {v} °C",
-   "delaiBon": 120,
-   "delaiTardif": 300,
-   "aggravation": {
-    "periode": 30,
-    "effets": [
-     {
-      "constante": "temperature",
-      "delta": 0.1,
-      "max": 41
-     },
-     {
-      "constante": "frequenceCardiaque",
-      "delta": 1,
-      "max": 140
-     }
-    ]
-   },
-   "gestes": [
-    {
-     "id": "decouvrir",
-     "nom": "Découvrir le patient, pièce aérée",
-     "detail": "Mesure physique",
-     "groupe": "physique",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "temperature",
-       "delta": -0.4,
-       "min": 37.5
-      }
-     ],
-     "pourquoi": "Éviter de surcouvrir favorise la perte de chaleur.",
-     "reaction": "Il dit se sentir un peu moins brûlant."
-    },
-    {
-     "id": "paracetamol",
-     "nom": "Paracétamol",
-     "detail": "Antipyrétique de première intention",
-     "groupe": "antipyretique",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "temperature",
-       "delta": -1.3,
-       "min": 37.2
-      },
-      {
-       "constante": "frequenceCardiaque",
-       "delta": -6,
-       "min": 85
-      }
-     ],
-     "pourquoi": "Le paracétamol est l'antipyrétique et l'antalgique de première intention.",
-     "reaction": "La température commence à baisser, il est plus confortable."
-    },
-    {
-     "id": "hydratation",
-     "nom": "Hydratation (orale ou perfusion)",
-     "detail": "Compenser les pertes",
-     "groupe": "hydratation",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "frequenceCardiaque",
-       "delta": -4,
-       "min": 85
-      }
-     ],
-     "pourquoi": "La fièvre augmente les pertes hydriques ; l'hydratation soutient la circulation.",
-     "reaction": "Il boit et se sent moins fatigué."
-    }
-   ]
-  },
-  {
-   "id": "douleur",
-   "titre": "Douleur intense",
-   "icone": "EVA",
-   "type": "declare",
-   "cle": "douleur",
-   "valeurInitiale": 7,
-   "resoluSi": "eva<=3",
-   "delaiBon": 120,
-   "delaiTardif": 360,
-   "libelleEtat": "EVA {v}/10",
-   "aggravation": null,
-   "gestes": [
-    {
-     "id": "immobiliser",
-     "nom": "Immobiliser, glace, position antalgique",
-     "detail": "Traumatisme",
-     "groupe": "physique",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "eva",
-       "delta": -1
-      }
-     ],
-     "pourquoi": "Immobiliser et refroidir limite la douleur d'un traumatisme.",
-     "reaction": "Il souffre un peu moins quand il ne bouge pas."
-    },
-    {
-     "id": "paracetamol_douleur",
-     "nom": "Paracétamol (palier 1)",
-     "detail": "Douleur légère à modérée",
-     "groupe": "analgesique",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "eva",
-       "delta": -2
-      }
-     ],
-     "pourquoi": "Palier 1 de l'OMS : on commence par un antalgique simple.",
-     "reaction": "La douleur diminue un peu."
-    },
-    {
-     "id": "tramadol",
-     "nom": "Tramadol (palier 2)",
-     "detail": "Douleur modérée à forte",
-     "groupe": "analgesique",
-     "niveau": 2,
-     "effets": [
-      {
-       "constante": "eva",
-       "delta": -4
-      }
-     ],
-     "pourquoi": "Palier 2 de l'OMS : opioïde faible quand le palier 1 ne suffit pas.",
-     "reaction": "La douleur est plus supportable."
-    },
-    {
-     "id": "morphine",
-     "nom": "Morphine titrée (palier 3)",
-     "detail": "Douleur sévère, surveiller la respiration",
-     "groupe": "analgesique",
-     "niveau": 3,
-     "effets": [
-      {
-       "constante": "eva",
-       "delta": -6
-      },
-      {
-       "constante": "frequenceRespiratoire",
-       "delta": -2,
-       "min": 14
-      }
-     ],
-     "pourquoi": "Palier 3 : douleur sévère ; la morphine se titre en surveillant la fréquence respiratoire et la conscience.",
-     "reaction": "La douleur cède, le patient se détend."
-    }
-   ]
-  },
-  {
-   "id": "hypotension",
-   "titre": "Hypotension",
-   "icone": "TA",
-   "type": "vital",
-   "declencheur": {
-    "constante": "tension",
-    "operateur": "<",
-    "seuil": 90
-   },
-   "libelleEtat": "TA {v} mmHg",
-   "delaiBon": 60,
-   "delaiTardif": 180,
-   "aggravation": {
-    "periode": 20,
-    "effets": [
-     {
-      "constante": "tension",
-      "delta": -3,
-      "min": 55
-     },
-     {
-      "constante": "frequenceCardiaque",
-      "delta": 3,
-      "max": 150
-     }
-    ]
-   },
-   "gestes": [
-    {
-     "id": "jambes",
-     "nom": "Allonger, jambes surélevées",
-     "detail": "Retour veineux",
-     "groupe": "position",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "tension",
-       "delta": 6,
-       "max": 100
-      }
-     ],
-     "pourquoi": "Surélever les jambes augmente transitoirement le retour veineux.",
-     "reaction": "Il se sent moins étourdi."
-    },
-    {
-     "id": "remplissage",
-     "nom": "Remplissage NaCl 0,9 % (500 mL)",
-     "detail": "Hypovolémie",
-     "groupe": "remplissage",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "tension",
-       "delta": 16,
-       "max": 105
-      },
-      {
-       "constante": "frequenceCardiaque",
-       "delta": -8,
-       "min": 95
-      }
-     ],
-     "pourquoi": "Le remplissage vasculaire est le premier traitement d'une hypotension liée à une hypovolémie.",
-     "reaction": "La tension remonte et le pouls ralentit."
-    },
-    {
-     "id": "remplissage2",
-     "nom": "Deuxième remplissage (500 mL)",
-     "detail": "Si réponse insuffisante",
-     "groupe": "remplissage",
-     "niveau": 2,
-     "effets": [
-      {
-       "constante": "tension",
-       "delta": 28,
-       "max": 115
-      },
-      {
-       "constante": "frequenceCardiaque",
-       "delta": -14,
-       "min": 90
-      }
-     ],
-     "pourquoi": "On réévalue après chaque 500 mL ; en cas de réponse partielle, on peut renouveler.",
-     "reaction": "La tension continue de remonter."
-    }
-   ]
-  },
-  {
-   "id": "convulsion",
-   "titre": "Convulsion",
-   "icone": "CONV",
-   "type": "declare",
-   "cle": "convulsion",
-   "resoluPar": [
-    "diazepam"
-   ],
-   "delaiBon": 30,
-   "delaiTardif": 120,
-   "libelleEtat": "Convulsions en cours",
-   "aggravation": {
-    "periode": 20,
-    "effets": [
-     {
-      "constante": "saturation",
-      "delta": -1,
-      "min": 80
-     }
-    ]
-   },
-   "gestes": [
-    {
-     "id": "securiser",
-     "nom": "Sécuriser : décubitus latéral, protéger la tête",
-     "detail": "Éviter les blessures",
-     "groupe": "position",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "saturation",
-       "delta": 1,
-       "max": 96
-      }
-     ],
-     "pourquoi": "On protège le patient et on libère les voies aériennes ; on ne met rien dans la bouche.",
-     "reaction": "Le patient est protégé."
-    },
-    {
-     "id": "diazepam",
-     "nom": "Diazépam IV",
-     "detail": "Arrêter la crise",
-     "groupe": "benzodiazepine",
-     "niveau": 1,
-     "effets": [],
-     "pourquoi": "Une benzodiazépine arrête une crise qui se prolonge.",
-     "reaction": "La crise s'arrête progressivement."
-    },
-    {
-     "id": "o2_convulsion",
-     "nom": "Oxygène",
-     "detail": "Hypoxie pendant la crise",
-     "groupe": "oxygene",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "saturation",
-       "delta": 5,
-       "max": 98
-      }
-     ],
-     "pourquoi": "Une crise prolongée entraîne une hypoxie : on apporte de l'oxygène.",
-     "reaction": "La saturation remonte."
-    }
-   ]
-  },
-  {
-   "id": "hypoglycemie",
-   "titre": "Hypoglycémie",
-   "icone": "GLY",
-   "type": "vital",
-   "declencheur": {
-    "constante": "glycemieCapillaire",
-    "operateur": "<",
-    "seuil": 60
-   },
-   "libelleEtat": "Glycémie {v} mg/dL",
-   "delaiBon": 60,
-   "delaiTardif": 180,
-   "aggravation": {
-    "periode": 30,
-    "effets": [
-     {
-      "constante": "glycemieCapillaire",
-      "delta": -3,
-      "min": 30
-     }
-    ]
-   },
-   "gestes": [
-    {
-     "id": "resucrage",
-     "nom": "Resucrage oral (15 g de sucre)",
-     "detail": "Patient conscient",
-     "groupe": "glucose",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "glycemieCapillaire",
-       "delta": 40,
-       "max": 90
-      }
-     ],
-     "pourquoi": "Si le patient est conscient, le resucrage oral est le premier geste.",
-     "reaction": "La glycémie remonte, il reprend des couleurs."
-    },
-    {
-     "id": "glucose30",
-     "nom": "Glucose 30 % IV",
-     "detail": "Patient inconscient ou échec oral",
-     "groupe": "glucose",
-     "niveau": 2,
-     "effets": [
-      {
-       "constante": "glycemieCapillaire",
-       "delta": 90,
-       "max": 130
-      }
-     ],
-     "pourquoi": "En cas de trouble de conscience, le glucose se donne par voie intraveineuse.",
-     "reaction": "La glycémie remonte rapidement."
-    }
-   ]
-  },
-  {
-   "id": "hemorragie",
-   "titre": "Hémorragie",
-   "icone": "HÉMO",
-   "type": "declare",
-   "cle": "hemorragie",
-   "resoluPar": [
-    "compression"
-   ],
-   "delaiBon": 30,
-   "delaiTardif": 120,
-   "libelleEtat": "Saignement actif",
-   "aggravation": {
-    "periode": 20,
-    "effets": [
-     {
-      "constante": "tension",
-      "delta": -3,
-      "min": 60
-     },
-     {
-      "constante": "frequenceCardiaque",
-      "delta": 4,
-      "max": 150
-     }
-    ]
-   },
-   "gestes": [
-    {
-     "id": "compression",
-     "nom": "Compression directe de la plaie",
-     "detail": "Arrêter le saignement",
-     "groupe": "hemostase",
-     "niveau": 1,
-     "effets": [],
-     "pourquoi": "La compression directe est le premier geste d'hémostase.",
-     "reaction": "Le saignement est contrôlé."
-    },
-    {
-     "id": "remplissage_hemo",
-     "nom": "Voies veineuses et remplissage",
-     "detail": "Compenser les pertes",
-     "groupe": "remplissage",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "tension",
-       "delta": 10,
-       "max": 100
-      },
-      {
-       "constante": "frequenceCardiaque",
-       "delta": -6,
-       "min": 95
-      }
-     ],
-     "pourquoi": "On compense les pertes volémiques pendant que l'hémostase est assurée.",
-     "reaction": "La tension se stabilise."
-    },
-    {
-     "id": "tranexamique",
-     "nom": "Acide tranexamique IV",
-     "detail": "Antifibrinolytique",
-     "groupe": "antifibrinolytique",
-     "niveau": 1,
-     "effets": [],
-     "pourquoi": "Utile dans les hémorragies traumatiques précoces.",
-     "reaction": "Le saignement diminue davantage."
-    }
-   ]
-  },
-  {
-   "id": "anaphylaxie",
-   "titre": "Anaphylaxie",
-   "icone": "ANA",
-   "type": "declare",
-   "cle": "anaphylaxie",
-   "resoluPar": [
-    "adrenaline"
-   ],
-   "delaiBon": 30,
-   "delaiTardif": 90,
-   "libelleEtat": "Réaction allergique sévère",
-   "aggravation": {
-    "periode": 15,
-    "effets": [
-     {
-      "constante": "tension",
-      "delta": -4,
-      "min": 55
-     },
-     {
-      "constante": "saturation",
-      "delta": -1,
-      "min": 70
-     }
-    ]
-   },
-   "gestes": [
-    {
-     "id": "adrenaline",
-     "nom": "Adrénaline intramusculaire",
-     "detail": "Traitement de première ligne",
-     "groupe": "adrenaline",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "tension",
-       "delta": 22,
-       "max": 120
-      },
-      {
-       "constante": "saturation",
-       "delta": 6,
-       "max": 96
-      },
-      {
-       "constante": "frequenceRespiratoire",
-       "delta": -4,
-       "min": 18
-      }
-     ],
-     "pourquoi": "L'adrénaline IM est le traitement de première ligne de l'anaphylaxie, à ne pas retarder.",
-     "reaction": "Le souffle se libère, la tension remonte."
-    },
-    {
-     "id": "o2_ana",
-     "nom": "Oxygène à haut débit",
-     "detail": "Hypoxie",
-     "groupe": "oxygene",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "saturation",
-       "delta": 6,
-       "max": 97
-      }
-     ],
-     "pourquoi": "L'oxygène complète le traitement en cas de détresse respiratoire.",
-     "reaction": "La saturation remonte."
-    },
-    {
-     "id": "remplissage_ana",
-     "nom": "Remplissage NaCl 0,9 %",
-     "detail": "Vasodilatation",
-     "groupe": "remplissage",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "tension",
-       "delta": 12,
-       "max": 110
-      }
-     ],
-     "pourquoi": "Le remplissage compense la vasodilatation.",
-     "reaction": "La tension remonte un peu."
-    }
-   ]
-  },
-  {
-   "id": "bronchospasme",
-   "titre": "Crise d'asthme",
-   "icone": "BRON",
-   "type": "declare",
-   "cle": "bronchospasme",
-   "resoluPar": [
-    "salbutamol"
-   ],
-   "delaiBon": 60,
-   "delaiTardif": 180,
-   "libelleEtat": "Bronchospasme",
-   "aggravation": {
-    "periode": 20,
-    "effets": [
-     {
-      "constante": "saturation",
-      "delta": -1,
-      "min": 75
-     },
-     {
-      "constante": "frequenceRespiratoire",
-      "delta": 1,
-      "max": 40
-     }
-    ]
-   },
-   "gestes": [
-    {
-     "id": "salbutamol",
-     "nom": "Salbutamol en nébulisation",
-     "detail": "Bronchodilatateur",
-     "groupe": "bronchodilatateur",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "saturation",
-       "delta": 8,
-       "max": 96
-      },
-      {
-       "constante": "frequenceRespiratoire",
-       "delta": -8,
-       "min": 20
-      }
-     ],
-     "pourquoi": "Le bêta-2 mimétique inhalé est le traitement de première ligne de la crise.",
-     "reaction": "Les sifflements diminuent."
-    },
-    {
-     "id": "o2_asthme",
-     "nom": "Oxygène",
-     "detail": "Hypoxémie",
-     "groupe": "oxygene",
-     "niveau": 1,
-     "effets": [
-      {
-       "constante": "saturation",
-       "delta": 4,
-       "max": 96
-      }
-     ],
-     "pourquoi": "On apporte de l'oxygène en cas d'hypoxémie.",
-     "reaction": "La saturation remonte."
-    }
-   ]
-  }
- ]
+  ]
 }

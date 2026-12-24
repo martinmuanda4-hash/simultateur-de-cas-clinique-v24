@@ -256,3 +256,9 @@ Options de moteur utiles :
   - interdire un geste dans ce cas : `"gestes": {"remplissage": {"interdit": "OAP : le remplissage aggrave la surcharge."}}` ;
   - limiter l'effet d'un geste : `"gestes": {"o2_mhc": {"plafond": {"saturation": 90}, "note": "BPCO : viser 88 à 92 %."}}`.
 - Le contenu clinique des gestes est à valider par un praticien (statut indiqué dans `data/urgences.json`).
+
+## Urgences v56 : mode expert, pièges, famille, protocole
+- Chaque problème de `data/urgences.json` a : `pieges` (gestes à ne pas faire, −3 points, effets nocifs), `famille` (`mieux`, `stable`, `pire` : phrases de la famille, bulle + historique de l'entretien + voix), `protocole` (« ce qu'il fallait faire », affiché au débrief).
+- Mode expert (Réglages, `medics:urgexpert`, actif par défaut, coupé en mode apprentissage) : liste mélangée sans indices = bons gestes + pièges + 3 médicaments sans rapport (−2).
+- Halo vert fluo : léger après un geste indiqué, complet à la stabilisation.
+- Décor de Noël : `saison.js`, actif du 20 décembre au 2 janvier chaque année, aperçu forcé avec `?noel=1`, désactivable dans Réglages.

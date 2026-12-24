@@ -1313,3 +1313,32 @@ body.no-scroll { overflow: hidden; }
 #monitor.calm { animation: monCalm 3.2s ease-out both; }
 @keyframes monCalm { 0% { box-shadow: inset 0 0 0 0 rgba(16,185,129,0); } 20% { box-shadow: inset 0 0 22px 2px rgba(16,185,129,.45); } 100% { box-shadow: inset 0 0 0 0 rgba(16,185,129,0); } }
 @media (prefers-reduced-motion: reduce) { .side-urgence.calm, #monitor.calm { animation: none; } }
+
+/* ---------- v56 : halo vert d'apaisement, bulles de la famille ---------- */
+.calm-halo { position: fixed; inset: 0; z-index: 500; pointer-events: none; border-radius: 0;
+  box-shadow: inset 0 0 0 3px rgba(57,255,20,.85), inset 0 0 38px 8px rgba(57,255,20,.55), inset 0 0 120px 20px rgba(57,255,20,.22);
+  animation: calmHalo 2.2s ease-out forwards; }
+.calm-halo.soft { box-shadow: inset 0 0 0 2px rgba(163,230,53,.6), inset 0 0 26px 4px rgba(163,230,53,.38); animation-duration: 3s; }
+@keyframes calmHalo { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
+.family-layer { position: fixed; left: 10px; right: 10px; top: calc(env(safe-area-inset-top) + 64px); z-index: 450; pointer-events: none; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.family-bubble { max-width: min(330px, 92%); background: #f0fdf4; color: #14532d; border: 2px solid #4ade80; border-radius: 16px 16px 16px 4px; padding: 8px 12px; font-weight: 600; font-size: 15px; box-shadow: 0 6px 18px rgba(0,0,0,.25); animation: familyIn 5.2s ease forwards; }
+.family-bubble.bad { background: #fef2f2; color: #7f1d1d; border-color: #f87171; }
+.family-bubble .msg-title { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin-bottom: 2px; }
+@keyframes familyIn { 0% { opacity: 0; transform: translateY(-8px); } 8% { opacity: 1; transform: none; } 88% { opacity: 1; } 100% { opacity: 0; } }
+.urgence-protocole { margin-top: 8px; padding: 8px 10px; border-left: 4px solid #4ade80; background: rgba(74,222,128,.08); border-radius: 0 10px 10px 0; }
+.urgence-protocole h4 { margin: 0 0 4px; }
+@media (prefers-reduced-motion: reduce) { .calm-halo { animation-duration: 1.2s; } .family-bubble { animation-duration: 5.2s; } }
+
+/* ---------- v56 : décor de Noël (temporaire, voir saison.js) ---------- */
+#neige, #guirlande { display: none; }
+:root[data-saison="noel"] #neige { display: block; position: fixed; inset: 0; z-index: 35; pointer-events: none; overflow: hidden; }
+:root[data-saison="noel"] #neige i { position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .8; box-shadow: 0 0 6px rgba(255,255,255,.8); animation: neige linear infinite; }
+@keyframes neige { to { transform: translate(var(--d), 105vh); } }
+:root[data-saison="noel"] #guirlande { display: block; position: fixed; left: 0; right: 0; top: 0; height: 12px; z-index: 36; pointer-events: none;
+  background: radial-gradient(circle at 8px 5px, #ef4444 0 4px, transparent 5px) 0 0/48px 12px repeat-x, radial-gradient(circle at 24px 5px, #fbbf24 0 4px, transparent 5px) 0 0/48px 12px repeat-x, radial-gradient(circle at 40px 5px, #22c55e 0 4px, transparent 5px) 0 0/48px 12px repeat-x;
+  filter: drop-shadow(0 0 4px rgba(251,191,36,.7)); animation: guirlande 1.8s ease-in-out infinite alternate; }
+@keyframes guirlande { from { opacity: .65; } to { opacity: 1; } }
+:root[data-saison="noel"] .brand-name { background: linear-gradient(90deg, #ef4444, #fbbf24, #22c55e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-saison="noel"] .home-title::after { content: " \1F384"; }
+:root[data-saison="noel"] .topbar { border-bottom: 2px solid rgba(239,68,68,.55); }
+@media (prefers-reduced-motion: reduce) { :root[data-saison="noel"] #neige { display: none; } :root[data-saison="noel"] #guirlande { animation: none; } }

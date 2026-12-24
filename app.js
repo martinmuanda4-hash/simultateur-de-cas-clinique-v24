@@ -3312,8 +3312,38 @@ function showSettings() {
       };
       row.addEventListener("click", () => { Urgences.setAggravation(storeGet("medics:aggrav") === "0"); refresh(); });
       refresh();
-      learnNote.after(el("h2", "home-section", aggrav.titre), row, el("p", "settings-note", aggrav.sous));
+      const expertText = data.textes.niveau;
+      const expertRow = el("button", "toggle-row");
+      expertRow.type = "button";
+      expertRow.setAttribute("role", "switch");
+      const expertState = el("span", "toggle-state");
+      expertRow.append(el("span", "toggle-text", expertText.nom), expertState);
+      const refreshExpert = () => {
+        const on = Urgences.expertOn();
+        expertRow.setAttribute("aria-checked", String(on));
+        expertState.textContent = on ? learnText.actif : learnText.inactif;
+        expertRow.classList.toggle("on", on);
+      };
+      expertRow.addEventListener("click", () => { Urgences.setExpert(storeGet("medics:urgexpert") === "0"); refreshExpert(); });
+      refreshExpert();
+      learnNote.after(el("h2", "home-section", aggrav.titre), row, el("p", "settings-note", aggrav.sous), expertRow, el("p", "settings-note", expertText.sous));
     });
+  }
+  if (window.Saison && Saison.available()) {
+    const noel = el("button", "toggle-row");
+    noel.type = "button";
+    noel.setAttribute("role", "switch");
+    const noelState = el("span", "toggle-state");
+    noel.append(el("span", "toggle-text", "Décor de Noël"), noelState);
+    const refreshNoel = () => {
+      const on = Saison.actif();
+      noel.setAttribute("aria-checked", String(on));
+      noelState.textContent = on ? learnText.actif : learnText.inactif;
+      noel.classList.toggle("on", on);
+    };
+    noel.addEventListener("click", () => { Saison.set(!Saison.actif()); refreshNoel(); });
+    refreshNoel();
+    page.append(el("h2", "home-section", "Fêtes de fin d'année"), noel, el("p", "settings-note", "Décor temporaire : il disparaît tout seul après le 2 janvier."));
   }
   const legalLink = el("a", "link-btn legal-link", text.legal.lien);
   legalLink.href = "mentions.html";

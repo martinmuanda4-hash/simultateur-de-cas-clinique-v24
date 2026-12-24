@@ -1,9 +1,9 @@
 /* MEDIC'S service worker: offline cache (network first) + quiz reminders. */
 importScripts("quiz-engine.js", "quiz-notifications.js");
 
-const CACHE_NAME = "medics-v56";
+const CACHE_NAME = "medics-v57";
 const PRECACHE = [
-  "./", "index.html", "styles.css", "theme-neon.css", "theme-menthe.css", "app.js", "urgences.js", "saison.js", "data/urgences.json",
+  "./", "index.html", "styles.css", "theme-neon.css", "theme-menthe.css", "app.js", "urgences.js", "saison.js", "doses.js", "data/urgences.json", "data/doses.json",
   "ia-client.js", "onboarding.js", "quiz-engine.js", "quiz-store.js", "quiz-notifications.js", "quiz-ui.js", "fiches-ui.js", "data/fiches.json",
   "data/interface.json", "data/cas-index.json", "data/cas-zero-medecine-interne.json", "data/cas-cc001-detresse-respiratoire.json", "data/cas-cc002-hemiplegie-dysarthrie.json", "data/quiz.json",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "theme-init.js", "mentions.html", "legal.css", "icons/apple-touch-icon.png", "icons/icon-512.png",

@@ -262,3 +262,9 @@ Options de moteur utiles :
 - Mode expert (Réglages, `medics:urgexpert`, actif par défaut, coupé en mode apprentissage) : liste mélangée sans indices = bons gestes + pièges + 3 médicaments sans rapport (−2).
 - Halo vert fluo : léger après un geste indiqué, complet à la stabilisation.
 - Décor de Noël : `saison.js`, actif du 20 décembre au 2 janvier chaque année, aperçu forcé avec `?noel=1`, désactivable dans Réglages.
+
+## Doses v57
+- Les doses viennent de `data/doses.json`, généré par `python3 tools/build-doses.py` (à modifier dans ce script, puis relancer). Chaque médicament a une règle `adulte` et/ou `enfant` (calcul au poids, poids estimé d'après l'âge, ou `introduction.patient.poidsKg` dans le cas), avec la dose de référence, une note et 3-4 propositions (bon / faible / excessif / dangereux).
+- Choix de dose facultatif (« Je ne précise pas ») : +2 bonne dose (si le médicament est justifié), 0 sous-dosage, −2 surdosage, −5 surdosage dangereux ; rien en mode apprentissage (correction immédiate à la place). Le débrief a une section « Doses » avec « sonnette d'alarme » pour les surdosages.
+- Dans la trousse d'urgence : champ `dose` sur un geste de `urgences.json` = id d'une règle de `doses.json`.
+- Test : `node tools/test-doses.js`.

@@ -1342,3 +1342,25 @@ body.no-scroll { overflow: hidden; }
 :root[data-saison="noel"] .home-title::after { content: " \1F384"; }
 :root[data-saison="noel"] .topbar { border-bottom: 2px solid rgba(239,68,68,.55); }
 @media (prefers-reduced-motion: reduce) { :root[data-saison="noel"] #neige { display: none; } :root[data-saison="noel"] #guirlande { animation: none; } }
+
+/* ---------- v57 : choix des doses ---------- */
+.dose-host:empty { display: none; }
+.dose-card { margin: 10px 0; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface, transparent); }
+.dose-title { margin: 0 0 2px; font-size: 16px; }
+.dose-patient { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.dose-options { display: flex; flex-direction: column; gap: 6px; }
+.dose-option { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.dose-option:active, .dose-option:hover { border-color: var(--blue, #6366f1); }
+.dose-skip { margin-top: 8px; min-height: 40px; padding: 6px 12px; border: 0; background: transparent; color: var(--muted); text-decoration: underline; font: inherit; cursor: pointer; }
+.dose-card.done { border-color: var(--line); }
+.dose-card.done.v-bon { border-color: #22c55e; }
+.dose-card.done.v-faible { border-color: #f59e0b; }
+.dose-card.done.v-excessif, .dose-card.done.v-dangereux { border-color: #ef4444; }
+.dose-verdict, .dose-note, .dose-status { margin: 4px 0 0; }
+.dose-note { color: var(--muted); font-size: 14px; }
+.dose-debrief .dose-line { margin: 8px 0; padding: 8px 10px; border-left: 4px solid var(--line); border-radius: 0 10px 10px 0; }
+.dose-line.v-bon { border-left-color: #22c55e; }
+.dose-line.v-faible { border-left-color: #f59e0b; background: rgba(245,158,11,.08); }
+.dose-line.v-excessif, .dose-line.v-dangereux { border-left-color: #ef4444; background: rgba(239,68,68,.1); }
+.dose-line.v-dangereux strong::after { content: "  DANGER"; color: #ef4444; font-size: 12px; font-weight: 800; }
+.dose-summary { font-weight: 700; }

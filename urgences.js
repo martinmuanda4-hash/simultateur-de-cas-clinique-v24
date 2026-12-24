@@ -300,7 +300,7 @@ const Urgences = (() => {
     if (!(problem.resoluPar || []).includes(geste.id)) { halo(0.5); setTimeout(() => familySays(problem, "mieux"), 1800); }
     message = geste.reaction;
     if (over.note) message += " " + over.note;
-    return { tone, message, pourquoi: geste.pourquoi };
+    return { tone, message, pourquoi: geste.pourquoi, dose: geste.dose || null };
   }
 
   /* ----- side tab and drawer ----- */
@@ -347,7 +347,14 @@ const Urgences = (() => {
     button.classList.toggle("alert", count > 0 && !document.querySelector(".urgence-overlay"));
   }
 
+  /** A dose question left unanswered is recorded as "not specified" (never blocking). */
+  function settlePending(host) {
+    const skip = host && host.querySelector(".dose-card:not(.done) .dose-skip");
+    if (skip) skip.click();
+  }
+
   function closeDrawer() {
+    settlePending(document.querySelector(".urgence-reaction"));
     const open = document.querySelector(".urgence-overlay");
     if (open) { if (open._live) clearInterval(open._live); open.remove(); }
     if (document.body) document.body.classList.remove("no-scroll");
@@ -479,11 +486,15 @@ const Urgences = (() => {
       if (!expert) button.append(el("small", null, geste.detail));
       button.addEventListener("click", () => {
         const result = applyGesture(problem, geste);
+        settlePending(reaction);
         reaction.className = "urgence-reaction " + result.tone;
         reaction.innerHTML = "";
         reaction.append(el("strong", null, geste.nom));
         reaction.append(el("p", null, result.message));
         if (result.pourquoi) reaction.append(el("p", "urgence-why", texts.pourquoi + result.pourquoi));
+        if (result.dose && typeof Doses !== "undefined" && Doses) {
+          Doses.load().then(() => Doses.ask({ ctx: "urgence", id: result.dose, key: geste.id, nom: geste.nom, justified: true, host: reaction }));
+        }
         reaction.scrollIntoView({ block: "nearest" });
         evaluate();
         rerender();

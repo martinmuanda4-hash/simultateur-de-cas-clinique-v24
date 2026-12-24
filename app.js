@@ -38,6 +38,7 @@ function createRun() {
     diagnoses: [],         // lines written by the student: "text (status)"
     treatments: [],        // treatment answers written by the student
     urgences: null,        // emergency kit: timer, problems seen, gestures, journal
+    doses: [],             // dose choices (treatment step and emergency kit)
     iaDebrief: null        // cached AI analysis
   };
 }
@@ -86,7 +87,8 @@ function serializeRun() {
     anamnesis: null,
     exam: run.exam,
     workup: run.workup,
-    urgences: run.urgences
+    urgences: run.urgences,
+    doses: run.doses
   };
   if (run.anamnesis) {
     const a = run.anamnesis;
@@ -112,6 +114,7 @@ function restoreRun(data) {
   run.exam = data.exam || null;
   run.workup = data.workup || null;
   run.urgences = data.urgences || null;
+  run.doses = data.doses || [];
   if (data.anamnesis) {
     const a = data.anamnesis;
     const byId = {};
@@ -2641,6 +2644,8 @@ function renderTreatment(step) {
   });
   const list = el("div", "tx-list");
   const rx = el("div", "tx-rx");
+  const doseHost = el("div", "dose-host");
+  const doseLabels = new Map();   // drug id -> chosen dose label
 
   function paintList() {
     classButtons.forEach((entry) => entry.button.classList.toggle("active", entry.id === activeClass));
@@ -2666,11 +2671,11 @@ function renderTreatment(step) {
     rx.append(el("h3", null, cfg.prescription));
     if (prescribed.size === 0) { rx.append(el("p", "tx-help", cfg.prescriptionVide)); return; }
     const row = el("div", "tx-chips");
-    prescribed.forEach((drug) => row.append(el("span", "tx-pill", drug.nom)));
+    prescribed.forEach((drug) => row.append(el("span", "tx-pill", drug.nom + (doseLabels.has(drug.id) ? " · " + doseLabels.get(drug.id) : ""))));
     rx.append(row);
   }
   search.addEventListener("input", () => { query = search.value; paintList(); });
-  panel.append(goalsBox, search, classRow, list, rx);
+  panel.append(goalsBox, search, classRow, list, rx, doseHost);
 
   // --- Scoring (shared by drugs and free text)
   function evaluate(text, fromCatalogue) {
@@ -2718,6 +2723,13 @@ function renderTreatment(step) {
     if (reaction) shell.addMessage("sim", reactionText(reaction), cfg.effetTitre);
     effets.forEach(shiftVital);
     evaluate(drug.nom + " " + drug.motsCles.join(" "), true);
+    if (typeof Doses !== "undefined" && Doses) {
+      const justified = drug.objectifs.some((id) => expectedGoals.includes(id)) || groups.some((group) => hasKeyword(drug.nom + " " + drug.motsCles.join(" "), group.motsCles));
+      Doses.load().then(() => {
+        const card = Doses.ask({ ctx: "traitement", id: drug.id, nom: drug.nom, justified, host: doseHost, onDone: (chosen) => { if (chosen) doseLabels.set(drug.id, chosen.label); paintRx(); } });
+        if (card) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      });
+    }
     paintList();
     paintRx();
     paintGoals();
@@ -3149,6 +3161,7 @@ function renderDebrief(step) {
   renderExamDebrief(card);
   renderWorkupDebrief(card);
   if (typeof Urgences !== "undefined" && Urgences) Urgences.renderDebrief(card);
+  if (typeof Doses !== "undefined" && Doses) Doses.renderDebrief(card);
 
   card.append(el("h2", "section-title", ui.libellesDebrief.pointsCles));
   const list = el("ul", "points");

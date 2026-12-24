@@ -309,7 +309,8 @@
             }
           ],
           "pourquoi": "Le paracétamol est l'antipyrétique et l'antalgique de première intention.",
-          "reaction": "La température commence à baisser, il est plus confortable."
+          "reaction": "La température commence à baisser, il est plus confortable.",
+          "dose": "paracetamol"
         },
         {
           "id": "hydratation",
@@ -441,7 +442,8 @@
             }
           ],
           "pourquoi": "Palier 1 de l'OMS : on commence par un antalgique simple.",
-          "reaction": "La douleur diminue un peu."
+          "reaction": "La douleur diminue un peu.",
+          "dose": "paracetamol"
         },
         {
           "id": "tramadol",
@@ -456,7 +458,8 @@
             }
           ],
           "pourquoi": "Palier 2 de l'OMS : opioïde faible quand le palier 1 ne suffit pas.",
-          "reaction": "La douleur est plus supportable."
+          "reaction": "La douleur est plus supportable.",
+          "dose": "tramadol"
         },
         {
           "id": "morphine",
@@ -476,7 +479,8 @@
             }
           ],
           "pourquoi": "Palier 3 : douleur sévère ; la morphine se titre en surveillant la fréquence respiratoire et la conscience.",
-          "reaction": "La douleur cède, le patient se détend."
+          "reaction": "La douleur cède, le patient se détend.",
+          "dose": "morphine"
         }
       ],
       "famille": {
@@ -593,7 +597,8 @@
             }
           ],
           "pourquoi": "Le remplissage vasculaire est le premier traitement d'une hypotension liée à une hypovolémie.",
-          "reaction": "La tension remonte et le pouls ralentit."
+          "reaction": "La tension remonte et le pouls ralentit.",
+          "dose": "nacl"
         },
         {
           "id": "remplissage2",
@@ -614,7 +619,8 @@
             }
           ],
           "pourquoi": "On réévalue après chaque 500 mL ; en cas de réponse partielle, on peut renouveler.",
-          "reaction": "La tension continue de remonter."
+          "reaction": "La tension continue de remonter.",
+          "dose": "nacl"
         }
       ],
       "famille": {
@@ -724,7 +730,8 @@
           "niveau": 1,
           "effets": [],
           "pourquoi": "Une benzodiazépine arrête une crise qui se prolonge.",
-          "reaction": "La crise s'arrête progressivement."
+          "reaction": "La crise s'arrête progressivement.",
+          "dose": "diazepam"
         },
         {
           "id": "o2_convulsion",
@@ -837,7 +844,8 @@
             }
           ],
           "pourquoi": "Si le patient est conscient, le resucrage oral est le premier geste.",
-          "reaction": "La glycémie remonte, il reprend des couleurs."
+          "reaction": "La glycémie remonte, il reprend des couleurs.",
+          "dose": "sucre_oral"
         },
         {
           "id": "glucose30",
@@ -853,7 +861,8 @@
             }
           ],
           "pourquoi": "En cas de trouble de conscience, le glucose se donne par voie intraveineuse.",
-          "reaction": "La glycémie remonte rapidement."
+          "reaction": "La glycémie remonte rapidement.",
+          "dose": "glucose30"
         }
       ],
       "famille": {
@@ -969,7 +978,8 @@
             }
           ],
           "pourquoi": "On compense les pertes volémiques pendant que l'hémostase est assurée.",
-          "reaction": "La tension se stabilise."
+          "reaction": "La tension se stabilise.",
+          "dose": "nacl"
         },
         {
           "id": "tranexamique",
@@ -979,7 +989,8 @@
           "niveau": 1,
           "effets": [],
           "pourquoi": "Utile dans les hémorragies traumatiques précoces.",
-          "reaction": "Le saignement diminue davantage."
+          "reaction": "Le saignement diminue davantage.",
+          "dose": "tranexamique"
         }
       ],
       "famille": {
@@ -1100,7 +1111,8 @@
             }
           ],
           "pourquoi": "L'adrénaline IM est le traitement de première ligne de l'anaphylaxie, à ne pas retarder.",
-          "reaction": "Le souffle se libère, la tension remonte."
+          "reaction": "Le souffle se libère, la tension remonte.",
+          "dose": "adrenaline"
         },
         {
           "id": "o2_ana",
@@ -1132,7 +1144,8 @@
             }
           ],
           "pourquoi": "Le remplissage compense la vasodilatation.",
-          "reaction": "La tension remonte un peu."
+          "reaction": "La tension remonte un peu.",
+          "dose": "nacl"
         }
       ],
       "famille": {
@@ -1226,7 +1239,8 @@
             }
           ],
           "pourquoi": "Le bêta-2 mimétique inhalé est le traitement de première ligne de la crise.",
-          "reaction": "Les sifflements diminuent."
+          "reaction": "Les sifflements diminuent.",
+          "dose": "salbutamol"
         },
         {
           "id": "o2_asthme",

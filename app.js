@@ -2270,7 +2270,14 @@ function setupWorkup(step, shell, host, onChange) {
   const sendButton = el("button", "btn btn-blue bilan-send");
   sendButton.type = "button";
   basket.append(basketText, sendButton);
-  panel.append(hint, tabs, list, basket);
+  // Search across all categories (long catalogue: gas analysis, radiography, ECG...).
+  const search = el("input", "input bilan-search");
+  search.type = "search";
+  search.placeholder = config.rechercher || "";
+  search.setAttribute("aria-label", config.rechercher || "");
+  let query = "";
+  search.addEventListener("input", () => { query = search.value; renderPanel(); });
+  panel.append(hint, search, tabs, list, basket);
 
   function renderPanel() {
     tabs.innerHTML = "";
@@ -2284,14 +2291,21 @@ function setupWorkup(step, shell, host, onChange) {
       tab.addEventListener("click", () => { activeCategory = category.id; renderPanel(); });
       tabs.append(tab);
     });
+    const needle = normalize(query);
     const category = config.categories.find((entry) => entry.id === activeCategory);
-    category.examens.forEach((exam) => {
+    const shown = needle
+      ? config.categories.flatMap((cat) => cat.examens.map((exam) => ({ exam, cat }))).filter((x) => normalize(x.exam.nom).includes(needle))
+      : category.examens.map((exam) => ({ exam, cat: category }));
+    if (needle && !shown.length) list.append(el("p", "bilan-hint", config.aucunExamen || ""));
+    tabs.hidden = !!needle;
+    shown.forEach(({ exam, cat }) => {
       const isSent = sent.has(exam.nom);
       const isOn = selected.includes(exam.nom);
       const chip = el("button", "bilan-chip" + (isOn ? " on" : "") + (isSent ? " sent" : ""));
       chip.type = "button";
       chip.setAttribute("aria-pressed", isOn ? "true" : "false");
       chip.append(el("span", "bilan-box", isSent || isOn ? "✓" : ""), el("span", "bilan-name", exam.nom));
+      if (needle) chip.append(el("small", "bilan-cat", cat.nom));
       if (isSent) {
         chip.disabled = true;
         chip.append(el("span", "bilan-sent", config.demande));

@@ -522,16 +522,49 @@
       },
       "examensAcceptables": [
         {
-          "nom": "Gaz du sang (gazométrie artérielle)",
+          "nom": "Gazométrie artérielle (gaz du sang) et lactates",
           "motsCles": [
             "gaz du sang",
             "gazometrie",
             "gds",
             "lactate"
           ],
-          "resultat": "Examen prévu, mais le résultat n'est pas renseigné dans le compte rendu source : à compléter.",
+          "resultat": "Gazométrie (air ambiant) : acidose métabolique avec hypoxémie sévère et hypocapnie de compensation. Valeurs pédagogiques, à valider (non issues du dossier source).",
           "malus": 0,
-          "aValider": true
+          "aValider": true,
+          "valeurs": [
+            {
+              "nom": "pH",
+              "unite": "",
+              "valeur": "7,25",
+              "ref": "7,35–7,45"
+            },
+            {
+              "nom": "PaCO₂",
+              "unite": "mmHg",
+              "valeur": "28",
+              "ref": "35–45"
+            },
+            {
+              "nom": "PaO₂",
+              "unite": "mmHg",
+              "valeur": "36",
+              "ref": "80–100"
+            },
+            {
+              "nom": "Bicarbonates",
+              "unite": "mmol/L",
+              "valeur": "12",
+              "ref": "23–27"
+            },
+            {
+              "nom": "Lactate",
+              "unite": "mmol/L",
+              "valeur": "3,8",
+              "ref": "0,5–2,0"
+            }
+          ],
+          "pourquoi": "La gazométrie confirme l'hypoxémie et l'acidose métabolique (insuffisance rénale, hyperkaliémie) avec compensation respiratoire."
         },
         {
           "nom": "GeneXpert TB et ECBC",

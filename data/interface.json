@@ -1266,6 +1266,8 @@
     "consigne": "Cochez les examens que vous demandez (plusieurs possibles), puis envoyez la demande. Un examen absent de la liste peut s'écrire dans la zone de saisie.",
     "prefixeDemande": "Demande d'examens : ",
     "boutonDemander": "Demander les examens ({n})",
+    "rechercher": "Rechercher un examen (ex. gazométrie, radio, ECG)",
+    "aucunExamen": "Aucun examen ne correspond.",
     "aucuneSelection": "Aucun examen sélectionné",
     "demande": "demandé",
     "categories": [
@@ -1473,7 +1475,7 @@
           },
           {
             "id": "gaz",
-            "nom": "Gaz du sang et lactates",
+            "nom": "Gazométrie artérielle (gaz du sang) et lactates",
             "normal": "Gaz du sang et lactate normaux.",
             "valeurs": [
               {

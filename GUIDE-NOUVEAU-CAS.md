@@ -268,3 +268,6 @@ Options de moteur utiles :
 - Choix de dose facultatif (« Je ne précise pas ») : +2 bonne dose (si le médicament est justifié), 0 sous-dosage, −2 surdosage, −5 surdosage dangereux ; rien en mode apprentissage (correction immédiate à la place). Le débrief a une section « Doses » avec « sonnette d'alarme » pour les surdosages.
 - Dans la trousse d'urgence : champ `dose` sur un geste de `urgences.json` = id d'une règle de `doses.json`.
 - Test : `node tools/test-doses.js`.
+
+## Ajouter une image ou un son (v60)
+`node tools/ajouter-media.js <id-du-cas> <examen|manoeuvre> <cle> <fichier> "<légende>" ["<alt>"]` : réduit l'image (WebP 1400 px) ou convertit le son (MP3 mono, 45 s max), le range dans `medias/`, l'ajoute au cas et à la liste hors ligne de `sw.js`. Images : aucun nom, date ni visage ; vérifier la licence.

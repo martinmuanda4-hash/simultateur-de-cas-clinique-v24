@@ -1,5 +1,8 @@
+*.pem
 .env
 .env.*
-*.pem
 .vercel
+desktop/app/
+desktop/dist/
 node_modules
+node_modules/

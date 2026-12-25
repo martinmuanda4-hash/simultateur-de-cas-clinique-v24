@@ -1,0 +1,25 @@
+{
+  "name": "medics",
+  "productName": "MEDIC'S",
+  "version": "1.0.0",
+  "description": "Simulateur de cas cliniques - application ordinateur (hors ligne)",
+  "main": "main.js",
+  "author": "MEDIC'S",
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "node prepare.js && electron .",
+    "dist": "node prepare.js && electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "app.medics.simulateur",
+    "productName": "MEDIC'S",
+    "files": ["main.js", "localserver.js", "config.json", "app/**/*"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis", "portable"], "icon": "app/icons/icon-512.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "language": "1036" }
+  }
+}

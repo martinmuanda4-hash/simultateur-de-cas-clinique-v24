@@ -1284,6 +1284,14 @@ function openDossier() {
   if (data.workup.length === 0) workup.append(el("p", "dos-empty", labels.vide.bilan));
   paper.append(workup);
 
+  // VI. Emergency care the patient received (emergency kit)
+  const care = (typeof Urgences !== "undefined" && Urgences && Urgences.dossierEntries) ? Urgences.dossierEntries() : [];
+  if (care.length) {
+    const section = dossierSection("VI", (labels.sections.urgences) || "Soins d'urgence reçus", care.length);
+    care.forEach((item) => section.append(dossierRow(item.t, item.nom + (item.dose ? " : " + item.dose : ""), item.tone === "bad" ? "muted" : "")));
+    paper.append(section);
+  }
+
   const close = el("button", "btn dos-close", labels.fermer);
   close.type = "button";
   close.addEventListener("click", closeDossier);

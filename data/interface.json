@@ -1835,7 +1835,8 @@
       "symptomes": "Symptômes dominants",
       "anamnese": "Histoire de la maladie",
       "examen": "Examen physique",
-      "bilan": "Bilan complémentaire"
+      "bilan": "Bilan complémentaire",
+      "urgences": "Soins d'urgence reçus"
     },
     "libelles": {
       "identite": "Identité",

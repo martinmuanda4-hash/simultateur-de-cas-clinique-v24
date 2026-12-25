@@ -190,6 +190,21 @@ const Urgences = (() => {
     setTimeout(refreshButton, 4100);
   }
 
+  /** What the patient received during the emergency kit (for the patient file): [{ t, nom, dose, tone }]. */
+  function dossierEntries() {
+    const r = state.run && state.run.urgences;
+    if (!r || !r.journal || !U.data) return [];
+    const all = {};
+    problems().forEach((p) => p.gestes.concat(p.pieges || []).forEach((g) => { all[g.id] = g; }));
+    const doses = (state.run.doses || []).filter((d) => d.ctx === "urgence");
+    const given = ["geste", "piege", "contre", "sans", "etranger"];
+    return r.journal.filter((entry) => given.includes(entry.type) && entry.geste && all[entry.geste]).map((entry) => {
+      const dose = doses.find((d) => d.key === "urgence:" + entry.geste);
+      const m = Math.floor(entry.t / 60), s = entry.t % 60;
+      return { t: "T+" + m + ":" + String(s).padStart(2, "0"), nom: all[entry.geste].nom, dose: dose && dose.choix ? dose.choix : "", tone: entry.type === "geste" ? "ok" : "bad" };
+    });
+  }
+
   /** Soft fluorescent-green frame around the whole screen (level 1 = stabilised, 0.5 = improving). */
   function halo(level) {
     if (learningOn() && level < 1) return;
@@ -575,5 +590,5 @@ const Urgences = (() => {
     if (button) button.hidden = true;
   }
 
-  return { start, stop, refreshButton, renderDebrief, aggravationOn, setAggravation, expertOn, setExpert, halo, openDrawer, tick, load, _core: Core };
+  return { dossierEntries, start, stop, refreshButton, renderDebrief, aggravationOn, setAggravation, expertOn, setExpert, halo, openDrawer, tick, load, _core: Core };
 })();

@@ -271,3 +271,8 @@ Options de moteur utiles :
 
 ## Ajouter une image ou un son (v60)
 `node tools/ajouter-media.js <id-du-cas> <examen|manoeuvre> <cle> <fichier> "<légende>" ["<alt>"]` : réduit l'image (WebP 1400 px) ou convertit le son (MP3 mono, 45 s max), le range dans `medias/`, l'ajoute au cas et à la liste hors ligne de `sw.js`. Images : aucun nom, date ni visage ; vérifier la licence.
+
+## Canevas et complétude (v61)
+- `sources-cas/MEDICS_canevas_cas_clinique.docx` : le canevas à remplir (✱ jouable · ◇ complet · ★ excellent).
+- `node tools/completude-cas.js [fichier]` : donne le niveau de chaque cas (Incomplet / Jouable / Complet / Excellent) et la liste exacte de ce qui manque.
+- Le dossier du patient (volet de gauche) affiche en section VI les soins d'urgence reçus (heure, geste, dose choisie).

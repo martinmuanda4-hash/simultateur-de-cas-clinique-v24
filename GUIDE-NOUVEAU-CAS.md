@@ -276,3 +276,6 @@ Options de moteur utiles :
 - `sources-cas/MEDICS_canevas_cas_clinique.docx` : le canevas à remplir (✱ jouable · ◇ complet · ★ excellent).
 - `node tools/completude-cas.js [fichier]` : donne le niveau de chaque cas (Incomplet / Jouable / Complet / Excellent) et la liste exacte de ce qui manque.
 - Le dossier du patient (volet de gauche) affiche en section VI les soins d'urgence reçus (heure, geste, dose choisie).
+
+## Phrases non comprises (v62)
+Réglages > « Améliorer l'anamnèse » : liste locale des phrases mal comprises (rien, hésitation, choix après hésitation, reconnue par l'IA, signalée). « Copier la liste » puis la coller dans la conversation ; `node tools/traiter-phrases.js liste.txt` la met en forme pour le tri.

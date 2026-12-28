@@ -1379,3 +1379,4 @@ body.no-scroll { overflow: hidden; }
 
 .bilan-search { margin: 4px 0; }
 .bilan-cat { margin-left: auto; color: var(--muted); font-weight: 700; }
+.settings-block .btn { margin: 6px 12px 6px 0; }

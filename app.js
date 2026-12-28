@@ -1626,6 +1626,34 @@ async function askAnamnesisAI(text, items, context) {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Questions the algorithm did not fully understand (kept on this device, exportable)  */
+/* ------------------------------------------------------------------ */
+const QUESTION_LOG_KEY = "medics:anamnese:file";
+const QUESTION_LOG_MAX = 300;
+
+function readQuestionLog() {
+  try { const list = JSON.parse(localStorage.getItem(QUESTION_LOG_KEY) || "[]"); return Array.isArray(list) ? list : []; } catch (error) { return []; }
+}
+/** kind: rien (not understood) · hesitation (asked "did you mean") · clarifie (student picked a proposal) · ia (AI recognised it) · signale (reported). */
+function captureQuestion(kind, text, ids) {
+  try {
+    const clean = String(text || "").trim().slice(0, 200);
+    if (!clean) return;
+    const cas = state.caseData && state.caseData.id;
+    const key = normalize(clean);
+    const list = readQuestionLog();
+    const found = list.find((entry) => entry.k === key && entry.cas === cas && entry.type === kind && String(entry.ids || "") === String(ids || []));
+    if (found) { found.n = (found.n || 1) + 1; found.d = new Date().toISOString(); }
+    else list.push({ d: new Date().toISOString(), cas, q: clean, k: key, type: kind, ids: ids || [], n: 1 });
+    localStorage.setItem(QUESTION_LOG_KEY, JSON.stringify(list.slice(-QUESTION_LOG_MAX)));
+  } catch (error) { /* private mode: nothing to save */ }
+}
+function questionLogText() {
+  const list = readQuestionLog().map((entry) => ({ cas: entry.cas, type: entry.type, question: entry.q, reponses: entry.ids, fois: entry.n, date: String(entry.d).slice(0, 10) }));
+  return "MEDICS - phrases de l'anamnese a traiter (" + list.length + ")\n" + JSON.stringify(list, null, 1);
+}
+
 /**
  * The conversation with the family, shared by the history-taking step and by the "interview" panel
  * that can be reopened later from the top bar. `shell` provides chat, input, addMessage, addBlock.
@@ -1720,6 +1748,7 @@ function attachInterview(shell, session, step, hooks) {
       button.type = "button";
       button.addEventListener("click", () => {
         box.remove();
+        captureQuestion("clarifie", text, [item.id]);
         answerWith([item], text, [], null);
       });
       row.append(button);
@@ -1750,14 +1779,7 @@ function attachInterview(shell, session, step, hooks) {
     respond(replies, hint);
   }
 
-  function logReport(text, answeredIds) {
-    try {
-      const key = "medics:anamnese:signalements";
-      const list = JSON.parse(localStorage.getItem(key) || "[]");
-      list.push({ date: new Date().toISOString(), cas: state.caseData && state.caseData.id, question: text, reponses: answeredIds });
-      localStorage.setItem(key, JSON.stringify(list.slice(-200)));
-    } catch (error) { /* private mode: nothing to save */ }
-  }
+  function logReport(text, answeredIds) { captureQuestion("signale", text, answeredIds); }
 
   /** A small link under an answer: "this answer does not match my question". */
   function reportLink(text, answeredIds) {
@@ -1817,6 +1839,9 @@ function attachInterview(shell, session, step, hooks) {
       else source += " ; l'IA n'a pas su choisir";
     }
     if (diagnosticOn()) shell.addMessage("hint", "Réponse trouvée par : " + source, "Diagnostic");
+    if (result.kind === "answer" && /^IA/.test(source)) captureQuestion("ia", text, result.items.map((item) => item.id));
+    else if (result.kind === "clarify") captureQuestion("hesitation", text, result.candidates.map((item) => item.id));
+    else if (result.kind !== "answer") captureQuestion("rien", text, []);
 
     if (result.kind === "answer") {
       answerWith(result.items, text, replies, reportLink(text, result.items.map((item) => item.id)));
@@ -3363,6 +3388,31 @@ function showSettings() {
       refreshExpert();
       learnNote.after(el("h2", "home-section", aggrav.titre), row, el("p", "settings-note", aggrav.sous), expertRow, el("p", "settings-note", expertText.sous));
     });
+  }
+  {
+    const q = text.questions || {};
+    const box = el("div", "settings-block");
+    const count = el("p", "settings-note");
+    const refresh = () => { const n = readQuestionLog().length; count.textContent = (q.compte || "{n} phrase(s) à traiter.").replace("{n}", String(n)); };
+    const copy = el("button", "btn", q.copier || "Copier la liste");
+    copy.type = "button";
+    copy.addEventListener("click", async () => {
+      const payload = questionLogText();
+      try { await navigator.clipboard.writeText(payload); showToastMessage(q.copie || "Liste copiée."); }
+      catch (error) {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([payload], { type: "text/plain" }));
+        link.download = "medics-phrases-anamnese.txt";
+        link.click();
+        showToastMessage(q.telecharge || "Fichier téléchargé.");
+      }
+    });
+    const clear = el("button", "link-btn", q.vider || "Vider la liste");
+    clear.type = "button";
+    clear.addEventListener("click", () => { try { localStorage.removeItem(QUESTION_LOG_KEY); } catch (error) { /* ignore */ } refresh(); showToastMessage(q.vide || "Liste vidée."); });
+    refresh();
+    box.append(el("h2", "home-section", q.titre || "Améliorer l'anamnèse"), el("p", "settings-note", q.aide || ""), count, copy, clear);
+    page.append(box);
   }
   if (window.Saison && Saison.available()) {
     const noel = el("button", "toggle-row");

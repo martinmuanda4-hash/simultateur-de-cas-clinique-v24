@@ -2126,6 +2126,16 @@
   },
   "voix": {"activer": "Activer la voix : la famille répond à voix haute et vos questions dictées s'envoient seules", "couper": "Couper la voix"},
   "reglages": {
+    "questions": {
+      "titre": "Améliorer l'anamnèse",
+      "aide": "Les phrases que la famille n'a pas bien comprises sont gardées sur cet appareil. Copie la liste et envoie-la pour enrichir le dictionnaire de l'application.",
+      "compte": "{n} phrase(s) à traiter.",
+      "copier": "Copier la liste",
+      "copie": "Liste copiée. Colle-la dans la conversation.",
+      "telecharge": "Fichier téléchargé.",
+      "vider": "Vider la liste",
+      "vide": "Liste vidée."
+    },
     "titre": "Réglages",
     "bouton": "Réglages",
     "apparence": "Apparence",

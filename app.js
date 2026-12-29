@@ -14,7 +14,8 @@ const STORAGE_PREFIX = "cas-zero-best-score:";
 const MAX_SCORE = 100;
 const ANAMNESIS_KEY_COST = 2;   // per essential question never asked
 const ANAMNESIS_KEY_CAP = 12;
-const ANAMNESIS_COMM_COST = 1;  // per communication step skipped (greeting, introduction, empathy, summary)
+const ANAMNESIS_COMM_COST = 1;
+const ANAMNESIS_OTHER_CAP = 5;  // per communication step skipped (greeting, introduction, empathy, summary)
 const DEFAULT_HINT_PENALTY = 2;
 const DEFAULT_DIAGNOSIS_ATTEMPTS = 3;
 const FUZZY_MIN_LENGTH = 6;
@@ -326,6 +327,7 @@ function buildAnamnesisItems(step, config) {
       note: element.note || base.noteDefaut || answer,
       pertinence: element.pertinence || (isStandard ? "systematique" : "utile"),
       inclut: element.inclut || [],
+      avecReponse: element.avecReponse || [],
       aValider: Boolean(element.aValider),
       standard: isStandard,
       revealed: false,
@@ -1761,6 +1763,7 @@ function attachInterview(shell, session, step, hooks) {
     let fresh = chosen.filter((item) => !item.revealed);
     const alreadyKnown = chosen.filter((item) => item.revealed);
     let overflow = false;
+    const extraAnswers = [];
     if (fresh.length > MAX_ANSWERS_PER_QUESTION) {
       fresh = fresh.slice(0, MAX_ANSWERS_PER_QUESTION);
       overflow = true;
@@ -1770,10 +1773,14 @@ function attachInterview(shell, session, step, hooks) {
       item.inclut.forEach((id) => {
         if (byId[id] && !byId[id].revealed) reveal(byId[id], text);
       });
+      // "Any medicine taken?" : every drug the family knows about comes out, each with its own answer.
+      item.avecReponse.forEach((id) => {
+        if (byId[id] && !byId[id].revealed) { reveal(byId[id], text); extraAnswers.push(byId[id].reponse); }
+      });
     });
     if (fresh.length > 0) context.last = fresh[fresh.length - 1];
     session.questions.push({ text, ids: fresh.map((item) => item.id) });
-    if (fresh.length > 0) replies.push(fresh.map((item) => item.reponse).join(" "));
+    if (fresh.length > 0) replies.push(fresh.map((item) => item.reponse).concat(extraAnswers).join(" "));
     else if (alreadyKnown.length > 0) replies.push(nextVariant(config.reponses.dejaDit));
     if (overflow) replies.push(nextVariant(config.reponses.tropDeQuestions));
     respond(replies, extra);
@@ -3261,6 +3268,34 @@ function renderAiDebrief(parent, step) {
   });
 }
 
+/** Points lost per axis (history, exam, diagnosis, treatment) and the axis to work on first. */
+function renderAxisScores(parent) {
+  const ui = state.ui;
+  const text = ui.libellesDebrief.axes;
+  if (!text) return;
+  const lost = [0, 0, 0, 0];
+  state.run.events.forEach((event) => {
+    if (event.delta < 0 && event.step >= 0 && event.step < lost.length) lost[event.step] += -event.delta;
+  });
+  const total = lost.reduce((a, b) => a + b, 0);
+  const box = el("div", "axis-box");
+  box.append(el("h2", "section-title", text.titre));
+  const names = ui.etapesCourtes;
+  const worst = total > 0 ? lost.indexOf(Math.max.apply(null, lost)) : -1;
+  lost.forEach((value, index) => {
+    const row = el("div", "axis-row" + (index === worst ? " axis-worst" : ""));
+    row.append(el("span", "axis-name", names[index] || ""));
+    const bar = el("span", "axis-bar");
+    const fill = el("span", "axis-fill");
+    fill.style.width = (total > 0 ? Math.round((value / total) * 100) : 0) + "%";
+    bar.append(fill);
+    row.append(bar, el("span", "axis-val", value > 0 ? "−" + value : "✓"));
+    box.append(row);
+  });
+  box.append(el("p", "axis-note", total === 0 ? text.parfait : formatText(text.faible, { axe: names[worst] || "" })));
+  parent.append(box);
+}
+
 function renderDebrief(step) {
   const ui = state.ui;
   saveBestScore();
@@ -3341,6 +3376,8 @@ function renderDebrief(step) {
     });
     card.append(log);
   }
+
+  renderAxisScores(card);
 
   card.append(el("h2", "section-title", ui.libellesDebrief.vosEtapes));
   renderAnamnesisDebrief(card);
@@ -3913,6 +3950,11 @@ function penalizeAnamnesis() {
   const keyMissed = session.items.filter((item) => item.pertinence === "cle" && !item.revealed).length;
   const keyCost = Math.min(ANAMNESIS_KEY_CAP, keyMissed * ANAMNESIS_KEY_COST);
   if (keyCost > 0) changeScore(-keyCost, formatText(config.malus.cles, { n: keyMissed }));
+  const countMissed = (level) => session.items.filter((item) => item.pertinence === level && !item.revealed).length;
+  const usefulMissed = countMissed("utile");
+  const routineMissed = countMissed("systematique");
+  const otherCost = Math.min(ANAMNESIS_OTHER_CAP, usefulMissed) + Math.min(ANAMNESIS_OTHER_CAP, routineMissed);
+  if (otherCost > 0) changeScore(-otherCost, formatText(config.malus.autres, { n: usefulMissed + routineMissed }));
   const missedComm = Object.keys(session.communication).filter((name) => !session.communication[name]).length;
   if (missedComm > 0) changeScore(-missedComm * ANAMNESIS_COMM_COST, formatText(config.malus.communication, { n: missedComm }));
 }

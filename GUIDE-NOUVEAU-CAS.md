@@ -286,3 +286,8 @@ Réglages > « Améliorer l'anamnèse » : liste locale des phrases mal comprise
 - Les remarques sur les objectifs de traitement sont données au débriefing (« Bilan du traitement »). Un objectif peut porter un champ `nuance` pour expliquer quand il est à discuter.
 - Résultat d'examen chiffré : renseigner `valeurs` (nom, unité, valeur, ref) pour un tableau lisible comme la NFS.
 - Phrase non comprise : l'élève choisit le sens ; elle est apprise sur l'appareil (`medics:anamnese:appris`) et ajoutée à la liste exportable (type `sens` pour le texte libre).
+
+## Score par axe et questions « médicaments » (v64)
+- Le débrief affiche les points perdus par axe (anamnèse, examen, diagnostic, traitement) et l'axe à travailler en priorité.
+- Malus anamnèse en plus des questions clés : −1 par question « utile » non posée (max −5) et −1 par question « systématique » (max −5).
+- Champ `avecReponse` d'un élément d'anamnèse : liste d'autres éléments qui sortent AVEC leur propre réponse (ex. « a-t-elle pris des médicaments ? » fait sortir l'automédication ET le midazolam). Si le cas ne contient aucun médicament, ne mettez simplement pas l'élément.

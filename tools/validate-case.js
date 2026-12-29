@@ -127,7 +127,7 @@ function validateCase(file, ui) {
             if (normalize(bare) !== bare) warn(label + " : mot-clé « " + keyword + " » non normalisé (minuscules, sans accent ni apostrophe)");
           });
         });
-        elements.forEach((element) => (element.inclut || []).forEach((id) => {
+        elements.forEach((element) => (element.inclut || []).concat(element.avecReponse || []).forEach((id) => {
           if (!ids.has(id) && !standard[id]) err("etape1 element « " + element.id + " » : inclut « " + id + " » inexistant");
         }));
         (s1.recitSpontane || []).forEach((id) => {

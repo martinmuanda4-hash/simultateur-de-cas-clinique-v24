@@ -83,7 +83,12 @@
     "elementsResume": "éléments présents",
     "resumeType": "Résumé type",
     "vosEtapes": "Retour sur vos étapes",
-    "scoreAnneau": "Votre score"
+    "scoreAnneau": "Votre score",
+    "axes": {
+      "titre": "Votre score par axe",
+      "faible": "À travailler en priorité : {axe}.",
+      "parfait": "Aucun point perdu : rien à corriger sur ce cas. Essayez le mode expert."
+    }
   },
   "journal": {
     "aide": "Indice utilisé",
@@ -295,7 +300,8 @@
   "anamnese": {
     "malus": {
       "cles": "Questions essentielles non posées ({n})",
-      "communication": "Étapes de communication omises ({n})"
+      "communication": "Étapes de communication omises ({n})",
+      "autres": "Questions utiles ou systématiques non posées ({n})"
     },
     "rubriques": [
       {

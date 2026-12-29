@@ -35,7 +35,12 @@
       "presentationInitiale": "Patiente de 29 ans, emmenée par sa famille pour fléchissement de l'état de conscience. Sans antécédents morbides connus.",
       "accueil": "Docteur, aidez-la s'il vous plaît, elle va de plus en plus mal !",
       "resumeHistoire": "L'histoire remonte à 5 jours par des céphalées pour lesquelles la patiente s'est automédiquée avec des AINS. L'évolution a été marquée par l'aggravation des céphalées, une fièvre modérée sans horaires précis et une agitation. Elle a reçu du midazolam à domicile avant son transfert. Pas de vomissements, pas de convulsions.",
-      "recitSpontane": ["apparition", "automedication", "duree", "fievre"],
+      "recitSpontane": [
+        "apparition",
+        "automedication",
+        "duree",
+        "fievre"
+      ],
       "elements": [
         {
           "id": "motif",
@@ -49,12 +54,36 @@
           "pertinence": "cle",
           "libelle": "Installation du trouble de la conscience",
           "questionExemple": "Depuis quand ne répond-elle plus comme d'habitude ? Comment cela est-il arrivé ?",
-          "motsCles": ["conscience", "eveill", "reveil", "repond", "reagit", "somnol", "coma", "inconscien", "evanou", "connaissance", "vigilance", "reconnait", "n est plus comme", "ne repond plus", "fatigue", "endormie", "confus", "desorient"],
+          "motsCles": [
+            "conscience",
+            "eveill",
+            "reveil",
+            "repond",
+            "reagit",
+            "somnol",
+            "coma",
+            "inconscien",
+            "evanou",
+            "connaissance",
+            "vigilance",
+            "reconnait",
+            "n est plus comme",
+            "ne repond plus",
+            "fatigue",
+            "endormie",
+            "confus",
+            "desorient"
+          ],
           "reponse": "Hier soir elle parlait encore, mais elle était de plus en plus fatiguée. Ce matin elle répondait à peine, c'est pour ça qu'on l'a amenée.",
           "note": "Baisse progressive de la vigilance (hier soir, puis ce matin)",
           "pourquoi": "Dater et caractériser l'installation du trouble de la conscience (brutale ou progressive) oriente fortement vers sa cause.",
           "aValider": true,
-          "patterns": ["repond (quand|a)", "(elle )?est (confuse|desorientee|somnolente|consciente|reveillee)", "perdu connaissance", "reconnait"]
+          "patterns": [
+            "repond (quand|a)",
+            "(elle )?est (confuse|desorientee|somnolente|consciente|reveillee)",
+            "perdu connaissance",
+            "reconnait"
+          ]
         },
         {
           "id": "allergies",
@@ -78,7 +107,13 @@
           "reponse": "Ça a commencé il y a cinq jours, par des maux de tête.",
           "note": "Céphalées depuis 5 jours",
           "pourquoi": "Dater le début situe la maladie dans le temps : ici 5 jours d'évolution avant l'arrivée aux urgences.",
-          "exclusions": ["repond", "reagit", "conscience", "eveill", "reveil"]
+          "exclusions": [
+            "repond",
+            "reagit",
+            "conscience",
+            "eveill",
+            "reveil"
+          ]
         },
         {
           "id": "localisation",
@@ -134,7 +169,11 @@
           "id": "symptomes_associes",
           "pertinence": "utile",
           "reponse": "Elle avait de la fièvre, et elle s'est mise à s'agiter. Elle n'a pas vomi et elle n'a pas fait de convulsions.",
-          "inclut": ["agitation", "vomissements", "convulsions"],
+          "inclut": [
+            "agitation",
+            "vomissements",
+            "convulsions"
+          ],
           "note": "Fièvre, agitation ; ni vomissements ni convulsions"
         },
         {
@@ -148,11 +187,21 @@
           "pertinence": "cle",
           "libelle": "Fièvre (présence, intensité, rythme)",
           "questionExemple": "Avait-elle de la fièvre ? Comment était-elle au cours de la journée ?",
-          "motsCles": ["fievre", "chaud", "temperature", "frisson", "thermometre", "brulante"],
+          "motsCles": [
+            "fievre",
+            "chaud",
+            "temperature",
+            "frisson",
+            "thermometre",
+            "brulante"
+          ],
           "reponse": "Oui, elle avait de la fièvre, pas très forte, mais sans horaire précis : elle pouvait être chaude à n'importe quel moment.",
           "note": "Fièvre modérée, sans horaire précis",
           "pourquoi": "Une fièvre associée à des céphalées et à des troubles de la conscience doit faire évoquer une infection du système nerveux ou un paludisme grave.",
-          "patterns": ["(elle )?(a|avait) (de la |la )?(fievre|temperature)", "fievre depuis"]
+          "patterns": [
+            "(elle )?(a|avait) (de la |la )?(fievre|temperature)",
+            "fievre depuis"
+          ]
         },
         {
           "id": "agitation",
@@ -161,7 +210,16 @@
           "pertinence": "utile",
           "libelle": "Agitation ou trouble du comportement",
           "questionExemple": "S'est-elle agitée ? Son comportement a-t-il changé ?",
-          "motsCles": ["agitee", "agitation", "agite", "nerveu", "delir", "hallucin", "comportement", "trouble du comportement"],
+          "motsCles": [
+            "agitee",
+            "agitation",
+            "agite",
+            "nerveu",
+            "delir",
+            "hallucin",
+            "comportement",
+            "trouble du comportement"
+          ],
           "reponse": "Oui, elle s'est mise à s'agiter, elle ne tenait plus en place.",
           "note": "Agitation",
           "pourquoi": "L'agitation est un trouble du comportement qui peut accompagner une atteinte cérébrale ou une infection sévère."
@@ -173,7 +231,12 @@
           "pertinence": "utile",
           "libelle": "Vomissements",
           "questionExemple": "A-t-elle vomi ?",
-          "motsCles": ["vomi", "nausee", "rendu", "bile"],
+          "motsCles": [
+            "vomi",
+            "nausee",
+            "rendu",
+            "bile"
+          ],
           "reponse": "Non, elle n'a pas vomi.",
           "note": "Pas de vomissements",
           "pourquoi": "Les vomissements orientent vers une hypertension intracrânienne ou une cause digestive : leur absence compte aussi."
@@ -185,7 +248,14 @@
           "pertinence": "utile",
           "libelle": "Convulsions",
           "questionExemple": "A-t-elle eu des convulsions ?",
-          "motsCles": ["convuls", "epilep", "trembl", "revuls", "secousse", "mouvements anormaux"],
+          "motsCles": [
+            "convuls",
+            "epilep",
+            "trembl",
+            "revuls",
+            "secousse",
+            "mouvements anormaux"
+          ],
           "reponse": "Non, elle n'a pas fait de convulsions.",
           "note": "Pas de convulsions",
           "pourquoi": "Les convulsions signalent une souffrance cérébrale et peuvent justifier un traitement urgent."
@@ -197,11 +267,36 @@
           "pertinence": "cle",
           "libelle": "Automédication",
           "questionExemple": "A-t-elle pris des médicaments pour ses maux de tête ? Lesquels ?",
-          "motsCles": ["=ains", "anti inflammatoire", "automedication", "paracetamol", "ibuprofene", "aspirine", "diclofenac", "antidouleur", "antalgique", "comprime", "medicament", "pris quelque chose", "pris pour", "pour soulager", "elle pris", "a pris", "ont pris", "cachet", "sans ordonnance", "pharmacie"],
+          "motsCles": [
+            "=ains",
+            "anti inflammatoire",
+            "automedication",
+            "paracetamol",
+            "ibuprofene",
+            "aspirine",
+            "diclofenac",
+            "antidouleur",
+            "antalgique",
+            "comprime",
+            "medicament",
+            "pris quelque chose",
+            "pris pour",
+            "pour soulager",
+            "elle pris",
+            "a pris",
+            "ont pris",
+            "cachet",
+            "sans ordonnance",
+            "pharmacie"
+          ],
           "reponse": "Oui, pour les maux de tête elle a pris des anti-inflammatoires qu'on avait à la maison, sans demander l'avis d'un médecin.",
           "note": "Automédication par AINS",
           "pourquoi": "L'automédication par anti-inflammatoires peut masquer la fièvre et retarder la prise en charge.",
-          "exclusions": ["habituel", "long cours", "regulierement"]
+          "exclusions": [
+            "habituel",
+            "long cours",
+            "regulierement"
+          ]
         },
         {
           "id": "midazolam",
@@ -210,12 +305,50 @@
           "pertinence": "cle",
           "libelle": "Traitement reçu à domicile avant le transfert",
           "questionExemple": "Lui a-t-on donné quelque chose avant de l'amener ?",
-          "motsCles": ["midazolam", "hypnovel", "sedatif", "sedation", "calmant", "piqure", "injection", "avant de venir", "avant de l amener", "avant l hopital", "donne quelque chose", "donne un traitement", "donne un medicament", "a la maison", "domicile", "premiers soins", "on lui a donne", "lui a ete donne", "lui avez vous donne", "endormir", "benzodiazepine", "diazepam", "valium"],
+          "motsCles": [
+            "midazolam",
+            "hypnovel",
+            "sedatif",
+            "sedation",
+            "calmant",
+            "piqure",
+            "injection",
+            "avant de venir",
+            "avant de l amener",
+            "avant l hopital",
+            "donne quelque chose",
+            "donne un traitement",
+            "donne un medicament",
+            "a la maison",
+            "domicile",
+            "premiers soins",
+            "on lui a donne",
+            "lui a ete donne",
+            "lui avez vous donne",
+            "endormir",
+            "benzodiazepine",
+            "diazepam",
+            "valium",
+            "anxiolytique",
+            "tranquillisant",
+            "somnifere",
+            "benzo",
+            "a recu",
+            "traitement recu",
+            "traitement donne"
+          ],
           "reponse": "Oui, avant de venir on lui a donné du midazolam à la maison pour la calmer, parce qu'elle s'agitait beaucoup.",
           "note": "Midazolam reçu à domicile avant le transfert",
           "pourquoi": "Un sédatif donné avant l'arrivée peut aggraver la baisse de la conscience et fausse l'examen neurologique.",
-          "exclusions": ["autres personnes", "d autres", "entourage", "autres malades"],
-          "phrases": ["Lui a-t-on donné quelque chose pour la calmer avant de venir ?"]
+          "exclusions": [
+            "autres personnes",
+            "d autres",
+            "entourage",
+            "autres malades"
+          ],
+          "phrases": [
+            "Lui a-t-on donné quelque chose pour la calmer avant de venir ?"
+          ]
         },
         {
           "id": "prevention_palu",
@@ -339,8 +472,17 @@
         "imagerie_cerebrale": {
           "libelle": "Imagerie cérébrale",
           "groupeAlternatif": "exclusion_engagement",
-          "motsCles": ["scanner", "tdm", "irm", "imagerie", "tomodensitometrie", "scan"],
-          "exclusions": ["thorac"],
+          "motsCles": [
+            "scanner",
+            "tdm",
+            "irm",
+            "imagerie",
+            "tomodensitometrie",
+            "scan"
+          ],
+          "exclusions": [
+            "thorac"
+          ],
           "resultat": "Pas d'effet de masse, pas de signe d'engagement cérébral.",
           "pourquoi": "Elle recherche un effet de masse ou un signe d'engagement avant la ponction lombaire, et d'éventuelles complications de la méningite.",
           "aValider": true
@@ -348,27 +490,91 @@
         "fond_oeil": {
           "libelle": "Fond d'œil",
           "groupeAlternatif": "exclusion_engagement",
-          "motsCles": ["fond d oeil", "fond oeil", "fo", "fundus", "fundoscopie", "ophtalmoscopie", "papille", "oedeme papillaire"],
+          "motsCles": [
+            "fond d oeil",
+            "fond oeil",
+            "fo",
+            "fundus",
+            "fundoscopie",
+            "ophtalmoscopie",
+            "papille",
+            "oedeme papillaire"
+          ],
           "resultat": "Pas d'œdème papillaire.",
           "pourquoi": "Un œdème papillaire contre-indique la ponction lombaire : c'est l'alternative quand l'imagerie n'est pas disponible rapidement.",
           "aValider": true
         },
         "ponction_lombaire": {
           "libelle": "Ponction lombaire",
-          "motsCles": ["pl", "ponction", "lombaire", "lcr"],
+          "motsCles": [
+            "pl",
+            "ponction",
+            "lombaire",
+            "lcr"
+          ],
           "prerequis": {
             "groupe": "exclusion_engagement",
             "malus": 10,
             "libelleJournal": "Ponction lombaire sans exclure un engagement cérébral",
             "message": "Avant toute ponction lombaire, il faut éliminer un engagement cérébral : demandez d'abord une imagerie cérébrale ou, à défaut, un fond d'œil."
           },
-          "resultat": "LCR clair, coulant goutte à goutte. Cytologie : 57 éléments/mm³ (N 72%, L 28%). Biochimie : protéines à 19,32 mg/dl, glucose à 65,9 mg/dl (glycémie concomitante à 124 mg/dl).",
+          "resultat": "LCR clair, coulant goutte à goutte.",
           "pourquoi": "C'est l'examen qui confirme la méningite : la cytologie et la biochimie du LCR orientent vers l'origine bactérienne ou virale.",
-          "aValider": true
+          "aValider": true,
+          "valeurs": [
+            {
+              "nom": "Éléments",
+              "unite": "/mm³",
+              "valeur": "57",
+              "ref": "< 5"
+            },
+            {
+              "nom": "Polynucléaires neutrophiles",
+              "unite": "%",
+              "valeur": "72",
+              "ref": "0"
+            },
+            {
+              "nom": "Lymphocytes",
+              "unite": "%",
+              "valeur": "28",
+              "ref": "—"
+            },
+            {
+              "nom": "Protéines",
+              "unite": "mg/dL",
+              "valeur": "19,32",
+              "ref": "15–45"
+            },
+            {
+              "nom": "Glucose (LCR)",
+              "unite": "mg/dL",
+              "valeur": "65,9",
+              "ref": "40–70"
+            },
+            {
+              "nom": "Glycémie concomitante",
+              "unite": "mg/dL",
+              "valeur": "124",
+              "ref": "70–110"
+            },
+            {
+              "nom": "Rapport glucose LCR / glycémie",
+              "unite": "",
+              "valeur": "0,53",
+              "ref": "> 0,6"
+            }
+          ]
         },
         "goutte_epaisse": {
           "libelle": "Goutte épaisse",
-          "motsCles": ["ge", "goutte", "epaisse", "frottis", "palu"],
+          "motsCles": [
+            "ge",
+            "goutte",
+            "epaisse",
+            "frottis",
+            "palu"
+          ],
           "resultat": "Goutte épaisse : Positive à Plasmodium falciparum.",
           "pourquoi": "En zone d'endémie, tout trouble de la conscience fébrile impose de chercher un paludisme, même si une autre cause est probable.",
           "aValider": true
@@ -377,19 +583,42 @@
       "examensAcceptables": [
         {
           "nom": "Bilan sanguin standard",
-          "catalogue": ["nfs", "iono", "creat", "crp"],
-          "motsCles": ["nfs", "fns", "hemogramme", "numeration", "formule sanguine", "ionogramme", "creatinine", "uree", "crp", "bilan biologique"],
+          "catalogue": [
+            "nfs",
+            "iono",
+            "creat",
+            "crp"
+          ],
+          "motsCles": [
+            "nfs",
+            "fns",
+            "hemogramme",
+            "numeration",
+            "formule sanguine",
+            "ionogramme",
+            "creatinine",
+            "uree",
+            "crp",
+            "bilan biologique"
+          ],
           "malus": 0
         },
         {
           "nom": "Glycémie capillaire",
-          "motsCles": ["glycemie", "dextro", "hgt"],
+          "motsCles": [
+            "glycemie",
+            "dextro",
+            "hgt"
+          ],
           "resultat": "Glycémie capillaire déjà réalisée : 110 mg/dl.",
           "malus": 0
         },
         {
           "nom": "TDR du paludisme",
-          "motsCles": ["tdr", "test rapide"],
+          "motsCles": [
+            "tdr",
+            "test rapide"
+          ],
           "resultat": "TDR positif à Plasmodium falciparum. À confirmer par la goutte épaisse.",
           "malus": 0,
           "aValider": true
@@ -405,31 +634,56 @@
         {
           "nom": "Méningo-encéphalite",
           "points": 10,
-          "motsCles": ["meningo", "encephalite", "meningite", "meninge"]
+          "motsCles": [
+            "meningo",
+            "encephalite",
+            "meningite",
+            "meninge"
+          ]
         },
         {
           "nom": "Paludisme grave",
           "points": 10,
-          "motsCles": ["paludisme", "palu", "plasmodium", "malaria", "neuropalu"]
+          "motsCles": [
+            "paludisme",
+            "palu",
+            "plasmodium",
+            "malaria",
+            "neuropalu"
+          ]
         }
       ],
       "aide": "Il y a une double atteinte. L'une est liée au LCR cellulaire, l'autre à la positivité de la goutte épaisse avec critère neurologique.",
       "diagnosticsEvoques": [
         {
           "nom": "Intoxication médicamenteuse (sédation au midazolam)",
-          "motsCles": ["midazolam", "intoxication", "sedation", "benzodiazepine"],
+          "motsCles": [
+            "midazolam",
+            "intoxication",
+            "sedation",
+            "benzodiazepine"
+          ],
           "commentaire": "Le midazolam reçu à domicile peut aggraver la somnolence, mais il n'explique ni la fièvre, ni la raideur de nuque, ni le LCR cellulaire.",
           "aValider": true
         },
         {
           "nom": "Sepsis d'autre origine",
-          "motsCles": ["sepsis", "septicemie", "bacteriemie"],
+          "motsCles": [
+            "sepsis",
+            "septicemie",
+            "bacteriemie"
+          ],
           "commentaire": "La fièvre et l'altération de la conscience peuvent faire penser à un sepsis, mais ici deux atteintes précises expliquent déjà le tableau.",
           "aValider": true
         },
         {
           "nom": "Accident vasculaire cérébral",
-          "motsCles": ["avc", "vasculaire", "ischemique", "hemorragique"],
+          "motsCles": [
+            "avc",
+            "vasculaire",
+            "ischemique",
+            "hemorragique"
+          ],
           "commentaire": "Peu probable chez une femme de 29 ans fébrile, sans déficit focal, avec un LCR trouble.",
           "aValider": true
         }
@@ -437,27 +691,60 @@
     },
     "etape5_traitement": {
       "titre": "Prise en Charge Thérapeutique",
-      "objectifsAttendus": ["cause", "symptomes"],
-      "traitementsObligatoires": ["artisunate", "quinine", "ceftriaxone", "antibiotique"],
+      "objectifsAttendus": [
+        "cause",
+        "symptomes"
+      ],
+      "traitementsObligatoires": [
+        "artisunate",
+        "quinine",
+        "ceftriaxone",
+        "antibiotique"
+      ],
       "groupesTraitement": [
         {
           "libelle": "Antipaludique",
-          "motsCles": ["artisunate", "artesunate", "artesunat", "quinine"]
+          "motsCles": [
+            "artisunate",
+            "artesunate",
+            "artesunat",
+            "quinine"
+          ]
         },
         {
           "libelle": "Antibiotique",
-          "motsCles": ["ceftriaxone", "antibiotique", "antibio", "rocephine"]
+          "motsCles": [
+            "ceftriaxone",
+            "antibiotique",
+            "antibio",
+            "rocephine"
+          ]
         }
       ],
       "erreursFatales": {
-        "motsCles": ["midazolam", "diazepam", "clonazepam", "rivotril", "valium", "hypnovel", "sedation", "sedatif", "ignorer pl"],
+        "motsCles": [
+          "midazolam",
+          "diazepam",
+          "clonazepam",
+          "rivotril",
+          "valium",
+          "hypnovel",
+          "sedation",
+          "sedatif",
+          "ignorer pl"
+        ],
         "punition": 30,
         "message": "Erreur fatale : Ré-administrer des sédatifs sans contrôle des voies aériennes ou ignorer la suspicion de méningite bactérienne aggrave immédiatement le patient."
       }
     },
     "etape6_debriefing": {
       "titre": "Débriefing Pédagogique",
-      "pointsCles": ["Piège des AINS : L'automédication a masqué l'évolution initiale de l'infection.", "Danger du Midazolam : Donner un sédatif à domicile sur un cerveau en souffrance a aggravé le fléchissement de la conscience.", "Règle d'or : Une goutte épaisse positive n'exclut jamais une méningite bactérienne ou virale associée (co-infection).", "Sécurité de la PL : Éliminer un engagement cérébral (imagerie, à défaut fond d'œil) avant toute ponction lombaire."]
+      "pointsCles": [
+        "Piège des AINS : L'automédication a masqué l'évolution initiale de l'infection.",
+        "Danger du Midazolam : Donner un sédatif à domicile sur un cerveau en souffrance a aggravé le fléchissement de la conscience.",
+        "Règle d'or : Une goutte épaisse positive n'exclut jamais une méningite bactérienne ou virale associée (co-infection).",
+        "Sécurité de la PL : Éliminer un engagement cérébral (imagerie, à défaut fond d'œil) avant toute ponction lombaire."
+      ]
     }
   }
 }

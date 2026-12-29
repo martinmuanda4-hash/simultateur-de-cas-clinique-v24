@@ -466,9 +466,29 @@
             "urinaire",
             "examen d urine"
           ],
-          "resultat": "Bandelette urinaire : leucocytes +, nitrites +, protéines 4+.",
+          "resultat": "Bandelette urinaire : leucocyturie, nitrites positifs et protéinurie massive.",
           "pourquoi": "Leucocytes et nitrites orientent vers une infection urinaire (pyélonéphrite), une autre porte d'entrée possible du sepsis.",
-          "aValider": true
+          "aValider": true,
+          "valeurs": [
+            {
+              "nom": "Leucocytes",
+              "unite": "",
+              "valeur": "+",
+              "ref": "Négatif"
+            },
+            {
+              "nom": "Nitrites",
+              "unite": "",
+              "valeur": "+",
+              "ref": "Négatif"
+            },
+            {
+              "nom": "Protéines",
+              "unite": "",
+              "valeur": "4+",
+              "ref": "Négatif"
+            }
+          ]
         },
         "ddimeres": {
           "libelle": "D-dimères",

@@ -12,6 +12,9 @@ const INDEX_URL = "data/cas-index.json";
 const INTERFACE_URL = "data/interface.json";
 const STORAGE_PREFIX = "cas-zero-best-score:";
 const MAX_SCORE = 100;
+const ANAMNESIS_KEY_COST = 2;   // per essential question never asked
+const ANAMNESIS_KEY_CAP = 12;
+const ANAMNESIS_COMM_COST = 1;  // per communication step skipped (greeting, introduction, empathy, summary)
 const DEFAULT_HINT_PENALTY = 2;
 const DEFAULT_DIAGNOSIS_ATTEMPTS = 3;
 const FUZZY_MIN_LENGTH = 6;
@@ -575,6 +578,12 @@ function evaluateDiagnosisLines(lines, step) {
 
 /** Apply a score change (negative = penalty) and record it for the debriefing. */
 function changeScore(delta, label) {
+  // Points lost stay lost: a good action is acknowledged ("✓") but never refills the score.
+  if (delta > 0) {
+    if (label) state.run.events.push({ step: state.stepIndex, label, delta: 0, good: true });
+    showToast(0);
+    return;
+  }
   const previous = state.score;
   state.score = Math.max(0, Math.min(MAX_SCORE, previous + delta));
   const applied = state.score - previous;
@@ -597,8 +606,8 @@ function renderScore() {
 }
 
 function showToast(applied) {
-  const toast = el("div", "toast " + (applied > 0 ? "plus" : "minus"),
-    (applied > 0 ? "+" : "") + applied);
+  const toast = el("div", "toast " + (applied >= 0 ? "plus" : "minus"),
+    applied === 0 ? "✓" : (applied > 0 ? "+" : "") + applied);
   $("#toastLayer").append(toast);
   setTimeout(() => toast.remove(), 1700);
 }
@@ -1649,6 +1658,38 @@ function captureQuestion(kind, text, ids) {
     localStorage.setItem(QUESTION_LOG_KEY, JSON.stringify(list.slice(-QUESTION_LOG_MAX)));
   } catch (error) { /* private mode: nothing to save */ }
 }
+/* Phrases taught by the student on this device ("what I meant"): applied immediately, exported with the list. */
+const LEARNED_KEY = "medics:anamnese:appris";
+function readLearned() {
+  try { const data = JSON.parse(localStorage.getItem(LEARNED_KEY) || "{}"); return data && typeof data === "object" ? data : {}; } catch (error) { return {}; }
+}
+function learnedItemId(text) {
+  const cas = state.caseData && state.caseData.id;
+  const list = readLearned()[cas] || {};
+  return list[normalize(text)] || null;
+}
+function learnPhrase(text, itemId) {
+  try {
+    const cas = state.caseData && state.caseData.id;
+    const data = readLearned();
+    data[cas] = data[cas] || {};
+    const keys = Object.keys(data[cas]);
+    if (keys.length >= 200) delete data[cas][keys[0]];
+    data[cas][normalize(text)] = itemId;
+    localStorage.setItem(LEARNED_KEY, JSON.stringify(data));
+  } catch (error) { /* nothing to save */ }
+}
+/** Items ranked by shared words with the student's sentence (for the "what did you mean" proposals). */
+function suggestItems(items, text, limit) {
+  const words = normalize(text).split(/\s+/).filter((word) => word.length > 3);
+  const scored = items.map((item) => {
+    const hay = normalize([item.libelle, item.questionExemple].concat(item.keywords || []).join(" "));
+    let score = 0;
+    words.forEach((word) => { if (hay.includes(word)) score += 1; });
+    return { item, score };
+  }).filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map((entry) => entry.item);
+}
 function questionLogText() {
   const list = readQuestionLog().map((entry) => ({ cas: entry.cas, type: entry.type, question: entry.q, reponses: entry.ids, fois: entry.n, date: String(entry.d).slice(0, 10) }));
   return "MEDICS - phrases de l'anamnese a traiter (" + list.length + ")\n" + JSON.stringify(list, null, 1);
@@ -1756,14 +1797,65 @@ function attachInterview(shell, session, step, hooks) {
     const other = el("button", "clarify-btn clarify-other", config.clarif.aucun);
     other.type = "button";
     other.addEventListener("click", () => {
-      box.remove();
-      if (shell.input) shell.input.focus();
+      box.replaceWith(teachBlock(text));
     });
     row.append(other);
     box.append(row);
     session.questions.push({ text, ids: [] });
     replies.push(nextVariant(config.reponses.clarification));
     respond(replies, box);
+  }
+
+  /** Help the family understand: proposals + search + free "what I meant" text. Learns the phrase on this device. */
+  function teachBlock(text) {
+    const t = config.apprendre;
+    const box = el("div", "msg msg-sim clarify teach");
+    box.append(el("span", "clarify-title", t.titre));
+    const row = el("div", "clarify-row");
+    const choose = (item) => {
+      box.remove();
+      captureQuestion("clarifie", text, [item.id]);
+      learnPhrase(text, item.id);
+      shell.addMessage("hint", t.merci, t.merciTitre);
+      answerWith([item], text, [], null);
+    };
+    suggestItems(items, text, 3).forEach((item) => {
+      const button = el("button", "clarify-btn", item.libelle);
+      button.type = "button";
+      button.addEventListener("click", () => choose(item));
+      row.append(button);
+    });
+    box.append(row);
+    const search = el("input", "teach-search");
+    search.type = "search";
+    search.placeholder = t.recherche;
+    const results = el("div", "clarify-row");
+    search.addEventListener("input", () => {
+      results.textContent = "";
+      const q = normalize(search.value);
+      if (q.length < 3) return;
+      items.filter((item) => normalize(item.libelle + " " + item.rubrique).includes(q)).slice(0, 6).forEach((item) => {
+        const button = el("button", "clarify-btn", item.libelle);
+        button.type = "button";
+        button.addEventListener("click", () => choose(item));
+        results.append(button);
+      });
+    });
+    box.append(search, results);
+    const free = el("input", "teach-search");
+    free.type = "text";
+    free.placeholder = t.libre;
+    const send = el("button", "clarify-btn clarify-other", t.envoyer);
+    send.type = "button";
+    send.addEventListener("click", () => {
+      const meaning = free.value.trim();
+      if (!meaning) return;
+      captureQuestion("sens", text + " => " + meaning, []);
+      box.remove();
+      shell.addMessage("hint", t.recu, t.merciTitre);
+    });
+    box.append(free, send);
+    return box;
   }
 
   /** The "not understood" reply is useful: it says what kind of question works and offers ideas. */
@@ -1776,7 +1868,9 @@ function attachInterview(shell, session, step, hooks) {
     more.type = "button";
     more.addEventListener("click", () => { if (hooks.showIdeas) hooks.showIdeas(); });
     hint.append(more);
-    respond(replies, hint);
+    const wrap = el("div", "teach-wrap");
+    wrap.append(hint, teachBlock(text));
+    respond(replies, wrap);
   }
 
   function logReport(text, answeredIds) { captureQuestion("signale", text, answeredIds); }
@@ -1819,6 +1913,8 @@ function attachInterview(shell, session, step, hooks) {
     }
 
     let result = understandQuestion(items, text, config, context);
+    const learnedId = learnedItemId(text);
+    if (learnedId && byId[learnedId]) result = { kind: "answer", items: [byId[learnedId]], candidates: [] };
     const isOpenQuestion = hasKeyword(text, config.questionsOuvertes || []);
 
     // A vague open question ("racontez-moi") makes the family tell the story.
@@ -2620,6 +2716,18 @@ function renderTreatment(step) {
   };
   const prescribed = new Map();   // drug id -> drug
   const chosenGoals = new Set();
+  // Remarks on the prescription are held back until the debrief (they would bias the student's reasoning),
+  // except in learning mode where immediate feedback is the point.
+  const remark = (kind, text, title) => { if (learningOn()) shell.addMessage(kind, text, title); };
+  const syncBilan = () => {
+    state.run.treatmentReview = {
+      groups: groups.map((group) => ({ libelle: group.libelle, covered: coveredGroups.has(group.libelle) })),
+      chosen: Array.from(chosenGoals),
+      expected: expectedGoals.slice(),
+      covered: Array.from(coveredGoals()),
+      drugs: Array.from(prescribed.values()).map((drug) => drug.nom)
+    };
+  };
   let activeClass = "";
   let query = "";
 
@@ -2641,13 +2749,15 @@ function renderTreatment(step) {
     button.addEventListener("click", () => {
       if (chosenGoals.has(goal.id)) chosenGoals.delete(goal.id); else chosenGoals.add(goal.id);
       paintGoals();
+      syncBilan();
     });
     goalButtons.set(goal.id, button);
     goalRow.append(button);
   });
   const checkGoals = el("button", "btn btn-ghost tx-check", cfg.faireLePoint);
   checkGoals.type = "button";
-  goalsBox.append(goalRow, checkGoals);
+  goalsBox.append(goalRow);
+  if (learningOn()) goalsBox.append(checkGoals);
 
   const coveredGoals = () => {
     const covered = new Set();
@@ -2743,16 +2853,17 @@ function renderTreatment(step) {
       matchedAny = true;
       if (!coveredGroups.has(group.libelle)) {
         coveredGroups.add(group.libelle);
-        shell.addMessage("good", ui.messages.traitementTrouve + " " + group.libelle);
+        remark("good", ui.messages.traitementTrouve + " " + group.libelle);
       }
     });
     if (coveredGroups.size === groups.length) {
-      shell.addMessage("good", ui.messages.traitementComplet);
+      remark("good", ui.messages.traitementComplet);
     } else if (matchedAny) {
-      shell.addMessage("warn", ui.messages.traitementPartiel);
+      remark("warn", ui.messages.traitementPartiel);
     } else if (!fromCatalogue) {
-      shell.addMessage("warn", ui.messages.traitementNonReconnu);
+      remark("warn", ui.messages.traitementNonReconnu);
     }
+    syncBilan();
   }
 
   function prescribe(drug) {
@@ -2780,12 +2891,14 @@ function renderTreatment(step) {
     paintList();
     paintRx();
     paintGoals();
+    syncBilan();
     shell.showNext();
   }
 
   paintList();
   paintRx();
   paintGoals();
+  syncBilan();
 
   // "Other treatment": free text for anything not in the catalogue.
   shell.onSubmit = (text) => {
@@ -2993,6 +3106,32 @@ function renderExamDebrief(parent) {
   });
 }
 
+/** Treatment review: what the prescription covered, with the nuance that medicine is never "always" or "never". */
+function renderTreatmentDebrief(parent) {
+  const review = state.run.treatmentReview;
+  if (!review) return;
+  const cfg = state.ui.traitement;
+  const text = cfg.bilan;
+  const box = el("div", "debrief-section tx-debrief");
+  box.append(el("h2", "section-title", text.titre));
+  box.append(el("p", "tx-help", text.note));
+  const label = (id) => (cfg.objectifs.find((goal) => goal.id === id) || {}).libelle || id;
+  const nuance = (id) => (cfg.objectifs.find((goal) => goal.id === id) || {}).nuance || "";
+  const list = el("ul", "points");
+  review.groups.forEach((group) => list.append(el("li", "point " + (group.covered ? "ok" : "ko"), (group.covered ? "✓ " : "✗ ") + group.libelle + (group.covered ? "" : " — " + text.groupeManque))));
+  box.append(list);
+  const goals = el("ul", "points");
+  review.chosen.forEach((id) => {
+    const ok = review.covered.includes(id);
+    const item = el("li", "point " + (ok ? "ok" : "ko"), (ok ? "✓ " : "• ") + text.objectifVise + " " + label(id) + (ok ? "" : " — " + text.objectifSans));
+    goals.append(item);
+    if (!ok && nuance(id)) goals.append(el("li", "point urgence-why", nuance(id)));
+  });
+  review.expected.filter((id) => !review.chosen.includes(id)).forEach((id) => goals.append(el("li", "point ko", "• " + text.objectifOublie + " " + label(id))));
+  if (goals.children.length) box.append(goals);
+  parent.append(box);
+}
+
 function renderWorkupDebrief(parent) {
   const record = state.run.workup;
   if (!record) return;
@@ -3196,7 +3335,7 @@ function renderDebrief(step) {
       row.append(
         el("span", "log-step", ui.etapesCourtes[event.step] || ""),
         el("span", "log-label", event.label),
-        el("span", "log-delta " + (event.delta < 0 ? "minus" : "plus"), (event.delta > 0 ? "+" : "") + event.delta)
+        el("span", "log-delta " + (event.delta < 0 ? "minus" : "plus"), event.good ? "✓" : (event.delta > 0 ? "+" : "") + event.delta)
       );
       log.append(row);
     });
@@ -3207,6 +3346,7 @@ function renderDebrief(step) {
   renderAnamnesisDebrief(card);
   renderExamDebrief(card);
   renderWorkupDebrief(card);
+  renderTreatmentDebrief(card);
   if (typeof Urgences !== "undefined" && Urgences) Urgences.renderDebrief(card);
   if (typeof Doses !== "undefined" && Doses) Doses.renderDebrief(card);
 
@@ -3764,7 +3904,21 @@ function showLearningCorrection(shell) {
   box.scrollIntoView({ block: "start", behavior: "smooth" });
 }
 
+/** Leaving the history: essential questions and communication steps that were skipped cost points. */
+function penalizeAnamnesis() {
+  const session = state.run && state.run.anamnesis;
+  if (!session || session.penalized || learningOn()) return;
+  session.penalized = true;
+  const config = state.ui.anamnese;
+  const keyMissed = session.items.filter((item) => item.pertinence === "cle" && !item.revealed).length;
+  const keyCost = Math.min(ANAMNESIS_KEY_CAP, keyMissed * ANAMNESIS_KEY_COST);
+  if (keyCost > 0) changeScore(-keyCost, formatText(config.malus.cles, { n: keyMissed }));
+  const missedComm = Object.keys(session.communication).filter((name) => !session.communication[name]).length;
+  if (missedComm > 0) changeScore(-missedComm * ANAMNESIS_COMM_COST, formatText(config.malus.communication, { n: missedComm }));
+}
+
 function goToStep(index) {
+  if (state.stepIndex === 0 && index > 0) penalizeAnamnesis();
   const current = state.shell;
   if (learningOn() && current && current.correction && state.stepIndex >= 0 && state.stepIndex < STEP_KEYS.length - 1
       && index > state.stepIndex && state.learnShown !== state.stepIndex) {

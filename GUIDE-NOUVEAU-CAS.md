@@ -279,3 +279,10 @@ Options de moteur utiles :
 
 ## Phrases non comprises (v62)
 Réglages > « Améliorer l'anamnèse » : liste locale des phrases mal comprises (rien, hésitation, choix après hésitation, reconnue par l'IA, signalée). « Copier la liste » puis la coller dans la conversation ; `node tools/traiter-phrases.js liste.txt` la met en forme pour le tri.
+
+## Score, anamnèse et bilan du traitement (v63)
+- Le score ne fait que baisser : un bon geste affiche « ✓ » mais ne rend pas de points.
+- Quitter l'anamnèse coûte : −2 par question essentielle (« clé ») non posée (plafond −12), −1 par étape de communication oubliée (salutation, présentation, empathie, synthèse). Pas de malus en mode apprentissage.
+- Les remarques sur les objectifs de traitement sont données au débriefing (« Bilan du traitement »). Un objectif peut porter un champ `nuance` pour expliquer quand il est à discuter.
+- Résultat d'examen chiffré : renseigner `valeurs` (nom, unité, valeur, ref) pour un tableau lisible comme la NFS.
+- Phrase non comprise : l'élève choisit le sens ; elle est apprise sur l'appareil (`medics:anamnese:appris`) et ajoutée à la liste exportable (type `sens` pour le texte libre).

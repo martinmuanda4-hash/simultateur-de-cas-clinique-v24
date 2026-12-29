@@ -1380,3 +1380,8 @@ body.no-scroll { overflow: hidden; }
 .bilan-search { margin: 4px 0; }
 .bilan-cat { margin-left: auto; color: var(--muted); font-weight: 700; }
 .settings-block .btn { margin: 6px 12px 6px 0; }
+
+/* Aide "que vouliez-vous demander ?" (anamnèse) */
+.teach{display:flex;flex-direction:column;gap:8px}
+.teach-search{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;font:inherit;font-size:.9rem}
+.teach-wrap{display:flex;flex-direction:column;gap:8px}

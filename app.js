@@ -39,6 +39,7 @@ function createRun() {
     exam: null,            // physical exam session (maneuvers performed)
     workup: null,          // paraclinical session (exams requested, blocked, useless)
     missedDiagnoses: [],   // diagnoses revealed instead of found
+    diagnosisDetail: {},   // expected diagnosis name -> {typed:[…], precise:bool}
     diagnoses: [],         // lines written by the student: "text (status)"
     treatments: [],        // treatment answers written by the student
     urgences: null,        // emergency kit: timer, problems seen, gestures, journal
@@ -87,6 +88,7 @@ function serializeRun() {
     events: run.events,
     missedDiagnoses: run.missedDiagnoses,
     diagnoses: run.diagnoses,
+    diagnosisDetail: run.diagnosisDetail,
     treatments: run.treatments,
     anamnesis: null,
     exam: run.exam,
@@ -114,6 +116,7 @@ function restoreRun(data) {
   run.events = data.events || [];
   run.missedDiagnoses = data.missedDiagnoses || [];
   run.diagnoses = data.diagnoses || [];
+  run.diagnosisDetail = data.diagnosisDetail || {};
   run.treatments = data.treatments || [];
   run.exam = data.exam || null;
   run.workup = data.workup || null;
@@ -2670,6 +2673,10 @@ function renderDiagnosis(step) {
       if (result.status === "retained") {
         const already = foundDiagnoses.has(result.diagnosis.nom);
         foundDiagnoses.add(result.diagnosis.nom);
+        const detail = state.run.diagnosisDetail[result.diagnosis.nom] || (state.run.diagnosisDetail[result.diagnosis.nom] = { typed: [], precise: false });
+        detail.typed.push(result.text);
+        const grading = result.diagnosis.gradation;
+        if (grading && hasKeyword(result.text, grading.motsCles || [])) detail.precise = true;
         shell.addMessage("good", (already ? ui.messages.diagnosticDejaTrouve : ui.messages.diagnosticTrouve) + " " + result.diagnosis.nom, labels.retenu);
       } else if (result.status === "evoked") {
         shell.addMessage("hint", result.diagnosis.commentaire, labels.evoque + " : " + result.diagnosis.nom);
@@ -3296,6 +3303,33 @@ function renderAxisScores(parent) {
   parent.append(box);
 }
 
+/** Debrief: the exact form of each diagnosis (e.g. meningitis -> meningo-encephalitis) and the signs that justify it. */
+function renderDiagnosisDebrief(parent) {
+  const labels = state.ui.diagnostic.debrief;
+  const step = (state.caseData.etapes || {}).etape4_diagnostic || {};
+  const graded = (step.diagnosticsAttendus || []).filter((diagnosis) => diagnosis.gradation);
+  if (!labels || graded.length === 0) return;
+  parent.append(el("h2", "section-title", labels.titre));
+  graded.forEach((diagnosis) => {
+    const grading = diagnosis.gradation;
+    const detail = (state.run.diagnosisDetail || {})[diagnosis.nom];
+    const box = el("div", "msg msg-hint dx-grade");
+    box.append(el("span", "msg-title", grading.precis));
+    if (detail && detail.precise) box.append(el("p", null, labels.complet));
+    else if (detail) box.append(el("p", null, formatText(labels.plusPrecis, { dit: detail.typed[0] || "", precis: grading.precis })));
+    else box.append(el("p", null, formatText(labels.manque, { precis: grading.precis })));
+    if (grading.justification) box.append(el("p", null, grading.justification));
+    if ((grading.signes || []).length > 0) {
+      box.append(el("span", "learn-sub", labels.signes));
+      const ul = el("ul", "points");
+      grading.signes.forEach((sign) => ul.append(el("li", "point", sign)));
+      box.append(ul);
+    }
+    if (grading.aValider) box.append(el("p", "dx-hint", labels.aValider));
+    parent.append(box);
+  });
+}
+
 function renderDebrief(step) {
   const ui = state.ui;
   saveBestScore();
@@ -3384,6 +3418,7 @@ function renderDebrief(step) {
   renderExamDebrief(card);
   renderWorkupDebrief(card);
   renderTreatmentDebrief(card);
+  renderDiagnosisDebrief(card);
   if (typeof Urgences !== "undefined" && Urgences) Urgences.renderDebrief(card);
   if (typeof Doses !== "undefined" && Doses) Doses.renderDebrief(card);
 

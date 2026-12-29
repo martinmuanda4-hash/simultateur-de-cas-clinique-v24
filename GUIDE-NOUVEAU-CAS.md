@@ -291,3 +291,8 @@ Réglages > « Améliorer l'anamnèse » : liste locale des phrases mal comprise
 - Le débrief affiche les points perdus par axe (anamnèse, examen, diagnostic, traitement) et l'axe à travailler en priorité.
 - Malus anamnèse en plus des questions clés : −1 par question « utile » non posée (max −5) et −1 par question « systématique » (max −5).
 - Champ `avecReponse` d'un élément d'anamnèse : liste d'autres éléments qui sortent AVEC leur propre réponse (ex. « a-t-elle pris des médicaments ? » fait sortir l'automédication ET le midazolam). Si le cas ne contient aucun médicament, ne mettez simplement pas l'élément.
+
+## Précision du diagnostic (v65)
+Dans `etape4_diagnostic.diagnosticsAttendus[]`, un diagnostic peut avoir une `gradation` :
+`{ "precis": "Méningo-encéphalite", "motsCles": ["encephalite"], "justification": "…ce qui distingue méningite simple / méningo-encéphalite / méningisme…", "signes": ["signe du dossier 1", "…"], "aValider": true }`
+Le diagnostic général reste accepté sans pénalité ; le débrief indique « Diagnostic complet » si l'élève a écrit la forme précise (un de `motsCles`), sinon « la forme plus précise est… » avec les signes du dossier qui la justifient. Mettre `aValider: true` tant qu'un praticien n'a pas validé.

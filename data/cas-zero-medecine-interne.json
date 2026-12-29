@@ -642,7 +642,20 @@
             "encephalite",
             "meningite",
             "meninge"
-          ]
+          ],
+          "gradation": {
+            "precis": "Méningo-encéphalite",
+            "motsCles": [
+              "encephalite"
+            ],
+            "justification": "Une méningite simple n'atteint que les enveloppes (fièvre, céphalées, raideur de nuque). Ici l'atteinte du cerveau lui-même s'ajoute : on parle de méningo-encéphalite. Un simple méningisme, lui, donnerait une irritation méningée avec un LCR normal.",
+            "signes": [
+              "Fièvre et céphalées d'aggravation progressive (signes méningés)",
+              "Fléchissement de l'état de conscience et agitation (atteinte encéphalique)",
+              "LCR clair avec 57 éléments/mm³ (PNN 72 %) : il y a bien une réaction inflammatoire, donc ce n'est pas un méningisme"
+            ],
+            "aValider": true
+          }
         },
         {
           "nom": "Paludisme grave",
@@ -653,7 +666,21 @@
             "plasmodium",
             "malaria",
             "neuropalu"
-          ]
+          ],
+          "gradation": {
+            "precis": "Paludisme grave (neuropaludisme)",
+            "motsCles": [
+              "grave",
+              "neuropalu",
+              "complique"
+            ],
+            "justification": "Un paludisme simple se limite à la fièvre avec une goutte épaisse positive. Il devient grave dès qu'un critère de gravité est présent, ici neurologique.",
+            "signes": [
+              "Goutte épaisse positive à Plasmodium falciparum",
+              "Altération de la conscience (critère neurologique de gravité)"
+            ],
+            "aValider": true
+          }
         }
       ],
       "aide": "Il y a une double atteinte. L'une est liée au LCR cellulaire, l'autre à la positivité de la goutte épaisse avec critère neurologique.",

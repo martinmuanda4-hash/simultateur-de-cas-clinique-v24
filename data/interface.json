@@ -2573,7 +2573,15 @@
     "tous": "Tous les diagnostics importants sont retenus.",
     "dossierRappel": "Astuce : l’onglet « Dossier », sur le bord de l’écran, rassemble tout ce que vous avez trouvé.",
     "correctionTitre": "Diagnostics attendus",
-    "correctionEcartes": "À discuter et écarter"
+    "correctionEcartes": "À discuter et écarter",
+    "debrief": {
+      "titre": "Précision du diagnostic",
+      "complet": "✓ Diagnostic complet : vous avez donné la forme précise.",
+      "plusPrecis": "Vous avez dit « {dit} ». C'est correct, mais la forme plus précise ici est : {precis}.",
+      "manque": "Forme précise attendue : {precis}.",
+      "signes": "Éléments du dossier qui le justifient",
+      "aValider": "Précision à valider par un praticien."
+    }
   },
   "quiz": {
     "titre": "Quiz de révision",

@@ -12,6 +12,7 @@ const INDEX_URL = "data/cas-index.json";
 const INTERFACE_URL = "data/interface.json";
 const STORAGE_PREFIX = "cas-zero-best-score:";
 const MAX_SCORE = 100;
+const APP_VERSION = "v66";
 const ANAMNESIS_KEY_COST = 2;   // per essential question never asked
 const ANAMNESIS_KEY_CAP = 12;
 const ANAMNESIS_COMM_COST = 1;
@@ -2385,7 +2386,7 @@ function setupWorkup(step, shell, host, onChange) {
     onChange("sent");
     if (isComplete() && !completeAnnounced) {
       completeAnnounced = true;
-      shell.addMessage("good", ui.messages.bilanComplet);
+      if (learningOn()) shell.addMessage("good", ui.messages.bilanComplet);
       shell.showNext();
     }
   }
@@ -2667,17 +2668,20 @@ function renderDiagnosis(step) {
       return;
     }
     validations += 1;
+    const quiet = !learningOn(); // normal mode: no right/wrong during the step, everything comes at the debrief
     results.forEach((result) => {
       state.run.diagnoses.push(result.text + " (" + result.status + ")");
       shell.addMessage("student", "– " + result.text);
       if (result.status === "retained") {
-        const already = foundDiagnoses.has(result.diagnosis.nom);
         foundDiagnoses.add(result.diagnosis.nom);
         const detail = state.run.diagnosisDetail[result.diagnosis.nom] || (state.run.diagnosisDetail[result.diagnosis.nom] = { typed: [], precise: false });
         detail.typed.push(result.text);
         const grading = result.diagnosis.gradation;
         if (grading && hasKeyword(result.text, grading.motsCles || [])) detail.precise = true;
-        shell.addMessage("good", (already ? ui.messages.diagnosticDejaTrouve : ui.messages.diagnosticTrouve) + " " + result.diagnosis.nom, labels.retenu);
+      }
+      if (quiet) return;
+      if (result.status === "retained") {
+        shell.addMessage("good", ui.messages.diagnosticTrouve + " " + result.diagnosis.nom, labels.retenu);
       } else if (result.status === "evoked") {
         shell.addMessage("hint", result.diagnosis.commentaire, labels.evoque + " : " + result.diagnosis.nom);
       } else {
@@ -2685,11 +2689,12 @@ function renderDiagnosis(step) {
       }
     });
     inputs.forEach((input) => { input.value = ""; });
-    const missing = expected.length - foundDiagnoses.size;
-    if (missing === 0) {
-      shell.addMessage("good", labels.tous);
+    if (quiet) {
+      shell.addMessage("hint", labels.enregistre, labels.enregistreTitre);
     } else {
-      shell.addMessage("warn", formatText(labels.reste, { n: missing }) + " " + labels.resteFin);
+      const missing = expected.length - foundDiagnoses.size;
+      if (missing === 0) shell.addMessage("good", labels.tous);
+      else shell.addMessage("warn", formatText(labels.reste, { n: missing }) + " " + labels.resteFin);
     }
     shell.showNext();
   }
@@ -2698,6 +2703,16 @@ function renderDiagnosis(step) {
   // Leaving with diagnoses still missing: the answer is shown once and counted.
   shell.onNext = () => {
     if (foundDiagnoses.size === expected.length || answerRevealed) return true;
+    if (!learningOn()) {
+      // Normal mode: missing diagnoses are counted silently and explained at the debrief.
+      answerRevealed = true;
+      expected.forEach((diagnosis) => {
+        if (foundDiagnoses.has(diagnosis.nom)) return;
+        state.run.missedDiagnoses.push(diagnosis.nom);
+        changeScore(-diagnosis.points, ui.journal.diagnosticManque + " : " + diagnosis.nom);
+      });
+      return true;
+    }
     revealAnswer();
     return false;
   };
@@ -3308,8 +3323,16 @@ function renderDiagnosisDebrief(parent) {
   const labels = state.ui.diagnostic.debrief;
   const step = (state.caseData.etapes || {}).etape4_diagnostic || {};
   const graded = (step.diagnosticsAttendus || []).filter((diagnosis) => diagnosis.gradation);
-  if (!labels || graded.length === 0) return;
+  if (!labels) return;
+  const written = state.run.diagnoses || [];
+  const evoked = (step.diagnosticsEvoques || []).filter((diagnosis) => written.some((line) => /\(evoked\)$/.test(line) && hasKeyword(line, diagnosis.motsCles || [diagnosis.nom])));
+  if (graded.length === 0 && evoked.length === 0) return;
   parent.append(el("h2", "section-title", labels.titre));
+  evoked.forEach((diagnosis) => {
+    const box = el("div", "msg msg-hint dx-grade");
+    box.append(el("span", "msg-title", labels.ecarte + " : " + diagnosis.nom), el("p", null, diagnosis.commentaire || ""));
+    parent.append(box);
+  });
   graded.forEach((diagnosis) => {
     const grading = diagnosis.gradation;
     const detail = (state.run.diagnosisDetail || {})[diagnosis.nom];
@@ -3624,6 +3647,21 @@ function showSettings() {
     clear.addEventListener("click", () => { try { localStorage.removeItem(QUESTION_LOG_KEY); } catch (error) { /* ignore */ } refresh(); showToastMessage(q.vide || "Liste vidée."); });
     refresh();
     box.append(el("h2", "home-section", q.titre || "Améliorer l'anamnèse"), el("p", "settings-note", q.aide || ""), count, copy, clear);
+    page.append(box);
+  }
+  {
+    const box = el("div", "settings-block");
+    const note = el("p", "settings-note", "Version de l'application : " + APP_VERSION);
+    const update = el("button", "btn", "Forcer la mise à jour");
+    update.type = "button";
+    update.addEventListener("click", async () => {
+      try {
+        if (navigator.serviceWorker) (await navigator.serviceWorker.getRegistrations()).forEach((registration) => registration.unregister());
+        if (window.caches) (await caches.keys()).forEach((key) => caches.delete(key));
+      } catch (error) { /* reload anyway */ }
+      window.location.reload();
+    });
+    box.append(el("h2", "home-section", "Mise à jour"), note, update, el("p", "settings-note", "Vos parties et votre progression sont conservées."));
     page.append(box);
   }
   if (window.Saison && Saison.available()) {
@@ -4251,6 +4289,13 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   });
+  // A new version took over while the app was open: reload once so the new code and data are used.
+  if (navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      try { if (sessionStorage.getItem("medics:reloaded") === "1") return; sessionStorage.setItem("medics:reloaded", "1"); } catch (error) { /* ignore */ }
+      window.location.reload();
+    });
+  }
 }
 
 (function trackTopbarHeight() {

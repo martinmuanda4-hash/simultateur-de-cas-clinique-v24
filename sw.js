@@ -1,7 +1,7 @@
 /* MEDIC'S service worker: offline cache (network first) + quiz reminders. */
 importScripts("quiz-engine.js", "quiz-notifications.js");
 
-const CACHE_NAME = "medics-v65";
+const CACHE_NAME = "medics-v66";
 const PRECACHE = [
   "./", "index.html", "styles.css", "theme-neon.css", "theme-menthe.css", "app.js", "urgences.js", "saison.js", "doses.js", "data/urgences.json", "data/doses.json",
   "ia-client.js", "onboarding.js", "quiz-engine.js", "quiz-store.js", "quiz-notifications.js", "quiz-ui.js", "fiches-ui.js", "data/fiches.json",
@@ -32,7 +32,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.indexOf("/api/") >= 0) return; // the AI function is never cached
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: "no-cache" })
       .then((response) => {
         if (response && response.ok) {
           const copy = response.clone();

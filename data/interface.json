@@ -2580,8 +2580,11 @@
       "plusPrecis": "Vous avez dit « {dit} ». C'est correct, mais la forme plus précise ici est : {precis}.",
       "manque": "Forme précise attendue : {precis}.",
       "signes": "Éléments du dossier qui le justifient",
-      "aValider": "Précision à valider par un praticien."
-    }
+      "aValider": "Précision à valider par un praticien.",
+      "ecarte": "Évoqué, à discuter"
+    },
+    "enregistre": "Diagnostics enregistrés. Vous pouvez en ajouter ou continuer : le détail sera donné au débriefing.",
+    "enregistreTitre": "Enregistré"
   },
   "quiz": {
     "titre": "Quiz de révision",

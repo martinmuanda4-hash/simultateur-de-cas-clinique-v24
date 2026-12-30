@@ -296,3 +296,6 @@ Réglages > « Améliorer l'anamnèse » : liste locale des phrases mal comprise
 Dans `etape4_diagnostic.diagnosticsAttendus[]`, un diagnostic peut avoir une `gradation` :
 `{ "precis": "Méningo-encéphalite", "motsCles": ["encephalite"], "justification": "…ce qui distingue méningite simple / méningo-encéphalite / méningisme…", "signes": ["signe du dossier 1", "…"], "aValider": true }`
 Le diagnostic général reste accepté sans pénalité ; le débrief indique « Diagnostic complet » si l'élève a écrit la forme précise (un de `motsCles`), sinon « la forme plus précise est… » avec les signes du dossier qui la justifient. Mettre `aValider: true` tant qu'un praticien n'a pas validé.
+
+## Mise à jour qui n'arrive pas (v66)
+Réglages → « Mise à jour » affiche la version (v66) et un bouton « Forcer la mise à jour » (vide le cache, garde la progression). L'appli se recharge seule quand une nouvelle version prend la main. En mode normal, les messages « bon/mauvais » (bilan complet, diagnostic validé, remarques de traitement) sont reportés au débriefing ; ils restent immédiats en mode apprentissage.
